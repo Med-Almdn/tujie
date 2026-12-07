@@ -7,6 +7,7 @@ first OCR request is slow. Images stay in memory.
 from __future__ import annotations
 
 import importlib
+import os
 import threading
 from typing import Any
 
@@ -29,6 +30,18 @@ LABEL_KINDS: dict[str, RegionKind | None] = {
     "header": None,
     "footer": None,
 }
+
+
+# Paddle 3.3's oneDNN (MKL-DNN) CPU path fails on PP-OCRv5 / PP-DocLayout with
+# "ConvertPirAttribute2RuntimeAttribute not support"; the plain CPU kernels work.
+PREDICTOR_OPTIONS: dict[str, Any] = {"device": "cpu", "enable_mkldnn": False}
+
+
+def _import_paddleocr() -> Any:
+    # Skip PaddleX's network check of model hosts on import: models already downloaded load
+    # from ~/.paddlex, and the check costs seconds on a slow network.
+    os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
+    return importlib.import_module("paddleocr")
 
 
 def ocr_available() -> bool:
@@ -62,12 +75,13 @@ class PaddleOcrEngine:
     def _get(self) -> Any:
         with self._lock:
             if self._engine is None:
-                paddleocr = importlib.import_module("paddleocr")
+                paddleocr = _import_paddleocr()
                 self._engine = paddleocr.PaddleOCR(
                     lang=self._lang,
                     use_doc_orientation_classify=False,
                     use_doc_unwarping=False,
                     use_textline_orientation=False,
+                    **PREDICTOR_OPTIONS,
                 )
             return self._engine
 
@@ -96,8 +110,10 @@ class PaddleLayoutDetector:
     def _get(self) -> Any:
         with self._lock:
             if self._model is None:
-                paddleocr = importlib.import_module("paddleocr")
-                self._model = paddleocr.LayoutDetection(model_name=self._model_name)
+                paddleocr = _import_paddleocr()
+                self._model = paddleocr.LayoutDetection(
+                    model_name=self._model_name, **PREDICTOR_OPTIONS
+                )
             return self._model
 
     def detect(self, image_png: bytes) -> list[LayoutBlock]:

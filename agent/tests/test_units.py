@@ -17,7 +17,7 @@ from tujie_agent.ports.models import Message
 from tujie_agent.ports.ocr import OcrLine, RawRegion
 from tujie_agent.readers import build_reader_registry, split_blocks
 from tujie_agent.readers.code import detect_language as code_language
-from tujie_agent.readers.geometry import code_lines, join_paragraph, table_cells
+from tujie_agent.readers.geometry import code_lines, join_paragraph, looks_like_table, table_cells
 from tujie_agent.visuals.formula import expression_problems
 
 BOX = (0, 0, 100, 100)
@@ -227,3 +227,18 @@ async def test_a_stream_that_runs_too_long_times_out() -> None:
 
     with pytest.raises(ModelTimeoutError):
         await gateway.stream("filler", [Message("user", "hi")], on_text=ignore)
+
+
+def test_a_borderless_grid_of_short_cells_is_a_table_but_a_paragraph_is_not() -> None:
+    grid = [
+        OcrLine("Model", (0, 0, 50, 20)),
+        OcrLine("Acc", (100, 0, 130, 20)),
+        OcrLine("BERT", (0, 30, 40, 50)),
+        OcrLine("91.2", (100, 30, 140, 50)),
+    ]
+    assert looks_like_table(grid)
+    paragraph = [
+        OcrLine("Attention weights are computed by taking", (0, 0, 400, 20)),
+        OcrLine("the dot product of the query with each key.", (0, 30, 410, 50)),
+    ]
+    assert not looks_like_table(paragraph)

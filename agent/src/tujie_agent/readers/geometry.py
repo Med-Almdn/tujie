@@ -114,3 +114,17 @@ def code_lines(lines: list[OcrLine]) -> list[str]:
             indent = nearest
         result.append(" " * indent + " ".join(x.text.strip() for x in ordered))
     return result
+
+
+def looks_like_table(lines: list[OcrLine], max_cell_chars: int = 24) -> bool:
+    """A block the layout model called text, but whose lines form a grid of short cells (a table
+    drawn without borders): at least 2 rows, 2 columns, every row filling 2+ columns."""
+    cells = table_cells(lines)
+    if cells is None:
+        return False
+    filled = [[text for text, _ in row if text] for row in cells]
+    texts = [text for row in filled for text in row]
+    return (
+        all(len(row) >= 2 for row in filled)
+        and sum(len(t) for t in texts) / len(texts) <= max_cell_chars
+    )

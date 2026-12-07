@@ -14,7 +14,7 @@ from tujie_agent.pipeline.plugins import ContentReader
 from tujie_agent.ports.ocr import BoxT, LayoutBlock, LayoutDetector, OcrEngine, OcrLine, RawRegion
 from tujie_agent.readers import compose_text, needs_vision, split_blocks
 from tujie_agent.readers.classify import classify
-from tujie_agent.readers.geometry import join_paragraph
+from tujie_agent.readers.geometry import join_paragraph, looks_like_table
 from tujie_agent.registry import Registry
 
 
@@ -135,11 +135,15 @@ class IngestStep:
             image_png = None
             if block.kind == "formula" and self._layout is not None:
                 image_png = self._layout.crop(image, block.box)
+            block_lines = [lines[i] for i in mine]
+            kind = block.kind
+            if kind == "text" and looks_like_table(block_lines):
+                kind = "table"  # a table drawn without borders
             raws.append(
                 RawRegion(
-                    kind=block.kind,
+                    kind=kind,
                     box=screen_box,
-                    lines=[lines[i] for i in mine],
+                    lines=block_lines,
                     image_png=image_png,
                 )
             )
