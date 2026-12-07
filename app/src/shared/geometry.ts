@@ -44,23 +44,42 @@ export function toDisplayRect(box: Box, display: Rect, scaleFactor: number): Ove
 }
 
 /**
- * Where to put the panel: to the right of the selection if it fits, else to the left,
- * else below; always fully inside the work area.
+ * Where to put the panel: to the right of the selection if it fits, else to the left, else below,
+ * else above. If none fits, the candidate that covers the least of the selection once it is
+ * pushed inside the work area. Always fully inside the work area.
  */
 export function placePanel(selection: Rect, panel: { width: number; height: number }, workArea: Rect, gap = 12): Rect {
-  const right = selection.x + selection.width + gap;
-  const left = selection.x - gap - panel.width;
-  let x: number;
-  let y = selection.y;
-  if (right + panel.width <= workArea.x + workArea.width) x = right;
-  else if (left >= workArea.x) x = left;
-  else {
-    x = selection.x;
-    y = selection.y + selection.height + gap;
-  }
-  x = clamp(x, workArea.x, workArea.x + workArea.width - panel.width);
-  y = clamp(y, workArea.y, workArea.y + workArea.height - panel.height);
-  return { x: Math.round(x), y: Math.round(y), width: panel.width, height: panel.height };
+  const candidates: { x: number; y: number }[] = [
+    { x: selection.x + selection.width + gap, y: selection.y }, // right
+    { x: selection.x - gap - panel.width, y: selection.y }, // left
+    { x: selection.x, y: selection.y + selection.height + gap }, // below
+    { x: selection.x, y: selection.y - gap - panel.height }, // above
+  ];
+  const fits = (c: { x: number; y: number }) =>
+    c.x >= workArea.x &&
+    c.y >= workArea.y &&
+    c.x + panel.width <= workArea.x + workArea.width &&
+    c.y + panel.height <= workArea.y + workArea.height;
+  const inside = (c: { x: number; y: number }): Rect => ({
+    x: Math.round(clamp(c.x, workArea.x, workArea.x + workArea.width - panel.width)),
+    y: Math.round(clamp(c.y, workArea.y, workArea.y + workArea.height - panel.height)),
+    width: panel.width,
+    height: panel.height,
+  });
+  // A side that fits horizontally only needs its y pushed inside the work area.
+  const sideFits = (c: { x: number; y: number }) => fits({ x: c.x, y: inside(c).y });
+  const best =
+    candidates.find(fits) ??
+    candidates.slice(0, 2).find(sideFits) ??
+    candidates.reduce((a, b) => (overlap(inside(b), selection) < overlap(inside(a), selection) ? b : a));
+  return inside(best);
+}
+
+/** Area shared by two rectangles. */
+export function overlap(a: Rect, b: Rect): number {
+  const w = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  return w > 0 && h > 0 ? w * h : 0;
 }
 
 function clamp(value: number, min: number, max: number): number {

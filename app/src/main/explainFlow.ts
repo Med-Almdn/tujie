@@ -2,11 +2,12 @@
 // then hand the selection to the panel. One run at a time.
 import { screen, type BrowserWindow } from "electron";
 import type { AppConfig } from "@shared/appConfig";
-import { isUsableSelection, placePanel, toPhysicalBox } from "@shared/geometry";
+import { isUsableSelection, placePanel } from "@shared/geometry";
 import { Channels, type SelectionCaptured } from "@shared/ipc/channels";
 import { captureDisplay, cropSelection } from "./capture";
 import { probeSelectedText } from "./clipboardProbe";
 import type { Highlighter } from "./highlighter";
+import { displayRectToPhysical } from "./screenCoords";
 import type { SettingsStore } from "./settings";
 import type { WindowsHelper } from "./windowsHelper";
 import { selectRegion } from "./windows";
@@ -66,7 +67,7 @@ export class ExplainFlow {
     const selection: SelectionCaptured = {
       clipboardText,
       cropPngBase64: crop.toPNG().toString("base64"),
-      screenRect: toPhysicalBox(rect, display.bounds, display.scaleFactor),
+      screenRect: displayRectToPhysical(rect, display),
       documentHint,
     };
 

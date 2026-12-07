@@ -25,6 +25,10 @@ export interface PanelProps {
   sourceRange: [number, number] | null;
   glossary: GlossaryEntry[];
   notice: MessageKey | null;
+  /** True while a recorded demo drawing is shown. */
+  demo: boolean;
+  glossaryExportStatus: string | null;
+  onExportGlossary: () => void;
   onHover: (elementId: string | null) => void;
   onTab: (tab: PanelTab) => void;
   onExample: () => void;
@@ -74,6 +78,9 @@ export function Panel(props: PanelProps) {
 
       <main style={{ flex: 1, overflow: "auto", padding: "10px 16px" }}>
         {state.status === "idle" && <p style={{ color: tokens.color.muted }}>{t(language, "idle")}</p>}
+        {props.demo && state.spec ? (
+          <p style={{ margin: "0 0 8px", color: tokens.color.added, fontSize: tokens.font.size.small }}>{t(language, "demoBadge")}</p>
+        ) : null}
         {state.question ? <p style={{ fontStyle: "italic", color: tokens.color.muted, margin: "0 0 8px" }}>“{state.question}”</p> : null}
         {(state.status === "waiting" || state.status === "routed" || (state.status === "drawing" && !state.spec)) && (
           <Progress state={state} language={language} />
@@ -87,7 +94,12 @@ export function Panel(props: PanelProps) {
           </section>
         ) : null}
         {tab === "source" && hasExplanation ? <SourceView language={language} source={state.source} range={props.sourceRange} /> : null}
-        {tab === "glossary" && hasExplanation ? <GlossaryView language={language} entries={props.glossary} /> : null}
+        {tab === "glossary" && hasExplanation ? <GlossaryView
+            language={language}
+            entries={props.glossary}
+            onExport={props.onExportGlossary}
+            exportStatus={props.glossaryExportStatus}
+          /> : null}
 
         {state.status === "error" && state.error && (
           <p role="alert" style={{ color: tokens.color.error }}>

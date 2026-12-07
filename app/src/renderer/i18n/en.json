@@ -41,5 +41,14 @@
   "unsupported": "This view isn't available.",
   "connecting": "Connecting to the agent…",
   "agentDown": "Can't reach the TuJie agent. Is it running?",
-  "stepCounter": "Step {i} of {n}"
+  "stepCounter": "Step {i} of {n}",
+  "exportGlossary": "Export as Markdown",
+  "exportSaved": "Saved to {path}",
+  "exportFailed": "Could not save the notes.",
+  "glossaryNotesTitle": "TuJie glossary",
+  "glossaryNotesFrom": "Document",
+  "glossaryNotesDate": "Date",
+  "glossaryNotesFooter": "Exported from TuJie.",
+  "demoBadge": "Demo: a recorded drawing (no agent needed)",
+  "demoNoFollowup": "Follow-up questions need the agent; demo drawings are recorded."
 }

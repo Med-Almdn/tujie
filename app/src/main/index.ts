@@ -1,11 +1,22 @@
 // Composition root of the main process: builds the windows and services, then wires hotkeys,
 // tray and IPC to them. The explain flow itself lives in explainFlow.ts.
-import { join } from "node:path";
-import { app, globalShortcut, ipcMain, session } from "electron";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { app, globalShortcut, ipcMain, screen, session } from "electron";
 import { config as loadEnv } from "dotenv";
 import { appConfig } from "@shared/appConfig";
-import { Channels, type AgentInfo, type HighlightRequest, type Settings } from "@shared/ipc/channels";
+import { placePanel } from "@shared/geometry";
+import {
+  Channels,
+  type AgentInfo,
+  type GlossaryExportRequest,
+  type HighlightRequest,
+  type Settings,
+} from "@shared/ipc/channels";
+import { allowAgentCors } from "./agentCors";
+import { listDemos, loadDemo } from "./demo";
 import { ExplainFlow } from "./explainFlow";
+import { exportGlossary } from "./glossaryExport";
 import { Highlighter } from "./highlighter";
 import { registerHotkeys } from "./hotkeys";
 import { SettingsStore } from "./settings";
@@ -13,11 +24,22 @@ import { createTray } from "./tray";
 import { WindowsHelper } from "./windowsHelper";
 import { createPanelWindow } from "./windows";
 
-loadEnv({ path: join(__dirname, "../../../.env") });
+/**
+ * .env holds TUJIE_TOKEN (shared with the agent). Packaged, it is read from next to the exe
+ * (for the portable build, next to the portable .exe the user launched); in dev, from the repo root.
+ */
+function envPath(): string {
+  if (!app.isPackaged) return join(__dirname, "../../../.env");
+  const exeDir = process.env.PORTABLE_EXECUTABLE_DIR ?? dirname(process.execPath);
+  return join(exeDir, ".env");
+}
+
+const env = envPath();
+if (existsSync(env)) loadEnv({ path: env });
 
 function agentInfo(): AgentInfo {
   const token = process.env.TUJIE_TOKEN;
-  if (!token) throw new Error("TUJIE_TOKEN is not set: copy .env.example to .env and fill it in.");
+  if (!token) throw new Error(`TUJIE_TOKEN is not set: put a .env with TUJIE_TOKEN at ${env}`);
   return { baseUrl: process.env.TUJIE_AGENT_URL ?? appConfig.agent.defaultBaseUrl, token };
 }
 
@@ -36,6 +58,8 @@ void app.whenReady().then(() => {
     callback(permission === "media" && webContents === panel.webContents && appConfig.features.voiceInput);
   });
 
+  allowAgentCors(session.defaultSession, process.env.TUJIE_AGENT_URL ?? appConfig.agent.defaultBaseUrl);
+
   // IPC: only the panel's own webContents is answered.
   const fromPanel = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) => event.sender === panel.webContents;
   ipcMain.handle(Channels.agentInfo, (event) => (fromPanel(event) ? agentInfo() : null));
@@ -45,16 +69,41 @@ void app.whenReady().then(() => {
     if (fromPanel(event) && Array.isArray(request?.boxes)) highlighter.show(request.boxes);
   });
   ipcMain.on(Channels.highlightClear, (event) => fromPanel(event) && highlighter.clear());
+  ipcMain.handle(Channels.glossaryExport, (event, request: GlossaryExportRequest) =>
+    fromPanel(event) ? exportGlossary(panel, request) : null,
+  );
   ipcMain.on(Channels.panelHide, (event) => {
     if (!fromPanel(event)) return;
     highlighter.clear();
     panel.hide();
   });
 
+  // Demo mode: replay a recorded drawing with no agent. The panel opens at its usual size, centred.
+  const playDemo = (name: string) => {
+    const replay = loadDemo(name);
+    if (!replay) return;
+    const [width, height] = panel.getSize() as [number, number];
+    const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+    const centre = { x: workArea.x + workArea.width / 2, y: workArea.y + workArea.height / 2, width: 0, height: 0 };
+    panel.setBounds(placePanel({ ...centre, x: centre.x - width / 2 - 12 }, { width, height }, workArea));
+    const send = () => {
+      panel.webContents.send(Channels.demoReplay, replay);
+      panel.show();
+    };
+    if (panel.webContents.isLoading()) panel.webContents.once("did-finish-load", send);
+    else send();
+  };
+
   const tray = createTray(
     {
       explain: () => void flow.run(),
       showPanel: () => panel.show(),
+      hidePanel: () => {
+        highlighter.clear();
+        panel.hide();
+      },
+      demos: listDemos(),
+      playDemo,
       setLanguage: (language) => settings.set({ language }),
       quit: () => app.quit(),
     },
@@ -76,6 +125,11 @@ void app.whenReady().then(() => {
       panel.webContents.send(Channels.voiceToggle);
     },
   });
+
+  // `--demo=flow_attention.json` (or TUJIE_DEMO) opens straight into a recorded drawing:
+  // handy as a presenter's desktop shortcut when the network is gone.
+  const startDemo = process.argv.find((arg) => arg.startsWith("--demo="))?.slice(7) ?? process.env.TUJIE_DEMO;
+  if (startDemo) panel.webContents.once("did-finish-load", () => setTimeout(() => playDemo(startDemo), 300));
 
   // First launch: show the panel so the user can choose a language.
   if (settings.get().language === null) panel.once("ready-to-show", () => panel.show());

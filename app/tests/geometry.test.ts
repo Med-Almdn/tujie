@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUsableSelection, placePanel, rectFromDrag, toDisplayRect, toPhysicalBox } from "@shared/geometry";
+import { isUsableSelection, overlap, placePanel, rectFromDrag, toDisplayRect, toPhysicalBox } from "@shared/geometry";
 
 const display = { x: 1920, y: 0, width: 1280, height: 720 };
 
@@ -25,8 +25,25 @@ describe("geometry", () => {
     const work = { x: 0, y: 0, width: 1920, height: 1040 };
     expect(placePanel({ x: 100, y: 100, width: 300, height: 100 }, panel, work).x).toBe(412);
     expect(placePanel({ x: 1500, y: 100, width: 300, height: 100 }, panel, work).x).toBe(968);
-    const below = placePanel({ x: 300, y: 600, width: 1400, height: 100 }, panel, work);
-    expect(below.y).toBe(1040 - 640);
-    expect(below.x + panel.width).toBeLessThanOrEqual(1920);
+    const below = placePanel({ x: 300, y: 100, width: 1400, height: 100 }, panel, work);
+    expect(below).toMatchObject({ x: 300, y: 212 });
+  });
+
+  it("when nothing fits, covers as little of the selection as possible", () => {
+    const panel = { width: 520, height: 640 };
+    // Seen in real use on a 1.05-scaled laptop: a wide paragraph in the middle of a short screen.
+    const work = { x: 0, y: 0, width: 1529, height: 815 };
+    const selection = { x: 451, y: 342, width: 557, height: 34 };
+    const placed = placePanel(selection, panel, work);
+    expect(overlap(placed, selection)).toBe(0);
+    expect(placed.x + placed.width).toBeLessThanOrEqual(1529);
+    expect(placed.y + placed.height).toBeLessThanOrEqual(815);
+
+    const wide = { x: 300, y: 600, width: 1400, height: 100 };
+    const full = { x: 0, y: 0, width: 1920, height: 1040 };
+    const best = placePanel(wide, panel, full);
+    for (const other of [{ x: 300, y: 400 }, { x: 1400, y: 400 }]) {
+      expect(overlap(best, wide)).toBeLessThanOrEqual(overlap({ ...other, ...panel }, wide));
+    }
   });
 });

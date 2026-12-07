@@ -4,13 +4,15 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, GlossaryEntry, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { Settings, UiLanguage } from "@shared/ipc/channels";
-import type { MessageKey } from "./i18n";
+import { t, type MessageKey } from "./i18n";
 import type { VoiceStatus } from "./panel/Composer";
 import { Panel, type PanelTab } from "./panel/Panel";
 import { Welcome } from "./panel/Welcome";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
+import { glossaryFileName, glossaryMarkdown } from "./panel/glossaryMarkdown";
+import { demoEvents } from "./state/demo";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
@@ -23,6 +25,9 @@ export function App() {
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("idle");
   const [glossary, setGlossary] = useState<GlossaryEntry[]>([]);
   const [notice, setNotice] = useState<MessageKey | null>(null);
+  const [demo, setDemo] = useState(false);
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [documentHint, setDocumentHint] = useState<string | null>(null);
 
   const clientRef = useRef<AgentClient | null>(null);
   const closeStreamRef = useRef<(() => void) | null>(null);
@@ -81,7 +86,10 @@ export function App() {
   useEffect(() => {
     const unsubscribe = window.tujie.onSelection((selection) => {
       dispatch({ event: "local_request_started" });
+      setDemo(false);
       setGlossary([]);
+      setExportStatus(null);
+      setDocumentHint(selection.documentHint);
       void runStream((agent, onEvent) =>
         agent.explain(
           {
@@ -101,6 +109,30 @@ export function App() {
       audioRef.current?.clear();
     };
   }, [runStream]);
+
+  // Demo mode (tray): replay a recorded drawing locally, no agent involved.
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const unsubscribe = window.tujie.onDemo((replay) => {
+      closeStreamRef.current?.();
+      closeStreamRef.current = null;
+      timers.splice(0).forEach(clearTimeout);
+      audio().clear();
+      playedRef.current = 0;
+      setNotice(null);
+      setDemo(true);
+      setGlossary([]);
+      setExportStatus(null);
+      setDocumentHint(null);
+      dispatch({ event: "local_request_started" });
+      // A short pause between events so the demo reads like a live run.
+      demoEvents(replay).forEach((event, i) => timers.push(setTimeout(() => dispatch(event), 350 * (i + 1))));
+    });
+    return () => {
+      unsubscribe();
+      timers.forEach(clearTimeout);
+    };
+  }, [audio]);
 
   // Narration: play each new clip once, in order.
   useEffect(() => {
@@ -122,6 +154,7 @@ export function App() {
     (request: Omit<FollowupRequest, "request_id">) => {
       const requestId = stateRef.current.requestId;
       if (!requestId) return;
+      if (requestId.startsWith("demo-")) return setNotice("demoNoFollowup");
       dispatch({ event: "local_followup_started", question: request.kind === "question" ? (request.question ?? null) : null });
       void runStream((agent, onEvent) => agent.followup({ request_id: requestId, ...request }, onEvent));
     },
@@ -156,7 +189,7 @@ export function App() {
 
   const loadGlossary = useCallback(async () => {
     const documentId = stateRef.current.source?.document_id;
-    if (!documentId) return;
+    if (!documentId || stateRef.current.requestId?.startsWith("demo-")) return;
     try {
       setGlossary((await (await client()).glossary(documentId)).entries);
     } catch {
@@ -164,11 +197,24 @@ export function App() {
     }
   }, [client]);
 
+  const exportGlossary = async (entries: GlossaryEntry[], language: UiLanguage) => {
+    const date = new Date();
+    const markdown = glossaryMarkdown(entries, { language, title: state.spec?.title ?? null, documentHint, date });
+    try {
+      const result = await window.tujie.exportGlossary({ markdown, suggestedName: glossaryFileName(date) });
+      if (result.saved) setExportStatus(t(language, "exportSaved", { path: result.path ?? "" }));
+    } catch (error) {
+      console.error("[glossary export]", error);
+      setExportStatus(t(language, "exportFailed"));
+    }
+  };
+
   const setLanguage = (language: UiLanguage) => void window.tujie.setSettings({ language }).then(setSettings);
 
   if (!settings) return null;
   if (settings.language === null) return <Welcome onChoose={setLanguage} />;
   const uiLanguage = settings.language;
+  const shownGlossary = glossary.length > 0 ? glossary : (state.spec?.glossary ?? []);
 
   return (
     <Panel
@@ -179,8 +225,11 @@ export function App() {
       voiceStatus={voiceStatus}
       highlightedId={highlightedId}
       sourceRange={grounding?.char_range ?? null}
-      glossary={glossary.length > 0 ? glossary : (state.spec?.glossary ?? [])}
+      glossary={shownGlossary}
       notice={notice}
+      demo={demo}
+      glossaryExportStatus={exportStatus}
+      onExportGlossary={() => void exportGlossary(shownGlossary, uiLanguage)}
       onHover={setHoveredId}
       onTab={(tab: PanelTab) => tab === "glossary" && void loadGlossary()}
       onExample={() => followup({ kind: "example" })}

@@ -4,6 +4,7 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
 import {
   Channels,
+  type DemoReplay,
   type HighlightDraw,
   type HighlighterBridge,
   type OverlayBridge,
@@ -27,9 +28,11 @@ const panel: PanelBridge = {
   showHighlight: (request) => ipcRenderer.send(Channels.highlightShow, request),
   clearHighlight: () => ipcRenderer.send(Channels.highlightClear),
   hide: () => ipcRenderer.send(Channels.panelHide),
+  exportGlossary: (request) => ipcRenderer.invoke(Channels.glossaryExport, request),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),
   onSettingsChanged: (callback) => subscribe<Settings>(Channels.settingsChanged, callback),
+  onDemo: (callback) => subscribe<DemoReplay>(Channels.demoReplay, callback),
 };
 
 const overlay: OverlayBridge = {
