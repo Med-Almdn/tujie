@@ -75,7 +75,7 @@ class Container:
 
 def _provider_url_and_key(settings: Settings, provider_name: str) -> tuple[str, str]:
     provider = settings.providers[provider_name]
-    base_url = provider.base_url or os.environ.get(provider.base_url_env or "", "")
+    base_url = os.environ.get(provider.base_url_env or "", "").strip() or provider.base_url or ""
     return base_url, os.environ.get(provider.api_key_env, "")
 
 

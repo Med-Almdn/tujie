@@ -34,6 +34,14 @@ def _offline(settings: Settings, profile: str) -> Settings:
     )
 
 
+@pytest.fixture(autouse=True)
+def _no_env_model_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A developer's .env (ZHIPU_MODEL, ZHIPU_BASE_URL) must not change what the tests load:
+    an empty value is kept by load_dotenv and counts as unset."""
+    for name in ("ZHIPU_MODEL", "ZHIPU_BASE_URL"):
+        monkeypatch.setenv(name, "")
+
+
 @pytest.fixture
 def settings() -> Settings:
     """The real config.yaml, on the offline `fixture` profile."""

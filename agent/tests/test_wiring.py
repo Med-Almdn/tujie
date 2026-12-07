@@ -98,3 +98,27 @@ def test_every_model_set_covers_every_role_and_has_prices(settings: Settings) ->
             for choice in chain:
                 assert choice.provider in settings.providers, (name, choice)
                 assert choice.model in settings.prices_cny_per_million, (name, choice.model)
+
+
+def test_zhipu_model_in_env_replaces_the_marked_glm_models(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tujie_agent.config import AGENT_DIR, load_settings
+
+    monkeypatch.setenv("ZHIPU_MODEL", "glm-test-model")
+    roles = load_settings(AGENT_DIR / "config.yaml").roles
+    assert roles["router"][0].model == "glm-test-model"
+    assert roles["narrator"][0].model == "glm-test-model"
+    assert [c.model for c in roles["filler"]] == ["glm-test-model", "glm-4-flash"]
+    assert roles["vision"][0].model == "glm-4v-flash"
+
+
+def test_zhipu_base_url_in_env_overrides_the_default(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tujie_agent.container import _provider_url_and_key
+
+    monkeypatch.setenv("ZHIPU_API_KEY", "k")
+    assert _provider_url_and_key(settings, "zhipu")[0] == "https://open.bigmodel.cn/api/paas/v4"
+    monkeypatch.setenv("ZHIPU_BASE_URL", "https://example.test/v4")
+    assert _provider_url_and_key(settings, "zhipu")[0] == "https://example.test/v4"

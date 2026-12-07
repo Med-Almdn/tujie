@@ -94,18 +94,28 @@ class StorageSettings(_Strict):
 class ProviderSettings(_Strict):
     base_url: str | None = None
     base_url_env: str | None = None
+    """When both are set, a non-empty value of this env variable wins over `base_url`."""
     api_key_env: str
 
     @model_validator(mode="after")
-    def _one_url(self) -> ProviderSettings:
-        if (self.base_url is None) == (self.base_url_env is None):
-            raise ValueError("set exactly one of base_url or base_url_env")
+    def _has_url(self) -> ProviderSettings:
+        if self.base_url is None and self.base_url_env is None:
+            raise ValueError("set base_url, base_url_env or both")
         return self
 
 
 class ModelChoice(_Strict):
     provider: str
     model: str
+    model_env: str | None = None
+    """Env variable (e.g. ZHIPU_MODEL in .env) that, when set and non-empty, replaces `model`."""
+
+    @model_validator(mode="after")
+    def _model_from_env(self) -> ModelChoice:
+        override = os.environ.get(self.model_env, "").strip() if self.model_env else ""
+        if override and override != self.model:
+            return self.model_copy(update={"model": override})
+        return self
 
 
 class Settings(_Strict):

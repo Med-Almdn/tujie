@@ -73,6 +73,7 @@ providers:
     api_key_env: OPENDEV_API_KEY
   zhipu: # GLM (BigModel), OpenAI-compatible
     base_url: https://open.bigmodel.cn/api/paas/v4
+    base_url_env: ZHIPU_BASE_URL # optional: overrides base_url when set in .env
     api_key_env: ZHIPU_API_KEY
 
 # Which model set serves the roles. Env TUJIE_MODELS overrides it.
@@ -81,16 +82,19 @@ models: glm
 
 # Each role is a fallback chain: the first model is tried first.
 model_sets:
+  # ZHIPU_MODEL in .env, when set, replaces the models marked `model_env: ZHIPU_MODEL` below.
+  # Vision keeps glm-4v-flash and the backup filler keeps glm-4-flash. A model missing from
+  # prices_cny_per_million is counted as free in the trace panel: add its price there.
   glm: # check the ids on https://open.bigmodel.cn (models get renamed)
     router:
-      - { provider: zhipu, model: glm-4-flash }
+      - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
     filler:
-      - { provider: zhipu, model: glm-4-plus }
+      - { provider: zhipu, model: glm-4-plus, model_env: ZHIPU_MODEL }
       - { provider: zhipu, model: glm-4-flash }
     vision:
       - { provider: zhipu, model: glm-4v-flash }
     narrator:
-      - { provider: zhipu, model: glm-4-flash }
+      - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
   production: # the OpenDev id for Sonnet may differ: check the provider's model list
     router:
       - { provider: bailian, model: qwen-turbo }
