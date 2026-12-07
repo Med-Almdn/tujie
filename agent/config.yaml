@@ -79,6 +79,12 @@ providers:
 # `glm` is for testing only, with one key (ZHIPU_API_KEY); `production` is the real set.
 models: glm
 
+# Time limits for one model set that replace those in timeouts_s.
+# GLM answers the router in 3-5 s (measured), so its 3 s budget always timed out.
+model_set_timeouts_s:
+  glm:
+    router: 8
+
 # Each role is a fallback chain: the first model is tried first.
 model_sets:
   glm: # check the ids on https://open.bigmodel.cn (models get renamed)

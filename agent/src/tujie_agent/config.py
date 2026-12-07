@@ -125,13 +125,16 @@ class Settings(_Strict):
     models: str | None = None
     """Name of the entry in `model_sets` that serves the roles (env TUJIE_MODELS overrides)."""
     model_sets: dict[str, dict[Role, list[ModelChoice]]] = {}
+    model_set_timeouts_s: dict[str, dict[Role, float]] = {}
+    """Per model set, time limits that replace those in `timeouts_s` (slower test models)."""
     roles: dict[Role, list[ModelChoice]]
     prices_cny_per_million: dict[str, tuple[float, float]] = {}
 
     @model_validator(mode="before")
     @classmethod
     def _roles_from_model_set(cls, data: Any) -> Any:
-        """`roles` comes from the chosen model set, unless it is given directly."""
+        """`roles` (and any time limits of its own) come from the chosen model set,
+        unless `roles` is given directly."""
         if not isinstance(data, dict) or data.get("roles") is not None:
             return data
         sets, chosen = data.get("model_sets") or {}, data.get("models")
@@ -139,7 +142,9 @@ class Settings(_Strict):
             return data
         if chosen not in sets:
             raise ValueError(f"models: '{chosen}' is not in model_sets ({sorted(sets)})")
-        return {**data, "roles": sets[chosen]}
+        overrides = (data.get("model_set_timeouts_s") or {}).get(chosen) or {}
+        timeouts = {**(data.get("timeouts_s") or {}), **overrides}
+        return {**data, "roles": sets[chosen], "timeouts_s": timeouts}
 
     @model_validator(mode="after")
     def _roles_use_known_providers(self) -> Settings:

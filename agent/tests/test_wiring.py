@@ -86,6 +86,10 @@ def test_roles_come_from_the_chosen_model_set(
     monkeypatch.setenv("TUJIE_MODELS", "production")
     production = load_settings(AGENT_DIR / "config.yaml")
     assert production.roles["filler"][0].model == "claude-sonnet-5-5"
+    # GLM's own router limit replaces the default one; the production set keeps the default.
+    assert settings.timeouts_s["router"] == settings.model_set_timeouts_s["glm"]["router"]
+    assert production.timeouts_s["router"] == 3
+    assert production.timeouts_s["filler"] == settings.timeouts_s["filler"]
     monkeypatch.setenv("TUJIE_MODELS", "nope")
     with pytest.raises(ValueError, match="not in model_sets"):
         load_settings(AGENT_DIR / "config.yaml")
