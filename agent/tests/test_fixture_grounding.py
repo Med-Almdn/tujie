@@ -28,7 +28,7 @@ def test_fixture_is_grounded(spec_name: str, source_name: str) -> None:
     source = Source.model_validate(read_json(FIXTURES / "sources" / source_name))
 
     if spec.type in VISUALS:
-        assert VISUALS.get(spec.type).validate_body(spec) == []
+        assert VISUALS.get(spec.type).validate_body(spec, source) == []
 
     failed = []
     for element in spec.elements:

@@ -8,5 +8,4 @@ Use for an ordered process ("first… then… finally…").
   the passage says what passes between two steps.
 - `body.loops`: only if the passage describes repeating a step.
 
-Worked examples: see `contracts/fixtures/specs/flow_attention.json` (Chinese) and
-`flow_tcp_handshake.json` (English, with one `added` element).
+Worked examples from `contracts/fixtures` are appended below.

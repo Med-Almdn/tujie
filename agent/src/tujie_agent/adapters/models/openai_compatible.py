@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
-from tujie_agent.ports.models import Completion, Message
+from tujie_agent.ports.models import Completion, Message, StreamItem, Usage
 
 
 def _to_wire(message: Message) -> dict[str, Any]:
@@ -73,11 +73,16 @@ class OpenAICompatibleClient:
             ms=int((time.perf_counter() - started) * 1000),
         )
 
-    async def stream(self, messages: list[Message], *, timeout_s: float) -> AsyncIterator[str]:
+    async def stream(
+        self, messages: list[Message], *, timeout_s: float
+    ) -> AsyncIterator[StreamItem]:
         payload = {
             "model": self._model,
             "messages": [_to_wire(m) for m in messages],
             "stream": True,
+            # Asks for token counts in the last chunk (Bailian and OpenAI support it; a provider
+            # that ignores it just gets its tokens estimated by the gateway).
+            "stream_options": {"include_usage": True},
         }
         try:
             async with (
@@ -95,9 +100,16 @@ class OpenAICompatibleClient:
                     if not line.startswith("data:") or line.strip() == "data: [DONE]":
                         continue
                     chunk = json.loads(line[5:])
-                    delta = chunk["choices"][0].get("delta", {}).get("content")
+                    choices = chunk.get("choices") or []
+                    delta = choices[0].get("delta", {}).get("content") if choices else None
                     if delta:
                         yield delta
+                    usage = chunk.get("usage")
+                    if usage:
+                        yield Usage(
+                            int(usage.get("prompt_tokens", 0)),
+                            int(usage.get("completion_tokens", 0)),
+                        )
         except httpx.TimeoutException as error:
             raise ModelTimeoutError(f"{self._model} timed out while streaming") from error
         except httpx.HTTPError as error:

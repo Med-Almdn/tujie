@@ -37,12 +37,64 @@ def test_every_anchor_kind_in_the_contract_has_a_checker() -> None:
 
 def test_config_only_names_known_steps(settings: Settings) -> None:
     known = build_step_registry().keys()
-    assert set(settings.pipeline.steps) <= known
+    for profile, steps in settings.pipeline.profiles.items():
+        assert set(steps) <= known, profile
+
+
+def test_every_enabled_visual_has_its_prompt(settings: Settings) -> None:
+    from tujie_agent.pipeline.prompts import PromptLibrary
+
+    prompts, visuals = PromptLibrary(), build_visual_registry()
+    for name in settings.visuals.enabled:
+        assert prompts.has(visuals.get(name).prompt_file), name
+    for name in ("system.v1.md", "router.v1.md", "narrator.v1.md", "formula_reader.v1.md"):
+        assert prompts.has(name), name
+
+
+def test_both_profiles_build(settings: Settings) -> None:
+    from tests.conftest import offline_container
+
+    for profile in settings.pipeline.profiles:
+        changed = settings.model_copy(update={"pipeline": settings.pipeline.with_profile(profile)})
+        container, _ = offline_container(changed)
+        assert container.orchestrator.step_names == settings.pipeline.profiles[profile]
 
 
 def test_enabling_an_unbuilt_visual_fails_fast(settings: Settings) -> None:
     bad = settings.model_copy(
-        update={"visuals": settings.visuals.model_copy(update={"enabled": ["flow", "timeline"]})}
+        update={"visuals": settings.visuals.model_copy(update={"enabled": ["flow", "hologram"]})}
     )
     with pytest.raises(ConfigError):
         build_container(bad)
+
+
+def test_text_card_cannot_be_disabled(settings: Settings) -> None:
+    bad = settings.model_copy(
+        update={"visuals": settings.visuals.model_copy(update={"enabled": ["flow"]})}
+    )
+    with pytest.raises(ConfigError):
+        build_container(bad)
+
+
+def test_roles_come_from_the_chosen_model_set(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tujie_agent.config import AGENT_DIR, load_settings
+
+    assert settings.models == "glm"
+    assert {c.provider for chain in settings.roles.values() for c in chain} == {"zhipu"}
+    monkeypatch.setenv("TUJIE_MODELS", "production")
+    production = load_settings(AGENT_DIR / "config.yaml")
+    assert production.roles["filler"][0].model == "claude-sonnet-5-5"
+    monkeypatch.setenv("TUJIE_MODELS", "nope")
+    with pytest.raises(ValueError, match="not in model_sets"):
+        load_settings(AGENT_DIR / "config.yaml")
+
+
+def test_every_model_set_covers_every_role_and_has_prices(settings: Settings) -> None:
+    for name, roles in settings.model_sets.items():
+        assert set(roles) == {"router", "filler", "vision", "narrator"}, name
+        for chain in roles.values():
+            for choice in chain:
+                assert choice.provider in settings.providers, (name, choice)
+                assert choice.model in settings.prices_cny_per_million, (name, choice.model)

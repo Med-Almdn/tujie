@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from dotenv import load_dotenv
@@ -26,8 +26,26 @@ class ServerSettings(_Strict):
 
 
 class PipelineSettings(_Strict):
-    steps: list[str]
+    """`profiles` name step lists; `profile` picks the one that runs (env TUJIE_PIPELINE overrides
+    it). `live` calls the models; `fixture` replays fixture specs offline."""
+
+    profile: str = "live"
+    profiles: dict[str, list[str]]
     fixture_spec: str | None = None
+    fixtures_dir: str | None = "../contracts/fixtures"
+
+    @model_validator(mode="after")
+    def _known_profile(self) -> PipelineSettings:
+        if self.profile not in self.profiles:
+            raise ValueError(f"pipeline.profile '{self.profile}' is not in pipeline.profiles")
+        return self
+
+    @property
+    def steps(self) -> list[str]:
+        return self.profiles[self.profile]
+
+    def with_profile(self, profile: str) -> PipelineSettings:
+        return self.model_validate({**self.model_dump(), "profile": profile})
 
 
 class Features(_Strict):
@@ -48,6 +66,29 @@ class GroundingSettings(_Strict):
 
 class Limits(_Strict):
     source_chars: int = 1500
+
+
+class OcrSettings(_Strict):
+    engine: Literal["paddle", "none"] = "paddle"
+    lang: str = "ch"
+    layout: bool = True
+    layout_model: str = "PP-DocLayout-L"
+
+
+class VoiceSettings(_Strict):
+    provider: str = "bailian"
+    asr_model: str = "qwen3-asr-flash"
+    tts_model: str = "cosyvoice-v2"
+    voices: dict[Literal["zh", "en"], str] = {"zh": "longxiaochun_v2", "en": "longxiaochun_v2"}
+    sample_rate: int = 22050
+    tts_timeout_s: float = 10.0
+    asr_timeout_s: float = 15.0
+    tts_cny_per_10k_chars: float = 0.0
+
+
+class StorageSettings(_Strict):
+    sqlite_path: str | None = None
+    """None keeps memory in RAM (lost on restart). `~` is expanded."""
 
 
 class ProviderSettings(_Strict):
@@ -75,10 +116,30 @@ class Settings(_Strict):
     default_language: Literal["zh", "en"] = "zh"
     grounding: GroundingSettings = GroundingSettings()
     limits: Limits = Limits()
+    ocr: OcrSettings = OcrSettings()
+    voice: VoiceSettings = VoiceSettings()
+    storage: StorageSettings = StorageSettings()
     timeouts_s: dict[Role, float]
+    stream_timeouts_s: dict[Role, float] = {}
     providers: dict[str, ProviderSettings]
+    models: str | None = None
+    """Name of the entry in `model_sets` that serves the roles (env TUJIE_MODELS overrides)."""
+    model_sets: dict[str, dict[Role, list[ModelChoice]]] = {}
     roles: dict[Role, list[ModelChoice]]
     prices_cny_per_million: dict[str, tuple[float, float]] = {}
+
+    @model_validator(mode="before")
+    @classmethod
+    def _roles_from_model_set(cls, data: Any) -> Any:
+        """`roles` comes from the chosen model set, unless it is given directly."""
+        if not isinstance(data, dict) or data.get("roles") is not None:
+            return data
+        sets, chosen = data.get("model_sets") or {}, data.get("models")
+        if chosen is None:
+            return data
+        if chosen not in sets:
+            raise ValueError(f"models: '{chosen}' is not in model_sets ({sorted(sets)})")
+        return {**data, "roles": sets[chosen]}
 
     @model_validator(mode="after")
     def _roles_use_known_providers(self) -> Settings:
@@ -90,6 +151,8 @@ class Settings(_Strict):
                     raise ValueError(f"role '{role}' uses unknown provider '{choice.provider}'")
             if role not in self.timeouts_s:
                 raise ValueError(f"role '{role}' has no timeout in timeouts_s")
+        if self.voice.provider not in self.providers:
+            raise ValueError(f"voice uses unknown provider '{self.voice.provider}'")
         return self
 
     def resolve_path(self, value: str) -> Path:
@@ -101,4 +164,11 @@ def load_settings(path: Path | None = None) -> Settings:
     load_dotenv(REPO_DIR / ".env")
     config_path = path or Path(os.environ.get("TUJIE_CONFIG", AGENT_DIR / "config.yaml"))
     with open(config_path, encoding="utf-8") as handle:
-        return Settings.model_validate(yaml.safe_load(handle))
+        data = yaml.safe_load(handle)
+    profile = os.environ.get("TUJIE_PIPELINE")
+    if profile:
+        data.setdefault("pipeline", {})["profile"] = profile
+    models = os.environ.get("TUJIE_MODELS")
+    if models:
+        data["models"] = models
+    return Settings.model_validate(data)

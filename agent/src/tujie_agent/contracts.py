@@ -6,7 +6,15 @@ To change a type, change the JSON schema and re-run codegen; never edit generate
 
 from typing import Literal
 
-from tujie_agent.generated.api import ExplainAccepted, ExplainRequest, HealthResponse
+from tujie_agent.generated.api import (
+    ExplainAccepted,
+    ExplainRequest,
+    FollowupRequest,
+    GlossaryResponse,
+    HealthResponse,
+    VoiceRequest,
+    VoiceResult,
+)
 from tujie_agent.generated.events import (
     AudioEvent,
     DoneEvent,
@@ -26,8 +34,15 @@ from tujie_agent.generated.spec import (
     QuoteAnchor,
     Spec,
 )
+from tujie_agent.generated.visuals.code_trace import CodeTraceBody
+from tujie_agent.generated.visuals.comparison import ComparisonBody
+from tujie_agent.generated.visuals.concept_map import ConceptMapBody
 from tujie_agent.generated.visuals.flow import FlowBody, FlowEdge
+from tujie_agent.generated.visuals.formula import FormulaBody
+from tujie_agent.generated.visuals.stepper import StepperBody
+from tujie_agent.generated.visuals.table import TableBody
 from tujie_agent.generated.visuals.text_card import TextCardBody
+from tujie_agent.generated.visuals.timeline import TimelineBody
 
 PROTOCOL_VERSION = 1
 
@@ -64,6 +79,9 @@ __all__ = [
     "AudioEvent",
     "Cell",
     "CellAnchor",
+    "CodeTraceBody",
+    "ComparisonBody",
+    "ConceptMapBody",
     "DoneEvent",
     "Element",
     "ErrorEvent",
@@ -71,7 +89,10 @@ __all__ = [
     "ExplainRequest",
     "FlowBody",
     "FlowEdge",
+    "FollowupRequest",
+    "FormulaBody",
     "GlossaryEntry",
+    "GlossaryResponse",
     "GroundingResult",
     "HealthResponse",
     "Language",
@@ -84,8 +105,13 @@ __all__ = [
     "Spec",
     "SpecFinalEvent",
     "SpecPartialEvent",
+    "StepperBody",
     "StreamEvent",
+    "TableBody",
     "TextCardBody",
+    "TimelineBody",
     "TraceEvent",
     "VisualTypeName",
+    "VoiceRequest",
+    "VoiceResult",
 ]
