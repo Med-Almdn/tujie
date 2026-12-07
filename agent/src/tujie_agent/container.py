@@ -11,7 +11,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from tujie_agent.adapters.models import OpenAICompatibleClient
-from tujie_agent.adapters.storage import InMemoryCache, InMemoryGlossary
+from tujie_agent.adapters.storage import InMemoryAudio, InMemoryCache, InMemoryGlossary
 from tujie_agent.anchors import build_anchor_registry
 from tujie_agent.config import ModelChoice, Settings
 from tujie_agent.gateway import (
@@ -25,7 +25,8 @@ from tujie_agent.pipeline.errors import ConfigError
 from tujie_agent.pipeline.orchestrator import Orchestrator
 from tujie_agent.pipeline.steps import StepDeps, build_step_registry
 from tujie_agent.ports.models import ModelClient, Role
-from tujie_agent.ports.storage import CacheRepo, GlossaryRepo
+from tujie_agent.ports.storage import AudioRepo, CacheRepo, GlossaryRepo
+from tujie_agent.ports.voice import AsrEngine
 from tujie_agent.readers import build_reader_registry
 from tujie_agent.visuals import build_visual_registry
 
@@ -39,6 +40,9 @@ class Container:
     gateway: ModelGateway
     cache: CacheRepo
     glossary: GlossaryRepo
+    audio: AudioRepo
+    asr: AsrEngine | None = None
+    """None until a real speech recogniser is wired in: POST /voice then answers 501."""
 
 
 def real_client_factory(settings: Settings) -> ClientFactory:
@@ -71,6 +75,7 @@ def build_container(
     *,
     client_factory: ClientFactory | None = None,
     lazy_models: bool = True,
+    asr: AsrEngine | None = None,
 ) -> Container:
     visuals = build_visual_registry()
     unknown = set(settings.visuals.enabled) - visuals.keys()
@@ -103,6 +108,8 @@ def build_container(
         gateway=gateway,
         cache=InMemoryCache(),
         glossary=InMemoryGlossary(),
+        audio=InMemoryAudio(),
+        asr=asr if settings.features.voice_input else None,
     )
 
 

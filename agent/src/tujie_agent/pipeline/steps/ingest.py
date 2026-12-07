@@ -23,6 +23,8 @@ class IngestStep:
         self._readers = readers
 
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
+        if ctx.source is not None:
+            return  # a follow-up reuses the Source of the explanation it follows
         request = ctx.request
         region = await self._readers.get("text").read(request, "r1")
         text = region.text or ""

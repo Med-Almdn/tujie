@@ -6,7 +6,15 @@ To change a type, change the JSON schema and re-run codegen; never edit generate
 
 from typing import Literal
 
-from tujie_agent.generated.api import ExplainAccepted, ExplainRequest, HealthResponse
+from tujie_agent.generated.api import (
+    ExplainAccepted,
+    ExplainRequest,
+    FollowupRequest,
+    GlossaryResponse,
+    HealthResponse,
+    VoiceRequest,
+    VoiceResult,
+)
 from tujie_agent.generated.events import (
     AudioEvent,
     DoneEvent,
@@ -71,7 +79,9 @@ __all__ = [
     "ExplainRequest",
     "FlowBody",
     "FlowEdge",
+    "FollowupRequest",
     "GlossaryEntry",
+    "GlossaryResponse",
     "GroundingResult",
     "HealthResponse",
     "Language",
@@ -88,4 +98,6 @@ __all__ = [
     "TextCardBody",
     "TraceEvent",
     "VisualTypeName",
+    "VoiceRequest",
+    "VoiceResult",
 ]

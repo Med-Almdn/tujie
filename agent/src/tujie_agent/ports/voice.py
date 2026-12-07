@@ -12,6 +12,9 @@ class TtsEngine(Protocol):
 
 
 class AsrEngine(Protocol):
-    async def transcribe(self, audio: bytes) -> tuple[str, Language]:
-        """Returns the recognised text and its language."""
+    async def transcribe(self, audio: bytes, mime_type: str) -> tuple[str, Language]:
+        """Returns the recognised text and its language.
+
+        `mime_type` is what the recorder produced (the app sends e.g. "audio/webm;codecs=opus").
+        """
         ...

@@ -14,6 +14,9 @@ class PublishStep:
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
         if ctx.spec is None:
             raise SpecInvalidError("nothing to publish")
+        if ctx.source is None:
+            # The app's table/code renderers and Source tab need it: never send spec_final without.
+            raise SpecInvalidError("publish ran before ingest built a Source")
         await bus.publish(
             SpecFinalEvent(
                 event="spec_final",

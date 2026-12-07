@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 from tujie_agent.contracts import (
     ExplainRequest,
+    FollowupRequest,
     GroundingResult,
     Language,
     Source,
@@ -30,6 +31,8 @@ class RequestContext:
     request_id: str
     request: ExplainRequest
     default_language: Language = "zh"
+    followup: FollowupRequest | None = None
+    """Set when this request follows up an earlier one (Example, a question, a language switch)."""
     source: Source | None = None
     route: Route | None = None
     spec: Spec | None = None
