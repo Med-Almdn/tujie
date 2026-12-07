@@ -1,0 +1,99 @@
+// Every IPC channel between the Electron main process and the renderers is declared here, once.
+// Main, preloads and renderers import these names and types; nobody uses raw channel strings.
+
+/** [x1, y1, x2, y2] */
+export type Box = [number, number, number, number];
+
+export type UiLanguage = "zh" | "en";
+
+/** Which TuJie window a renderer is; the preload exposes only that window's bridge. */
+export type WindowKind = "panel" | "overlay" | "highlighter";
+
+export interface Settings {
+  /** null until the user picks a language on first launch. */
+  language: UiLanguage | null;
+  /** Speak explanations aloud. */
+  voiceOutput: boolean;
+}
+
+export interface SelectionCaptured {
+  /** Exact text copied from the selected app, if any. */
+  clipboardText: string | null;
+  /** The selected box, as a PNG (base64, no data: prefix). */
+  cropPngBase64: string | null;
+  /** The selected box in physical screen pixels. */
+  screenRect: Box;
+  /** Title of the window the user was reading. */
+  documentHint: string | null;
+}
+
+export interface AgentInfo {
+  baseUrl: string;
+  token: string;
+}
+
+/** A rectangle in the overlay window, in CSS pixels relative to its display. */
+export interface OverlayRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface OverlayInit {
+  screenshotDataUrl: string;
+  language: UiLanguage;
+}
+
+export interface HighlightRequest {
+  /** Boxes in physical screen pixels (as the agent sends them). */
+  boxes: Box[];
+}
+
+export interface HighlightDraw {
+  /** Boxes in CSS pixels relative to the highlighter window. */
+  rects: OverlayRect[];
+}
+
+export const Channels = {
+  // panel
+  selectionCaptured: "selection:captured", // main → panel
+  voiceToggle: "voice:toggle", // main → panel
+  settingsChanged: "settings:changed", // main → panel
+  agentInfo: "agent:info", // panel → main (invoke)
+  settingsGet: "settings:get", // panel → main (invoke)
+  settingsSet: "settings:set", // panel → main (invoke)
+  highlightShow: "highlight:show", // panel → main
+  highlightClear: "highlight:clear", // panel → main
+  panelHide: "panel:hide", // panel → main
+  // overlay
+  overlayInit: "overlay:init", // main → overlay
+  overlayDone: "overlay:done", // overlay → main
+  // highlighter
+  highlightDraw: "highlight:draw", // main → highlighter
+} as const;
+
+/** `window.tujie` in the panel. */
+export interface PanelBridge {
+  getAgentInfo(): Promise<AgentInfo>;
+  getSettings(): Promise<Settings>;
+  setSettings(patch: Partial<Settings>): Promise<Settings>;
+  showHighlight(request: HighlightRequest): void;
+  clearHighlight(): void;
+  hide(): void;
+  /** Each returns an unsubscribe function. */
+  onSelection(callback: (selection: SelectionCaptured) => void): () => void;
+  onVoiceToggle(callback: () => void): () => void;
+  onSettingsChanged(callback: (settings: Settings) => void): () => void;
+}
+
+/** `window.tujieOverlay` in the selection overlay. */
+export interface OverlayBridge {
+  onInit(callback: (init: OverlayInit) => void): () => void;
+  done(rect: OverlayRect | null): void;
+}
+
+/** `window.tujieHighlighter` in the screen highlighter. */
+export interface HighlighterBridge {
+  onDraw(callback: (draw: HighlightDraw) => void): () => void;
+}

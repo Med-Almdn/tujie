@@ -1,0 +1,164 @@
+# 图解 TuJie
+
+**Select anything on your screen. TuJie draws the explanation.**
+
+框选屏幕上任何看不懂的内容，图解把它画给你看、讲给你听。
+
+> Entry for **浦客松 Pukesong 2026** (Agent track) · Status: in development
+
+---
+
+## The problem
+
+Chinese university students read English textbooks, lecture slides and papers every day. They face two barriers at once: the language and the concept. Translation tools fix the words, and chat assistants answer in more text, but a dense paragraph or formula is still hard to *see*.
+
+## What TuJie does
+
+1. Press `Ctrl+Shift+E` and drag a box around a paragraph, formula, table or piece of code.
+2. TuJie draws the concept right next to it: a flow, a formula you can play with, a concept map.
+3. It explains by voice, in Chinese or English.
+4. Hover any part of the drawing and the sentence it came from lights up on screen.
+
+No chat window, no copy-paste, no leaving the page you're reading.
+
+## Features
+
+### Visual-first explanations
+
+TuJie identifies what you selected and picks the visual that fits it:
+
+| You select… | TuJie draws… |
+|---|---|
+| A process ("first… then…") | A step-by-step flow, animated in sync with the narration |
+| A formula | A playground: a slider per variable and a live graph |
+| A table | The table redrawn with the key cells highlighted and the trend explained |
+| Code (Python, Java, C/C++) | A line-by-line walkthrough showing example variable values at each step |
+| An algorithm described in text | A step-through showing the state at each step |
+| A list of related terms | A concept map |
+| A history or sequence of events | A timeline |
+| "X vs Y" | A side-by-side comparison card |
+
+### Every part traced to the source
+
+Each box, label and arrow in a drawing is linked to where it came from: a phrase, a table cell or a range of code lines. Hovering it highlights that spot on screen. A checking step rejects anything with no source in the selection, so TuJie doesn't make things up. Table values and code lines are read directly from the page, never rewritten by the AI.
+
+### Your language, with voice
+
+- Explanations in **Chinese or English**, spoken aloud. You pick the default language on first launch.
+- Ask by typing, or press `Ctrl+Shift+Space`, speak, and press it again to send.
+- TuJie answers in the language you ask in ("explain this paragraph" → English, "解释一下这段" → Chinese), and a manual switch overrides it.
+- English technical terms stay visible in both modes (attention 注意力), so you learn the vocabulary you'll be tested on.
+
+### A glossary for each document
+
+Every selection adds its key terms to a bilingual glossary for that document (attention ↔ 注意力). The glossary can be exported as notes.
+
+### Follow-ups on every drawing
+
+- **举个例子 / Example:** adds a concrete worked example, drawn dashed so you can tell it apart from the page.
+- **Ask anything:** type or say a follow-up question ("simpler please", "why the square root?") and TuJie redraws its answer.
+
+## How it works
+
+```
+Hotkey + selected region
+        │
+        ▼
+ 1. Capture   only the selected box, nothing else on screen
+ 2. Read      split into text / formula / table / code; all read locally,
+              a vision model only for formulas that can't be read as text
+ 3. Plan      a small model decides which visual type fits
+ 4. Fill      a stronger model fills that visual's JSON spec, linking every part to its source
+ 5. Check     parts with no matching phrase, cell or code line are rejected and regenerated
+ 6. Draw      tested templates render the spec; synced voice narration plays
+ 7. Remember  new terms are added to the document's glossary
+```
+
+The model never writes drawing code directly. It fills a structured spec, and TuJie's own templates draw it, so drawings render reliably.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system design.
+
+### Cost control
+
+- Text, tables and code are read locally at no cost.
+- A small, cheap model handles routing; the stronger model is called once per selection.
+- Results are cached, so the same text never costs twice.
+- The cost of each query is shown on screen.
+
+## Privacy
+
+- TuJie captures the screen **only when you press the hotkey**, and **only the box you select**.
+- The captured image is discarded after reading; nothing is stored on a server.
+- It never connects to school systems or collects personal data.
+
+## Tech stack (planned)
+
+| Part | Tools |
+|---|---|
+| Desktop overlay | Electron: transparent always-on-top window, global hotkey |
+| Text, tables and layout | PaddleOCR with PP-Structure, running locally |
+| Code | Clipboard or local OCR; Pygments to detect the language |
+| Formulas | sympy; Qwen-VL via API only when needed |
+| Explanations (main model) | Claude Sonnet 5.5 |
+| Planning and narration (fast model) | Qwen turbo |
+| Drawing | React + SVG templates; graph layout for flows and maps; a plotting library for formulas; animation for step-throughs |
+| Voice | CosyVoice (Chinese and English) |
+| Voice input | Paraformer / SenseVoice, push-to-talk |
+| Memory | Local SQLite glossary per document |
+
+No GPU required.
+
+## Scope for the hackathon
+
+- Windows; PDFs and web pages
+- Paragraphs, formulas, tables and code (figures and charts come later)
+- Chinese and English
+- Eight visual types, each tested on real samples
+
+## Getting started (development)
+
+Needs Python 3.11+ with [uv](https://docs.astral.sh/uv/), Node 22+ and npm, on Windows.
+
+```powershell
+copy .env.example .env          # then fill in TUJIE_TOKEN and the API keys
+cd agent; uv sync; cd ..
+cd app; npm install; cd ..
+python scripts/codegen.py       # contracts/ → Python + TypeScript types
+```
+
+Run the two processes in two terminals:
+
+```powershell
+cd agent; uv run python -m tujie_agent
+```
+
+```powershell
+cd app; npm run dev
+```
+
+On first launch the panel asks for your language. Then press `Ctrl+Shift+E`, drag a box around some text, and the panel shows the drawing (the agent returns a sample drawing until its pipeline is built). TuJie keeps running in the tray; quit it from the tray menu.
+
+`npm run build` then `npm start` runs the built app instead of the dev server.
+
+Checks (the same ones CI runs):
+
+```powershell
+cd agent; uv run ruff check .; uv run mypy; uv run lint-imports; uv run pytest
+```
+
+```powershell
+cd app; npm run lint; npm run typecheck; npm test
+```
+
+How the code is organised, and how to add a visual type, a content type or a model safely: [ARCHITECTURE.md](ARCHITECTURE.md), section 10.
+
+## Team
+
+Two computer science students from Nanjing:
+
+- **Frontend:** the Electron app: selection overlay, panel and the eight visual renderers.
+- **Backend:** the Python agent: OCR, pipeline, models and voice.
+
+## License
+
+No license yet: all rights reserved.

@@ -1,0 +1,71 @@
+# TuJie agent configuration. Validated at startup by tujie_agent/config.py: a typo fails fast.
+# Secrets are NOT here: they come from ../.env (see ../.env.example).
+
+server:
+  host: 127.0.0.1
+  port: 8765
+
+pipeline:
+  # Order of steps. Phase 1 (walking skeleton) uses a fixed spec from contracts/fixtures.
+  # Phase 2: [ingest, cache, route, fill, check, publish, narrate, remember]
+  steps: [ingest, fixture_spec, publish]
+  fixture_spec: ../contracts/fixtures/specs/flow_attention.json
+
+# Turn features off here when they are cut (see the cut line in BUILD-DIAGRAM-PROMPT.md).
+features:
+  voice_input: true
+  example_button: true
+  glossary: true
+  trace_panel: true
+
+visuals:
+  # Only types that have an agent module AND a renderer. Add each one as it is built.
+  enabled: [flow, text_card]
+
+default_language: zh # overridden by the first-run choice in the app
+
+grounding:
+  fuzzy_threshold: 90
+  max_ungrounded_ratio: 0.2
+
+limits:
+  source_chars: 1500
+
+timeouts_s:
+  router: 3
+  filler: 8
+  vision: 6
+  narrator: 3
+
+providers:
+  bailian:
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key_env: DASHSCOPE_API_KEY
+  opendev:
+    base_url_env: OPENDEV_BASE_URL # check the OpenDev docs for the OpenAI-compatible URL
+    api_key_env: OPENDEV_API_KEY
+
+# Each role is a fallback chain: the first model is tried first.
+# Model ids: check each provider's model list; the OpenDev id for Sonnet may differ.
+roles:
+  router:
+    - { provider: bailian, model: qwen-turbo }
+    - { provider: bailian, model: qwen-plus }
+  filler:
+    - { provider: opendev, model: claude-sonnet-5-5 }
+    - { provider: bailian, model: qwen-max }
+  vision:
+    - { provider: bailian, model: qwen-vl-plus }
+    - { provider: opendev, model: claude-sonnet-5-5 }
+  narrator:
+    - { provider: bailian, model: qwen-turbo }
+    - { provider: bailian, model: qwen-plus }
+
+# CNY per million tokens: [input, output]. FILL IN from each provider's price page before
+# trusting the cost shown in the app. Zero means "unknown".
+prices_cny_per_million:
+  qwen-turbo: [0, 0]
+  qwen-plus: [0, 0]
+  qwen-max: [0, 0]
+  qwen-vl-plus: [0, 0]
+  claude-sonnet-5-5: [0, 0]

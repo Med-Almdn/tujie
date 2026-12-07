@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import type { StreamEvent } from "@shared/contracts";
+import { initialPanelState, reducePanel, type PanelAction } from "@renderer/state/panelState";
+import { readJsonLines } from "./helpers";
+
+describe("panel reducer", () => {
+  it("replays a recorded explanation to a finished panel", () => {
+    const events = readJsonLines<StreamEvent>("fixtures", "events", "explain_flow.jsonl");
+    const actions: PanelAction[] = [{ event: "local_request_started" }, ...events];
+    const state = actions.reduce(reducePanel, initialPanelState);
+
+    expect(state.status).toBe("done");
+    expect(state.visualType).toBe("flow");
+    expect(state.spec?.elements).toHaveLength(4);
+    expect(state.partialSpec).toBeNull();
+    expect(state.trace.map((step) => step.step)).toEqual(["route", "fill"]);
+    expect(state.totalCostCny).toBeCloseTo(0.0502);
+  });
+
+  it("shows the partial spec while drawing", () => {
+    const events = readJsonLines<StreamEvent>("fixtures", "events", "explain_flow.jsonl");
+    const upToPartial = events.slice(0, events.findIndex((e) => e.event === "spec_partial") + 1);
+    const state = upToPartial.reduce(reducePanel, initialPanelState);
+    expect(state.status).toBe("drawing");
+    expect(state.partialSpec?.elements).toHaveLength(2);
+  });
+
+  it("keeps the error and its fallback", () => {
+    const state = reducePanel(initialPanelState, {
+      event: "error",
+      request_id: "r",
+      code: "model_timeout",
+      message: "The model took too long.",
+      fallback: "text_card",
+    });
+    expect(state.status).toBe("error");
+    expect(state.error).toEqual({ code: "model_timeout", message: "The model took too long.", fallback: "text_card" });
+  });
+
+  it("keeps the drawing during a follow-up and queues narration", () => {
+    const events = readJsonLines<StreamEvent>("fixtures", "events", "explain_flow.jsonl");
+    const done = events.reduce(reducePanel, initialPanelState);
+    const asking = reducePanel(done, { event: "local_followup_started", question: "why scale?" });
+    expect(asking.status).toBe("waiting");
+    expect(asking.spec).toBe(done.spec);
+    expect(asking.question).toBe("why scale?");
+    const spoken = reducePanel(asking, { event: "audio", request_id: "r", element_id: "e1", url: "/a.mp3", duration_ms: 900 });
+    expect(spoken.narration).toEqual([{ elementId: "e1", url: "/a.mp3", durationMs: 900 }]);
+  });
+});
+

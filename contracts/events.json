@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StreamEvent",
+  "description": "Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/RoutedEvent"
+    },
+    {
+      "$ref": "#/$defs/SpecPartialEvent"
+    },
+    {
+      "$ref": "#/$defs/SpecFinalEvent"
+    },
+    {
+      "$ref": "#/$defs/AudioEvent"
+    },
+    {
+      "$ref": "#/$defs/TraceEvent"
+    },
+    {
+      "$ref": "#/$defs/DoneEvent"
+    },
+    {
+      "$ref": "#/$defs/ErrorEvent"
+    }
+  ],
+  "$defs": {
+    "RoutedEvent": {
+      "title": "RoutedEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "protocol_version",
+        "visual_type",
+        "language"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "routed"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "protocol_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "visual_type": {
+          "$ref": "common.json#/$defs/VisualTypeName"
+        },
+        "language": {
+          "$ref": "common.json#/$defs/Language"
+        }
+      }
+    },
+    "SpecPartialEvent": {
+      "title": "SpecPartialEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "spec"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "spec_partial"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "spec": {
+          "type": "object",
+          "description": "The spec as parsed so far; may be incomplete."
+        }
+      }
+    },
+    "SpecFinalEvent": {
+      "title": "SpecFinalEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "spec",
+        "grounding"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "spec_final"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "spec": {
+          "$ref": "spec.json"
+        },
+        "grounding": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GroundingResult"
+          }
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "source.json"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The Source, so renderers can draw table cells and code lines and highlight quotes."
+        }
+      }
+    },
+    "GroundingResult": {
+      "title": "GroundingResult",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "ok"
+      ],
+      "properties": {
+        "element_id": {
+          "$ref": "common.json#/$defs/ElementId"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "char_range": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": null
+        },
+        "boxes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "default": []
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      }
+    },
+    "AudioEvent": {
+      "title": "AudioEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "element_id",
+        "url",
+        "duration_ms"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "audio"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "element_id": {
+          "$ref": "common.json#/$defs/ElementId"
+        },
+        "url": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "TraceEvent": {
+      "title": "TraceEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "step",
+        "ms"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "trace"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "step": {
+          "type": "string"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_in": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "tokens_out": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "cost_cny": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      }
+    },
+    "DoneEvent": {
+      "title": "DoneEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "total_ms",
+        "total_cost_cny"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "done"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "total_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_cost_cny": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "ErrorEvent": {
+      "title": "ErrorEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "error"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "fallback": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      }
+    }
+  }
+}
