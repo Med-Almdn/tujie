@@ -41,5 +41,14 @@
   "unsupported": "无法显示该视图。",
   "connecting": "正在连接智能体…",
   "agentDown": "无法连接图解智能体，它在运行吗？",
-  "stepCounter": "第 {i} 步 / 共 {n} 步"
+  "stepCounter": "第 {i} 步 / 共 {n} 步",
+  "exportGlossary": "导出为 Markdown",
+  "exportSaved": "已保存到 {path}",
+  "exportFailed": "无法保存笔记。",
+  "glossaryNotesTitle": "图解术语表",
+  "glossaryNotesFrom": "文档",
+  "glossaryNotesDate": "日期",
+  "glossaryNotesFooter": "由图解 TuJie 导出。",
+  "demoBadge": "演示：预先录制的图解（无需智能体）",
+  "demoNoFollowup": "追问需要智能体；演示图解是预先录制的。"
 }

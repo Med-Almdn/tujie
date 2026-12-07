@@ -1,5 +1,6 @@
 // Every IPC channel between the Electron main process and the renderers is declared here, once.
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
+import type { Source, Spec } from "../contracts";
 
 /** [x1, y1, x2, y2] */
 export type Box = [number, number, number, number];
@@ -25,6 +26,27 @@ export interface SelectionCaptured {
   screenRect: Box;
   /** Title of the window the user was reading. */
   documentHint: string | null;
+}
+
+/** Demo mode: a recorded drawing and the source it was drawn from, replayed with no agent. */
+export interface DemoReplay {
+  /** Fixture file name, e.g. "flow_attention.json". */
+  name: string;
+  spec: Spec;
+  source: Source;
+}
+
+export interface GlossaryExportRequest {
+  /** The finished Markdown notes. */
+  markdown: string;
+  /** File name offered in the save dialog (no folder). */
+  suggestedName: string;
+}
+
+export interface GlossaryExportResult {
+  /** False when the user cancelled the dialog. */
+  saved: boolean;
+  path: string | null;
 }
 
 export interface AgentInfo {
@@ -66,6 +88,8 @@ export const Channels = {
   highlightShow: "highlight:show", // panel → main
   highlightClear: "highlight:clear", // panel → main
   panelHide: "panel:hide", // panel → main
+  demoReplay: "demo:replay", // main → panel
+  glossaryExport: "glossary:export", // panel → main (invoke)
   // overlay
   overlayInit: "overlay:init", // main → overlay
   overlayDone: "overlay:done", // overlay → main
@@ -81,10 +105,13 @@ export interface PanelBridge {
   showHighlight(request: HighlightRequest): void;
   clearHighlight(): void;
   hide(): void;
+  /** Shows a save dialog and writes the glossary notes. */
+  exportGlossary(request: GlossaryExportRequest): Promise<GlossaryExportResult>;
   /** Each returns an unsubscribe function. */
   onSelection(callback: (selection: SelectionCaptured) => void): () => void;
   onVoiceToggle(callback: () => void): () => void;
   onSettingsChanged(callback: (settings: Settings) => void): () => void;
+  onDemo(callback: (replay: DemoReplay) => void): () => void;
 }
 
 /** `window.tujieOverlay` in the selection overlay. */

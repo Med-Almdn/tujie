@@ -148,6 +148,26 @@ PaddleOCR downloads its models on the first OCR request, so the first image sele
 
 `npm run build` then `npm start` runs the built app instead of the dev server.
 
+**Demo mode (no agent, no network):** the tray menu's *Demo* submenu replays each recorded drawing in `contracts/fixtures/` with its source, including hover highlights. To open straight into one, launch with `--demo=flow_attention.json` (or set `TUJIE_DEMO`).
+
+**Glossary notes:** the Glossary tab's *Export as Markdown* button saves the terms as a Markdown table.
+
+### Windows build
+
+```powershell
+cd app; npm run dist
+```
+
+This writes `app/dist/TuJie-0.1.0-portable.exe` (one file, nothing to install) and `app/dist/TuJie-Setup-0.1.0.exe` (installer). Both bundle the icon, `config.json` and the demo fixtures. Put a `.env` containing `TUJIE_TOKEN` next to the exe you run; the packaged app reads it from there.
+
+Downloads go through the npmmirror mirrors by default (`scripts/dist.mjs`). If the build fails with `cannot execute ... exit status 2` while unpacking `winCodeSign`, the archive's two macOS symlinks need a privilege Windows lacks. Unpack it once by hand, ignoring those two errors:
+
+```powershell
+$c = "$env:LOCALAPPDATA\electron-builder\Cache\winCodeSign\winCodeSign-2.6.0"
+curl.exe -L -o winCodeSign-2.6.0.7z https://cdn.npmmirror.com/binaries/electron-builder-binaries/winCodeSign-2.6.0/winCodeSign-2.6.0.7z
+app\node_modules\7zip-bin\win\x64\7za.exe x -y "-o$c" winCodeSign-2.6.0.7z
+```
+
 Checks (the same ones CI runs):
 
 ```powershell

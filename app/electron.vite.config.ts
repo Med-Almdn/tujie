@@ -17,6 +17,8 @@ export default defineConfig({
   renderer: {
     plugins: [react()],
     resolve: { alias },
+    // Electron resolves "localhost" to 127.0.0.1 while Node's Vite may bind ::1 only: pin IPv4.
+    server: { host: "127.0.0.1" },
     build: {
       rollupOptions: {
         input: {

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { t } from "../i18n";
 import { elementStyle, elementsById, hoverProps } from "../primitives/hover";
 import { tokens } from "../theme/tokens";
+import { renderLatex } from "./formula/latex";
 import { compileSafe, formatNumber, prettyExpression, samplePlot } from "./formula/safeExpression";
 import type { RendererProps } from "./types";
 
@@ -21,6 +22,8 @@ export function Formula({ spec, body, highlightedId, onHover }: RendererProps<"f
     }
   }, [body.expression, body.variables]);
 
+  const latexHtml = useMemo(() => renderLatex(body.latex), [body.latex]);
+
   const result = compiled.fn ? compiled.fn(values) : Number.NaN;
   const resultElement = body.result_element_id ? byId.get(body.result_element_id) : undefined;
   const plotVariable = body.plot ? body.variables.find((v) => v.symbol === body.plot?.x) : undefined;
@@ -37,8 +40,15 @@ export function Formula({ spec, body, highlightedId, onHover }: RendererProps<"f
           borderRadius: tokens.radius,
         }}
       >
-        {resultElement ? <span>{resultElement.label.split(" ").at(-1)} = </span> : null}
-        {prettyExpression(body.expression)}
+        {latexHtml ? (
+          // KaTeX output (see formula/latex.ts); the plain expression below is the fallback.
+          <div className="tujie-latex" dangerouslySetInnerHTML={{ __html: latexHtml }} />
+        ) : (
+          <>
+            {resultElement ? <span>{resultElement.label.split(" ").at(-1)} = </span> : null}
+            {prettyExpression(body.expression)}
+          </>
+        )}
       </div>
 
       {compiled.error ? (

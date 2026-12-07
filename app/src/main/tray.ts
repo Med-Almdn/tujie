@@ -1,10 +1,15 @@
 import { join } from "node:path";
-import { Menu, Tray, nativeImage } from "electron";
+import { Menu, Tray, app, nativeImage } from "electron";
 import type { UiLanguage } from "@shared/ipc/channels";
+import type { DemoItem } from "./demo";
 
 export interface TrayActions {
   explain: () => void;
   showPanel: () => void;
+  hidePanel: () => void;
+  /** Recorded drawings that can be replayed without the agent. */
+  demos: DemoItem[];
+  playDemo: (name: string) => void;
   setLanguage: (language: UiLanguage) => void;
   quit: () => void;
 }
@@ -15,8 +20,13 @@ export interface TrayHandle {
   refresh: () => void;
 }
 
+/** resources/ ships next to app.asar when packaged (electron-builder extraResources). */
+function iconPath(): string {
+  return app.isPackaged ? join(process.resourcesPath, "icon.png") : join(__dirname, "../../resources/icon.png");
+}
+
 export function createTray(actions: TrayActions, language: () => UiLanguage | null, hotkey: string): TrayHandle {
-  const icon = nativeImage.createFromPath(join(__dirname, "../../resources/icon.png"));
+  const icon = nativeImage.createFromPath(iconPath());
   const tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon.resize({ width: 16, height: 16 }));
   tray.setToolTip("图解 TuJie");
 
@@ -26,6 +36,12 @@ export function createTray(actions: TrayActions, language: () => UiLanguage | nu
       Menu.buildFromTemplate([
         { label: `Explain a selection (${hotkey.replace("CommandOrControl", "Ctrl")})`, click: actions.explain },
         { label: "Show panel", click: actions.showPanel },
+        { label: "Hide panel", click: actions.hidePanel },
+        {
+          label: "Demo (no agent needed) / 演示",
+          enabled: actions.demos.length > 0,
+          submenu: actions.demos.map((demo) => ({ label: demo.title, click: () => actions.playDemo(demo.name) })),
+        },
         { type: "separator" },
         {
           label: "Language / 语言",

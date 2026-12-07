@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "TuJie desktop shell: hotkeys, selection, panel, renderers, audio.",
+  "author": "TuJie team",
   "main": "out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -11,10 +12,13 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint src tests",
     "test": "vitest run",
-    "codegen": "node scripts/codegen-ts.mjs"
+    "codegen": "node scripts/codegen-ts.mjs",
+    "dist": "node scripts/dist.mjs",
+    "dist:dir": "node scripts/dist.mjs --dir"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
+    "katex": "^0.16.47",
     "mathjs": "^13.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
@@ -27,6 +31,7 @@
     "@vitejs/plugin-react": "^4.3.2",
     "ajv": "^8.17.1",
     "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
     "electron-vite": "^2.3.0",
     "eslint": "^9.12.0",
     "eslint-plugin-react-hooks": "^5.0.0",
