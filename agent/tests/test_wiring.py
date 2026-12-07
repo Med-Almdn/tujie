@@ -74,3 +74,27 @@ def test_text_card_cannot_be_disabled(settings: Settings) -> None:
     )
     with pytest.raises(ConfigError):
         build_container(bad)
+
+
+def test_roles_come_from_the_chosen_model_set(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tujie_agent.config import AGENT_DIR, load_settings
+
+    assert settings.models == "glm"
+    assert {c.provider for chain in settings.roles.values() for c in chain} == {"zhipu"}
+    monkeypatch.setenv("TUJIE_MODELS", "production")
+    production = load_settings(AGENT_DIR / "config.yaml")
+    assert production.roles["filler"][0].model == "claude-sonnet-5-5"
+    monkeypatch.setenv("TUJIE_MODELS", "nope")
+    with pytest.raises(ValueError, match="not in model_sets"):
+        load_settings(AGENT_DIR / "config.yaml")
+
+
+def test_every_model_set_covers_every_role_and_has_prices(settings: Settings) -> None:
+    for name, roles in settings.model_sets.items():
+        assert set(roles) == {"router", "filler", "vision", "narrator"}, name
+        for chain in roles.values():
+            for choice in chain:
+                assert choice.provider in settings.providers, (name, choice)
+                assert choice.model in settings.prices_cny_per_million, (name, choice.model)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from dotenv import load_dotenv
@@ -122,8 +122,24 @@ class Settings(_Strict):
     timeouts_s: dict[Role, float]
     stream_timeouts_s: dict[Role, float] = {}
     providers: dict[str, ProviderSettings]
+    models: str | None = None
+    """Name of the entry in `model_sets` that serves the roles (env TUJIE_MODELS overrides)."""
+    model_sets: dict[str, dict[Role, list[ModelChoice]]] = {}
     roles: dict[Role, list[ModelChoice]]
     prices_cny_per_million: dict[str, tuple[float, float]] = {}
+
+    @model_validator(mode="before")
+    @classmethod
+    def _roles_from_model_set(cls, data: Any) -> Any:
+        """`roles` comes from the chosen model set, unless it is given directly."""
+        if not isinstance(data, dict) or data.get("roles") is not None:
+            return data
+        sets, chosen = data.get("model_sets") or {}, data.get("models")
+        if chosen is None:
+            return data
+        if chosen not in sets:
+            raise ValueError(f"models: '{chosen}' is not in model_sets ({sorted(sets)})")
+        return {**data, "roles": sets[chosen]}
 
     @model_validator(mode="after")
     def _roles_use_known_providers(self) -> Settings:
@@ -152,4 +168,7 @@ def load_settings(path: Path | None = None) -> Settings:
     profile = os.environ.get("TUJIE_PIPELINE")
     if profile:
         data.setdefault("pipeline", {})["profile"] = profile
+    models = os.environ.get("TUJIE_MODELS")
+    if models:
+        data["models"] = models
     return Settings.model_validate(data)
