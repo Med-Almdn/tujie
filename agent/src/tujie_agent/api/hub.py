@@ -10,7 +10,7 @@ import uuid
 from collections import OrderedDict
 
 from tujie_agent.container import Container
-from tujie_agent.contracts import ExplainRequest, FollowupRequest, SpecFinalEvent, StreamEvent
+from tujie_agent.contracts import ExplainRequest, FollowupRequest, StreamEvent
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.events import EventBus
 
@@ -54,6 +54,7 @@ class RequestHub:
             request=request,
             default_language=language,
             followup=followup,
+            previous_spec=original.spec,
             source=source,
         )
         return self._launch(ctx)
@@ -77,7 +78,6 @@ class RequestHub:
         async def enqueue(event: StreamEvent) -> None:
             await queue.put(event)
 
-        bus.subscribe(self._save_glossary)
         bus.subscribe(enqueue)
         task = asyncio.create_task(self._container.orchestrator.run(ctx, bus))
         self._tasks.add(task)
@@ -88,8 +88,3 @@ class RequestHub:
         self._contexts[ctx.request_id] = ctx
         while len(self._contexts) > KEEP_CONTEXTS:
             self._contexts.popitem(last=False)
-
-    async def _save_glossary(self, event: StreamEvent) -> None:
-        """Every published spec adds its terms to its document's glossary (GET .../glossary)."""
-        if isinstance(event, SpecFinalEvent) and event.source is not None and event.spec.glossary:
-            self._container.glossary.add(event.source.document_id, event.spec.glossary)

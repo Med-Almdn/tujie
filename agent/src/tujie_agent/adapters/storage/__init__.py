@@ -1,6 +1,5 @@
-"""Storage adapters. Phase 0 keeps everything in memory.
-
-Phase 6 adds SQLite behind the same ports."""
+"""Storage adapters: in memory (tests, offline demos) and SQLite (sqlite.py), behind the same
+ports."""
 
 from __future__ import annotations
 
@@ -56,3 +55,19 @@ class InMemoryAudio:
 
     def get(self, audio_id: str) -> tuple[bytes, str] | None:
         return self._items.get(audio_id)
+
+
+from tujie_agent.adapters.storage.sqlite import (  # noqa: E402
+    SqliteCache,
+    SqliteDatabase,
+    SqliteGlossary,
+)
+
+__all__ = [
+    "InMemoryAudio",
+    "InMemoryCache",
+    "InMemoryGlossary",
+    "SqliteCache",
+    "SqliteDatabase",
+    "SqliteGlossary",
+]

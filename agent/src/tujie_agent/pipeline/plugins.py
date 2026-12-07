@@ -8,7 +8,6 @@ from pydantic import BaseModel
 
 from tujie_agent.contracts import (
     Anchor,
-    ExplainRequest,
     GroundingResult,
     Region,
     RegionKind,
@@ -17,6 +16,7 @@ from tujie_agent.contracts import (
 )
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.events import EventBus
+from tujie_agent.ports.ocr import RawRegion
 
 
 class Step(Protocol):
@@ -28,11 +28,15 @@ class Step(Protocol):
 
 
 class ContentReader(Protocol):
-    """Turns one kind of region (text, formula, table, code) into a Source region."""
+    """Turns one kind of region (text, formula, table, code, figure) into a Source region.
+
+    A reader may return a region of another kind when its own reading fails (a table whose
+    structure is not recognised comes back as text).
+    """
 
     kind: RegionKind
 
-    async def read(self, request: ExplainRequest, region_id: str) -> Region: ...
+    async def read(self, raw: RawRegion, region_id: str) -> Region: ...
 
 
 class AnchorChecker(Protocol):
@@ -51,6 +55,6 @@ class VisualType(Protocol):
     prompt_file: str
     accepts: frozenset[RegionKind]
 
-    def validate_body(self, spec: Spec) -> list[str]:
+    def validate_body(self, spec: Spec, source: Source | None) -> list[str]:
         """Returns problems; an empty list means the body is valid."""
         ...

@@ -37,12 +37,40 @@ def test_every_anchor_kind_in_the_contract_has_a_checker() -> None:
 
 def test_config_only_names_known_steps(settings: Settings) -> None:
     known = build_step_registry().keys()
-    assert set(settings.pipeline.steps) <= known
+    for profile, steps in settings.pipeline.profiles.items():
+        assert set(steps) <= known, profile
+
+
+def test_every_enabled_visual_has_its_prompt(settings: Settings) -> None:
+    from tujie_agent.pipeline.prompts import PromptLibrary
+
+    prompts, visuals = PromptLibrary(), build_visual_registry()
+    for name in settings.visuals.enabled:
+        assert prompts.has(visuals.get(name).prompt_file), name
+    for name in ("system.v1.md", "router.v1.md", "narrator.v1.md", "formula_reader.v1.md"):
+        assert prompts.has(name), name
+
+
+def test_both_profiles_build(settings: Settings) -> None:
+    from tests.conftest import offline_container
+
+    for profile in settings.pipeline.profiles:
+        changed = settings.model_copy(update={"pipeline": settings.pipeline.with_profile(profile)})
+        container, _ = offline_container(changed)
+        assert container.orchestrator.step_names == settings.pipeline.profiles[profile]
 
 
 def test_enabling_an_unbuilt_visual_fails_fast(settings: Settings) -> None:
     bad = settings.model_copy(
-        update={"visuals": settings.visuals.model_copy(update={"enabled": ["flow", "timeline"]})}
+        update={"visuals": settings.visuals.model_copy(update={"enabled": ["flow", "hologram"]})}
+    )
+    with pytest.raises(ConfigError):
+        build_container(bad)
+
+
+def test_text_card_cannot_be_disabled(settings: Settings) -> None:
+    bad = settings.model_copy(
+        update={"visuals": settings.visuals.model_copy(update={"enabled": ["flow"]})}
     )
     with pytest.raises(ConfigError):
         build_container(bad)

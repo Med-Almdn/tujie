@@ -6,10 +6,16 @@ server:
   port: 8765
 
 pipeline:
-  # Order of steps. Phase 1 (walking skeleton) uses a fixed spec from contracts/fixtures.
-  # Phase 2: [ingest, cache, route, fill, check, publish, narrate, remember]
-  steps: [ingest, fixture_spec, publish]
+  # Which step list runs. Env TUJIE_PIPELINE overrides it (TUJIE_PIPELINE=fixture for offline demos).
+  profile: live
+  profiles:
+    # ARCHITECTURE.md section 4.1. Steps after `publish` can fail without taking the answer away.
+    live: [ingest, read_formula, route, cache, fill, check, repair, publish, narrate, remember]
+    # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
+    # a fixture source, else fixture_spec). Used by the tests and for offline demos.
+    fixture: [ingest, fixture_spec, check, publish, remember]
   fixture_spec: ../contracts/fixtures/specs/flow_attention.json
+  fixtures_dir: ../contracts/fixtures # also the worked examples appended to the filler prompt
 
 # Turn features off here when they are cut (see the cut line in BUILD-DIAGRAM-PROMPT.md).
 features:
@@ -19,8 +25,8 @@ features:
   trace_panel: true
 
 visuals:
-  # Only types that have an agent module AND a renderer. Add each one as it is built.
-  enabled: [flow, text_card]
+  # Only types that have an agent module AND a renderer. text_card must stay: it is the fallback.
+  enabled: [flow, formula, stepper, concept_map, timeline, comparison, table, code_trace, text_card]
 
 default_language: zh # overridden by the first-run choice in the app
 
@@ -33,9 +39,30 @@ limits:
 
 timeouts_s:
   router: 3
-  filler: 8
+  filler: 8 # one repair call (not streamed)
   vision: 6
-  narrator: 3
+  narrator: 4
+
+# A streamed answer is judged by when it finishes: the filler writes the whole spec in one stream.
+stream_timeouts_s:
+  filler: 25
+
+ocr:
+  engine: paddle # needs `uv sync --extra ocr`; without it only clipboard text can be explained
+  lang: ch # Chinese + English
+  layout: true # PP-DocLayout splits the crop into text / formula / table / code / figure
+  layout_model: PP-DocLayout-L
+
+voice:
+  provider: bailian # uses its API key (DASHSCOPE_API_KEY)
+  asr_model: qwen3-asr-flash # push-to-talk, over the OpenAI-compatible endpoint
+  tts_model: cosyvoice-v2
+  voices: { zh: longxiaochun_v2, en: longxiaochun_v2 } # check the CosyVoice voice list
+  sample_rate: 22050
+  tts_cny_per_10k_chars: 2.0 # cosyvoice-v2 list price; verify
+
+storage:
+  sqlite_path: ~/.tujie/memory.sqlite # glossary + cache; only extracted text, never screenshots
 
 providers:
   bailian:
@@ -61,11 +88,12 @@ roles:
     - { provider: bailian, model: qwen-turbo }
     - { provider: bailian, model: qwen-plus }
 
-# CNY per million tokens: [input, output]. FILL IN from each provider's price page before
-# trusting the cost shown in the app. Zero means "unknown".
+# CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
+# and Anthropic's USD 3 / 15 at 7.2 CNY per USD for Sonnet. Verify before quoting them in the demo:
+# https://help.aliyun.com/zh/model-studio/model-pricing and the OpenDev price page.
 prices_cny_per_million:
-  qwen-turbo: [0, 0]
-  qwen-plus: [0, 0]
-  qwen-max: [0, 0]
-  qwen-vl-plus: [0, 0]
-  claude-sonnet-5-5: [0, 0]
+  qwen-turbo: [0.3, 0.6]
+  qwen-plus: [0.8, 2.0]
+  qwen-max: [2.4, 9.6]
+  qwen-vl-plus: [1.5, 4.5]
+  claude-sonnet-5-5: [21.6, 108.0]

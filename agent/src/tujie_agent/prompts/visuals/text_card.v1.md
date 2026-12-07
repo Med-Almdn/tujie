@@ -4,4 +4,4 @@ The safe fallback when no drawing fits. 1–5 key points, each anchored to the p
 
 - `body.points`: element ids in reading order.
 
-Worked example: `contracts/fixtures/specs/text_card_softmax.json`.
+Worked examples from `contracts/fixtures` are appended below.

@@ -7,19 +7,26 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from tests.conftest import FIXTURES, offline_container
 from tujie_agent.adapters.voice import FakeAsr
 from tujie_agent.api import create_app
 from tujie_agent.config import Settings
-from tujie_agent.container import Container, build_container
+from tujie_agent.container import Adapters, Container
 from tujie_agent.contracts import GlossaryEntry, GlossaryResponse, SpecFinalEvent, VoiceResult
 
 TOKEN = "test-token"
 AUTH = {"X-TuJie-Token": TOKEN}
-PASSAGE = "Attention weights are computed."
+PASSAGE = json.loads(
+    (FIXTURES / "sources" / "attention_paragraph.json").read_text(encoding="utf-8")
+)["text"]
+
+
+def _container(settings: Settings, asr: FakeAsr | None = None) -> Container:
+    return offline_container(settings, adapters=Adapters(asr=asr))[0]
 
 
 def _client(settings: Settings, container: Container | None = None) -> TestClient:
-    return TestClient(create_app(container or build_container(settings), TOKEN))
+    return TestClient(create_app(container or _container(settings), TOKEN))
 
 
 def _stream(client: TestClient, stream_path: str) -> list[dict[str, Any]]:
@@ -158,7 +165,7 @@ def _voice_body(audio: bytes = b"\x1aE\xdf\xa3 fake webm") -> dict[str, str]:
 
 def test_voice_transcribes_through_the_asr_port(settings: Settings) -> None:
     asr = FakeAsr(text="为什么用 softmax?", language="zh")
-    client = _client(settings, build_container(settings, asr=asr))
+    client = _client(settings, _container(settings, asr=asr))
     response = client.post("/voice", headers=AUTH, json=_voice_body(b"abc"))
     assert response.status_code == 200
     assert VoiceResult.model_validate(response.json()) == VoiceResult(
@@ -168,12 +175,12 @@ def test_voice_transcribes_through_the_asr_port(settings: Settings) -> None:
 
 
 def test_voice_requires_token(settings: Settings) -> None:
-    client = _client(settings, build_container(settings, asr=FakeAsr()))
+    client = _client(settings, _container(settings, asr=FakeAsr()))
     assert client.post("/voice", json=_voice_body()).status_code == 401
 
 
 def test_voice_rejects_bad_audio(settings: Settings) -> None:
-    client = _client(settings, build_container(settings, asr=FakeAsr()))
+    client = _client(settings, _container(settings, asr=FakeAsr()))
     bad = {"audio_base64": "not base64!!", "mime_type": "audio/webm"}
     assert client.post("/voice", headers=AUTH, json=bad).status_code == 422
     empty = {"audio_base64": "", "mime_type": "audio/webm"}
@@ -186,7 +193,7 @@ def test_voice_is_not_implemented_without_an_asr_or_when_turned_off(settings: Se
     off = settings.model_copy(
         update={"features": settings.features.model_copy(update={"voice_input": False})}
     )
-    client = _client(off, build_container(off, asr=FakeAsr()))
+    client = _client(off, _container(off, asr=FakeAsr()))
     assert client.post("/voice", headers=AUTH, json=_voice_body()).status_code == 501
 
 
@@ -207,7 +214,7 @@ def test_glossary_holds_the_terms_of_published_specs(settings: Settings) -> None
 
 
 def test_glossary_reads_the_storage_port(settings: Settings) -> None:
-    container = build_container(settings)
+    container = _container(settings)
     container.glossary.add("doc1", [GlossaryEntry(en="attention", zh="注意力")])
     client = _client(settings, container)
     response = client.get("/document/doc1/glossary", headers=AUTH)
@@ -228,7 +235,7 @@ def test_glossary_requires_token_and_is_404_when_turned_off(settings: Settings) 
 
 
 def test_audio_is_served_with_the_query_token(settings: Settings) -> None:
-    container = build_container(settings)
+    container = _container(settings)
     audio_id = container.audio.put(b"ID3 fake mp3", "audio/mpeg")
     client = _client(settings, container)
 
@@ -240,3 +247,36 @@ def test_audio_is_served_with_the_query_token(settings: Settings) -> None:
     assert client.get(f"/audio/{audio_id}").status_code == 401
     assert client.get(f"/audio/{audio_id}?token=wrong").status_code == 401
     assert client.get(f"/audio/missing?token={TOKEN}").status_code == 404
+
+
+# --- live pipeline through the API ------------------------------------------------------------
+
+
+def test_live_followup_sends_the_previous_spec_to_the_filler(live_settings: Settings) -> None:
+    spec = (FIXTURES / "specs" / "flow_attention.json").read_text(encoding="utf-8")
+    route = json.dumps({"visual_type": "flow", "main_region": "r1"})
+    filler = live_settings.roles["filler"][0].model
+    router = live_settings.roles["router"][0].model
+    container, clients = offline_container(live_settings, {router: [route], filler: [spec, spec]})
+    with TestClient(create_app(container, TOKEN)) as client:
+        original_id, events = _explain(client)
+        assert _spec_final(events).spec.type == "flow"
+        accepted = client.post(
+            "/followup", headers=AUTH, json={"request_id": original_id, "kind": "example"}
+        ).json()
+        events = _stream(client, accepted["stream_path"])
+    assert _names(events)[-2:] == ["spec_final", "done"]
+    payload = json.loads(clients[filler].calls[1][-1].content)
+    assert payload["previous_spec"]["type"] == "flow"
+    assert "instruction" in payload
+
+
+def test_voice_reports_a_failing_recogniser_as_a_gateway_error(settings: Settings) -> None:
+    from tujie_agent.pipeline.errors import ModelUnavailableError
+
+    class DownAsr(FakeAsr):
+        async def transcribe(self, audio: bytes, mime_type: str) -> tuple[str, Any]:
+            raise ModelUnavailableError("asr down")
+
+    client = _client(settings, _container(settings, asr=DownAsr()))
+    assert client.post("/voice", headers=AUTH, json=_voice_body()).status_code == 502

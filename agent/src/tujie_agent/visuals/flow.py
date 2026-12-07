@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from tujie_agent.contracts import FlowBody, RegionKind, Spec
+from tujie_agent.contracts import FlowBody, RegionKind, Source, Spec
 from tujie_agent.visuals.base import parse_body, unknown_ids
 
 
@@ -12,7 +12,7 @@ class FlowVisual:
     prompt_file: str = "visuals/flow.v1.md"
     accepts: frozenset[RegionKind] = frozenset({"text"})
 
-    def validate_body(self, spec: Spec) -> list[str]:
+    def validate_body(self, spec: Spec, source: Source | None = None) -> list[str]:
         body, problems = parse_body(FlowBody, spec)
         if not isinstance(body, FlowBody):
             return problems

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Sequence
 
 from tujie_agent.pipeline.errors import TuJieError
-from tujie_agent.ports.models import Completion, Message
+from tujie_agent.ports.models import Completion, Message, StreamItem, Usage
 
 
 class FakeModelClient:
@@ -38,8 +38,11 @@ class FakeModelClient:
             text=text, model=self._model, tokens_in=self._tokens[0], tokens_out=self._tokens[1]
         )
 
-    async def stream(self, messages: list[Message], *, timeout_s: float) -> AsyncIterator[str]:
+    async def stream(
+        self, messages: list[Message], *, timeout_s: float
+    ) -> AsyncIterator[StreamItem]:
         self.calls.append(messages)
         text = self._next()
         for start in range(0, len(text), 16):
             yield text[start : start + 16]
+        yield Usage(*self._tokens)

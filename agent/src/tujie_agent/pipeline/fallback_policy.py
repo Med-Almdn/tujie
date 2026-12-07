@@ -29,7 +29,9 @@ _POLICY: dict[type[TuJieError], Decision] = {
     OcrEmptyError: Decision(None, "No text found. Try selecting a larger or clearer area."),
     UnsupportedContentError: Decision(None, "Figures, charts and diagrams aren't supported yet."),
     ModelTimeoutError: Decision("text_card", "The model took too long; showing a short summary."),
-    ModelUnavailableError: Decision(None, "The AI service can't be reached. Check the network."),
+    ModelUnavailableError: Decision(
+        "text_card", "The AI service can't be reached; showing the key points of the text."
+    ),
     SpecInvalidError: Decision(
         "text_card", "The drawing didn't come out right; showing a summary."
     ),

@@ -35,6 +35,7 @@ from tujie_agent.contracts import (
     VoiceRequest,
     VoiceResult,
 )
+from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
 
 UNPROCESSABLE = 422  # Starlette renamed the constant; the number is stable
 
@@ -93,7 +94,12 @@ def create_app(container: Container, token: str) -> FastAPI:
             raise HTTPException(UNPROCESSABLE, "bad audio_base64") from error
         if not audio:
             raise HTTPException(UNPROCESSABLE, "empty audio")
-        text, language = await container.asr.transcribe(audio, request.mime_type)
+        try:
+            text, language = await container.asr.transcribe(audio, request.mime_type)
+        except ModelTimeoutError as error:
+            raise HTTPException(status.HTTP_504_GATEWAY_TIMEOUT, error.message) from error
+        except ModelUnavailableError as error:
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, error.message) from error
         return VoiceResult(text=text, language=language)
 
     @app.get(

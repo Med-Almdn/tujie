@@ -103,7 +103,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system design.
 | Planning and narration (fast model) | Qwen turbo |
 | Drawing | React + SVG templates; graph layout for flows and maps; a plotting library for formulas; animation for step-throughs |
 | Voice | CosyVoice (Chinese and English) |
-| Voice input | Paraformer / SenseVoice, push-to-talk |
+| Voice input | Qwen ASR (qwen3-asr-flash, Bailian), push-to-talk |
 | Memory | Local SQLite glossary per document |
 
 No GPU required.
@@ -121,7 +121,7 @@ Needs Python 3.11+ with [uv](https://docs.astral.sh/uv/), Node 22+ and npm, on W
 
 ```powershell
 copy .env.example .env          # then fill in TUJIE_TOKEN and the API keys
-cd agent; uv sync; cd ..
+cd agent; uv sync --extra ocr; cd ..   # drop --extra ocr to skip PaddleOCR (clipboard text only)
 cd app; npm install; cd ..
 python scripts/codegen.py       # contracts/ → Python + TypeScript types
 ```
@@ -136,7 +136,15 @@ cd agent; uv run python -m tujie_agent
 cd app; npm run dev
 ```
 
-On first launch the panel asks for your language. Then press `Ctrl+Shift+E`, drag a box around some text, and the panel shows the drawing (the agent returns a sample drawing until its pipeline is built). TuJie keeps running in the tray; quit it from the tray menu.
+On first launch the panel asks for your language. Then press `Ctrl+Shift+E`, drag a box around some text, and the panel shows the drawing. TuJie keeps running in the tray; quit it from the tray menu.
+
+The agent runs the `live` pipeline (models, OCR, voice) from `agent/config.yaml`. Without keys or network it still answers, with a text card of the selection's key points. To demo fully offline, run it on the fixture pipeline, which replays the sample drawings in `contracts/fixtures`:
+
+```powershell
+cd agent; $env:TUJIE_PIPELINE = "fixture"; uv run python -m tujie_agent
+```
+
+PaddleOCR downloads its models on the first OCR request, so the first image selection is slow.
 
 `npm run build` then `npm start` runs the built app instead of the dev server.
 
