@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import struct
 from dataclasses import dataclass
 from typing import Literal
 
@@ -22,10 +23,13 @@ from tujie_agent.pipeline.spec_json import extract_object
 from tujie_agent.pipeline.words import word_spans
 from tujie_agent.ports.models import Message
 from tujie_agent.ports.storage import AudioRepo
-from tujie_agent.ports.voice import SpeechClip, SpokenWord, TtsEngine
+from tujie_agent.ports.voice import SpeechClip, SpokenWord, StreamingTts, TtsEngine
 
 MAX_SEGMENT_CHARS = 200
 TTS_CONCURRENCY = 3
+SPEECH_MS_PER_CHAR: dict[Language, int] = {"zh": 195, "en": 76}
+"""How long the cloud voice takes per character (measured 2026-12-08), to guess where each
+element starts in a clip that is still being made."""
 
 
 @dataclass(frozen=True)
@@ -77,6 +81,24 @@ def section_starts(
             ClipSection(element_id=element_id, ms=max(ms, starts[-1].ms if starts else 0))
         )
     return starts
+
+
+def wav_stream_header(sample_rate: int) -> bytes:
+    """The header of a 16-bit mono WAV whose length is not known yet: players read on until the
+    data stops."""
+    fmt = struct.pack("<IHHIIHH", 16, 1, 1, sample_rate, sample_rate * 2, 2, 16)
+    return (
+        b"RIFF"
+        + struct.pack("<I", 0x7FFF_FFFF)
+        + b"WAVEfmt "
+        + fmt
+        + b"data"
+        + struct.pack("<I", 0x7FFF_FFF0)
+    )
+
+
+def estimated_ms(text: str, language: Language) -> int:
+    return len(text) * SPEECH_MS_PER_CHAR[language]
 
 
 def word_marks(clip: Segment, spoken: tuple[SpokenWord, ...]) -> list[WordMark]:
@@ -168,6 +190,9 @@ class NarrateStep:
         tts = self._tts
         if ctx.script:
             segments = clips_from_script(ctx.script, spec.language)
+            if len(segments) == 1 and isinstance(tts, StreamingTts):
+                await self._stream(ctx, bus, segments[0], tts, spec.language)
+                return
         else:
             segments = await self._write_segments(ctx, spec)
         if not segments:
@@ -210,6 +235,59 @@ class NarrateStep:
                 task.cancel()
         if failures:
             ctx.notes.append(f"TTS failed for {failures} of {len(segments)} segments")
+
+    async def _stream(
+        self,
+        ctx: RequestContext,
+        bus: EventBus,
+        segment: Segment,
+        tts: StreamingTts,
+        language: Language,
+    ) -> None:
+        """One clip, played while it is made: its audio event goes out with the first sound
+        (length and element starts guessed from the text), and again with the exact values once
+        the clip is complete."""
+        language = segment.language or language
+        live: str | None = None
+
+        def event(
+            audio_id: str, duration_ms: int, words: tuple[SpokenWord, ...], streaming: bool
+        ) -> AudioEvent:
+            return AudioEvent(
+                event="audio",
+                request_id=ctx.request_id,
+                element_id=segment.element_id,
+                url=f"/audio/{audio_id}",
+                duration_ms=duration_ms,
+                part=segment.part,
+                sections=section_starts(segment, words, duration_ms),
+                streaming=streaming,
+            )
+
+        async def on_pcm(pcm: bytes, rate: int) -> None:
+            nonlocal live
+            if live is None:
+                live = self._audio.open_stream(wav_stream_header(rate), "audio/wav")
+                self._audio.append(live, pcm)
+                guess = estimated_ms(segment.text, language)
+                await bus.publish(event(live, guess, (), True))  # starts by share of the text
+            else:
+                self._audio.append(live, pcm)
+
+        try:
+            clip = await tts.synthesize_stream(segment.text, language, on_pcm)
+        except TuJieError:
+            if live is not None:
+                self._audio.finish(live, None)
+            ctx.notes.append("TTS failed for the narration clip")
+            return
+        ctx.cost_cny += len(segment.text) * self._tts_price / 10_000
+        if live is None:
+            # The backup voice spoke the whole clip at once.
+            live = self._audio.put(clip.audio, clip.mime_type)
+        else:
+            self._audio.finish(live, clip.audio)
+        await bus.publish(event(live, clip.duration_ms, clip.words, False))
 
     async def _write_segments(self, ctx: RequestContext, spec: Spec) -> list[Segment]:
         """Without a script: the narrator model writes one spoken segment per element."""

@@ -13,7 +13,7 @@ import httpx
 
 from tujie_agent.contracts import Language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError, TuJieError
-from tujie_agent.ports.voice import SpeechClip, SpokenWord, TtsEngine
+from tujie_agent.ports.voice import OnPcm, SpeechClip, SpokenWord, StreamingTts, TtsEngine
 
 # A Chinese character is one syllable; a Latin letter is about a third of one.
 _CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
@@ -143,4 +143,24 @@ class FallbackTts:
         try:
             return await self._primary.synthesize(text, language)
         except TuJieError:
+            return await self._backup.synthesize(text, language)
+
+    async def synthesize_stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
+        """Streams the cloud voice when it can; if it fails before any audio was handed over,
+        the local voice speaks the whole clip instead (returned without streaming). A failure
+        part way is raised: the start of the clip has already been heard."""
+        heard = False
+
+        async def relay(pcm: bytes, rate: int) -> None:
+            nonlocal heard
+            heard = True
+            await on_pcm(pcm, rate)
+
+        try:
+            if isinstance(self._primary, StreamingTts):
+                return await self._primary.synthesize_stream(text, language, relay)
+            return await self._primary.synthesize(text, language)
+        except TuJieError:
+            if heard:
+                raise
             return await self._backup.synthesize(text, language)

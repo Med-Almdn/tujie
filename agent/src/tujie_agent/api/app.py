@@ -21,6 +21,7 @@ from fastapi import (
     WebSocketDisconnect,
     status,
 )
+from fastapi.responses import StreamingResponse
 
 from tujie_agent import __version__
 from tujie_agent.api.hub import TERMINAL, RequestHub
@@ -116,6 +117,13 @@ def create_app(container: Container, token: str) -> FastAPI:
 
     @app.get("/audio/{audio_id}", dependencies=[Depends(require_query_token)])
     async def audio(audio_id: str) -> Response:
+        # A clip still being made is sent as it arrives, so the voice starts early.
+        live = container.audio.live(audio_id)
+        if live is not None:
+            chunks, mime_type = live
+            return StreamingResponse(
+                chunks, media_type=mime_type, headers={"Cache-Control": "no-store"}
+            )
         clip = container.audio.get(audio_id)
         if clip is None:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown audio")

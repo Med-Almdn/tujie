@@ -37,6 +37,26 @@ describe("panel reducer", () => {
     expect(state.error).toEqual({ code: "model_timeout", message: "The model took too long.", fallback: "text_card" });
   });
 
+  it("updates a clip played while it was being made when its exact timings arrive", () => {
+    const audio = (streaming: boolean, duration_ms: number, ms: number): StreamEvent => ({
+      event: "audio",
+      request_id: "r",
+      element_id: "e1",
+      url: "/audio/live",
+      duration_ms,
+      part: "say",
+      streaming,
+      sections: [
+        { element_id: "e1", ms: 0 },
+        { element_id: "e2", ms },
+      ],
+    });
+    const first = reducePanel(initialPanelState, audio(true, 30000, 15000));
+    const exact = reducePanel(first, audio(false, 28000, 12400));
+    expect(exact.narration).toHaveLength(1);
+    expect(exact.narration[0]).toMatchObject({ durationMs: 28000, sections: [{ ms: 0 }, { ms: 12400 }] });
+  });
+
   it("keeps the drawing during a follow-up and queues narration", () => {
     const events = readJsonLines<StreamEvent>("fixtures", "events", "explain_flow.jsonl");
     const done = events.reduce(reducePanel, initialPanelState);

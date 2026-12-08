@@ -115,21 +115,21 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
       };
     case "script":
       return { ...state, script: action.segments };
-    case "audio":
-      return {
-        ...state,
-        narration: [
-          ...state.narration,
-          {
-            elementId: action.element_id,
-            url: action.url,
-            durationMs: action.duration_ms,
-            part: action.part ?? null,
-            marks: action.marks ?? [],
-            sections: (action.sections ?? []).map((x) => ({ elementId: x.element_id, ms: x.ms })),
-          },
-        ],
+    case "audio": {
+      const clip: NarrationClip = {
+        elementId: action.element_id,
+        url: action.url,
+        durationMs: action.duration_ms,
+        part: action.part ?? null,
+        marks: action.marks ?? [],
+        sections: (action.sections ?? []).map((x) => ({ elementId: x.element_id, ms: x.ms })),
       };
+      // A clip played while it was being made comes again once finished, with its exact length
+      // and element starts: it replaces the first event's guesses (and is not played twice).
+      const known = state.narration.findIndex((c) => c.url === clip.url);
+      if (known >= 0) return { ...state, narration: state.narration.map((c, i) => (i === known ? clip : c)) };
+      return { ...state, narration: [...state.narration, clip] };
+    }
     case "trace":
       return { ...state, trace: [...state.trace, action] };
     case "done":

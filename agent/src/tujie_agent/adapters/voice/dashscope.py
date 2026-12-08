@@ -25,7 +25,7 @@ from websockets.exceptions import WebSocketException
 from tujie_agent.contracts import Language
 from tujie_agent.language import detect_language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
-from tujie_agent.ports.voice import SpeechClip
+from tujie_agent.ports.voice import OnPcm, SpeechClip
 
 WS_URL = "wss://dashscope.aliyuncs.com/api-ws/v1/inference"
 
@@ -167,6 +167,10 @@ QWEN_TTS_RATE = 24_000
 _LANGUAGE_TYPE = {"zh": "Chinese", "en": "English"}
 
 
+async def _drop(_pcm: bytes, _rate: int) -> None:
+    """For a plain synthesize: nobody listens while the clip is made."""
+
+
 def native_host(base_url: str) -> str:
     """The DashScope host of a compatible-mode URL (the native API lives under /api/v1)."""
     return base_url.split("/compatible-mode")[0].split("/api/v1")[0].rstrip("/")
@@ -195,6 +199,9 @@ class QwenTts:
         self._transport = transport
 
     async def synthesize(self, text: str, language: Language) -> SpeechClip:
+        return await self.synthesize_stream(text, language, _drop)
+
+    async def synthesize_stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
         from tujie_agent.adapters.voice.speech import estimate_words
 
         payload = {
@@ -207,6 +214,7 @@ class QwenTts:
         }
         headers = {"Authorization": f"Bearer {self._api_key}", "X-DashScope-SSE": "enable"}
         pcm = bytearray()
+        sent = 0  # bytes of `pcm` already handed to on_pcm (always whole 16-bit samples)
         try:
             async with (
                 httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client,
@@ -224,6 +232,10 @@ class QwenTts:
                     audio = (event.get("output") or {}).get("audio") or {}
                     if audio.get("data"):
                         pcm += base64.b64decode(audio["data"])
+                        ready = len(pcm) - len(pcm) % 2
+                        if ready > sent:
+                            await on_pcm(bytes(pcm[sent:ready]), QWEN_TTS_RATE)
+                            sent = ready
         except httpx.TimeoutException as error:
             raise ModelTimeoutError(f"{self._model} took too long") from error
         except (httpx.HTTPError, json.JSONDecodeError) as error:

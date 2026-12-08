@@ -444,3 +444,27 @@ def test_an_answer_written_with_the_screen_is_not_reused_without_it() -> None:
     plain = cache_key(ctx)
     ctx.page_context = {"section": "4.2 Gradient descent"}
     assert cache_key(ctx) not in (None, plain)
+
+
+class _StreamingTts(FakeTts):
+    """Hands over the clip in three pieces of audio before returning it."""
+
+    async def synthesize_stream(self, text: str, language: Any, on_pcm: Any) -> Any:
+        for _ in range(3):
+            await on_pcm(b"\0\0" * 100, 24_000)
+        return await self.synthesize(text, language)
+
+
+async def test_the_voice_starts_while_its_clip_is_still_being_made(live_settings: Settings) -> None:
+    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
+    container, _ = offline_container(live_settings, replies, Adapters(tts=_StreamingTts()))
+    recorder, _ = await _run(container, _request())
+
+    audio = [e for e in recorder.events if isinstance(e, AudioEvent)]
+    # First the clip's address with guessed times as soon as it starts, then the exact ones.
+    assert [e.streaming for e in audio] == [True, False]
+    assert audio[0].url == audio[1].url
+    assert [s.element_id for s in audio[0].sections] == ["e1", "e2", "e3", "e4"]
+    assert audio[0].duration_ms > audio[1].duration_ms == 100  # a guess from the text, then exact
+    clip = container.audio.get(audio[0].url.rsplit("/", 1)[1])
+    assert clip is not None and clip[0].startswith(b"RIFF")

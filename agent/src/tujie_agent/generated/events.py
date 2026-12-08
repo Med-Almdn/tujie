@@ -214,6 +214,10 @@ class AudioEvent(BaseModel):
     """
     For one clip that explains several elements in turn: where each one starts. element_id is then the first of them.
     """
+    streaming: bool | None = False
+    """
+    The clip is still being made: it plays as it arrives, and duration_ms and sections are estimates. When it is finished, an audio event with the same url and streaming false gives the exact values.
+    """
 
 
 class TraceEvent(BaseModel):

@@ -157,3 +157,71 @@ async def test_qwen_voice_refusal_is_unavailable() -> None:
     )
     with pytest.raises(ModelUnavailableError):
         await tts.synthesize("hi", "en")
+
+
+async def test_qwen_voice_hands_over_each_chunk_as_it_arrives() -> None:
+    import base64
+    import json
+
+    from tujie_agent.adapters.voice import QwenTts
+
+    # Odd-sized chunks: only whole 16-bit samples are handed over, nothing is lost.
+    pieces = [b"\x01" * 3, b"\x02" * 5, b"\x03" * 2]
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        events = [{"output": {"audio": {"data": base64.b64encode(p).decode()}}} for p in pieces]
+        stream = "".join(f"data:{json.dumps(e)}\n\n" for e in events)
+        return httpx.Response(200, text=stream, headers={"content-type": "text/event-stream"})
+
+    tts = QwenTts(
+        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        api_key="k",
+        model="qwen3-tts-flash",
+        voices={"zh": "Cherry", "en": "Katerina"},
+        transport=httpx.MockTransport(handle),
+    )
+    heard: list[tuple[bytes, int]] = []
+
+    async def on_pcm(pcm: bytes, rate: int) -> None:
+        heard.append((pcm, rate))
+
+    clip = await tts.synthesize_stream("hi", "en", on_pcm)
+    assert [len(p) for p, _ in heard] == [2, 6, 2]
+    assert {rate for _, rate in heard} == {24_000}
+    assert b"".join(p for p, _ in heard) == b"".join(pieces)
+    assert clip.duration_ms == round(5 * 1000 / 24_000)
+
+
+class _Streaming:
+    """A cloud voice that hands over `chunks` pieces of audio, then fails if `fail_after`."""
+
+    def __init__(self, chunks: int, fail_after: bool = False) -> None:
+        self.chunks = chunks
+        self.fail_after = fail_after
+
+    async def synthesize(self, text: str, language: str) -> object:
+        raise AssertionError("the streaming call is used")
+
+    async def synthesize_stream(self, text: str, language: str, on_pcm: object) -> object:
+        for _ in range(self.chunks):
+            await on_pcm(b"\0\0" * 10, 24_000)  # type: ignore[operator]
+        if self.fail_after or self.chunks == 0:
+            raise ModelUnavailableError("down")
+        return await FakeTts().synthesize(text, "en")
+
+
+async def test_streaming_falls_back_to_the_local_voice_only_before_any_sound() -> None:
+    heard: list[bytes] = []
+
+    async def on_pcm(pcm: bytes, rate: int) -> None:
+        heard.append(pcm)
+
+    backup = FakeTts()
+    clip = await FallbackTts(_Streaming(0), backup).synthesize_stream("a", "en", on_pcm)  # type: ignore[arg-type]
+    assert clip.audio and heard == [] and backup.calls == [("a", "en")]
+
+    with pytest.raises(ModelUnavailableError):
+        await FallbackTts(_Streaming(2, fail_after=True), FakeTts()).synthesize_stream(  # type: ignore[arg-type]
+            "a", "en", on_pcm
+        )
+    assert len(heard) == 2
