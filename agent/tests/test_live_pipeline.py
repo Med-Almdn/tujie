@@ -87,8 +87,9 @@ async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_rememb
     live_settings: Settings,
 ) -> None:
     tts = FakeTts()
-    # Router, script and narrator share one small model; the second run is the cache-hit repeat.
-    small = [ROUTE_FLOW, SCRIPT, NARRATION, ROUTE_FLOW, SCRIPT, NARRATION]
+    # Router and script writer share one small model; the second run is the cache-hit repeat.
+    # With a script, narration needs no model call of its own.
+    small = [ROUTE_FLOW, SCRIPT, ROUTE_FLOW, SCRIPT]
     replies = _replies(live_settings, router=small, filler=[ATTENTION_SPEC])
     container, clients = offline_container(live_settings, replies, Adapters(tts=tts))
 
@@ -108,10 +109,15 @@ async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_rememb
     assert all(result.ok for result in final.grounding)
 
     audio = [e for e in recorder.events if isinstance(e, AudioEvent)]
-    assert [e.element_id for e in audio] == ["e1", "e2", "e3", "e4"]
+    # Each element: its source words read aloud, then the script's explanation.
+    assert [(e.element_id, e.part) for e in audio[:2]] == [("e1", "read"), ("e1", "say")]
+    assert [e.element_id for e in audio] == ["e1", "e1", "e2", "e2", "e3", "e3", "e4", "e4"]
     clip = container.audio.get(audio[0].url.rsplit("/", 1)[1])
     assert clip is not None and clip[1] == "audio/wav"
-    assert len(tts.calls) == 4
+    assert tts.calls[:2] == [
+        ("dot product of the query with each key", "en"),
+        ("why step 1 matters", "zh"),
+    ]
 
     traces = {e.step: e for e in recorder.events if isinstance(e, TraceEvent)}
     assert traces["fill"].model == role_model(live_settings, "filler")
@@ -193,9 +199,7 @@ async def test_with_every_model_down_the_text_is_still_shown_as_key_points(
 
 
 async def test_narration_failure_never_takes_the_drawing_away(live_settings: Settings) -> None:
-    replies = _replies(
-        live_settings, router=[ROUTE_FLOW, SCRIPT, NARRATION], filler=[ATTENTION_SPEC]
-    )
+    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
     container, _ = offline_container(live_settings, replies, Adapters(tts=FakeTts(fail=True)))
     recorder, _ = await _run(container, _request())
     assert [n for n in recorder.names if n not in ("trace", "spec_partial")] == [
@@ -204,7 +208,7 @@ async def test_narration_failure_never_takes_the_drawing_away(live_settings: Set
         "script",
         "done",
     ]
-    assert "TTS failed for 4 of 4 segments" in _notes(recorder)
+    assert "TTS failed for 8 of 8 segments" in _notes(recorder)
 
 
 async def test_router_choice_outside_the_region_kind_uses_the_kinds_default(

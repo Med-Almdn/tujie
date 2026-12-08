@@ -3718,7 +3718,9 @@ dependencies = [
     { name = "winrt-windows-foundation-collections", marker = "sys_platform == 'win32'" },
     { name = "winrt-windows-globalization", marker = "sys_platform == 'win32'" },
     { name = "winrt-windows-graphics-imaging", marker = "sys_platform == 'win32'" },
+    { name = "winrt-windows-media-core", marker = "sys_platform == 'win32'" },
     { name = "winrt-windows-media-ocr", marker = "sys_platform == 'win32'" },
+    { name = "winrt-windows-media-speechsynthesis", marker = "sys_platform == 'win32'" },
     { name = "winrt-windows-storage-streams", marker = "sys_platform == 'win32'" },
 ]
 
@@ -3764,7 +3766,9 @@ requires-dist = [
     { name = "winrt-windows-foundation-collections", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
     { name = "winrt-windows-globalization", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
     { name = "winrt-windows-graphics-imaging", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
+    { name = "winrt-windows-media-core", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
     { name = "winrt-windows-media-ocr", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
+    { name = "winrt-windows-media-speechsynthesis", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
     { name = "winrt-windows-storage-streams", marker = "sys_platform == 'win32'", specifier = ">=2.3" },
 ]
 provides-extras = ["formula", "code", "ocr"]
@@ -4361,6 +4365,21 @@ wheels = [
 ]
 
 [[package]]
+name = "winrt-windows-media-core"
+version = "4!10.0.28000.2957"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+    { name = "winrt-windows-storage-streams" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/5a/5a/605af7f7fdbbc381b9f747744528c432f6122698cb0bcece18987bb20cbb/winrt_windows_media_core-4!10.0.28000.2957.tar.gz", hash = "sha256:9d286a3e82f26a53739933d0ef9283bb91115da26f9a99aaf654443727297fb2" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/cc/83/f77c367c2497fb10f2e37b880d06f6103417793a3fc72d19c1c8b06387c6/winrt_windows_media_core-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:44670b9bf9f6d06a4d99573de7655de651e63f56ab070bfaee5fc7100db620ec" },
+]
+
+[[package]]
 name = "winrt-windows-media-ocr"
 version = "4!10.0.28000.2957"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple" }
@@ -4372,6 +4391,21 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/79/f3/a644dbf5800354620c2d1392de9b674fd8b9c3c37af788d5e423b3c16e59/winrt_windows_media_ocr-4!10.0.28000.2957.tar.gz", hash = "sha256:9502c925ed3b371fae097e59a72783fec32eee85c44e233517b984d3e1fbc758" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/13/e7/341b69f049081213665ad0630505482c3ba137678aaf66dc9031a78b5925/winrt_windows_media_ocr-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:945140b8964e0583018e69968cfbcbfee336ec2940542009cd861ab5a51af8ec" },
+]
+
+[[package]]
+name = "winrt-windows-media-speechsynthesis"
+version = "4!10.0.28000.2957"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+    { name = "winrt-windows-storage-streams" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/2d/1a/ea411d71dd1128992056f2a692fb3b534d6382b77d6a6620f58f2031ddea/winrt_windows_media_speechsynthesis-4!10.0.28000.2957.tar.gz", hash = "sha256:d000f37b812745fa579adc3cfa07872bb004b2c49a67735cad09090c58dd797a" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/eb/d3/e818c6af7855651639a7082f2b2d82eea9a527f54a37afa9d0621ab8c2fb/winrt_windows_media_speechsynthesis-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:adccd39556641999f29d0125081831246bb31f6b01ce461d6a3106fc21bd17e0" },
 ]
 
 [[package]]

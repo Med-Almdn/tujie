@@ -47,7 +47,7 @@ timeouts_s:
 # A streamed answer is judged by when it finishes: the filler writes the whole spec in one stream.
 stream_timeouts_s:
   filler: 25
-  narrator: 15 # the narration script: every element's lines in one call
+  narrator: 20 # the narration script: every element's lines in one call (measured 4-15 s)
 
 ocr:
   # windows: Windows' built-in OCR, ~0.1 s a selection (Chinese + English OCR languages installed).
@@ -60,6 +60,12 @@ ocr:
   layout_model: PP-DocLayout-L
 
 voice:
+  # Speech out. windows: the voices installed in Windows (free, local, ~0.1-0.3 s a sentence)
+  #   with word timings for the glass. bailian: CosyVoice (needs DASHSCOPE_API_KEY). none: silent.
+  tts_engine: windows
+  windows_voices: { zh: Microsoft Huihui, en: Microsoft Zira }
+  windows_rate: 1.0
+  # The provider below serves speech in (ASR), and speech out when tts_engine is bailian.
   provider: bailian # uses its API key (DASHSCOPE_API_KEY)
   asr_model: qwen3-asr-flash # push-to-talk, over the OpenAI-compatible endpoint
   tts_model: cosyvoice-v2

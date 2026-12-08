@@ -17,6 +17,7 @@ export type {
   GroundedWord,
   ScriptEvent,
   ScriptSegment,
+  WordMark,
 } from "@generated/events";
 export type {
   ExplainRequest,

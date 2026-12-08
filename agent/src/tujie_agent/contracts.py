@@ -27,6 +27,7 @@ from tujie_agent.generated.events import (
     SpecFinalEvent,
     SpecPartialEvent,
     TraceEvent,
+    WordMark,
 )
 from tujie_agent.generated.source import Cell, Region, Source
 from tujie_agent.generated.spec import (
@@ -121,4 +122,5 @@ __all__ = [
     "VisualTypeName",
     "VoiceRequest",
     "VoiceResult",
+    "WordMark",
 ]

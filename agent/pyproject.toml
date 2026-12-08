@@ -18,6 +18,8 @@ dependencies = [
     "winrt-windows-foundation>=2.3 ; sys_platform == 'win32'",
     "winrt-windows-foundation-collections>=2.3 ; sys_platform == 'win32'",
     "winrt-windows-globalization>=2.3 ; sys_platform == 'win32'",
+    "winrt-windows-media-speechsynthesis>=2.3 ; sys_platform == 'win32'",
+    "winrt-windows-media-core>=2.3 ; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]

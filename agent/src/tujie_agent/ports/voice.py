@@ -7,10 +7,21 @@ from tujie_agent.contracts import Language
 
 
 @dataclass(frozen=True)
+class SpokenWord:
+    """One word of a clip: when it starts, and its characters [start, end) in the spoken text."""
+
+    ms: int
+    start: int
+    end: int
+
+
+@dataclass(frozen=True)
 class SpeechClip:
     audio: bytes
     mime_type: str
     duration_ms: int
+    words: tuple[SpokenWord, ...] = ()
+    """Word timings, when the engine reports them (Windows voices do; CosyVoice here does not)."""
 
 
 class TtsEngine(Protocol):

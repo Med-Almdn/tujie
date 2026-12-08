@@ -3,17 +3,19 @@ from __future__ import annotations
 import asyncio
 import json
 from dataclasses import dataclass
+from typing import Literal
 
-from tujie_agent.contracts import AudioEvent, Spec
+from tujie_agent.contracts import AudioEvent, Language, ScriptSegment, Spec, WordMark
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import TuJieError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.pipeline.spec_json import extract_object
+from tujie_agent.pipeline.words import word_spans
 from tujie_agent.ports.models import Message
 from tujie_agent.ports.storage import AudioRepo
-from tujie_agent.ports.voice import SpeechClip, TtsEngine
+from tujie_agent.ports.voice import SpeechClip, SpokenWord, TtsEngine
 
 MAX_SEGMENT_CHARS = 200
 TTS_CONCURRENCY = 3
@@ -23,6 +25,47 @@ TTS_CONCURRENCY = 3
 class Segment:
     element_id: str
     text: str
+    language: Language | None = None
+    """The voice's language; the drawing's when None."""
+    part: Literal["read", "say"] | None = None
+    screen_words: tuple[str, ...] = ()
+    """For a read clip: the on-screen words its text was joined from, for the word marks."""
+
+
+def clips_from_script(script: list[ScriptSegment], language: Language) -> list[Segment]:
+    """Each element's source words read aloud, then its explanation."""
+    clips: list[Segment] = []
+    for item in script:
+        if item.read:
+            words = tuple(w.text for w in item.words or [])
+            clips.append(
+                Segment(
+                    item.element_id,
+                    item.read[:MAX_SEGMENT_CHARS],
+                    item.read_language or language,
+                    "read",
+                    words,
+                )
+            )
+        if item.say:
+            clips.append(Segment(item.element_id, item.say[:MAX_SEGMENT_CHARS], language, "say"))
+    return clips
+
+
+def word_marks(clip: Segment, spoken: tuple[SpokenWord, ...]) -> list[WordMark]:
+    """The voice's word timings, with the on-screen words each spoken word covers."""
+    spans = word_spans(list(clip.screen_words)) if clip.screen_words else []
+    return [
+        WordMark(
+            ms=word.ms,
+            start=word.start,
+            end=word.end,
+            words=[
+                i for i, (start, end) in enumerate(spans) if start < word.end and end > word.start
+            ],
+        )
+        for word in spoken
+    ]
 
 
 def body_order(spec: Spec) -> list[str]:
@@ -65,8 +108,9 @@ def segments_from_reply(text: str, spec: Spec) -> list[Segment]:
 
 
 class NarrateStep:
-    """Small model writes one spoken segment per element; TTS speaks each one. Audio events are
-    sent in drawing order as soon as each clip is ready, so playback starts early.
+    """Speaks the narration script (each element's source words, then its explanation), or,
+    without one, one segment per element written by the small model. Audio events are sent in
+    drawing order as soon as each clip is ready, so playback starts early.
 
     Runs after publish: if it fails, the drawing is already shown (the orchestrator only notes it).
     """
@@ -95,23 +139,10 @@ class NarrateStep:
             ctx.notes.append("no TTS configured; narration skipped")
             return
         tts = self._tts
-        payload = {
-            "language": spec.language,
-            "title": spec.title,
-            "summary": spec.summary,
-            "order": body_order(spec),
-            "elements": [
-                {"id": e.id, "label": e.label, "kind": e.kind, "term_en": e.term_en}
-                for e in spec.elements
-            ],
-        }
-        messages = [
-            Message(role="system", content=self._prompts.text("narrator.v1.md")),
-            Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
-        ]
-        completion = await self._gateway.complete("narrator", messages, json_output=True)
-        ctx.record(completion)
-        segments = segments_from_reply(completion.text, spec)
+        if ctx.script:
+            segments = clips_from_script(ctx.script, spec.language)
+        else:
+            segments = await self._write_segments(ctx, spec)
         if not segments:
             ctx.notes.append("narrator returned no usable segments")
             return
@@ -121,7 +152,7 @@ class NarrateStep:
         async def speak(segment: Segment) -> SpeechClip | TuJieError:
             async with limit:
                 try:
-                    return await tts.synthesize(segment.text, spec.language)
+                    return await tts.synthesize(segment.text, segment.language or spec.language)
                 except TuJieError as error:
                     return error
 
@@ -142,6 +173,8 @@ class NarrateStep:
                         element_id=segment.element_id,
                         url=f"/audio/{audio_id}",
                         duration_ms=clip.duration_ms,
+                        part=segment.part,
+                        marks=word_marks(segment, clip.words),
                     )
                 )
         finally:
@@ -149,3 +182,23 @@ class NarrateStep:
                 task.cancel()
         if failures:
             ctx.notes.append(f"TTS failed for {failures} of {len(segments)} segments")
+
+    async def _write_segments(self, ctx: RequestContext, spec: Spec) -> list[Segment]:
+        """Without a script: the narrator model writes one spoken segment per element."""
+        payload = {
+            "language": spec.language,
+            "title": spec.title,
+            "summary": spec.summary,
+            "order": body_order(spec),
+            "elements": [
+                {"id": e.id, "label": e.label, "kind": e.kind, "term_en": e.term_en}
+                for e in spec.elements
+            ],
+        }
+        messages = [
+            Message(role="system", content=self._prompts.text("narrator.v1.md")),
+            Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
+        ]
+        completion = await self._gateway.complete("narrator", messages, json_output=True)
+        ctx.record(completion)
+        return segments_from_reply(completion.text, spec)

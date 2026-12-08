@@ -78,6 +78,16 @@ class OcrSettings(_Strict):
 
 
 class VoiceSettings(_Strict):
+    tts_engine: Literal["windows", "bailian", "none"] = "windows"
+    """windows: the voices installed in Windows, free and local, with word timings.
+    bailian: CosyVoice (needs the provider's key), no word timings."""
+    windows_voices: dict[Literal["zh", "en"], str] = {
+        "zh": "Microsoft Huihui",
+        "en": "Microsoft Zira",
+    }
+    """A voice's display name, or the start of it; the first voice of the language otherwise."""
+    windows_rate: float = 1.0
+    """Speaking rate of the Windows voices (0.5-6.0; 1.0 is normal)."""
     provider: str = "bailian"
     asr_model: str = "qwen3-asr-flash"
     tts_model: str = "cosyvoice-v2"

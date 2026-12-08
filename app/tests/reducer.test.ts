@@ -45,7 +45,17 @@ describe("panel reducer", () => {
     expect(asking.spec).toBe(done.spec);
     expect(asking.question).toBe("why scale?");
     const spoken = reducePanel(asking, { event: "audio", request_id: "r", element_id: "e1", url: "/a.mp3", duration_ms: 900 });
-    expect(spoken.narration).toEqual([{ elementId: "e1", url: "/a.mp3", durationMs: 900 }]);
+    expect(spoken.narration).toEqual([{ elementId: "e1", url: "/a.mp3", durationMs: 900, part: null, marks: [] }]);
+    const read = reducePanel(spoken, {
+      event: "audio",
+      request_id: "r",
+      element_id: "e2",
+      url: "/b.wav",
+      duration_ms: 1200,
+      part: "read",
+      marks: [{ ms: 100, start: 0, end: 8, words: [0] }],
+    });
+    expect(read.narration[1]).toMatchObject({ part: "read", marks: [{ ms: 100, words: [0] }] });
   });
 
   it("keeps the narration script and clears it for a new request or follow-up", () => {

@@ -55,6 +55,32 @@ class GroundedWord(BaseModel):
     box: list[int] = Field(..., max_length=4, min_length=4)
 
 
+class WordMark(BaseModel):
+    """
+    When one spoken word starts in an audio clip, and where it is in the clip's text.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    ms: int = Field(..., ge=0)
+    """
+    Start of the word in the clip, in milliseconds.
+    """
+    start: int = Field(..., ge=0)
+    """
+    First character of the word in the spoken text (the segment's read or say).
+    """
+    end: int = Field(..., ge=0)
+    """
+    One past its last character.
+    """
+    words: list[int] | None = []
+    """
+    For a read clip: the indexes of the segment's on-screen words this spoken word covers.
+    """
+
+
 class ScriptSegment(BaseModel):
     """
     What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.
@@ -95,6 +121,14 @@ class AudioEvent(BaseModel):
     element_id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
     url: str
     duration_ms: int = Field(..., ge=0)
+    part: Literal["read", "say"] | None = None
+    """
+    With a script: whether this clip reads the source words aloud or explains them.
+    """
+    marks: list[WordMark] | None = Field([], validate_default=True)
+    """
+    Word start times, when the voice reports them (Windows voices do).
+    """
 
 
 class TraceEvent(BaseModel):

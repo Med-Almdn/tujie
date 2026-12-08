@@ -14,7 +14,6 @@ profile) every element gets that labelled script.
 from __future__ import annotations
 
 import json
-import re
 
 from tujie_agent.contracts import (
     CellAnchor,
@@ -34,26 +33,12 @@ from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.pipeline.spec_json import extract_object
 from tujie_agent.pipeline.steps.narrate import body_order
+from tujie_agent.pipeline.words import is_cjk, join_words
 from tujie_agent.ports.models import Message
 
 SAY_MAX_CHARS = 220
 NOTE_MAX_WORDS = 10
 NOTE_MAX_CJK = 16
-_CJK = re.compile(r"[㐀-鿿]")
-
-
-def _is_cjk(text: str) -> bool:
-    return bool(_CJK.search(text))
-
-
-def join_words(words: list[str]) -> str:
-    """Screen words back into text: no space between Chinese characters, one between words."""
-    out = ""
-    for word in words:
-        if out and not (_is_cjk(out[-1]) or _is_cjk(word[0])):
-            out += " "
-        out += word
-    return out
 
 
 def read_text(element: Element, grounding: GroundingResult | None) -> str:
@@ -73,7 +58,7 @@ def read_text(element: Element, grounding: GroundingResult | None) -> str:
 def short_note(text: str) -> str:
     """A note that fits beside the words: ≤ 16 Chinese characters or ≤ 10 words."""
     text = " ".join(text.split()).strip(" .。")
-    if _is_cjk(text):
+    if is_cjk(text):
         return text if len(text) <= NOTE_MAX_CJK else text[: NOTE_MAX_CJK - 1] + "…"
     words = text.split(" ")
     return text if len(words) <= NOTE_MAX_WORDS else " ".join(words[:NOTE_MAX_WORDS]) + "…"

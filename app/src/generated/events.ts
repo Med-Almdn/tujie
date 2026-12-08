@@ -225,6 +225,35 @@ export interface AudioEvent {
   element_id: ElementId;
   url: string;
   duration_ms: number;
+  /**
+   * With a script: whether this clip reads the source words aloud or explains them.
+   */
+  part?: "read" | "say";
+  /**
+   * Word start times, when the voice reports them (Windows voices do).
+   */
+  marks?: WordMark[];
+}
+/**
+ * When one spoken word starts in an audio clip, and where it is in the clip's text.
+ */
+export interface WordMark {
+  /**
+   * Start of the word in the clip, in milliseconds.
+   */
+  ms: number;
+  /**
+   * First character of the word in the spoken text (the segment's read or say).
+   */
+  start: number;
+  /**
+   * One past its last character.
+   */
+  end: number;
+  /**
+   * For a read clip: the indexes of the segment's on-screen words this spoken word covers.
+   */
+  words?: number[];
 }
 export interface TraceEvent {
   event: "trace";

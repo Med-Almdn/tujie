@@ -9,6 +9,7 @@ import type {
   StreamEvent,
   TraceEvent,
   VisualTypeName,
+  WordMark,
 } from "@shared/contracts";
 
 export type PanelStatus = "idle" | "waiting" | "routed" | "drawing" | "done" | "error";
@@ -17,6 +18,10 @@ export interface NarrationClip {
   elementId: string;
   url: string;
   durationMs: number;
+  /** With a script: the source words read aloud, or their explanation. */
+  part: "read" | "say" | null;
+  /** When each word starts in the clip (Windows voices report it). */
+  marks: WordMark[];
 }
 
 export interface PanelState {
@@ -111,7 +116,16 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
     case "audio":
       return {
         ...state,
-        narration: [...state.narration, { elementId: action.element_id, url: action.url, durationMs: action.duration_ms }],
+        narration: [
+          ...state.narration,
+          {
+            elementId: action.element_id,
+            url: action.url,
+            durationMs: action.duration_ms,
+            part: action.part ?? null,
+            marks: action.marks ?? [],
+          },
+        ],
       };
     case "trace":
       return { ...state, trace: [...state.trace, action] };

@@ -7,7 +7,6 @@ import json
 from tests.conftest import FIXTURES, offline_container, role_model
 from tests.test_live_pipeline import (
     ATTENTION_SPEC,
-    NARRATION,
     ROUTE_FLOW,
     SCRIPT,
     _replies,
@@ -79,9 +78,7 @@ def test_the_model_reply_is_parsed_and_unknown_or_empty_segments_are_dropped() -
 async def test_the_script_event_reads_the_source_then_says_and_notes(
     live_settings: Settings,
 ) -> None:
-    replies = _replies(
-        live_settings, router=[ROUTE_FLOW, SCRIPT, NARRATION], filler=[ATTENTION_SPEC]
-    )
+    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
     container, clients = offline_container(live_settings, replies)
     recorder, ctx = await _run(container, _request())
 
@@ -107,7 +104,7 @@ async def test_the_script_event_reads_the_source_then_says_and_notes(
 async def test_without_a_script_reply_each_element_is_scripted_from_its_label(
     live_settings: Settings,
 ) -> None:
-    replies = _replies(live_settings, router=[ROUTE_FLOW, "{}", NARRATION], filler=[ATTENTION_SPEC])
+    replies = _replies(live_settings, router=[ROUTE_FLOW, "{}"], filler=[ATTENTION_SPEC])
     container, _ = offline_container(live_settings, replies)
     recorder, _ = await _run(container, _request())
     script = next(e for e in recorder.events if isinstance(e, ScriptEvent))

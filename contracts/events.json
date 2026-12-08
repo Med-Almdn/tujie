@@ -233,6 +233,42 @@
         }
       }
     },
+    "WordMark": {
+      "title": "WordMark",
+      "description": "When one spoken word starts in an audio clip, and where it is in the clip's text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ms",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Start of the word in the clip, in milliseconds."
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "First character of the word in the spoken text (the segment's read or say)."
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "One past its last character."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "default": [],
+          "description": "For a read clip: the indexes of the segment's on-screen words this spoken word covers."
+        }
+      }
+    },
     "ScriptSegment": {
       "title": "ScriptSegment",
       "type": "object",
@@ -302,6 +338,22 @@
         "duration_ms": {
           "type": "integer",
           "minimum": 0
+        },
+        "part": {
+          "type": "string",
+          "enum": [
+            "read",
+            "say"
+          ],
+          "description": "With a script: whether this clip reads the source words aloud or explains them."
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WordMark"
+          },
+          "default": [],
+          "description": "Word start times, when the voice reports them (Windows voices do)."
         }
       }
     },

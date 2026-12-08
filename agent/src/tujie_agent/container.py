@@ -29,7 +29,12 @@ from tujie_agent.adapters.storage import (
     SqliteDatabase,
     SqliteGlossary,
 )
-from tujie_agent.adapters.voice import CosyVoiceTts, QwenAsr
+from tujie_agent.adapters.voice import (
+    CosyVoiceTts,
+    QwenAsr,
+    WindowsTts,
+    windows_voices_available,
+)
 from tujie_agent.anchors import build_anchor_registry
 from tujie_agent.config import ModelChoice, Settings
 from tujie_agent.gateway import (
@@ -115,7 +120,12 @@ def real_adapters(settings: Settings) -> Adapters:
             log.warning("PaddleOCR is not installed (uv sync --extra ocr): clipboard text only")
     voice = settings.voice
     base_url, api_key = _provider_url_and_key(settings, voice.provider)
-    if api_key:
+    if voice.tts_engine == "windows":
+        if windows_voices_available():
+            adapters.tts = WindowsTts(voice.windows_voices, voice.windows_rate)
+        else:
+            log.warning("no Windows voice is installed: narration is off")
+    elif voice.tts_engine == "bailian" and api_key:
         adapters.tts = CosyVoiceTts(
             api_key=api_key,
             model=voice.tts_model,
@@ -123,15 +133,15 @@ def real_adapters(settings: Settings) -> Adapters:
             sample_rate=voice.sample_rate,
             timeout_s=voice.tts_timeout_s,
         )
-        if base_url:
-            adapters.asr = QwenAsr(
-                base_url=base_url,
-                api_key=api_key,
-                model=voice.asr_model,
-                timeout_s=voice.asr_timeout_s,
-            )
-    else:
-        log.warning("no %s key: narration and voice input are off", voice.provider)
+    if api_key and base_url:
+        adapters.asr = QwenAsr(
+            base_url=base_url,
+            api_key=api_key,
+            model=voice.asr_model,
+            timeout_s=voice.asr_timeout_s,
+        )
+    if not api_key:
+        log.warning("no %s key: voice input is off", voice.provider)
     return adapters
 
 
@@ -202,7 +212,10 @@ def build_container(
         audio=audio,
         glossary=glossary,
         cache=cache,
-        tts_cny_per_10k_chars=settings.voice.tts_cny_per_10k_chars,
+        # Windows voices are free; the price is CosyVoice's.
+        tts_cny_per_10k_chars=(
+            settings.voice.tts_cny_per_10k_chars if settings.voice.tts_engine == "bailian" else 0.0
+        ),
     )
     step_registry = build_step_registry()
     orchestrator = Orchestrator(
