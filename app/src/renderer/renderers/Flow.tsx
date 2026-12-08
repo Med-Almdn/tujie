@@ -28,6 +28,7 @@ export function Flow({ spec, body, highlightedId, onHover }: RendererProps<"flow
             x2={to.x - 4}
             y2={to.y + height / 2}
             label={label}
+            labelId={edge.label_id}
           />
         );
       })}

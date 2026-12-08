@@ -6,6 +6,8 @@ export interface ArrowProps {
   x2: number;
   y2: number;
   label?: string | null;
+  /** The element the label stands for, so the narration can reveal it. */
+  labelId?: string | null;
 }
 
 export function ArrowDefs() {
@@ -18,12 +20,13 @@ export function ArrowDefs() {
   );
 }
 
-export function Arrow({ x1, y1, x2, y2, label }: ArrowProps) {
+export function Arrow({ x1, y1, x2, y2, label, labelId }: ArrowProps) {
   return (
     <g>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={tokens.color.nodeBorder} strokeWidth={1.5} markerEnd="url(#tujie-arrow)" />
       {label ? (
         <text
+          data-element-id={labelId ?? undefined}
           x={(x1 + x2) / 2}
           y={Math.min(y1, y2) - 6}
           textAnchor="middle"

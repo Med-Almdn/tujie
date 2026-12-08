@@ -66,3 +66,27 @@ export function sceneKey(scene: GlassScene | null): string {
     current.join(";"),
   ].join("|");
 }
+
+/**
+ * What the diagram in the panel shows at `head`: the elements the voice has not reached yet are
+ * held back, the one being explained is marked current. Elements the narration never speaks
+ * about (no script segment) are always shown. `null` means show the whole diagram as it is.
+ */
+export interface Reveal {
+  hidden: string[];
+  current: string | null;
+}
+
+export function revealAt(state: Pick<PanelState, "script" | "narration">, head: Playhead | null): Reveal | null {
+  if (head === null) return null;
+  const spoken = new Set(state.script.map((s) => s.element_id));
+  for (const clip of state.narration) spoken.add(clip.elementId);
+  const reached = new Set(state.narration.slice(0, head.clip + 1).map((c) => c.elementId));
+  const current = head.clip >= 0 ? (state.narration[head.clip]?.elementId ?? null) : null;
+  return { hidden: [...spoken].filter((id) => !reached.has(id)), current };
+}
+
+/** A short key for a reveal: the panel re-renders only when it changes. */
+export function revealKey(reveal: Reveal | null): string {
+  return reveal ? `${reveal.hidden.join(",")}|${reveal.current ?? ""}` : "all";
+}

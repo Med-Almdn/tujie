@@ -9,6 +9,7 @@ import { GlossaryView } from "./GlossaryView";
 import { Header } from "./Header";
 import { SourceView } from "./SourceView";
 import { SpecView } from "./SpecView";
+import type { Reveal } from "../state/conductor";
 import { TracePanel } from "./TracePanel";
 import { buttonStyle } from "./styles";
 
@@ -32,6 +33,8 @@ export interface PanelProps {
   onHover: (elementId: string | null) => void;
   /** Narration controls, when there is a voice to control. */
   narration: { paused: boolean; onPauseToggle: () => void; onReplay: () => void } | null;
+  /** What the diagram shows while the narration plays (null: all of it). */
+  reveal: Reveal | null;
   onTab: (tab: PanelTab) => void;
   onExample: () => void;
   onAsk: (question: string) => void;
@@ -102,7 +105,7 @@ export function Panel(props: PanelProps) {
                 </button>
               </div>
             ) : null}
-            <SpecView spec={state.spec} source={state.source} highlightedId={props.highlightedId} onHover={props.onHover} />
+            <SpecView spec={state.spec} source={state.source} highlightedId={props.highlightedId} onHover={props.onHover} reveal={props.reveal} />
           </section>
         ) : null}
         {tab === "source" && hasExplanation ? <SourceView language={language} source={state.source} range={props.sourceRange} /> : null}

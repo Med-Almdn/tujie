@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Source } from "@shared/contracts";
-import { glassSceneAt, marksAt, sceneKey } from "@renderer/state/conductor";
+import { glassSceneAt, marksAt, revealAt, revealKey, sceneKey } from "@renderer/state/conductor";
+import { revealCss } from "@renderer/panel/reveal";
 import { initialPanelState, type NarrationClip } from "@renderer/state/panelState";
 
 type B = [number, number, number, number];
@@ -78,5 +79,34 @@ describe("the conductor", () => {
     expect(a).toBe(b);
     expect(c).not.toBe(b);
     expect(sceneKey(null)).toBe("none");
+  });
+});
+
+describe("the diagram reveal", () => {
+  it("shows the whole diagram without a playhead", () => {
+    expect(revealAt(state, null)).toBeNull();
+    expect(revealKey(null)).toBe("all");
+  });
+
+  it("holds back every narrated element before the voice starts", () => {
+    expect(revealAt(state, { clip: -1, ms: 0 })).toEqual({ hidden: ["e1", "e2"], current: null });
+  });
+
+  it("reveals each element when the voice reaches it and marks it current", () => {
+    expect(revealAt(state, { clip: 0, ms: 10 })).toEqual({ hidden: ["e2"], current: "e1" });
+    expect(revealAt(state, { clip: 1, ms: 10 })).toEqual({ hidden: ["e2"], current: "e1" });
+    expect(revealAt(state, { clip: 2, ms: 10 })).toEqual({ hidden: [], current: "e2" });
+  });
+
+  it("never hides an element the narration does not speak about", () => {
+    const partial = { ...state, script: script.slice(0, 1), narration: narration.slice(0, 2) };
+    expect(revealAt(partial, { clip: -1, ms: 0 })?.hidden).toEqual(["e1"]);
+  });
+
+  it("turns the reveal into scoped rules on the elements' ids", () => {
+    const css = revealCss({ hidden: ["e2"], current: "e1" });
+    expect(css).toContain('.tj-reveal [data-element-id="e2"]{opacity:0.12');
+    expect(css).toContain('.tj-reveal [data-element-id="e1"]{animation:tj-pulse');
+    expect(revealCss(null)).not.toContain("opacity:0.12");
   });
 });

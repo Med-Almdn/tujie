@@ -14,7 +14,7 @@ import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
 import { glossaryFileName, glossaryMarkdown } from "./panel/glossaryMarkdown";
 import { demoEvents } from "./state/demo";
-import { glassSceneAt, sceneKey, type Playhead } from "./state/conductor";
+import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal } from "./state/conductor";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
@@ -154,6 +154,7 @@ export function App() {
   const [glassWipedFor, setGlassWipedFor] = useState<string | null>(null);
   const [glassActive, setGlassActive] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [reveal, setReveal] = useState<Reveal | null>(null);
   const voiceOn = features.voiceOutput && (settings?.voiceOutput ?? true);
   const lastHeadRef = useRef<Playhead | null>(null);
   const endedAtRef = useRef<number | null>(null);
@@ -164,10 +165,14 @@ export function App() {
   }, [state.requestId]);
   useEffect(() => {
     let lastKey = "";
+    let lastReveal = "all";
     const timer = setInterval(() => {
       const s = stateRef.current;
       const queue = audioRef.current;
       let scene: GlassScene | null;
+      // The diagram in the panel follows the same playhead; it is whole whenever the glass is not
+      // being conducted (no voice, wiped, or the narration has ended).
+      let shown: Reveal | null = null;
       const voiced = voiceOn && !(s.status === "done" && s.narration.length === 0);
       if (glassWipedFor !== null && glassWipedFor === s.requestId) scene = null;
       else if (!voiced) scene = glassSceneAt(s, null);
@@ -188,8 +193,15 @@ export function App() {
           const stillShown = Date.now() - endedAtRef.current < GLASS_LINGER_MS;
           scene = stillShown ? glassSceneAt(s, null) : null;
         } else {
-          scene = glassSceneAt(s, lastHeadRef.current ?? { clip: -1, ms: 0 });
+          const head = lastHeadRef.current ?? { clip: -1, ms: 0 };
+          scene = glassSceneAt(s, head);
+          shown = revealAt(s, head);
         }
+      }
+      const rk = revealKey(shown);
+      if (rk !== lastReveal) {
+        lastReveal = rk;
+        setReveal(shown);
       }
       const key = sceneKey(scene);
       if (key === lastKey) return;
@@ -326,6 +338,7 @@ export function App() {
       narration={
         state.narration.length > 0 && voiceOn ? { paused, onPauseToggle: togglePause, onReplay: replay } : null
       }
+      reveal={reveal}
       onTab={(tab: PanelTab) => tab === "glossary" && void loadGlossary()}
       onExample={() => followup({ kind: "example" })}
       onAsk={(question) => followup({ kind: "question", question })}

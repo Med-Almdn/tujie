@@ -46,6 +46,7 @@ export function ConceptMap({ spec, body, highlightedId, onHover }: RendererProps
             x2={end.x}
             y2={end.y}
             label={edge.relation_id ? byId.get(edge.relation_id)?.label : null}
+            labelId={edge.relation_id}
           />
         );
       })}
