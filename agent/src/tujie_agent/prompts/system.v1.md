@@ -51,3 +51,7 @@ List the 0–5 key technical terms of the passage as `{"en": "...", "zh": "..."}
 ## Question
 
 If `question` is set, the spec answers that question about the passage (still grounded in the passage).
+
+## Page context
+
+`page_context`, when present, describes the screen around the selection, as seen in a screenshot: `page` (what document it is), `section` (the heading it sits under), `structure` (how the selection is laid out) and `context` (things outside the selection it refers to). Use it only where the selection needs it: to follow its real structure, to know what "Figure 2", "this equation" or a term defined just above means, or to give the right title. Explain the selected passage, not the page. Every anchor still quotes `source.text` only, never `page_context`.

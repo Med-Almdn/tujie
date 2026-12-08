@@ -75,6 +75,8 @@ class FillStep:
             "question": ctx.followup.question if ctx.followup else ctx.request.question,
             "source": source_view(ctx.source, self._max_chars),
         }
+        if ctx.page_context:
+            payload["page_context"] = ctx.page_context
         instruction = followup_instruction(ctx)
         if instruction is not None and ctx.previous_spec is not None:
             payload["instruction"] = instruction

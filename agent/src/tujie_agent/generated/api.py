@@ -53,6 +53,10 @@ class ExplainRequest(BaseModel):
     Screen rectangle in pixels: [x1, y1, x2, y2].
     """
     crop_png_base64: str | None = None
+    screen_jpeg_base64: str | None = None
+    """
+    The whole display at selection time, scaled down, with the selection outlined: context for the vision model. Read once, never stored.
+    """
     clipboard_text: str | None = None
     question: str | None = None
     language_override: Literal["zh", "en"] | None = None

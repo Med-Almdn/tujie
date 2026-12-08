@@ -14,7 +14,7 @@ from tujie_agent.ports.models import Completion, Message, StreamItem, Usage
 
 
 def _to_wire(message: Message) -> dict[str, Any]:
-    if message.image_png_base64 is None:
+    if message.image_base64 is None:
         return {"role": message.role, "content": message.content}
     return {
         "role": message.role,
@@ -22,7 +22,7 @@ def _to_wire(message: Message) -> dict[str, Any]:
             {"type": "text", "text": message.content},
             {
                 "type": "image_url",
-                "image_url": {"url": f"data:image/png;base64,{message.image_png_base64}"},
+                "image_url": {"url": f"data:{message.image_mime};base64,{message.image_base64}"},
             },
         ],
     }

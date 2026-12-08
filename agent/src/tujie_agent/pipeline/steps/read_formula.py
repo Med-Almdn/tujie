@@ -50,7 +50,7 @@ class ReadFormulaStep:
                 Message(
                     role="user",
                     content="Read this formula.",
-                    image_png_base64=base64.b64encode(crop).decode(),
+                    image_base64=base64.b64encode(crop).decode(),
                 ),
             ]
             try:

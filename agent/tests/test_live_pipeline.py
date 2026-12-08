@@ -18,6 +18,7 @@ from tujie_agent.contracts import (
     ExplainRequest,
     FollowupRequest,
     RoutedEvent,
+    Source,
     SpecFinalEvent,
     SpecPartialEvent,
     TraceEvent,
@@ -304,7 +305,7 @@ async def test_ocr_ingest_reads_text_table_and_formula_regions(live_settings: Se
     assert "E = mc^2" in source.text
     assert source.regions[3].supported is False
     sent = clients[vision].calls[0][-1]
-    assert sent.image_png_base64 == base64.b64encode(b"crop:0,140,400,190").decode()
+    assert sent.image_base64 == base64.b64encode(b"crop:0,140,400,190").decode()
     assert ctx.crops == {}  # images are dropped once read
 
 
@@ -367,3 +368,80 @@ async def test_no_repair_call_once_the_request_is_past_its_repair_budget(
     assert _final(recorder).spec.type == "text_card"
     assert ctx.fallback_used == "text_card"
     assert "no repair after" in _notes(recorder)
+
+
+SCREEN = base64.b64encode(b"jpeg of the whole screen").decode()
+LOOK = json.dumps(
+    {
+        "page": "a machine-learning paper in a PDF reader",
+        "section": "3.2 Attention",
+        "structure": "one paragraph describing four steps in order",
+        "context": "",
+    }
+)
+
+
+async def test_the_vision_model_reads_the_screen_and_both_writers_get_the_page_context(
+    live_settings: Settings,
+) -> None:
+    replies = _replies(
+        live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC], vision=[LOOK]
+    )
+    container, clients = offline_container(live_settings, replies)
+
+    recorder, ctx = await _run(container, _request(screen_jpeg_base64=SCREEN))
+
+    sent = clients[role_model(live_settings, "vision")].calls[0][-1]
+    assert sent.image_base64 == SCREEN
+    assert sent.image_mime == "image/jpeg"
+    assert "dot product of the query" in sent.content  # the selection's text, to find it
+    expected = {
+        "page": "a machine-learning paper in a PDF reader",
+        "section": "3.2 Attention",
+        "structure": "one paragraph describing four steps in order",
+    }
+    assert ctx.page_context == expected  # the empty field is dropped
+    router_payload = json.loads(clients[role_model(live_settings, "router")].calls[0][-1].content)
+    filler_payload = json.loads(clients[role_model(live_settings, "filler")].calls[0][-1].content)
+    assert router_payload["page_context"] == expected
+    assert filler_payload["page_context"] == expected
+    assert ctx.request.screen_jpeg_base64 is None  # the screen is not kept
+    assert _final(recorder).spec.type == "flow"
+
+
+async def test_without_a_vision_answer_the_selection_is_explained_from_its_text(
+    live_settings: Settings,
+) -> None:
+    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
+    container, clients = offline_container(live_settings, replies)
+
+    recorder, ctx = await _run(container, _request(screen_jpeg_base64=SCREEN))
+
+    assert ctx.page_context is None
+    assert "look: vision unavailable" in _notes(recorder)
+    filler_payload = json.loads(clients[role_model(live_settings, "filler")].calls[0][-1].content)
+    assert "page_context" not in filler_payload
+    assert _final(recorder).spec.type == "flow"
+    assert ctx.request.screen_jpeg_base64 is None
+
+
+async def test_no_screen_means_no_vision_call(live_settings: Settings) -> None:
+    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
+    container, clients = offline_container(live_settings, replies)
+    await _run(container, _request())
+    assert clients[role_model(live_settings, "vision")].calls == []
+
+
+def test_an_answer_written_with_the_screen_is_not_reused_without_it() -> None:
+    from tujie_agent.pipeline.context import Route
+    from tujie_agent.pipeline.steps.cache import cache_key
+
+    source = Source(
+        source_id="s", origin="clipboard", text="t", regions=[], screen_rect=[0, 0, 1, 1],
+        document_id="d",
+    )  # fmt: skip
+    ctx = RequestContext(request_id="a", request=_request(), source=source)
+    ctx.route = Route(visual_type="flow", language="en")
+    plain = cache_key(ctx)
+    ctx.page_context = {"section": "4.2 Gradient descent"}
+    assert cache_key(ctx) not in (None, plain)

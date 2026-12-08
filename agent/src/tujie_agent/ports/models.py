@@ -11,7 +11,8 @@ Role = Literal["router", "filler", "vision", "narrator"]
 class Message:
     role: Literal["system", "user", "assistant"]
     content: str
-    image_png_base64: str | None = None
+    image_base64: str | None = None
+    image_mime: str = "image/png"
 
 
 @dataclass(frozen=True)

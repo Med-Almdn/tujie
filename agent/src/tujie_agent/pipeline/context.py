@@ -43,6 +43,8 @@ class RequestContext:
     """OCR lines with their screen boxes, in reading order; `check` turns anchors into boxes."""
     crops: dict[str, bytes] = field(default_factory=dict)
     """In-memory crops of formula regions that need the vision model, by region id."""
+    page_context: dict[str, str] | None = None
+    """What the vision model saw around the selection (page, section, structure, context)."""
     route: Route | None = None
     cache_key: str | None = None
     cache_hit: bool = False

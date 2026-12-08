@@ -23,6 +23,8 @@ export interface SelectionCaptured {
   clipboardText: string | null;
   /** The selected box, as a PNG (base64, no data: prefix). */
   cropPngBase64: string | null;
+  /** The whole display, scaled down, with the selection outlined, as a JPEG (base64), if enabled. */
+  screenJpegBase64: string | null;
   /** The selected box in physical screen pixels. */
   screenRect: Box;
   /** Title of the window the user was reading. */

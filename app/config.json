@@ -6,6 +6,7 @@
   "panel": { "width": 720, "height": 92 },
   "agent": { "defaultBaseUrl": "http://127.0.0.1:8765" },
   "clipboardProbe": { "enabled": true, "timeoutMs": 1500 },
+  "screenContext": { "enabled": true, "maxWidth": 1600 },
   "features": {
     "voiceInput": true,
     "voiceOutput": true,

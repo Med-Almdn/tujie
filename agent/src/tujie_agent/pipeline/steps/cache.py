@@ -7,17 +7,19 @@ from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.ports.storage import CacheRepo
 
-CACHE_VERSION = "1"  # bump when prompts or the spec format change, so old answers are not reused
+CACHE_VERSION = "2"  # bump when prompts or the spec format change, so old answers are not reused
 
 
 def cache_key(ctx: RequestContext) -> str | None:
-    """sha256(source + type + language + level + question + follow-up), or None before routing."""
+    """sha256(source + page context + type + language + level + question + follow-up), or None
+    before routing. An answer written with the screen's context is not reused without it."""
     if ctx.source is None or ctx.route is None:
         return None
     followup = ctx.followup
     parts = {
         "v": CACHE_VERSION,
         "source": ctx.source.source_id,
+        "page": ctx.page_context or {},
         "type": ctx.route.visual_type,
         "language": ctx.route.language,
         "level": ctx.route.level,

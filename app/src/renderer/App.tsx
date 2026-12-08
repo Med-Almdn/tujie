@@ -98,6 +98,7 @@ export function App() {
           {
             screen_rect: selection.screenRect,
             crop_png_base64: selection.cropPngBase64,
+            screen_jpeg_base64: selection.screenJpegBase64,
             clipboard_text: selection.clipboardText,
             document_hint: selection.documentHint,
             language_override: settingsRef.current?.language ?? null,

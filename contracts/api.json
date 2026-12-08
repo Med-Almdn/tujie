@@ -21,6 +21,14 @@
           ],
           "default": null
         },
+        "screen_jpeg_base64": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "The whole display at selection time, scaled down, with the selection outlined: context for the vision model. Read once, never stored."
+        },
         "clipboard_text": {
           "type": [
             "string",

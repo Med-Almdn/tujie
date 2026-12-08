@@ -20,6 +20,7 @@ from tujie_agent.pipeline.steps.check import CheckStep, SpecChecker
 from tujie_agent.pipeline.steps.fill import FillStep
 from tujie_agent.pipeline.steps.fixture_spec import FixtureSpecStep
 from tujie_agent.pipeline.steps.ingest import IngestStep
+from tujie_agent.pipeline.steps.look import LookStep
 from tujie_agent.pipeline.steps.narrate import NarrateStep
 from tujie_agent.pipeline.steps.publish import PublishStep
 from tujie_agent.pipeline.steps.read_formula import ReadFormulaStep
@@ -85,6 +86,9 @@ def build_step_registry() -> Registry[str, StepFactory]:
         lambda d: ReadFormulaStep(
             d.need(d.gateway, "a gateway"), d.need(d.prompts, "prompts"), d.source_chars
         ),
+    )
+    registry.register(
+        "look", lambda d: LookStep(d.need(d.gateway, "a gateway"), d.need(d.prompts, "prompts"))
     )
     registry.register(
         "route",

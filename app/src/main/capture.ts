@@ -1,6 +1,7 @@
 // One screenshot of one display, taken only when the hotkey fires. Kept in memory, never on disk.
-import { desktopCapturer, type Display, type NativeImage } from "electron";
+import { desktopCapturer, nativeImage, type Display, type NativeImage } from "electron";
 import { buildInkMap, type InkMap } from "@shared/inkMap";
+import { outlineRect } from "@shared/outline";
 import type { OverlayRect } from "@shared/ipc/channels";
 
 export async function captureDisplay(display: Display): Promise<NativeImage> {
@@ -31,4 +32,19 @@ export function cropSelection(screenshot: NativeImage, rect: OverlayRect, displa
 export function inkMapOf(screenshot: NativeImage, display: Display): InkMap {
   const { width, height } = screenshot.getSize();
   return buildInkMap(new Uint8Array(screenshot.toBitmap()), width, height, width / display.size.width);
+}
+
+/**
+ * The whole display as context for the model: scaled down to at most `maxWidth` px, the selection
+ * (CSS px relative to the display) outlined in pink, as a JPEG. Built in memory, sent once.
+ */
+export function screenContextJpeg(screenshot: NativeImage, rect: OverlayRect, display: Display, maxWidth: number): Buffer {
+  const size = screenshot.getSize();
+  const small = size.width > maxWidth ? screenshot.resize({ width: maxWidth, quality: "good" }) : screenshot;
+  const { width, height } = small.getSize();
+  const bgra = new Uint8Array(small.toBitmap());
+  const sx = width / display.size.width;
+  const sy = height / display.size.height;
+  outlineRect(bgra, width, height, { x: rect.x * sx, y: rect.y * sy, width: rect.width * sx, height: rect.height * sy });
+  return nativeImage.createFromBitmap(Buffer.from(bgra), { width, height }).toJPEG(80);
 }

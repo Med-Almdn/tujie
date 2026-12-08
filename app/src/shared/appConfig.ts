@@ -7,6 +7,8 @@ export interface AppConfig {
   panel: { width: number; height: number };
   agent: { defaultBaseUrl: string };
   clipboardProbe: { enabled: boolean; timeoutMs: number };
+  /** Also send the whole screen (scaled down, selection outlined) so the model sees the context. */
+  screenContext: { enabled: boolean; maxWidth: number };
   features: {
     voiceInput: boolean;
     voiceOutput: boolean;

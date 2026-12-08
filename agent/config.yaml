@@ -10,7 +10,7 @@ pipeline:
   profile: live
   profiles:
     # Steps after `publish` can fail without taking the answer away.
-    live: [ingest, read_formula, route, cache, fill, check, repair, publish, script, narrate, remember]
+    live: [ingest, read_formula, look, route, cache, fill, check, repair, publish, script, narrate, remember]
     # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
     # a fixture source, else fixture_spec). Used by the tests and for offline demos.
     # `script` there has no model: each element's script is its label.

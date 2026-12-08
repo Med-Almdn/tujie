@@ -56,6 +56,7 @@ class RequestHub:
             followup=followup,
             previous_spec=original.spec,
             source=source,
+            page_context=original.page_context,
         )
         return self._launch(ctx)
 

@@ -22,6 +22,10 @@ export interface Api {
 export interface ExplainRequest {
   screen_rect: Box;
   crop_png_base64?: string | null;
+  /**
+   * The whole display at selection time, scaled down, with the selection outlined: context for the vision model. Read once, never stored.
+   */
+  screen_jpeg_base64?: string | null;
   clipboard_text?: string | null;
   question?: string | null;
   language_override?: Language | null;

@@ -144,6 +144,8 @@ class RouteStep:
             "enabled_types": {t: sorted(self._visuals.get(t).accepts) for t in types},
             "glossary_terms": [e.en for e in self._glossary.list(source.document_id)][:30],
         }
+        if ctx.page_context:
+            payload["page_context"] = ctx.page_context
         if ctx.previous_spec is not None:
             payload["previous_explanation"] = {
                 "type": ctx.previous_spec.type,
