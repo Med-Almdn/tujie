@@ -1,16 +1,15 @@
 // The toolbar's controller: connects the bridge (main process), the agent client, the audio queue
 // and the recorder to the reducer state, and hands plain props to <Toolbar>.
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import type { FollowupRequest, GlossaryEntry, StreamEvent } from "@shared/contracts";
+import type { FollowupRequest, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
 import type { Settings, UiLanguage } from "@shared/ipc/channels";
-import { t, type MessageKey } from "./i18n";
-import { Toolbar, type DetailsTab, type VoiceStatus } from "./bar/Toolbar";
+import type { MessageKey } from "./i18n";
+import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
-import { glossaryFileName, glossaryMarkdown } from "./panel/glossaryMarkdown";
 import { demoEvents } from "./state/demo";
 import { DEMO_CLIP, recordedEvents } from "@shared/demoRun";
 import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal } from "./state/conductor";
@@ -23,14 +22,10 @@ const GLASS_LINGER_MS = 6000;
 export function App() {
   const [state, dispatch] = useReducer(reducePanel, initialPanelState);
   const [settings, setSettings] = useState<Settings | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("idle");
-  const [glossary, setGlossary] = useState<GlossaryEntry[]>([]);
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const [demo, setDemo] = useState(false);
-  const [exportStatus, setExportStatus] = useState<string | null>(null);
-  const [documentHint, setDocumentHint] = useState<string | null>(null);
 
   const clientRef = useRef<AgentClient | null>(null);
   const closeStreamRef = useRef<(() => void) | null>(null);
@@ -90,9 +85,6 @@ export function App() {
     const unsubscribe = window.tujie.onSelection((selection) => {
       dispatch({ event: "local_request_started" });
       setDemo(false);
-      setGlossary([]);
-      setExportStatus(null);
-      setDocumentHint(selection.documentHint);
       void runStream((agent, onEvent) =>
         agent.explain(
           {
@@ -132,9 +124,6 @@ export function App() {
       playedRef.current = 0;
       setNotice(null);
       setDemo(true);
-      setGlossary([]);
-      setExportStatus(null);
-      setDocumentHint(null);
       demoClipsRef.current.forEach((url) => URL.revokeObjectURL(url));
       demoClipsRef.current = (replay.clips ?? []).map((bytes) =>
         URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "audio/wav" })),
@@ -260,12 +249,10 @@ export function App() {
     playedRef.current = s.narration.length;
   }, [audio, clipUrl]);
 
-  // Hover (or narration, when the glass is not showing it) → the element's source on screen.
+  // Narration, when the glass is not showing it → the spoken element's source on screen.
   // Inside one clip that explains several elements, the conductor knows which one is spoken.
   const spokenId = reveal?.current ?? speakingId;
-  const highlightedId = hoveredId ?? spokenId;
-  const screenId = hoveredId ?? (glassActive ? null : spokenId);
-  const grounding = highlightedId ? groundingFor(state, highlightedId) : undefined;
+  const screenId = glassActive ? null : spokenId;
   const screenGrounding = screenId ? groundingFor(state, screenId) : undefined;
   useEffect(() => {
     if (screenGrounding?.boxes && screenGrounding.boxes.length > 0)
@@ -313,33 +300,10 @@ export function App() {
   // The talk hotkey toggles recording.
   useEffect(() => window.tujie.onVoiceToggle(() => void toggleMic()), [toggleMic]);
 
-  const loadGlossary = useCallback(async () => {
-    const documentId = stateRef.current.source?.document_id;
-    if (!documentId || stateRef.current.requestId?.startsWith("demo-")) return;
-    try {
-      setGlossary((await (await client()).glossary(documentId)).entries);
-    } catch {
-      setGlossary(stateRef.current.spec?.glossary ?? []);
-    }
-  }, [client]);
-
-  const exportGlossary = async (entries: GlossaryEntry[], language: UiLanguage) => {
-    const date = new Date();
-    const markdown = glossaryMarkdown(entries, { language, title: state.spec?.title ?? null, documentHint, date });
-    try {
-      const result = await window.tujie.exportGlossary({ markdown, suggestedName: glossaryFileName(date) });
-      if (result.saved) setExportStatus(t(language, "exportSaved", { path: result.path ?? "" }));
-    } catch (error) {
-      console.error("[glossary export]", error);
-      setExportStatus(t(language, "exportFailed"));
-    }
-  };
-
   const setLanguage = (language: UiLanguage) => void window.tujie.setSettings({ language }).then(setSettings);
 
   if (!settings) return null;
   const uiLanguage = settings.language;
-  const shownGlossary = glossary.length > 0 ? glossary : (state.spec?.glossary ?? []);
 
   return (
     <Toolbar
@@ -348,19 +312,11 @@ export function App() {
       features={features}
       voiceOutput={settings.voiceOutput}
       voiceStatus={voiceStatus}
-      highlightedId={highlightedId}
-      sourceRange={grounding?.char_range ?? null}
-      glossary={shownGlossary}
       notice={notice}
       demo={demo}
-      glossaryExportStatus={exportStatus}
-      onExportGlossary={() => void exportGlossary(shownGlossary, uiLanguage ?? "zh")}
-      onHover={setHoveredId}
       narration={
         state.narration.length > 0 && voiceOn ? { paused, onPauseToggle: togglePause, onReplay: replay } : null
       }
-      reveal={reveal}
-      onTab={(tab: DetailsTab) => tab === "glossary" && void loadGlossary()}
       onExample={() => followup({ kind: "example" })}
       onAsk={(question) => followup({ kind: "question", question })}
       onMicToggle={() => void toggleMic()}

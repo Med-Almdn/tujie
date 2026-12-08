@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Source } from "@shared/contracts";
 import { glassSceneAt, marksAt, revealAt, revealKey, sceneKey } from "@renderer/state/conductor";
-import { revealCss } from "@renderer/panel/reveal";
 import { initialPanelState, type NarrationClip } from "@renderer/state/panelState";
 
 type B = [number, number, number, number];
@@ -153,12 +152,5 @@ describe("the diagram reveal", () => {
   it("never hides an element the narration does not speak about", () => {
     const partial = { ...state, script: script.slice(0, 1), narration: narration.slice(0, 2) };
     expect(revealAt(partial, { clip: -1, ms: 0 })?.hidden).toEqual(["e1"]);
-  });
-
-  it("turns the reveal into scoped rules on the elements' ids", () => {
-    const css = revealCss({ hidden: ["e2"], current: "e1" });
-    expect(css).toContain('.tj-reveal [data-element-id="e2"]{opacity:0.12');
-    expect(css).toContain('.tj-reveal [data-element-id="e1"]{animation:tj-pulse');
-    expect(revealCss(null)).not.toContain("opacity:0.12");
   });
 });

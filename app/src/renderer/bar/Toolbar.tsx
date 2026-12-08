@@ -1,28 +1,20 @@
 // The toolbar: a slim dark bar docked at the bottom of the screen. The explanation itself is drawn
 // on the page (the glass); the bar only says what TuJie is doing and holds the controls: ask,
-// example, talk, pause/replay, voice, language, close. Details (the diagram, the source, the
-// glossary) open in a sheet above the bar on demand; the window grows upward to show it.
+// example, talk, pause/replay, voice, language, close. The explanation itself is written on the
+// dark board over the screen; there is no panel of details.
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import type { GlossaryEntry, Language } from "@shared/contracts";
+import type { Language } from "@shared/contracts";
 import type { AppConfig } from "@shared/appConfig";
 import type { UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "../i18n";
-import type { Reveal } from "../state/conductor";
 import type { PanelState } from "../state/panelState";
 import { tokens } from "../theme/tokens";
-import { GlossaryView } from "../panel/GlossaryView";
-import { SourceView } from "../panel/SourceView";
-import { SpecView } from "../panel/SpecView";
-import { TracePanel } from "../panel/TracePanel";
 import logo from "../assets/logo.png";
 import { Icon } from "./icons";
 
 export type VoiceStatus = "idle" | "listening" | "transcribing";
-export type DetailsTab = "explain" | "source" | "glossary";
-
-/** Window heights (CSS px): the bar alone, and the bar with its details sheet. */
+/** The toolbar window's height (CSS px). */
 export const BAR_WINDOW_HEIGHT = 92;
-export const SHEET_WINDOW_HEIGHT = 600;
 
 const bar = tokens.bar;
 const noDrag = { WebkitAppRegion: "no-drag" } as CSSProperties;
@@ -34,21 +26,13 @@ export interface ToolbarProps {
   features: AppConfig["features"];
   voiceOutput: boolean;
   voiceStatus: VoiceStatus;
-  highlightedId: string | null;
-  sourceRange: [number, number] | null;
-  glossary: GlossaryEntry[];
   notice: MessageKey | null;
   demo: boolean;
-  glossaryExportStatus: string | null;
   narration: {
     paused: boolean;
     onPauseToggle: () => void;
     onReplay: () => void;
   } | null;
-  reveal: Reveal | null;
-  onExportGlossary: () => void;
-  onHover: (elementId: string | null) => void;
-  onTab: (tab: DetailsTab) => void;
   onExample: () => void;
   onAsk: (question: string) => void;
   onMicToggle: () => void;
@@ -61,20 +45,12 @@ export interface ToolbarProps {
 export function Toolbar(props: ToolbarProps) {
   const { state, features } = props;
   const language: Language = props.uiLanguage ?? "zh";
-  const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<DetailsTab>("explain");
   const [question, setQuestion] = useState("");
   const busy = state.status === "waiting" || state.status === "routed" || (state.status === "drawing" && !state.spec);
   const hasExplanation = state.spec !== null;
 
-  // A new answer closes the details: the page is where it is explained.
-  useEffect(() => setOpen(false), [state.requestId]);
-  useEffect(() => window.tujie.resize(open ? SHEET_WINDOW_HEIGHT : BAR_WINDOW_HEIGHT), [open]);
+  useEffect(() => window.tujie.resize(BAR_WINDOW_HEIGHT), []);
 
-  const chooseTab = (next: DetailsTab) => {
-    setTab(next);
-    props.onTab(next);
-  };
   const submit = () => {
     const text = question.trim();
     if (!text || busy || !hasExplanation) return;
@@ -96,10 +72,6 @@ export function Toolbar(props: ToolbarProps) {
         color: bar.ink,
       }}
     >
-      {open ? (
-        <Sheet {...props} language={language} tab={tab} onTab={chooseTab} onClose={() => setOpen(false)} />
-      ) : null}
-
       <div
         style={
           {
@@ -173,15 +145,6 @@ export function Toolbar(props: ToolbarProps) {
                 onClick={props.onMicToggle}
               >
                 <Icon name="mic" />
-              </IconButton>
-            ) : null}
-            {hasExplanation || state.status === "error" ? (
-              <IconButton
-                label={t(language, open ? "closeDetails" : "details")}
-                pressed={open}
-                onClick={() => setOpen(!open)}
-              >
-                <Icon name="details" />
               </IconButton>
             ) : null}
             <Divider />
@@ -478,143 +441,6 @@ function TextButton({ label, onClick, strong = false }: { label: string; onClick
   );
 }
 
-interface SheetProps extends ToolbarProps {
-  language: Language;
-  tab: DetailsTab;
-  onClose: () => void;
-}
-
-/** Details on demand, above the bar: the diagram, the source text, the glossary. */
-function Sheet(props: SheetProps) {
-  const { state, language, features } = props;
-  const tabs: { id: DetailsTab; label: MessageKey }[] = [
-    { id: "explain", label: "tabExplain" },
-    { id: "source", label: "tabSource" },
-    ...(features.glossary ? [{ id: "glossary" as const, label: "tabGlossary" as const }] : []),
-  ];
-  return (
-    <section
-      style={{
-        flex: 1,
-        minHeight: 0,
-        display: "flex",
-        flexDirection: "column",
-        borderRadius: bar.sheetRadius,
-        background: bar.sheetSurface,
-        border: `1px solid ${bar.border}`,
-        boxShadow: `${bar.shadow}, ${bar.sheen}`,
-        overflow: "hidden",
-        animation: "tj-rise 220ms ease-out both",
-      }}
-    >
-      <nav
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          padding: "12px 12px 10px 18px",
-        }}
-      >
-        <span
-          style={{
-            fontSize: 17,
-            fontWeight: 600,
-            color: bar.ink,
-            letterSpacing: 0.2,
-          }}
-        >
-          {t(language, "details")}
-        </span>
-        <span style={{ flex: 1 }} />
-        <div
-          style={{
-            display: "flex",
-            gap: 2,
-            padding: 3,
-            borderRadius: 18,
-            background: bar.control,
-            border: `1px solid ${bar.controlBorder}`,
-            boxShadow: bar.controlSheen,
-          }}
-        >
-          {tabs.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              className={props.tab === id ? "tj-icon tj-primary" : "tj-icon"}
-              onClick={() => props.onTab(id)}
-              style={{
-                height: 28,
-                padding: "0 14px",
-                border: "none",
-                borderRadius: 14,
-                background: props.tab === id ? bar.accentFill : "transparent",
-                boxShadow: props.tab === id ? bar.accentGlow : "none",
-                color: props.tab === id ? bar.accentInk : bar.muted,
-                fontFamily: "inherit",
-                fontSize: 13,
-                cursor: "pointer",
-              }}
-            >
-              {t(language, label)}
-            </button>
-          ))}
-        </div>
-        <IconButton label={t(language, "closeDetails")} onClick={props.onClose}>
-          <Icon name="close" size={15} />
-        </IconButton>
-      </nav>
-      <div
-        style={{
-          flex: 1,
-          minHeight: 0,
-          overflow: "auto",
-          margin: "0 12px 12px",
-          padding: "14px 18px",
-          borderRadius: 20,
-          background: bar.sheet,
-          border: `1px solid ${bar.sheetBorder}`,
-          color: tokens.color.ink,
-          fontFamily: tokens.font.family,
-        }}
-      >
-        {props.tab === "explain" && state.spec ? (
-          <>
-            <h1 style={{ fontSize: tokens.font.size.title, margin: "0 0 4px" }}>{state.spec.title}</h1>
-            <p style={{ color: tokens.color.muted, marginTop: 0 }}>{state.spec.summary}</p>
-            <SpecView
-              spec={state.spec}
-              source={state.source}
-              highlightedId={props.highlightedId}
-              onHover={props.onHover}
-              reveal={props.reveal}
-            />
-          </>
-        ) : null}
-        {props.tab === "source" ? (
-          <SourceView language={language} source={state.source} range={props.sourceRange} />
-        ) : null}
-        {props.tab === "glossary" ? (
-          <GlossaryView
-            language={language}
-            entries={props.glossary}
-            onExport={props.onExportGlossary}
-            exportStatus={props.glossaryExportStatus}
-          />
-        ) : null}
-        {state.status === "error" && state.error ? (
-          <p role="alert" style={{ color: tokens.color.error }}>
-            {t(language, "error")}: {state.error.message}
-            {state.error.fallback ? <span> {t(language, "fallbackNote")}</span> : null}
-          </p>
-        ) : null}
-        {features.tracePanel ? <TracePanel language={language} state={state} /> : null}
-      </div>
-    </section>
-  );
-}
-
-// Hover states and the small animations, once for the whole bar.
 const css = document.createElement("style");
 css.textContent = `
   .tj-icon { transition: background 120ms ease, color 120ms ease; }

@@ -43,19 +43,6 @@ export interface DemoReplay {
   clips?: Uint8Array[];
 }
 
-export interface GlossaryExportRequest {
-  /** The finished Markdown notes. */
-  markdown: string;
-  /** File name offered in the save dialog (no folder). */
-  suggestedName: string;
-}
-
-export interface GlossaryExportResult {
-  /** False when the user cancelled the dialog. */
-  saved: boolean;
-  path: string | null;
-}
-
 export interface AgentInfo {
   baseUrl: string;
   token: string;
@@ -102,7 +89,6 @@ export const Channels = {
   panelHide: "panel:hide", // panel → main
   panelResize: "panel:resize", // panel → main (the toolbar opens or closes its details)
   demoReplay: "demo:replay", // main → panel
-  glossaryExport: "glossary:export", // panel → main (invoke)
   // overlay
   overlayInit: "overlay:init", // main → overlay
   overlayDone: "overlay:done", // overlay → main
@@ -123,8 +109,6 @@ export interface PanelBridge {
   hide(): void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
-  /** Shows a save dialog and writes the glossary notes. */
-  exportGlossary(request: GlossaryExportRequest): Promise<GlossaryExportResult>;
   /** Each returns an unsubscribe function. */
   onSelection(callback: (selection: SelectionCaptured) => void): () => void;
   onVoiceToggle(callback: () => void): () => void;

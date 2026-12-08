@@ -7,19 +7,12 @@ import { config as loadEnv } from "dotenv";
 import { appConfig } from "@shared/appConfig";
 import { placeBar, resizeBar } from "@shared/geometry";
 import type { GlassScene } from "@shared/glass";
-import {
-  Channels,
-  type AgentInfo,
-  type GlossaryExportRequest,
-  type HighlightRequest,
-  type Settings,
-} from "@shared/ipc/channels";
+import { Channels, type AgentInfo, type HighlightRequest, type Settings } from "@shared/ipc/channels";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
 import { shiftRun } from "@shared/demoRun";
 import { ExplainFlow } from "./explainFlow";
-import { exportGlossary } from "./glossaryExport";
 import { Highlighter } from "./highlighter";
 import { registerHotkeys } from "./hotkeys";
 import { SettingsStore } from "./settings";
@@ -70,7 +63,9 @@ void app.whenReady().then(() => {
   const fromPanel = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) => event.sender === panel.webContents;
   ipcMain.handle(Channels.agentInfo, (event) => (fromPanel(event) ? agentInfo() : null));
   ipcMain.handle(Channels.settingsGet, (event) => (fromPanel(event) ? settings.get() : null));
-  ipcMain.handle(Channels.settingsSet, (event, patch: Partial<Settings>) => (fromPanel(event) ? settings.set(patch) : null));
+  ipcMain.handle(Channels.settingsSet, (event, patch: Partial<Settings>) =>
+    fromPanel(event) ? settings.set(patch) : null,
+  );
   ipcMain.on(Channels.highlightShow, (event, request: HighlightRequest) => {
     if (fromPanel(event) && Array.isArray(request?.boxes)) highlighter.show(request.boxes);
   });
@@ -79,9 +74,6 @@ void app.whenReady().then(() => {
     if (fromPanel(event) && Array.isArray(scene?.selection) && Array.isArray(scene.notes)) highlighter.showScene(scene);
   });
   ipcMain.on(Channels.glassClear, (event) => fromPanel(event) && highlighter.clearScene());
-  ipcMain.handle(Channels.glossaryExport, (event, request: GlossaryExportRequest) =>
-    fromPanel(event) ? exportGlossary(panel, request) : null,
-  );
   ipcMain.on(Channels.panelResize, (event, height: number) => {
     if (!fromPanel(event) || typeof height !== "number" || !Number.isFinite(height)) return;
     const { workArea } = screen.getDisplayMatching(panel.getBounds());
