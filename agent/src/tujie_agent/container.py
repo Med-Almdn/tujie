@@ -32,6 +32,7 @@ from tujie_agent.adapters.storage import (
 from tujie_agent.adapters.voice import (
     CosyVoiceTts,
     QwenAsr,
+    TranscriptionAsr,
     WindowsTts,
     windows_voices_available,
 )
@@ -133,7 +134,14 @@ def real_adapters(settings: Settings) -> Adapters:
             sample_rate=voice.sample_rate,
             timeout_s=voice.tts_timeout_s,
         )
-    if api_key and base_url:
+    if api_key and base_url and voice.asr_api == "transcriptions":
+        adapters.asr = TranscriptionAsr(
+            base_url=base_url,
+            api_key=api_key,
+            model=voice.asr_model,
+            timeout_s=voice.asr_timeout_s,
+        )
+    elif api_key and base_url:
         adapters.asr = QwenAsr(
             base_url=base_url,
             api_key=api_key,

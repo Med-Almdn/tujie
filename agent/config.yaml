@@ -66,9 +66,12 @@ voice:
   tts_engine: windows
   windows_voices: { zh: Microsoft Huihui, en: Microsoft Zira }
   windows_rate: 1.0
-  # The provider below serves speech in (ASR), and speech out when tts_engine is bailian.
-  provider: bailian # uses its API key (DASHSCOPE_API_KEY)
-  asr_model: qwen3-asr-flash # push-to-talk, over the OpenAI-compatible endpoint
+  # The provider below serves speech in (ASR). tts_engine bailian needs provider: bailian.
+  # Speech in (push-to-talk) through the OpenDev gateway's transcription endpoint: whisper-1,
+  # 1-1.5 s a clip (measured 2026-12-08; scribe and gpt-4o-*-transcribe were unavailable).
+  provider: opendev
+  asr_api: transcriptions
+  asr_model: whisper-1
   tts_model: cosyvoice-v2
   voices: { zh: longxiaochun_v2, en: longxiaochun_v2 } # check the CosyVoice voice list
   sample_rate: 22050
