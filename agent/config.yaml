@@ -116,21 +116,19 @@ model_sets:
     narrator:
       - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
   # production: everything through the OpenDev gateway (one key, OPENDEV_BASE_URL + OPENDEV_API_KEY),
-  # ids copied exactly from its model list; the GLM test key backs up each role if OpenDev fails.
+  # ids copied exactly from its model list. No GLM key here.
   production:
     router:
       - { provider: opendev, model: qwen-turbo }
-      - { provider: zhipu, model: glm-4-flash }
+      - { provider: opendev, model: qwen-plus }
     filler:
       - { provider: opendev, model: claude-sonnet-5-5 }
       - { provider: opendev, model: qwen-max }
-      - { provider: zhipu, model: glm-4-plus }
     vision:
       - { provider: opendev, model: qwen-vl-plus }
-      - { provider: zhipu, model: glm-4v-flash }
     narrator:
       - { provider: opendev, model: qwen-turbo }
-      - { provider: zhipu, model: glm-4-flash }
+      - { provider: opendev, model: qwen-plus }
 
 # CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
 # and Anthropic's USD 3 / 15 at 7.2 CNY per USD for Sonnet. Verify before quoting them in the demo:
