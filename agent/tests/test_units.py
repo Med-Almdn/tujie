@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import warnings
+
 import pytest
 
 from tujie_agent.adapters.models import FakeModelClient
@@ -242,3 +244,50 @@ def test_a_borderless_grid_of_short_cells_is_a_table_but_a_paragraph_is_not() ->
         OcrLine("the dot product of the query with each key.", (0, 30, 410, 50)),
     ]
     assert not looks_like_table(paragraph)
+
+
+# --- OCR line boxes for grounded anchors -----------------------------------------------------
+
+ATTENTION_LINES = [
+    OcrLine("Attention weights are computed by taking the dot product", (100, 200, 660, 220)),
+    OcrLine("of the query with each key, scaling the result by the square", (100, 230, 700, 250)),
+    OcrLine("root of the key dimension, and applying a softmax function.", (100, 260, 690, 280)),
+    OcrLine(
+        "The weights are then used to compute a weighted sum of the values.", (100, 290, 760, 310)
+    ),
+]
+
+
+def _attention_grounding(lines: list[OcrLine]) -> dict[str, list[list[int]]]:
+    from tests.conftest import FIXTURES, read_json
+    from tujie_agent.anchors import build_anchor_registry
+    from tujie_agent.contracts import Source
+    from tujie_agent.pipeline.line_boxes import add_line_boxes
+
+    spec = Spec.model_validate(read_json(FIXTURES / "specs" / "flow_attention.json"))
+    source = Source.model_validate(read_json(FIXTURES / "sources" / "attention_paragraph.json"))
+    anchors = build_anchor_registry(fuzzy_threshold=90)
+    grounding = [
+        anchors.get("quote").check(e.id, e.anchor, source) for e in spec.elements if e.anchor
+    ]
+    boxed = add_line_boxes(grounding, spec, source.text, lines)
+    for g in boxed:  # serialises without pydantic's "Expected Box" warning
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            g.model_dump_json()
+    return {g.element_id: [b.root for b in g.boxes or []] for g in boxed}
+
+
+def test_a_quote_gets_the_boxes_of_the_ocr_lines_it_covers() -> None:
+    boxes = _attention_grounding(ATTENTION_LINES)
+    # "dot product of the query with each key" runs from the end of line 1 into line 2.
+    first, second = boxes["e1"]
+    assert first[1] == 200 and first[0] > 100 and first[2] == 660
+    assert second[1] == 230 and second[0] == 100 and second[2] < 700
+    # "weighted sum of the values" ends the last line, just before its full stop.
+    (last,) = boxes["e4"]
+    assert last[1] == 290 and last[0] > 400 and 740 <= last[2] < 760
+
+
+def test_clipboard_text_without_ocr_lines_keeps_empty_boxes() -> None:
+    assert all(not b for b in _attention_grounding([]).values())

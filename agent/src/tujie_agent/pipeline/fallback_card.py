@@ -64,7 +64,7 @@ class TextCardFallback:
         card = build_text_card(ctx.source, ctx.language)
         if card is None:
             return False
-        result = self._checker.check(card, ctx.source)
+        result = self._checker.check(card, ctx.source, ctx.ocr_lines)
         ctx.spec, ctx.grounding, ctx.problems = card, result.grounding, result.problems
         ctx.fallback_used = "text_card"
         return not result.problems

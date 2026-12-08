@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from tujie_agent.anchors import anchor_kind
 from tujie_agent.contracts import GroundingResult, Source, Spec
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.events import EventBus
+from tujie_agent.pipeline.line_boxes import add_line_boxes
 from tujie_agent.pipeline.plugins import AnchorChecker, VisualType
+from tujie_agent.ports.ocr import OcrLine
 from tujie_agent.registry import Registry
 
 UNGROUNDED = "ungrounded"
@@ -42,7 +45,8 @@ class SpecChecker:
         self._anchors = anchors
         self._max_ratio = max_ungrounded_ratio
 
-    def check(self, spec: Spec, source: Source) -> CheckResult:
+    def check(self, spec: Spec, source: Source, ocr_lines: Sequence[OcrLine] = ()) -> CheckResult:
+        """`ocr_lines` (an OCR'd selection) give grounded anchors their screen boxes."""
         if spec.type not in self._visuals:
             return CheckResult(problems=[f"visual type '{spec.type}' is not built"])
         problems = self._visuals.get(spec.type).validate_body(spec, source)
@@ -69,6 +73,7 @@ class SpecChecker:
             problems.append(
                 f"{UNGROUNDED}: {len(failed)} of {len(sourced)} anchors fail: {details}"
             )
+        results = add_line_boxes(results, spec, source.text, list(ocr_lines))
         return CheckResult(grounding=results, problems=problems)
 
 
@@ -86,7 +91,7 @@ class CheckStep:
             if not ctx.problems:
                 ctx.problems = ["no spec to check"]
             return
-        result = self._checker.check(ctx.spec, ctx.source)
+        result = self._checker.check(ctx.spec, ctx.source, ctx.ocr_lines)
         ctx.grounding = result.grounding
         ctx.problems = result.problems
         failed = len(result.failed)

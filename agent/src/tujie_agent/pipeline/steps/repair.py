@@ -61,11 +61,11 @@ class RepairStep:
         spec, problems = parse_spec(completion.text, ctx.route.visual_type, ctx.route.language)
         if spec is None:
             raise SpecInvalidError("; ".join(problems))
-        result = self._checker.check(spec, ctx.source)
+        result = self._checker.check(spec, ctx.source, ctx.ocr_lines)
         if result.problems and result.only_ungrounded:
             trimmed = drop_elements(spec, {r.element_id for r in result.failed})
             if trimmed is not None:
-                retry = self._checker.check(trimmed, ctx.source)
+                retry = self._checker.check(trimmed, ctx.source, ctx.ocr_lines)
                 if not retry.problems:
                     ctx.notes.append(f"dropped {len(result.failed)} ungrounded elements")
                     spec, result = trimmed, retry

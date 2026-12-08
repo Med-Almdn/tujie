@@ -23,6 +23,14 @@ def _inside(line: OcrLine, box: BoxT) -> bool:
     return box[0] <= cx <= box[2] and box[1] <= cy <= box[3]
 
 
+def _reads_as_text(lines: list[OcrLine]) -> bool:
+    """A layout "figure" that OCR finds full lines of text in is text. Cropped tight, with no page
+    around it, a paragraph or code block is often labelled as an image; a chart's labels are
+    short, so it stays a figure."""
+    chars = sum(len(line.text.strip()) for line in lines)
+    return len(lines) >= 2 and chars >= 60 and chars / len(lines) >= 20
+
+
 def _shift(box: BoxT, dx: int, dy: int) -> BoxT:
     return (box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy)
 
@@ -72,6 +80,7 @@ class IngestStep:
                 self._from_image, self._decode(request.crop_png_base64), rect
             )
             origin = "ocr"
+            ctx.ocr_lines = [line for raw in raws for line in raw.lines]
         else:
             raise OcrEmptyError("no clipboard text and no image")
 
@@ -137,6 +146,8 @@ class IngestStep:
                 image_png = self._layout.crop(image, block.box)
             block_lines = [lines[i] for i in mine]
             kind = block.kind
+            if kind == "figure" and _reads_as_text(block_lines):
+                kind = classify("\n".join(line.text for line in block_lines))
             if kind == "text" and looks_like_table(block_lines):
                 kind = "table"  # a table drawn without borders
             raws.append(

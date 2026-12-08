@@ -292,6 +292,42 @@ async def test_ocr_ingest_reads_text_table_and_formula_regions(live_settings: Se
     assert ctx.crops == {}  # images are dropped once read
 
 
+async def test_a_tight_paragraph_the_layout_model_calls_a_figure_is_read_as_text(
+    live_settings: Settings,
+) -> None:
+    lines = [
+        OcrLine("Photosynthesis happens in two stages. In the light reactions,", (5, 5, 900, 35)),
+        OcrLine("chlorophyll absorbs light and splits water, releasing oxygen.", (5, 45, 900, 75)),
+    ]
+    adapters = Adapters(
+        ocr=FakeOcrEngine(lines),
+        layout=FakeLayoutDetector([LayoutBlock("figure", (0, 0, 960, 117))]),
+    )
+    container, _ = offline_container(live_settings, {}, adapters)
+    request = ExplainRequest(
+        screen_rect=[0, 0, 960, 117], crop_png_base64=base64.b64encode(b"png").decode()
+    )
+    _recorder, ctx = await _run(container, request)
+    assert ctx.source is not None
+    assert [r.kind for r in ctx.source.regions] == ["text"]
+    assert "chlorophyll absorbs light" in ctx.source.text
+
+
+async def test_a_chart_with_short_labels_stays_a_figure(live_settings: Settings) -> None:
+    lines = [OcrLine("Accuracy", (10, 10, 90, 30)), OcrLine("Epoch", (300, 280, 360, 300))]
+    adapters = Adapters(
+        ocr=FakeOcrEngine(lines),
+        layout=FakeLayoutDetector([LayoutBlock("figure", (0, 0, 400, 300))]),
+    )
+    container, _ = offline_container(live_settings, {}, adapters)
+    request = ExplainRequest(
+        screen_rect=[0, 0, 400, 300], crop_png_base64=base64.b64encode(b"png").decode()
+    )
+    recorder, _ = await _run(container, request)
+    last = recorder.events[-1]
+    assert last.event == "error" and last.code == "unsupported_content"
+
+
 async def test_without_ocr_an_image_only_selection_says_so(live_settings: Settings) -> None:
     container, _ = offline_container(live_settings, {})
     request = ExplainRequest(

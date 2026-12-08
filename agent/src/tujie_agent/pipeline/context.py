@@ -13,6 +13,7 @@ from tujie_agent.contracts import (
     VisualTypeName,
 )
 from tujie_agent.ports.models import Completion
+from tujie_agent.ports.ocr import OcrLine
 
 
 @dataclass
@@ -37,6 +38,8 @@ class RequestContext:
     previous_spec: Spec | None = None
     """The spec of the explanation being followed up."""
     source: Source | None = None
+    ocr_lines: list[OcrLine] = field(default_factory=list)
+    """OCR lines with their screen boxes, in reading order; `check` turns anchors into boxes."""
     crops: dict[str, bytes] = field(default_factory=dict)
     """In-memory crops of formula regions that need the vision model, by region id."""
     route: Route | None = None
