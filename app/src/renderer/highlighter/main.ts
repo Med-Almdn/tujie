@@ -26,6 +26,7 @@ style.textContent = `
   .stroke { fill: none; stroke: ${pen.pen}; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
             filter: drop-shadow(0 0 1.5px ${pen.halo}); }
   .stroke.draw { animation: draw var(--ms) ease-out var(--delay) both; }
+  .stroke.faded { opacity: 0.22; transition: opacity 400ms ease; }
   @keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
   .note { position: fixed; color: ${pen.pen}; font-size: ${NOTE_FONT_PX}px; line-height: 1.35;
           background: ${pen.paper}; border-radius: 6px; padding: 0 4px; box-sizing: content-box;
@@ -149,11 +150,14 @@ function drawNotes(scene: GlassSceneDraw): void {
   for (const note of placed) {
     const { shaft, head } = arrowPaths(note.arrow.from, note.arrow.to);
     const existing = notes.get(note.id);
+    const faded = byId.get(note.id)?.active === false;
     if (existing) {
       existing.el.style.left = `${note.rect.x}px`;
       existing.el.style.top = `${note.rect.y}px`;
       existing.shaft.setAttribute("d", shaft);
       existing.head.setAttribute("d", head);
+      existing.shaft.classList.toggle("faded", faded);
+      existing.head.classList.toggle("faded", faded);
       continue;
     }
     const text = byId.get(note.id)?.text ?? "";

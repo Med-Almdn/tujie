@@ -93,7 +93,7 @@ export class Highlighter {
         const rect = local(m.box);
         return rect ? [{ rect, current: m.current }] : [];
       }),
-      notes: scene.notes.map((n) => ({ id: n.id, text: n.text, anchor: local(n.anchor) ?? selection })),
+      notes: scene.notes.map((n) => ({ id: n.id, text: n.text, anchor: local(n.anchor) ?? selection, active: n.active })),
       avoid: this.options
         .avoid()
         .map((r) => ({ x: r.x - display.bounds.x, y: r.y - display.bounds.y, width: r.width, height: r.height })),

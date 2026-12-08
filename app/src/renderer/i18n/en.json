@@ -50,5 +50,8 @@
   "glossaryNotesDate": "Date",
   "glossaryNotesFooter": "Exported from TuJie.",
   "demoBadge": "Demo: a recorded drawing (no agent needed)",
-  "demoNoFollowup": "Follow-up questions need the agent; demo drawings are recorded."
+  "demoNoFollowup": "Follow-up questions need the agent; demo drawings are recorded.",
+  "pauseNarration": "Pause",
+  "playNarration": "Play",
+  "replayNarration": "Replay on the page"
 }

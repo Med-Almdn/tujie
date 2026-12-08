@@ -11,6 +11,8 @@ export interface GlassNote {
   text: string;
   /** The source words the note explains; its arrow points here. */
   anchor: Box;
+  /** False for notes of elements already explained: their arrows fade. */
+  active?: boolean;
 }
 
 export interface GlassUnderline {
@@ -38,6 +40,7 @@ export interface GlassNoteDraw {
   id: string;
   text: string;
   anchor: OverlayRect;
+  active?: boolean;
 }
 
 /** The same scene in CSS pixels of the glass window, plus what it must not cover. */

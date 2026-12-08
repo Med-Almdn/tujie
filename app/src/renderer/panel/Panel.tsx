@@ -30,6 +30,8 @@ export interface PanelProps {
   glossaryExportStatus: string | null;
   onExportGlossary: () => void;
   onHover: (elementId: string | null) => void;
+  /** Narration controls, when there is a voice to control. */
+  narration: { paused: boolean; onPauseToggle: () => void; onReplay: () => void } | null;
   onTab: (tab: PanelTab) => void;
   onExample: () => void;
   onAsk: (question: string) => void;
@@ -90,6 +92,16 @@ export function Panel(props: PanelProps) {
           <section style={{ opacity: busy && state.status !== "drawing" ? 0.5 : 1 }}>
             <h1 style={{ fontSize: tokens.font.size.title, margin: "0 0 4px" }}>{state.spec.title}</h1>
             <p style={{ color: tokens.color.muted, marginTop: 0 }}>{state.spec.summary}</p>
+            {props.narration ? (
+              <div style={{ display: "flex", gap: 6, margin: "0 0 8px" }}>
+                <button type="button" style={buttonStyle("icon", false)} onClick={props.narration.onPauseToggle}>
+                  {props.narration.paused ? `▶ ${t(language, "playNarration")}` : `⏸ ${t(language, "pauseNarration")}`}
+                </button>
+                <button type="button" style={buttonStyle("icon", false)} onClick={props.narration.onReplay}>
+                  ↻ {t(language, "replayNarration")}
+                </button>
+              </div>
+            ) : null}
             <SpecView spec={state.spec} source={state.source} highlightedId={props.highlightedId} onHover={props.onHover} />
           </section>
         ) : null}

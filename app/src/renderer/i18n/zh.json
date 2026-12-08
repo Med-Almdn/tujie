@@ -50,5 +50,8 @@
   "glossaryNotesDate": "日期",
   "glossaryNotesFooter": "由图解 TuJie 导出。",
   "demoBadge": "演示：预先录制的图解（无需智能体）",
-  "demoNoFollowup": "追问需要智能体；演示图解是预先录制的。"
+  "demoNoFollowup": "追问需要智能体；演示图解是预先录制的。",
+  "pauseNarration": "暂停",
+  "playNarration": "播放",
+  "replayNarration": "在原文上重播"
 }

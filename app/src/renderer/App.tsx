@@ -1,8 +1,9 @@
 // The panel's controller: connects the bridge (main process), the agent client, the audio queue
 // and the recorder to the reducer state, and hands plain props to <Panel>.
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, GlossaryEntry, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
+import type { GlassScene } from "@shared/glass";
 import type { Settings, UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "./i18n";
 import type { VoiceStatus } from "./panel/Composer";
@@ -13,10 +14,12 @@ import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
 import { glossaryFileName, glossaryMarkdown } from "./panel/glossaryMarkdown";
 import { demoEvents } from "./state/demo";
-import { glassSceneFor } from "./state/glassScene";
+import { glassSceneAt, sceneKey, type Playhead } from "./state/conductor";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
+/** How long the finished drawing stays on the page after the voice ends. */
+const GLASS_LINGER_MS = 6000;
 
 export function App() {
   const [state, dispatch] = useReducer(reducePanel, initialPanelState);
@@ -143,31 +146,101 @@ export function App() {
     for (const clip of fresh) audio().enqueue({ elementId: clip.elementId, url: clientRef.current.audioUrl(clip.url) });
   }, [audio, state.narration]);
 
-  // Hover (or narration) → highlight the element's source on the real screen.
-  const highlightedId = hoveredId ?? speakingId;
-  const grounding = highlightedId ? groundingFor(state, highlightedId) : undefined;
-  useEffect(() => {
-    if (grounding?.boxes && grounding.boxes.length > 0) window.tujie.showHighlight({ boxes: grounding.boxes });
-    else window.tujie.clearHighlight();
-  }, [grounding]);
-
-  // The glass: the script's notes and underlines, drawn over the real document. Esc wipes it
-  // (and stops the voice) until the next answer.
+  // The glass, conducted by the narration: every 50 ms the playhead (which clip, how far into
+  // it) decides what is drawn over the real document; the glass is redrawn only when that
+  // changes. Without a voice everything is drawn at once. When the narration ends the glass
+  // stays a few seconds, then clears. Esc wipes it (and stops the voice) until a replay or the
+  // next answer.
   const [glassWipedFor, setGlassWipedFor] = useState<string | null>(null);
-  const { source, script, grounding: allGrounding } = state;
-  const scene = useMemo(() => glassSceneFor({ source, script, grounding: allGrounding }), [source, script, allGrounding]);
+  const [glassActive, setGlassActive] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const voiceOn = features.voiceOutput && (settings?.voiceOutput ?? true);
+  const lastHeadRef = useRef<Playhead | null>(null);
+  const endedAtRef = useRef<number | null>(null);
   useEffect(() => {
-    if (scene && glassWipedFor !== state.requestId) window.tujie.showGlass(scene);
-    else window.tujie.clearGlass();
-  }, [scene, glassWipedFor, state.requestId]);
+    lastHeadRef.current = null;
+    endedAtRef.current = null;
+    setPaused(false);
+  }, [state.requestId]);
+  useEffect(() => {
+    let lastKey = "";
+    const timer = setInterval(() => {
+      const s = stateRef.current;
+      const queue = audioRef.current;
+      let scene: GlassScene | null;
+      const voiced = voiceOn && !(s.status === "done" && s.narration.length === 0);
+      if (glassWipedFor !== null && glassWipedFor === s.requestId) scene = null;
+      else if (!voiced) scene = glassSceneAt(s, null);
+      else {
+        const now = queue?.now() ?? null;
+        if (now) {
+          lastHeadRef.current = now;
+          endedAtRef.current = null;
+        }
+        const ended =
+          !now &&
+          !queue?.isBusy() &&
+          s.status === "done" &&
+          s.narration.length > 0 &&
+          lastHeadRef.current?.clip === s.narration.length - 1;
+        if (ended) {
+          endedAtRef.current ??= Date.now();
+          const stillShown = Date.now() - endedAtRef.current < GLASS_LINGER_MS;
+          scene = stillShown ? glassSceneAt(s, null) : null;
+        } else {
+          scene = glassSceneAt(s, lastHeadRef.current ?? { clip: -1, ms: 0 });
+        }
+      }
+      const key = sceneKey(scene);
+      if (key === lastKey) return;
+      lastKey = key;
+      setGlassActive(scene !== null);
+      if (scene) window.tujie.showGlass(scene);
+      else window.tujie.clearGlass();
+    }, 50);
+    return () => clearInterval(timer);
+  }, [voiceOn, glassWipedFor]);
   useEffect(
     () =>
       window.tujie.onGlassCleared(() => {
         audioRef.current?.clear();
+        setPaused(false);
         setGlassWipedFor(stateRef.current.requestId);
       }),
     [],
   );
+
+  const togglePause = useCallback(() => {
+    const queue = audio();
+    if (queue.isPaused()) queue.resume();
+    else queue.pause();
+    setPaused(queue.isPaused());
+  }, [audio]);
+
+  /** Plays the whole narration again, drawing on the page from the start. */
+  const replay = useCallback(() => {
+    const agent = clientRef.current;
+    const s = stateRef.current;
+    if (!agent || s.narration.length === 0) return;
+    const queue = audio();
+    queue.clear();
+    lastHeadRef.current = null;
+    endedAtRef.current = null;
+    setPaused(false);
+    setGlassWipedFor(null);
+    for (const clip of s.narration) queue.enqueue({ elementId: clip.elementId, url: agent.audioUrl(clip.url) });
+    playedRef.current = s.narration.length;
+  }, [audio]);
+
+  // Hover (or narration, when the glass is not showing it) → the element's source on screen.
+  const highlightedId = hoveredId ?? speakingId;
+  const screenId = hoveredId ?? (glassActive ? null : speakingId);
+  const grounding = highlightedId ? groundingFor(state, highlightedId) : undefined;
+  const screenGrounding = screenId ? groundingFor(state, screenId) : undefined;
+  useEffect(() => {
+    if (screenGrounding?.boxes && screenGrounding.boxes.length > 0) window.tujie.showHighlight({ boxes: screenGrounding.boxes });
+    else window.tujie.clearHighlight();
+  }, [screenGrounding]);
 
   const followup = useCallback(
     (request: Omit<FollowupRequest, "request_id">) => {
@@ -250,6 +323,9 @@ export function App() {
       glossaryExportStatus={exportStatus}
       onExportGlossary={() => void exportGlossary(shownGlossary, uiLanguage)}
       onHover={setHoveredId}
+      narration={
+        state.narration.length > 0 && voiceOn ? { paused, onPauseToggle: togglePause, onReplay: replay } : null
+      }
       onTab={(tab: PanelTab) => tab === "glossary" && void loadGlossary()}
       onExample={() => followup({ kind: "example" })}
       onAsk={(question) => followup({ kind: "question", question })}
