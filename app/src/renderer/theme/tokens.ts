@@ -39,12 +39,13 @@ export const tokens = {
     /** Two series colours for side-by-side comparisons and plots. */
     series: ["#8fb0da", "#d2b660"],
   },
-  /** The toolbar: a minimal near-black pill with a thin rim of light in the palette's accents
-   * (sage, gold, muted red, steel blue) and a soft glow of the same colours around it. */
+  /** The toolbar: a minimal deep-navy pill with a thin neon rim (cyan, electric blue, purple,
+   * violet, magenta) and a soft glow of the same colours around it. */
   bar: {
-    surface: "linear-gradient(180deg, #17181c 0%, #111215 100%)",
+    /** #0B0F1A, as a gradient: it is layered over the rim, and only the last layer may be a plain colour. */
+    surface: "linear-gradient(#0B0F1A, #0B0F1A)",
     /** The rim and the glow: one band of colour around the pill. */
-    rim: "linear-gradient(100deg, #A1C2A1 0%, #c9ab52 30%, #d0808b 58%, #6f8fd0 82%, #A1C2A1 100%)",
+    rim: "linear-gradient(100deg, #16C8F5 0%, #3478F6 25%, #7048EF 50%, #A43CE0 75%, #E34BCB 100%)",
     glowBlur: 12,
     glowOpacity: 0.75,
     sheen: "inset 0 1px 0 rgba(255, 255, 255, 0.06)",
@@ -73,7 +74,11 @@ export const tokens = {
     error: "#e8a9b1",
     radius: 30,
     /** The Text cut of Segoe UI Variable is drawn for small sizes: crisper than Display at 13-15 px. */
-    font: '"Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
+    font: '"Inter", "Microsoft YaHei UI", system-ui, sans-serif',
+    /** Every word on the bar is regular weight. */
+    weight: 400,
+    /** The language chip: a small dark capsule with a soft edge, like a select. */
+    chip: "rgba(255, 255, 255, 0.04)",
   },
   /** The glass: a teacher's pen over the real document. */
   glass: {

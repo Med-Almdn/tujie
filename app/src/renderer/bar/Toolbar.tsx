@@ -64,6 +64,7 @@ export function Toolbar(props: ToolbarProps) {
         justifyContent: "flex-end",
         gap: 10,
         fontFamily: bar.font,
+        fontWeight: bar.weight,
         color: bar.ink,
       }}
     >
@@ -224,7 +225,7 @@ function Middle(props: MiddleProps) {
           caretColor: bar.accent,
           fontFamily: "inherit",
           fontSize: 15,
-          fontWeight: 500,
+          fontWeight: bar.weight,
           padding: "8px 4px",
         }}
       />
@@ -249,20 +250,25 @@ function LanguageChip(props: { language: Language; value: ExplainLanguage; onCli
       onClick={props.onClick}
       style={{
         ...noDrag,
-        height: 26,
-        minWidth: 26,
-        padding: "0 9px",
+        height: 30,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 6,
+        padding: "0 9px 0 13px",
         margin: "0 4px",
-        borderRadius: 13,
+        borderRadius: 15,
         border: `1px solid ${bar.chipBorder}`,
-        background: "transparent",
-        color: props.value === "auto" ? bar.muted : bar.ink,
-        font: `600 11.5px ${bar.font}`,
-        letterSpacing: 0.3,
+        background: bar.chip,
+        color: bar.ink,
+        font: `${bar.weight} 13px ${bar.font}`,
+        letterSpacing: 0.2,
         cursor: "pointer",
       }}
     >
       {label}
+      <span style={{ color: bar.muted }}>
+        <Icon name="chevron" size={14} />
+      </span>
     </button>
   );
 }
@@ -279,7 +285,7 @@ function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live";
         alignItems: "center",
         gap: 10,
         fontSize: 15,
-        fontWeight: 500,
+        fontWeight: bar.weight,
         color,
         whiteSpace: "nowrap",
         overflow: "hidden",

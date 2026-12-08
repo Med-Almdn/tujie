@@ -17,6 +17,7 @@
     "dist:dir": "node scripts/dist.mjs --dir"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.1",
     "dotenv": "^16.4.5",
     "mathjs": "^13.2.3",
     "react": "^18.3.1",
