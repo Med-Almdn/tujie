@@ -24,7 +24,7 @@ from tujie_agent.ports.models import Message
 from tujie_agent.ports.storage import GlossaryRepo
 from tujie_agent.registry import Registry
 
-# ARCHITECTURE.md section 4.2: the type a region kind gets when the router can't decide.
+# The type a region kind gets when the router can't decide.
 DEFAULT_TYPE: dict[RegionKind, VisualTypeName] = {
     "table": "table",
     "code": "code_trace",

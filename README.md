@@ -76,8 +76,6 @@ Hotkey + selected region
 
 The model never writes drawing code directly. It fills a structured spec, and TuJie's own templates draw it, so drawings render reliably.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system design.
-
 ### Cost control
 
 - Text, tables and code are read locally at no cost.
@@ -177,8 +175,6 @@ cd agent; uv run ruff check .; uv run mypy; uv run lint-imports; uv run pytest
 ```powershell
 cd app; npm run lint; npm run typecheck; npm test
 ```
-
-How the code is organised, and how to add a visual type, a content type or a model safely: [ARCHITECTURE.md](ARCHITECTURE.md), section 10.
 
 ## Team
 

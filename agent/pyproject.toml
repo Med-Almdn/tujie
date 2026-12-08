@@ -80,7 +80,7 @@ plugins = ["pydantic.mypy"]
 module = "tujie_agent.generated.*"
 ignore_errors = true
 
-# Dependency direction (ARCHITECTURE.md section 10.3): the core never imports adapters or the API.
+# Dependency direction: the core never imports adapters or the API.
 [tool.importlinter]
 root_package = "tujie_agent"
 

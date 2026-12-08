@@ -32,7 +32,7 @@ class CheckResult:
 
 
 class SpecChecker:
-    """Deterministic, no model (ARCHITECTURE.md section 4.3): validates the body for its type and
+    """Deterministic, no model: validates the body for its type and
     checks every anchor against the Source. Shared by `check` and `repair`."""
 
     def __init__(

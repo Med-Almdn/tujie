@@ -1,4 +1,4 @@
-"""The ONE place that decides how each failure is handled (ARCHITECTURE.md section 8).
+"""The ONE place that decides how each failure is handled.
 
 Steps raise typed errors and never choose fallbacks themselves, so changing how a failure is
 handled is a change to this table only.

@@ -1,4 +1,4 @@
-"""SQLite memory (ARCHITECTURE.md section 5.5): one file per user, only extracted text, never
+"""SQLite memory: one file per user, only extracted text, never
 screenshots. Migrations are numbered and run in order at startup."""
 
 from __future__ import annotations

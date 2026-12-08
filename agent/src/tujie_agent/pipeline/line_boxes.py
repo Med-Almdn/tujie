@@ -1,4 +1,4 @@
-"""Where a grounded anchor is on the screen: its words and their boxes (ARCHITECTURE.md 4.3).
+"""Where a grounded anchor is on the screen: its words and their boxes.
 
 The quote checker gives a range in the normalised Source text. Each OCR line is located in that
 same text, in reading order, and each of its words inside the line, so the words a range covers

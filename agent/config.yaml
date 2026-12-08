@@ -9,7 +9,7 @@ pipeline:
   # Which step list runs. Env TUJIE_PIPELINE overrides it (TUJIE_PIPELINE=fixture for offline demos).
   profile: live
   profiles:
-    # ARCHITECTURE.md section 4.1. Steps after `publish` can fail without taking the answer away.
+    # Steps after `publish` can fail without taking the answer away.
     live: [ingest, read_formula, route, cache, fill, check, repair, publish, script, narrate, remember]
     # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
     # a fixture source, else fixture_spec). Used by the tests and for offline demos.
@@ -18,7 +18,7 @@ pipeline:
   fixture_spec: ../contracts/fixtures/specs/flow_attention.json
   fixtures_dir: ../contracts/fixtures # also the worked examples appended to the filler prompt
 
-# Turn features off here when they are cut (see the cut line in BUILD-DIAGRAM-PROMPT.md).
+# Turn features off here when they are cut.
 features:
   voice_input: true
   example_button: true

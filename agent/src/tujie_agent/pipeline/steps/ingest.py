@@ -42,7 +42,7 @@ def _shift(box: BoxT, dx: int, dy: int) -> BoxT:
 
 
 class IngestStep:
-    """Builds the Source (ARCHITECTURE.md section 2.1).
+    """Builds the Source.
 
     - Clipboard text, when there is some: split into blocks, each tagged text / table / code /
       formula, and read by the reader for its kind. Exact text beats OCR.

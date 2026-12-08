@@ -1,6 +1,6 @@
 """Visual types known to the agent: body model, prompt file, accepted region kinds, validation.
 
-Adding a visual type (ARCHITECTURE.md section 10.5): contracts/visuals/<type>.json → codegen →
+Adding a visual type: contracts/visuals/<type>.json → codegen →
 visuals/<type>.py → register below → prompts/visuals/<type>.v1.md → renderer in the app.
 """
 

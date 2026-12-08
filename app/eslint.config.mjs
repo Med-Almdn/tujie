@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
-// Boundary rules (ARCHITECTURE.md section 10.2): only the AgentClient facade talks to the
+// Boundary rules: only the AgentClient facade talks to the
 // network, renderers stay pure, and nobody edits or bypasses generated contract types.
 export default tseslint.config(
   { ignores: ["out/**", "dist/**", "src/generated/**", "node_modules/**"] },

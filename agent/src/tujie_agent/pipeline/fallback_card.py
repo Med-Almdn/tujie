@@ -1,4 +1,4 @@
-"""The safe fallback (ARCHITECTURE.md sections 4.2 and 8): a text card built from the Source
+"""The safe fallback: a text card built from the Source
 itself, with no model call, so it works when models are slow or down. Every point quotes the
 source exactly, so it is always grounded."""
 
