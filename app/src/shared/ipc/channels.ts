@@ -7,6 +7,8 @@ import type { GlassScene, GlassSceneDraw } from "../glass";
 export type Box = [number, number, number, number];
 
 export type UiLanguage = "zh" | "en";
+/** The explanation's language: "auto" follows the selected text. */
+export type ExplainLanguage = "auto" | "zh" | "en";
 
 /** Which TuJie window a renderer is; the preload exposes only that window's bridge. */
 export type WindowKind = "panel" | "overlay" | "highlighter";
@@ -16,6 +18,7 @@ export interface Settings {
   language: UiLanguage | null;
   /** Speak explanations aloud. */
   voiceOutput: boolean;
+  explainLanguage: ExplainLanguage;
 }
 
 export interface SelectionCaptured {

@@ -118,7 +118,8 @@ async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_rememb
     assert starts[0] == 0 and starts == sorted(starts)
     clip = container.audio.get(audio[0].url.rsplit("/", 1)[1])
     assert clip is not None and clip[1] == "audio/wav"
-    assert tts.calls == [("".join(f"why step {n} matters" for n in range(1, 5)), "zh")]
+    # An English selection is explained in English.
+    assert tts.calls == [(" ".join(f"why step {n} matters" for n in range(1, 5)), "en")]
 
     traces = {e.step: e for e in recorder.events if isinstance(e, TraceEvent)}
     assert traces["fill"].model == role_model(live_settings, "filler")

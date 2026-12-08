@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { app } from "electron";
 import type { Settings } from "@shared/ipc/channels";
 
-const DEFAULTS: Settings = { language: null, voiceOutput: true };
+const DEFAULTS: Settings = { language: null, voiceOutput: true, explainLanguage: "auto" };
 
 /** User settings, saved as JSON in the app's user-data folder. */
 export class SettingsStore {
@@ -44,5 +44,7 @@ function pick(patch: Partial<Settings>): Partial<Settings> {
   const out: Partial<Settings> = {};
   if (patch.language === "zh" || patch.language === "en" || patch.language === null) out.language = patch.language;
   if (typeof patch.voiceOutput === "boolean") out.voiceOutput = patch.voiceOutput;
+  if (patch.explainLanguage === "auto" || patch.explainLanguage === "zh" || patch.explainLanguage === "en")
+    out.explainLanguage = patch.explainLanguage;
   return out;
 }

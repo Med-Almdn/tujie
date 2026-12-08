@@ -1,5 +1,5 @@
 {
-  "idle": "按 Ctrl+Shift+E 框选内容，图解为你画出来。",
+  "idle": "按 Ctrl+Shift+E，讲解屏幕上的任何内容",
   "waiting": "正在读取…",
   "routed": "正在绘制：",
   "done": "完成",
@@ -53,5 +53,7 @@
   "chooseLanguage": "选择讲解语言",
   "askAbout": "关于“{title}”提问…",
   "closeDetails": "收起详情",
-  "demoShort": "录制演示"
+  "demoShort": "录制演示",
+  "languageAuto": "自动",
+  "explainLanguage": "讲解语言：自动 = 跟随所选文字"
 }

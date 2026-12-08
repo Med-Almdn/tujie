@@ -1,11 +1,10 @@
-// The toolbar: a slim dark bar docked at the bottom of the screen. The explanation itself is drawn
-// on the page (the glass); the bar only says what TuJie is doing and holds the controls: ask,
-// example, talk, pause/replay, voice, language, close. The explanation itself is written on the
-// dark board over the screen; there is no panel of details.
+// The toolbar: a minimal dark pill docked at the bottom of the screen. The explanation is written
+// on the dark board over the screen; the bar only says what TuJie is doing, takes a question, and
+// holds the essentials: talk, voice on/off, the explanation's language (Auto by default), close.
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { Language } from "@shared/contracts";
 import type { AppConfig } from "@shared/appConfig";
-import type { UiLanguage } from "@shared/ipc/channels";
+import type { ExplainLanguage, UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "../i18n";
 import type { PanelState } from "../state/panelState";
 import { tokens } from "../theme/tokens";
@@ -14,37 +13,32 @@ import { Icon } from "./icons";
 
 export type VoiceStatus = "idle" | "listening" | "transcribing";
 /** The toolbar window's height (CSS px). */
-export const BAR_WINDOW_HEIGHT = 92;
+export const BAR_WINDOW_HEIGHT = 104;
 
 const bar = tokens.bar;
 const noDrag = { WebkitAppRegion: "no-drag" } as CSSProperties;
 
 export interface ToolbarProps {
   state: PanelState;
-  /** Null until the user has chosen (first launch). */
-  uiLanguage: UiLanguage | null;
+  /** The interface's language (the explanation's). */
+  uiLanguage: UiLanguage;
+  /** The explanation's language: auto (the selected text's) or fixed. */
+  explainLanguage: ExplainLanguage;
   features: AppConfig["features"];
   voiceOutput: boolean;
   voiceStatus: VoiceStatus;
   notice: MessageKey | null;
   demo: boolean;
-  narration: {
-    paused: boolean;
-    onPauseToggle: () => void;
-    onReplay: () => void;
-  } | null;
-  onExample: () => void;
   onAsk: (question: string) => void;
   onMicToggle: () => void;
-  onChooseLanguage: (language: UiLanguage) => void;
-  onToggleLanguage: () => void;
+  onCycleLanguage: () => void;
   onToggleVoice: () => void;
   onHide: () => void;
 }
 
 export function Toolbar(props: ToolbarProps) {
   const { state, features } = props;
-  const language: Language = props.uiLanguage ?? "zh";
+  const language: Language = props.uiLanguage;
   const [question, setQuestion] = useState("");
   const busy = state.status === "waiting" || state.status === "routed" || (state.status === "drawing" && !state.spec);
   const hasExplanation = state.spec !== null;
@@ -63,7 +57,8 @@ export function Toolbar(props: ToolbarProps) {
       style={{
         height: "100vh",
         boxSizing: "border-box",
-        padding: "14px 16px 16px",
+        // Room around the pill for its glow: a glow cut off by the window's edge shows as a box.
+        padding: "22px 24px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
@@ -72,37 +67,50 @@ export function Toolbar(props: ToolbarProps) {
         color: bar.ink,
       }}
     >
-      <div
-        style={
-          {
-            WebkitAppRegion: "drag",
-            height: 60,
-            flex: "0 0 60px",
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "0 11px 0 12px",
-            borderRadius: bar.radius,
-            background: bar.surface,
-            border: `1px solid ${bar.border}`,
-            boxShadow: bar.sheen,
-            userSelect: "none",
-          } as CSSProperties
-        }
-      >
-        <Mark busy={busy} />
+      <div style={{ position: "relative", flex: "0 0 60px", height: 60 }}>
+        {/* The glow: the rim's colours, blurred, behind the pill; it breathes while TuJie works. */}
         <div
+          aria-hidden="true"
           style={{
-            flex: 1,
-            minWidth: 0,
-            display: "flex",
-            alignItems: "center",
-            ...noDrag,
+            position: "absolute",
+            inset: 2,
+            borderRadius: bar.radius,
+            background: bar.rim,
+            filter: `blur(${bar.glowBlur}px)`,
+            opacity: bar.glowOpacity,
+            animation: busy ? "tj-glow 1.6s ease-in-out infinite" : undefined,
           }}
+        />
+        <div
+          style={
+            {
+              WebkitAppRegion: "drag",
+              position: "relative",
+              height: "100%",
+              boxSizing: "border-box",
+              display: "flex",
+              alignItems: "center",
+              gap: 4,
+              padding: "0 10px 0 11px",
+              borderRadius: bar.radius,
+              // A thin rim of colour: the rim gradient shows through a transparent border.
+              border: "2px solid transparent",
+              background: `${bar.surface} padding-box, ${bar.rim} border-box`,
+              boxShadow: bar.sheen,
+              userSelect: "none",
+            } as CSSProperties
+          }
         >
-          {props.uiLanguage === null ? (
-            <Choose onChoose={props.onChooseLanguage} />
-          ) : (
+          <Mark busy={busy} />
+          <div
+            style={{
+              flex: 1,
+              minWidth: 0,
+              display: "flex",
+              alignItems: "center",
+              ...noDrag,
+            }}
+          >
             <Middle
               {...props}
               language={language}
@@ -112,53 +120,29 @@ export function Toolbar(props: ToolbarProps) {
               onQuestion={setQuestion}
               onSubmit={submit}
             />
-          )}
-        </div>
+          </div>
 
-        {props.uiLanguage !== null ? (
-          <>
-            {props.narration ? (
-              <>
-                <IconButton
-                  label={t(language, props.narration.paused ? "playNarration" : "pauseNarration")}
-                  onClick={props.narration.onPauseToggle}
-                >
-                  <Icon name={props.narration.paused ? "play" : "pause"} />
-                </IconButton>
-                <IconButton label={t(language, "replayNarration")} onClick={props.narration.onReplay}>
-                  <Icon name="replay" />
-                </IconButton>
-                <Divider />
-              </>
-            ) : null}
-            {features.exampleButton && hasExplanation ? (
-              <IconButton label={t(language, "example")} disabled={busy} onClick={props.onExample}>
-                <Icon name="bulb" />
-              </IconButton>
-            ) : null}
-            {features.voiceInput ? (
-              <IconButton
-                label={t(language, props.voiceStatus === "listening" ? "micStop" : "mic")}
-                pressed={props.voiceStatus === "listening"}
-                live={props.voiceStatus === "listening"}
-                disabled={props.voiceStatus === "transcribing"}
-                onClick={props.onMicToggle}
-              >
-                <Icon name="mic" />
-              </IconButton>
-            ) : null}
-            <Divider />
-            {features.voiceOutput ? (
-              <IconButton label={t(language, props.voiceOutput ? "mute" : "unmute")} onClick={props.onToggleVoice}>
-                <Icon name={props.voiceOutput ? "sound" : "muted"} />
-              </IconButton>
-            ) : null}
-            <TextButton label={t(language, "language")} onClick={props.onToggleLanguage} />
-          </>
-        ) : null}
-        <IconButton label={t(language, "hide")} onClick={props.onHide}>
-          <Icon name="close" size={16} />
-        </IconButton>
+          {features.voiceInput ? (
+            <IconButton
+              label={t(language, props.voiceStatus === "listening" ? "micStop" : "mic")}
+              pressed={props.voiceStatus === "listening"}
+              live={props.voiceStatus === "listening"}
+              disabled={props.voiceStatus === "transcribing"}
+              onClick={props.onMicToggle}
+            >
+              <Icon name="mic" />
+            </IconButton>
+          ) : null}
+          {features.voiceOutput ? (
+            <IconButton label={t(language, props.voiceOutput ? "mute" : "unmute")} onClick={props.onToggleVoice}>
+              <Icon name={props.voiceOutput ? "sound" : "muted"} />
+            </IconButton>
+          ) : null}
+          <LanguageChip language={language} value={props.explainLanguage} onClick={props.onCycleLanguage} />
+          <IconButton label={t(language, "hide")} onClick={props.onHide}>
+            <Icon name="close" size={16} />
+          </IconButton>
+        </div>
       </div>
     </div>
   );
@@ -253,15 +237,33 @@ function Middle(props: MiddleProps) {
   );
 }
 
-function Choose({ onChoose }: { onChoose: (language: UiLanguage) => void }) {
+/** The explanation's language, small: Auto follows the selected text; a click cycles Auto → 中文 → EN. */
+function LanguageChip(props: { language: Language; value: ExplainLanguage; onClick: () => void }) {
+  const label = props.value === "zh" ? "中文" : props.value === "en" ? "EN" : t(props.language, "languageAuto");
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-      <span style={{ color: bar.muted, fontSize: 14, whiteSpace: "nowrap" }}>
-        {t("zh", "chooseLanguage")} · {t("en", "chooseLanguage")}
-      </span>
-      <TextButton label="中文" strong onClick={() => onChoose("zh")} />
-      <TextButton label="English" strong onClick={() => onChoose("en")} />
-    </div>
+    <button
+      type="button"
+      className="tj-icon"
+      aria-label={t(props.language, "explainLanguage")}
+      title={t(props.language, "explainLanguage")}
+      onClick={props.onClick}
+      style={{
+        ...noDrag,
+        height: 26,
+        minWidth: 26,
+        padding: "0 9px",
+        margin: "0 4px",
+        borderRadius: 13,
+        border: `1px solid ${bar.chipBorder}`,
+        background: "transparent",
+        color: props.value === "auto" ? bar.muted : bar.ink,
+        font: `600 11.5px ${bar.font}`,
+        letterSpacing: 0.3,
+        cursor: "pointer",
+      }}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -360,10 +362,6 @@ function Pill({ children }: { children: ReactNode }) {
   );
 }
 
-function Divider() {
-  return <span style={{ width: 1, height: 20, background: bar.border, margin: "0 3px" }} />;
-}
-
 interface IconButtonProps {
   label: string;
   onClick: () => void;
@@ -416,32 +414,6 @@ function IconButton({
   );
 }
 
-function TextButton({ label, onClick, strong = false }: { label: string; onClick: () => void; strong?: boolean }) {
-  return (
-    <button
-      type="button"
-      className="tj-icon"
-      onClick={onClick}
-      style={{
-        ...noDrag,
-        height: 34,
-        padding: strong ? "0 16px" : "0 10px",
-        border: strong ? `1px solid ${bar.controlBorder}` : "none",
-        borderRadius: 17,
-        background: strong ? bar.control : "transparent",
-        color: strong ? bar.ink : bar.muted,
-        fontFamily: "inherit",
-        fontSize: 13,
-        fontWeight: strong ? 600 : 500,
-        cursor: "pointer",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {label}
-    </button>
-  );
-}
-
 const css = document.createElement("style");
 css.textContent = `
   .tj-icon { transition: background 120ms ease, color 120ms ease; }
@@ -449,6 +421,7 @@ css.textContent = `
   .tj-primary:hover { filter: brightness(1.08); }
   input::placeholder { color: ${bar.muted}; }
   @keyframes tj-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  @keyframes tj-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
   @keyframes tj-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-4px); opacity: 1; } }
   @keyframes tj-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @keyframes tj-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

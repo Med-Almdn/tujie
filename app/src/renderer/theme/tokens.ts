@@ -39,26 +39,25 @@ export const tokens = {
     /** Two series colours for side-by-side comparisons and plots. */
     series: ["#8fb0da", "#d2b660"],
   },
-  /** The toolbar: a pane of dark glass. The page shows through a smoky tint (Electron cannot blur what is
-   * behind a window, so the tint is dark enough to keep the text readable); light catches the top edge,
-   * and a blue glow sits in the lower corner, like on the logo's tile. */
+  /** The toolbar: a minimal near-black pill with a thin rim of light in the palette's accents
+   * (sage, gold, muted red, steel blue) and a soft glow of the same colours around it. */
   bar: {
-    surface:
-      "radial-gradient(70% 160% at 92% 130%, rgba(47, 128, 255, 0.42) 0%, rgba(47, 128, 255, 0) 62%), " +
-      "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0.02) 100%), " +
-      "rgba(20, 22, 28, 0.86)",
-    /** Light catching the glass's top edge, and its darker bottom edge. */
-    sheen:
-      "inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -1px 0 rgba(255, 255, 255, 0.08), inset 0 0 18px rgba(255, 255, 255, 0.05)",
-    border: "rgba(255, 255, 255, 0.24)",
+    surface: "linear-gradient(180deg, #17181c 0%, #111215 100%)",
+    /** The rim and the glow: one band of colour around the pill. */
+    rim: "linear-gradient(100deg, #A1C2A1 0%, #c9ab52 30%, #d0808b 58%, #6f8fd0 82%, #A1C2A1 100%)",
+    glowBlur: 12,
+    glowOpacity: 0.75,
+    sheen: "inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+    border: "rgba(255, 255, 255, 0.10)",
+    chipBorder: "rgba(255, 255, 255, 0.18)",
     ink: palette.white,
     /** Secondary text: light gray, softened (still above 4.5:1 on the bar). */
-    muted: "rgba(225, 225, 228, 0.86)",
-    /** A glass control: a faint steel-blue fill and a ring. */
-    control: "rgba(255, 255, 255, 0.09)",
-    controlBorder: "rgba(255, 255, 255, 0.22)",
-    controlSheen: "inset 0 1px 0 rgba(255, 255, 255, 0.28)",
-    hover: "rgba(255, 255, 255, 0.18)",
+    muted: "rgba(206, 208, 214, 0.78)",
+    /** Controls are plain icons; a faint wash shows on hover. */
+    control: "transparent",
+    controlBorder: "transparent",
+    controlSheen: "none",
+    hover: "rgba(255, 255, 255, 0.08)",
     pressed: "rgba(81, 140, 230, 0.45)",
     accent: "#8aa8d2",
     accentInk: "#ffffff",

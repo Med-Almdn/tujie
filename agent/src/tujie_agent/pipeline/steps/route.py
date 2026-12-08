@@ -36,7 +36,8 @@ VISUAL_TYPES: tuple[str, ...] = get_args(VisualTypeName)
 
 
 def answer_language(ctx: RequestContext) -> Language:
-    """The manual switch wins; then the question's own language; then the first-run choice."""
+    """The manual switch wins; then the question's own language; then the language of the
+    selected text; then the default."""
     if ctx.followup is not None and ctx.followup.language is not None:
         return ctx.followup.language
     if ctx.request.language_override is not None:
@@ -44,6 +45,8 @@ def answer_language(ctx: RequestContext) -> Language:
     question = ctx.followup.question if ctx.followup else ctx.request.question
     if question and question.strip():
         return detect_language(question, ctx.default_language)
+    if ctx.source is not None and ctx.source.text.strip():
+        return detect_language(ctx.source.text, ctx.default_language)
     return ctx.default_language
 
 

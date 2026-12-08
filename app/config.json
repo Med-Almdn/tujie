@@ -3,7 +3,7 @@
     "explain": "CommandOrControl+Shift+E",
     "talk": "CommandOrControl+Shift+Space"
   },
-  "panel": { "width": 720, "height": 92 },
+  "panel": { "width": 640, "height": 104 },
   "agent": { "defaultBaseUrl": "http://127.0.0.1:8765" },
   "clipboardProbe": { "enabled": true, "timeoutMs": 1500 },
   "screenContext": { "enabled": true, "maxWidth": 1600 },

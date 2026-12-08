@@ -1,5 +1,5 @@
 {
-  "idle": "Press Ctrl+Shift+E and select something; TuJie will draw it.",
+  "idle": "Ctrl+Shift+E to explain anything on screen",
   "waiting": "Reading…",
   "routed": "Drawing:",
   "done": "Done",
@@ -53,5 +53,7 @@
   "chooseLanguage": "Choose the explanation language",
   "askAbout": "Ask about “{title}”…",
   "closeDetails": "Hide details",
-  "demoShort": "Recorded demo"
+  "demoShort": "Recorded demo",
+  "languageAuto": "Auto",
+  "explainLanguage": "Explanation language: Auto follows the selected text"
 }

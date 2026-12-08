@@ -4,7 +4,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
-import type { Settings, UiLanguage } from "@shared/ipc/channels";
+import type { ExplainLanguage, Settings, UiLanguage } from "@shared/ipc/channels";
 import type { MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
@@ -16,6 +16,15 @@ import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
+const NEXT_LANGUAGE: Record<ExplainLanguage, ExplainLanguage> = { auto: "zh", zh: "en", en: "auto" };
+
+function explainOverride(settings: Settings | null): UiLanguage | null {
+  return settings?.explainLanguage === "zh" || settings?.explainLanguage === "en" ? settings.explainLanguage : null;
+}
+
+function systemLanguage(): UiLanguage {
+  return navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+}
 /** How long the finished drawing stays on the page after the voice ends. */
 const GLASS_LINGER_MS = 6000;
 
@@ -93,7 +102,8 @@ export function App() {
             screen_jpeg_base64: selection.screenJpegBase64,
             clipboard_text: selection.clipboardText,
             document_hint: selection.documentHint,
-            language_override: settingsRef.current?.language ?? null,
+            // "auto": the agent answers in the selected text's language.
+            language_override: explainOverride(settingsRef.current),
           },
           onEvent,
         ),
@@ -156,7 +166,6 @@ export function App() {
   // next answer.
   const [glassWipedFor, setGlassWipedFor] = useState<string | null>(null);
   const [glassActive, setGlassActive] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const voiceOn = features.voiceOutput && (settings?.voiceOutput ?? true);
   const lastHeadRef = useRef<Playhead | null>(null);
@@ -164,7 +173,6 @@ export function App() {
   useEffect(() => {
     lastHeadRef.current = null;
     endedAtRef.current = null;
-    setPaused(false);
   }, [state.requestId]);
   useEffect(() => {
     let lastKey = "";
@@ -222,32 +230,10 @@ export function App() {
     () =>
       window.tujie.onGlassCleared(() => {
         audioRef.current?.clear();
-        setPaused(false);
         setGlassWipedFor(stateRef.current.requestId);
       }),
     [],
   );
-
-  const togglePause = useCallback(() => {
-    const queue = audio();
-    if (queue.isPaused()) queue.resume();
-    else queue.pause();
-    setPaused(queue.isPaused());
-  }, [audio]);
-
-  /** Plays the whole narration again, drawing on the page from the start. */
-  const replay = useCallback(() => {
-    const s = stateRef.current;
-    if (s.narration.length === 0) return;
-    const queue = audio();
-    queue.clear();
-    lastHeadRef.current = null;
-    endedAtRef.current = null;
-    setPaused(false);
-    setGlassWipedFor(null);
-    for (const clip of s.narration) queue.enqueue({ elementId: clip.elementId, url: clipUrl(clip.url) });
-    playedRef.current = s.narration.length;
-  }, [audio, clipUrl]);
 
   // Narration, when the glass is not showing it → the spoken element's source on screen.
   // Inside one clip that explains several elements, the conductor knows which one is spoken.
@@ -300,10 +286,17 @@ export function App() {
   // The talk hotkey toggles recording.
   useEffect(() => window.tujie.onVoiceToggle(() => void toggleMic()), [toggleMic]);
 
-  const setLanguage = (language: UiLanguage) => void window.tujie.setSettings({ language }).then(setSettings);
+  // The interface speaks the explanation's language: the fixed one, else the last answer's.
+  const uiLanguage: UiLanguage =
+    settings?.explainLanguage === "zh" || settings?.explainLanguage === "en"
+      ? settings.explainLanguage
+      : (state.language ?? settings?.language ?? systemLanguage());
+  // Main uses the saved language for its own text (the selection hint, the tray).
+  useEffect(() => {
+    if (settings && settings.language !== uiLanguage) void window.tujie.setSettings({ language: uiLanguage });
+  }, [settings, uiLanguage]);
 
   if (!settings) return null;
-  const uiLanguage = settings.language;
 
   return (
     <Toolbar
@@ -314,18 +307,15 @@ export function App() {
       voiceStatus={voiceStatus}
       notice={notice}
       demo={demo}
-      narration={
-        state.narration.length > 0 && voiceOn ? { paused, onPauseToggle: togglePause, onReplay: replay } : null
-      }
-      onExample={() => followup({ kind: "example" })}
       onAsk={(question) => followup({ kind: "question", question })}
       onMicToggle={() => void toggleMic()}
-      onChooseLanguage={setLanguage}
-      onToggleLanguage={() => {
-        const next: UiLanguage = uiLanguage === "zh" ? "en" : "zh";
-        setLanguage(next);
-        // Re-explain what is on screen in the new language.
-        if (state.spec && state.spec.language !== next) followup({ kind: "language", language: next });
+      explainLanguage={settings.explainLanguage}
+      onCycleLanguage={() => {
+        const next = NEXT_LANGUAGE[settings.explainLanguage];
+        void window.tujie.setSettings({ explainLanguage: next }).then(setSettings);
+        // Re-explain what is on screen when a fixed language differs from the answer's.
+        if (next !== "auto" && state.spec && state.spec.language !== next)
+          followup({ kind: "language", language: next });
       }}
       onToggleVoice={() => void window.tujie.setSettings({ voiceOutput: !settings.voiceOutput }).then(setSettings)}
       onHide={() => {
