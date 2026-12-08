@@ -39,25 +39,29 @@ export const tokens = {
     /** Two series colours for side-by-side comparisons and plots. */
     series: ["#8fb0da", "#d2b660"],
   },
-  /** The toolbar: opaque dark glass. Glass gray catches the light at the top, charcoal through the middle
-   * where the text sits, midnight blue at the foot; steel-blue controls. Opaque: Electron cannot blur the
-   * page behind a window, and unblurred text showing through is hard to read. */
+  /** The toolbar: a pane of dark glass. The page shows through a smoky tint (Electron cannot blur what is
+   * behind a window, so the tint is dark enough to keep the text readable); light catches the top edge,
+   * and a blue glow sits in the lower corner, like on the logo's tile. */
   bar: {
-    surface: "linear-gradient(180deg, #67676e 0%, #36363b 30%, #1d1d1f 58%, #1a2538 82%, #22406a 100%)",
-    /** The details sheet: the same glass, stretched over a taller pane. */
-    sheetSurface: "linear-gradient(180deg, #3e3e43 0%, #202022 14%, #181818 55%, #1b2a40 100%)",
+    surface:
+      "radial-gradient(70% 160% at 92% 130%, rgba(47, 128, 255, 0.42) 0%, rgba(47, 128, 255, 0) 62%), " +
+      "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0.02) 100%), " +
+      "rgba(20, 22, 28, 0.86)",
+    /** Text over the glass keeps a soft dark halo, so it reads over whatever is behind. */
+    textShadow: "0 1px 2px rgba(0, 0, 0, 0.55)",
     /** Light catching the glass's top edge, and its darker bottom edge. */
-    sheen: "inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.35)",
-    border: "rgba(213, 213, 213, 0.16)",
+    sheen:
+      "inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -1px 0 rgba(255, 255, 255, 0.08), inset 0 0 18px rgba(255, 255, 255, 0.05)",
+    border: "rgba(255, 255, 255, 0.24)",
     ink: palette.white,
     /** Secondary text: light gray, softened (still above 4.5:1 on the bar). */
     muted: "rgba(213, 213, 213, 0.74)",
     /** A glass control: a faint steel-blue fill and a ring. */
-    control: "rgba(81, 112, 156, 0.18)",
-    controlBorder: "rgba(141, 168, 206, 0.28)",
-    controlSheen: "inset 0 1px 0 rgba(255, 255, 255, 0.10)",
-    hover: "rgba(81, 112, 156, 0.40)",
-    pressed: "rgba(81, 112, 156, 0.58)",
+    control: "rgba(255, 255, 255, 0.09)",
+    controlBorder: "rgba(255, 255, 255, 0.22)",
+    controlSheen: "inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+    hover: "rgba(255, 255, 255, 0.18)",
+    pressed: "rgba(81, 140, 230, 0.45)",
     accent: "#8aa8d2",
     accentInk: "#ffffff",
     accentFill: "linear-gradient(180deg, #5a7ba6 0%, #4a6892 100%)",
@@ -70,12 +74,8 @@ export const tokens = {
     busy: "#c9ab52",
     live: "#d0808b",
     error: "#e8a9b1",
-    shadow: "0 18px 44px rgba(0, 0, 0, 0.50), 0 3px 8px rgba(0, 0, 0, 0.35)",
+    shadow: "0 14px 36px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25)",
     radius: 30,
-    sheetRadius: 28,
-    /** The graphite card the diagram, source and glossary sit on, inside the sheet. */
-    sheet: "linear-gradient(180deg, #353536 0%, #2f2f30 120px)",
-    sheetBorder: "rgba(213, 213, 213, 0.10)",
     font: '"Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
   },
   /** The glass: a teacher's pen over the real document. */

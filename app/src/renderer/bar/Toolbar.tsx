@@ -70,6 +70,7 @@ export function Toolbar(props: ToolbarProps) {
         gap: 10,
         fontFamily: bar.font,
         color: bar.ink,
+        textShadow: bar.textShadow,
       }}
     >
       <div
