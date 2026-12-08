@@ -31,6 +31,8 @@ from tujie_agent.adapters.storage import (
 )
 from tujie_agent.adapters.voice import (
     CosyVoiceTts,
+    FallbackTts,
+    GatewayTts,
     QwenAsr,
     TranscriptionAsr,
     WindowsTts,
@@ -121,10 +123,23 @@ def real_adapters(settings: Settings) -> Adapters:
             log.warning("PaddleOCR is not installed (uv sync --extra ocr): clipboard text only")
     voice = settings.voice
     base_url, api_key = _provider_url_and_key(settings, voice.provider)
-    if voice.tts_engine == "windows":
-        if windows_voices_available():
-            adapters.tts = WindowsTts(voice.windows_voices, voice.windows_rate)
-        else:
+    local = (
+        WindowsTts(voice.windows_voices, voice.windows_rate)
+        if voice.tts_engine in ("windows", "gateway") and windows_voices_available()
+        else None
+    )
+    if voice.tts_engine == "gateway" and api_key and base_url:
+        cloud = GatewayTts(
+            base_url=base_url,
+            api_key=api_key,
+            model=voice.gateway_tts_model,
+            voices=dict(voice.gateway_voices),
+            timeout_s=voice.tts_timeout_s,
+        )
+        adapters.tts = FallbackTts(cloud, local) if local else cloud
+    elif voice.tts_engine in ("windows", "gateway"):
+        adapters.tts = local
+        if local is None:
             log.warning("no Windows voice is installed: narration is off")
     elif voice.tts_engine == "bailian" and api_key:
         adapters.tts = CosyVoiceTts(
@@ -223,7 +238,9 @@ def build_container(
         cache=cache,
         # Windows voices are free; the price is CosyVoice's.
         tts_cny_per_10k_chars=(
-            settings.voice.tts_cny_per_10k_chars if settings.voice.tts_engine == "bailian" else 0.0
+            settings.voice.tts_cny_per_10k_chars
+            if settings.voice.tts_engine in ("bailian", "gateway")
+            else 0.0
         ),
     )
     step_registry = build_step_registry()

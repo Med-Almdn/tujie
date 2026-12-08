@@ -81,9 +81,12 @@ class OcrSettings(_Strict):
 
 
 class VoiceSettings(_Strict):
-    tts_engine: Literal["windows", "bailian", "none"] = "windows"
-    """windows: the voices installed in Windows, free and local, with word timings.
-    bailian: CosyVoice (needs the provider's key), no word timings."""
+    tts_engine: Literal["gateway", "windows", "bailian", "none"] = "windows"
+    """gateway: `gateway_tts_model` over the provider's `/audio/speech` (natural voices; word
+    timings estimated), the Windows voices when it fails. windows: the voices installed in
+    Windows, free and local, with word timings. bailian: CosyVoice (needs the provider's key)."""
+    gateway_tts_model: str = "qwen3-tts-flash"
+    gateway_voices: dict[Literal["zh", "en"], str] = {"zh": "Cherry", "en": "Katerina"}
     windows_voices: dict[Literal["zh", "en"], str] = {
         "zh": "Microsoft Huihui",
         "en": "Microsoft Zira",

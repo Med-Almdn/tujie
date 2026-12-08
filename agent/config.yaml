@@ -63,7 +63,11 @@ ocr:
 voice:
   # Speech out. windows: the voices installed in Windows (free, local, ~0.1-0.3 s a sentence)
   #   with word timings for the glass. bailian: CosyVoice (needs DASHSCOPE_API_KEY). none: silent.
-  tts_engine: windows
+  # gateway: qwen3-tts-flash through the OpenDev gateway (natural voices, chosen by the user
+  # 2026-12-08: Cherry for Chinese, Katerina for English); the Windows voices if it fails.
+  tts_engine: gateway
+  gateway_tts_model: qwen3-tts-flash
+  gateway_voices: { zh: Cherry, en: Katerina }
   windows_voices: { zh: Microsoft Huihui, en: Microsoft Zira }
   windows_rate: 1.0
   # The provider below serves speech in (ASR). tts_engine bailian needs provider: bailian.
@@ -75,7 +79,7 @@ voice:
   tts_model: cosyvoice-v2
   voices: { zh: longxiaochun_v2, en: longxiaochun_v2 } # check the CosyVoice voice list
   sample_rate: 22050
-  tts_cny_per_10k_chars: 2.0 # cosyvoice-v2 list price; verify
+  tts_cny_per_10k_chars: 2.0 # stand-in (CosyVoice list price); the gateway's price is not published to us. Verify.
 
 storage:
   sqlite_path: ~/.tujie/memory.sqlite # glossary + cache; only extracted text, never screenshots
