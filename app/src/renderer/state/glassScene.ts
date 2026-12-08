@@ -17,7 +17,7 @@ export function glassSceneFor(state: Pick<PanelState, "source" | "script" | "gro
     n += 1;
     const grounding = state.grounding.find((g) => g.element_id === segment.element_id && g.ok);
     const boxes = (grounding?.boxes ?? []) as Box[];
-    if (boxes.length > 0) scene.underlines.push({ id: segment.element_id, boxes, n });
+    if (boxes.length > 0) scene.underlines.push({ id: segment.element_id, boxes, n, words: segment.read || undefined });
     if (segment.note) {
       scene.notes.push({ id: segment.element_id, text: segment.note, anchor: unionBox(boxes) ?? selection, n });
     }

@@ -23,6 +23,10 @@ export interface GlassUnderline {
   /** One box per source line; each gets its own pen stroke. */
   boxes: Box[];
   n?: number;
+  /** The source words (to pick a mark: numbers get circled). */
+  words?: string;
+  /** False for elements already explained: their marks fade while another is being explained. */
+  active?: boolean;
 }
 
 export interface GlassMark {
@@ -51,7 +55,7 @@ export interface GlassNoteDraw {
 /** The same scene in CSS pixels of the glass window, plus what it must not cover. */
 export interface GlassSceneDraw {
   selection: OverlayRect;
-  underlines: { id: string; rects: OverlayRect[]; n?: number }[];
+  underlines: { id: string; rects: OverlayRect[]; n?: number; words?: string; active?: boolean }[];
   marks: { rect: OverlayRect; current: boolean }[];
   notes: GlassNoteDraw[];
   /** Areas notes must not cover (the TuJie panel). */
@@ -434,6 +438,58 @@ function arrowTo(note: Rect, line: Rect): PlacedNote["arrow"] {
 const clamp = (v: number, lo: number, hi: number) => (hi < lo ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
 
 // ---- pen strokes ------------------------------------------------------------------------------
+
+/** How a teacher would mark these words. */
+export type MarkKind = "underline" | "circle" | "highlight" | "bracket";
+
+const CIRCLE_MAX_WIDTH = 170;
+
+/**
+ * Short words and numbers are circled; a whole sentence over several lines gets a bracket in the
+ * margin; other phrases over several lines are highlighted; the rest underlined.
+ */
+export function markKind(rects: OverlayRect[], selection: OverlayRect, words = ""): MarkKind {
+  if (rects.length === 0) return "underline";
+  if (rects.length === 1) {
+    const width = rects[0]!.width;
+    return width <= CIRCLE_MAX_WIDTH || (/\d/.test(words) && width <= CIRCLE_MAX_WIDTH * 2) ? "circle" : "underline";
+  }
+  const full = rects.filter((r) => r.width >= selection.width * 0.8).length;
+  return rects.length >= 3 && full >= rects.length - 2 ? "bracket" : "highlight";
+}
+
+/** A hand-drawn loop around a rect, a little more than one turn (SVG path data). */
+export function circlePath(rect: OverlayRect, seed: number): string {
+  const cx = rect.x + rect.width / 2;
+  const cy = rect.y + rect.height / 2;
+  const rx = rect.width / 2 + 9;
+  const ry = rect.height / 2 + 6;
+  const wobble = (n: number) => Math.sin(seed * 12.9898 + n * 78.233);
+  const start = -2.4 + wobble(1) * 0.2;
+  const turns = 1.12;
+  const steps = 36;
+  const points: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = start + (i / steps) * turns * Math.PI * 2;
+    // The loop opens slowly, so its end overshoots its start like a quick pen loop.
+    const grow = 1 + (i / steps) * 0.08 + wobble(i) * 0.015;
+    points.push(`${(cx + Math.cos(t) * rx * grow).toFixed(1)} ${(cy + Math.sin(t) * ry * grow).toFixed(1)}`);
+  }
+  return `M ${points[0]} L ${points.slice(1).join(" L ")}`;
+}
+
+/** A bracket in the margin left of `x`, from `top` to `bottom` (SVG path data). */
+export function bracketPath(x: number, top: number, bottom: number, seed: number): string {
+  const w = Math.sin(seed * 12.9898) * 1.2;
+  return `M ${(x + 9).toFixed(1)} ${(top + w).toFixed(1)} Q ${(x - 1).toFixed(1)} ${(top - 1).toFixed(1)}, ${x.toFixed(1)} ${(top + 9).toFixed(1)} L ${(x + w).toFixed(1)} ${(bottom - 9).toFixed(1)} Q ${(x - 1).toFixed(1)} ${(bottom + 1).toFixed(1)}, ${(x + 9).toFixed(1)} ${(bottom - w).toFixed(1)}`;
+}
+
+/** A highlighter stroke along a line (SVG path data; drawn thick and see-through). */
+export function highlightPath(rect: OverlayRect, seed: number): string {
+  const y = rect.y + rect.height * 0.55;
+  const w = Math.sin(seed * 12.9898) * 1.5;
+  return `M ${(rect.x - 2).toFixed(1)} ${(y + w).toFixed(1)} L ${(rect.x + rect.width + 2).toFixed(1)} ${(y - w).toFixed(1)}`;
+}
 
 /** A slightly wavy hand-drawn line under a rect (SVG path data); `seed` varies the wobble. */
 export function underlinePath(rect: OverlayRect, seed: number): string {

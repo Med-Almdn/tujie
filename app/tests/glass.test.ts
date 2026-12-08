@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { bracketPath, circlePath, highlightPath, markKind } from "@shared/glass";
 import {
   arrowPaths,
   isCjkNote,
@@ -124,7 +125,7 @@ describe("glass scene from the panel state", () => {
   it("underlines grounded elements and anchors each note on its lines", () => {
     const scene = glassSceneFor({ ...initialPanelState, source, script, grounding });
     expect(scene?.selection).toEqual([100, 200, 900, 400]);
-    expect(scene?.underlines).toEqual([{ id: "e1", boxes: grounding[0]!.boxes, n: 1 }]);
+    expect(scene?.underlines).toEqual([{ id: "e1", boxes: grounding[0]!.boxes, n: 1, words: "light" }]);
     expect(scene?.notes).toEqual([{ id: "e1", text: "light in", anchor: [110, 210, 300, 255], n: 1 }]);
   });
 
@@ -140,5 +141,26 @@ describe("glass scene from the panel state", () => {
 
   it("draws nothing before the script arrives", () => {
     expect(glassSceneFor({ ...initialPanelState, source, grounding })).toBeNull();
+  });
+});
+
+describe("how words are marked", () => {
+  const sel = { x: 50, y: 100, width: 900, height: 200 };
+  const line = (width: number, y = 110) => ({ x: 60, y, width, height: 22 });
+
+  it("circles short words and numbers, underlines a longer phrase", () => {
+    expect(markKind([line(90)], sel, "ATP")).toBe("circle");
+    expect(markKind([line(260)], sel, "28.4 BLEU on the WMT 2014")).toBe("circle");
+    expect(markKind([line(420)], sel, "connect the encoder and decoder")).toBe("underline");
+  });
+
+  it("highlights a phrase over two lines, brackets a whole sentence over several", () => {
+    expect(markKind([line(300), line(200, 140)], sel)).toBe("highlight");
+    expect(markKind([line(400), line(890, 140), line(880, 170), line(300, 200)], sel)).toBe("bracket");
+  });
+
+  it("draws each mark as SVG path data", () => {
+    for (const d of [circlePath(line(90), 1), bracketPath(30, 110, 200, 1), highlightPath(line(300), 1)])
+      expect(d).toMatch(/^M [\d.-]+ [\d.-]+ /);
   });
 });

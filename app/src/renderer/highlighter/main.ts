@@ -8,6 +8,10 @@ import {
   NOTE_FONT_PX,
   NOTE_MAX_WIDTH,
   arrowPaths,
+  bracketPath,
+  circlePath,
+  highlightPath,
+  markKind,
   isCjkNote,
   placeNotes,
   underlinePath,
@@ -27,12 +31,18 @@ style.textContent = `
             filter: drop-shadow(0 0 1.5px ${pen.halo}); }
   .stroke.draw { animation: draw var(--ms) ease-out var(--delay) both; }
   .stroke.faded { opacity: 0.22; transition: opacity 400ms ease; }
+  .stroke.hl { stroke: ${pen.highlighter}; stroke-linecap: butt; filter: none; mix-blend-mode: multiply; }
+  .stroke, .badge { transition: opacity 400ms ease; }
+  .stroke.past { opacity: 0.35; }
+  .badge.past { opacity: 0.5; }
+  .note.past { opacity: 0.55; transform: rotate(-1.2deg) scale(0.92); transform-origin: left center; }
   @keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
   .note { position: fixed; color: ${pen.pen}; font-size: ${NOTE_FONT_PX}px; line-height: 1.35;
           background: ${pen.paper}; border-radius: 6px; padding: 0 4px; box-sizing: content-box;
           max-width: ${NOTE_MAX_WIDTH}px; white-space: normal; word-break: break-word;
           text-shadow: 0 0 2px ${pen.halo}, 0 0 4px ${pen.halo}, 0 0 8px ${pen.halo};
-          transform: rotate(-1.2deg); transition: left 250ms ease, top 250ms ease; }
+          transform: rotate(-1.2deg);
+          transition: left 250ms ease, top 250ms ease, opacity 400ms ease, transform 400ms ease; }
   .note.latin { font-family: ${pen.handwriting}; }
   .note.cjk { font-family: ${pen.brush}; font-weight: 600; }
   .note.write { animation: write var(--ms) steps(var(--steps), end) var(--delay) both; }
@@ -141,26 +151,55 @@ function drawUnderlines(scene: GlassSceneDraw): void {
       underlines.delete(id);
     }
   }
-  for (const { id, rects, n } of scene.underlines) {
-    if (underlines.has(id)) continue;
-    // Line after line, like one pen moving down the paragraph.
-    let delay = 0;
-    const paths = rects.map((rect, index) => {
-      const ms = Math.min(700, Math.max(220, rect.width * 0.9));
-      const path = stroke(underlinePath(rect, id.length * 7 + index), ms, delay);
-      delay += ms;
-      return path;
-    });
-    // The element's number at the start of its words, matching the number on its note.
-    let badge: HTMLDivElement | null = null;
+  for (const { id, rects, n, words, active } of scene.underlines) {
+    const past = active === false;
+    const known = underlines.get(id);
+    if (known) {
+      // One focus at a time: marks of elements already explained step back.
+      known.paths.forEach((p) => p.classList.toggle("past", past));
+      known.badge?.classList.toggle("past", past);
+      continue;
+    }
     const first = rects[0];
-    if (n !== undefined && first) {
+    const last = rects[rects.length - 1];
+    if (!first || !last) continue;
+    const seed = id.length * 7 + (n ?? 0);
+    const kind = markKind(rects, scene.selection, words);
+    let paths: SVGPathElement[];
+    // Where the number goes: before the mark's start, like a footnote mark.
+    let badgeAt = { x: first.x - 9, y: first.y - 12 };
+    if (kind === "circle") {
+      paths = [stroke(circlePath(first, seed), 650, 0)];
+      badgeAt = { x: first.x - 22, y: first.y - 18 };
+    } else if (kind === "bracket") {
+      const x = scene.selection.x - 12;
+      paths = [stroke(bracketPath(x, first.y - 2, last.y + last.height + 2, seed), 600, 0)];
+      badgeAt = { x: x - 22, y: first.y - 6 };
+    } else {
+      // Line after line, like one pen moving down the paragraph.
+      let delay = 0;
+      paths = rects.map((rect, index) => {
+        const ms = Math.min(700, Math.max(220, rect.width * 0.9));
+        const d = kind === "highlight" ? highlightPath(rect, seed + index) : underlinePath(rect, seed + index);
+        const path = stroke(d, ms, delay);
+        if (kind === "highlight") {
+          path.classList.add("hl");
+          path.style.strokeWidth = `${Math.round(rect.height * 0.9)}px`;
+        }
+        delay += ms;
+        return path;
+      });
+    }
+    paths.forEach((p) => p.classList.toggle("past", past));
+    // The element's number, matching the number on its note. See-through, so text stays readable.
+    let badge: HTMLDivElement | null = null;
+    if (n !== undefined) {
       badge = div("badge");
       badge.textContent = String(n);
-      // A footnote-style mark just above the first letter: in the gap between lines, see-through.
-      badge.style.left = `${first.x - 9}px`;
-      badge.style.top = `${first.y - 12}px`;
+      badge.style.left = `${badgeAt.x}px`;
+      badge.style.top = `${badgeAt.y}px`;
       badge.style.setProperty("--delay", "0ms");
+      badge.classList.toggle("past", past);
       noteLayer.append(badge);
     }
     underlines.set(id, { paths, badge });
@@ -191,6 +230,7 @@ function drawNotes(scene: GlassSceneDraw): void {
       reshape(existing.shaft, shaft);
       reshape(existing.head, head);
       existing.shaft.style.visibility = existing.head.style.visibility = note.showArrow ? "" : "hidden";
+      existing.el.classList.toggle("past", faded);
       existing.shaft.classList.toggle("faded", faded);
       existing.head.classList.toggle("faded", faded);
       continue;
@@ -205,6 +245,7 @@ function drawNotes(scene: GlassSceneDraw): void {
       el.append(num);
     }
     el.append(text);
+    el.classList.toggle("past", faded);
     el.style.left = `${note.rect.x}px`;
     el.style.top = `${note.rect.y}px`;
     el.style.maxWidth = `${note.rect.width}px`;

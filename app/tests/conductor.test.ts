@@ -82,6 +82,17 @@ describe("the conductor", () => {
   });
 });
 
+describe("one focus at a time", () => {
+  it("marks only the element being explained as active; at the end none steps back", () => {
+    const now = glassSceneAt(state, { clip: 2, ms: 10 });
+    expect(now?.underlines.map((u) => [u.id, u.active])).toEqual([
+      ["e1", false],
+      ["e2", true],
+    ]);
+    expect(glassSceneAt(state, null)?.underlines.every((u) => u.active === undefined)).toBe(true);
+  });
+});
+
 describe("the diagram reveal", () => {
   it("shows the whole diagram without a playhead", () => {
     expect(revealAt(state, null)).toBeNull();

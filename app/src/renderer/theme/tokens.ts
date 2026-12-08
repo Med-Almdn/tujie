@@ -27,6 +27,8 @@ export const tokens = {
     paper: "rgba(255, 255, 255, 0.9)",
     mark: "rgba(255, 212, 59, 0.38)",
     markNow: "rgba(255, 196, 0, 0.62)",
+    /** A pink marker over a phrase that runs over several lines (word marks stay yellow). */
+    highlighter: "rgba(214, 51, 108, 0.16)",
     handwriting: '"Ink Free", "Segoe Print", "Comic Sans MS", cursive',
     brush: 'KaiTi, STKaiti, "楷体", "Microsoft YaHei", serif',
   },

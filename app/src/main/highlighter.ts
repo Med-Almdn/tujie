@@ -95,7 +95,7 @@ export class Highlighter {
     const selection = local(scene.selection)!;
     return {
       selection,
-      underlines: scene.underlines.map((u) => ({ id: u.id, rects: many(u.boxes), n: u.n })),
+      underlines: scene.underlines.map((u) => ({ id: u.id, rects: many(u.boxes), n: u.n, words: u.words, active: u.active })),
       marks: scene.marks.flatMap((m) => {
         const rect = local(m.box);
         return rect ? [{ rect, current: m.current }] : [];

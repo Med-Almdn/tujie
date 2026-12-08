@@ -32,7 +32,9 @@ export function glassSceneAt(state: SceneState, head: Playhead | null): GlassSce
   const current = clips[clips.length - 1]!;
   return {
     selection: full.selection,
-    underlines: full.underlines.filter((u) => reached.has(u.id)),
+    underlines: full.underlines
+      .filter((u) => reached.has(u.id))
+      .map((u) => ({ ...u, active: u.id === current.elementId })),
     notes: full.notes
       .filter((n) => explained.has(n.id))
       .map((n) => ({ ...n, active: n.id === current.elementId })),
@@ -60,7 +62,7 @@ export function sceneKey(scene: GlassScene | null): string {
   if (!scene) return "none";
   const current = scene.marks.filter((m) => m.current).map((m) => m.box.join(","));
   return [
-    scene.underlines.map((u) => u.id).join(","),
+    scene.underlines.map((u) => `${u.id}${u.active === false ? "-" : ""}`).join(","),
     scene.notes.map((n) => `${n.id}${n.active === false ? "-" : ""}`).join(","),
     scene.marks.length,
     current.join(";"),
