@@ -92,13 +92,18 @@ providers:
 
 # Which model set serves the roles. Env TUJIE_MODELS overrides it.
 # `glm` is for testing only, with one key (ZHIPU_API_KEY); `production` is the real set.
-models: glm
+models: production
 
 # Time limits for one model set that replace those in timeouts_s.
 # GLM answers the router in 3-5 s (measured), so its 3 s budget always timed out.
 model_set_timeouts_s:
   glm:
     router: 8
+  # The gateway: qwen-flash answers in 2-3 s, Sonnet in ~7 s even for one word (measured).
+  production:
+    router: 6
+    vision: 8
+    filler: 15
 
 # Each role is a fallback chain: the first model is tried first.
 model_sets:
@@ -117,17 +122,19 @@ model_sets:
       - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
   # production: everything through the OpenDev gateway (one key, OPENDEV_BASE_URL + OPENDEV_API_KEY),
   # ids copied exactly from its model list. No GLM key here.
+  # Measured 2026-12-08: qwen-turbo answers HTTP 429 and qwen-vl-plus 404 on the gateway.
   production:
     router:
-      - { provider: opendev, model: qwen-turbo }
+      - { provider: opendev, model: qwen-flash }
       - { provider: opendev, model: qwen-plus }
     filler:
       - { provider: opendev, model: claude-sonnet-5-5 }
       - { provider: opendev, model: qwen-max }
-    vision:
-      - { provider: opendev, model: qwen-vl-plus }
+    vision: # the whole screen + the prompt: gpt-5.4-mini 4 s, gemini-3.5-flash 6 s, qwen3-vl-plus 11-12 s
+      - { provider: opendev, model: gpt-5.4-mini }
+      - { provider: opendev, model: gemini-3.5-flash }
     narrator:
-      - { provider: opendev, model: qwen-turbo }
+      - { provider: opendev, model: qwen-flash }
       - { provider: opendev, model: qwen-plus }
 
 # CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
@@ -140,6 +147,11 @@ prices_cny_per_million:
   qwen-vl-plus: [1.5, 4.5]
   claude-sonnet-5-5: [21.6, 108.0]
   # GLM test set: list prices to verify on the BigModel price page (flash models have been free).
+  # Gateway prices not published to us: stand-ins at the rates of the models they replace. Verify.
+  qwen-flash: [0.3, 0.6]
+  qwen3-vl-plus: [1.5, 4.5]
+  gpt-5.4-mini: [1.5, 4.5]
+  gemini-3.5-flash: [1.5, 4.5]
   glm-4-flash: [0, 0]
   glm-4v-flash: [0, 0]
   glm-4-plus: [5.0, 5.0]

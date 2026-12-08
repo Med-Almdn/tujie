@@ -53,7 +53,9 @@ class TimeoutClient:
 
 
 class RetryingClient:
-    """Retries a failed call `retries` more times before giving up."""
+    """Retries a call the provider refused or failed (`retries` more times) before giving up. A
+    timeout is not retried: the same model is likely slow again, and the fallback chain's next
+    model is the better bet for the time left."""
 
     def __init__(self, inner: ModelClient, retries: int = 1) -> None:
         self._inner = inner
@@ -72,7 +74,7 @@ class RetryingClient:
                 return await self._inner.complete(
                     messages, json_output=json_output, timeout_s=timeout_s
                 )
-            except (ModelTimeoutError, ModelUnavailableError) as error:
+            except ModelUnavailableError as error:
                 last = error
         assert last is not None
         raise last

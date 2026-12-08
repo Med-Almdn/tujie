@@ -81,15 +81,16 @@ def test_roles_come_from_the_chosen_model_set(
 ) -> None:
     from tujie_agent.config import AGENT_DIR, load_settings
 
-    assert settings.models == "glm"
-    assert {c.provider for chain in settings.roles.values() for c in chain} == {"zhipu"}
-    monkeypatch.setenv("TUJIE_MODELS", "production")
-    production = load_settings(AGENT_DIR / "config.yaml")
-    assert production.roles["filler"][0].model == "claude-sonnet-5-5"
-    # GLM's own router limit replaces the default one; the production set keeps the default.
-    assert settings.timeouts_s["router"] == settings.model_set_timeouts_s["glm"]["router"]
-    assert production.timeouts_s["router"] == 3
-    assert production.timeouts_s["filler"] == settings.timeouts_s["filler"]
+    assert settings.models == "production"
+    assert {c.provider for chain in settings.roles.values() for c in chain} == {"opendev"}
+    assert settings.roles["filler"][0].model == "claude-sonnet-5-5"
+    monkeypatch.setenv("TUJIE_MODELS", "glm")
+    glm = load_settings(AGENT_DIR / "config.yaml")
+    assert {c.provider for chain in glm.roles.values() for c in chain} == {"zhipu"}
+    # Each set's own limits replace the defaults; roles a set does not name keep them.
+    assert glm.timeouts_s["router"] == glm.model_set_timeouts_s["glm"]["router"]
+    assert settings.timeouts_s["router"] == settings.model_set_timeouts_s["production"]["router"]
+    assert glm.timeouts_s["narrator"] == settings.timeouts_s["narrator"]
     monkeypatch.setenv("TUJIE_MODELS", "nope")
     with pytest.raises(ValueError, match="not in model_sets"):
         load_settings(AGENT_DIR / "config.yaml")
@@ -109,6 +110,7 @@ def test_zhipu_model_in_env_replaces_the_marked_glm_models(
 ) -> None:
     from tujie_agent.config import AGENT_DIR, load_settings
 
+    monkeypatch.setenv("TUJIE_MODELS", "glm")
     monkeypatch.setenv("ZHIPU_MODEL", "glm-test-model")
     roles = load_settings(AGENT_DIR / "config.yaml").roles
     assert roles["router"][0].model == "glm-test-model"
