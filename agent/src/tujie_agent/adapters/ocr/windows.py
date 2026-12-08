@@ -14,7 +14,7 @@ import logging
 import re
 from typing import Any
 
-from tujie_agent.ports.ocr import BoxT, OcrLine
+from tujie_agent.ports.ocr import BoxT, OcrLine, OcrWord
 
 log = logging.getLogger(__name__)
 
@@ -114,19 +114,32 @@ async def _bitmap(image_png: bytes, max_dimension: int) -> tuple[Any, float]:
     return bitmap, transform.scaled_width / width
 
 
+def _box(rect: Any, scale: float) -> BoxT:
+    return (
+        round(rect.x / scale),
+        round(rect.y / scale),
+        round((rect.x + rect.width) / scale),
+        round((rect.y + rect.height) / scale),
+    )
+
+
 def _lines(result: Any, scale: float) -> list[OcrLine]:
     lines: list[OcrLine] = []
     for line in result.lines:
-        rects = [word.bounding_rect for word in line.words]
-        if not rects:
+        words = tuple(
+            OcrWord(str(word.text).strip(), _box(word.bounding_rect, scale))
+            for word in line.words
+            if str(word.text).strip()
+        )
+        if not words:
             continue
         box: BoxT = (
-            round(min(r.x for r in rects) / scale),
-            round(min(r.y for r in rects) / scale),
-            round(max(r.x + r.width for r in rects) / scale),
-            round(max(r.y + r.height for r in rects) / scale),
+            min(w.box[0] for w in words),
+            min(w.box[1] for w in words),
+            max(w.box[2] for w in words),
+            max(w.box[3] for w in words),
         )
         text = _CJK_GAP.sub("", str(line.text)).strip()
         if text:
-            lines.append(OcrLine(text, box))
+            lines.append(OcrLine(text, box, words))
     return lines

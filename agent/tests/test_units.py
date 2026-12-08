@@ -291,3 +291,42 @@ def test_a_quote_gets_the_boxes_of_the_ocr_lines_it_covers() -> None:
 
 def test_clipboard_text_without_ocr_lines_keeps_empty_boxes() -> None:
     assert all(not b for b in _attention_grounding([]).values())
+
+
+def _with_words(line: OcrLine) -> OcrLine:
+    """The line with a box for each word: 10 px per character, from the line's left edge."""
+    from tujie_agent.ports.ocr import OcrWord
+
+    x1, y1, _, y2 = line.box
+    words, at = [], 0
+    for word in line.text.split(" "):
+        words.append(OcrWord(word, (x1 + 10 * at, y1, x1 + 10 * (at + len(word)), y2)))
+        at += len(word) + 1
+    return OcrLine(line.text, (x1, y1, x1 + 10 * len(line.text), y2), tuple(words))
+
+
+def test_a_quote_gets_its_words_and_tight_boxes_when_ocr_gives_word_boxes() -> None:
+    from tests.conftest import FIXTURES, read_json
+    from tujie_agent.anchors import build_anchor_registry
+    from tujie_agent.contracts import Source
+    from tujie_agent.pipeline.line_boxes import add_line_boxes
+
+    spec = Spec.model_validate(read_json(FIXTURES / "specs" / "flow_attention.json"))
+    source = Source.model_validate(read_json(FIXTURES / "sources" / "attention_paragraph.json"))
+    anchors = build_anchor_registry(fuzzy_threshold=90)
+    grounding = [
+        anchors.get("quote").check(e.id, e.anchor, source) for e in spec.elements if e.anchor
+    ]
+    lines = [_with_words(line) for line in ATTENTION_LINES]
+    by_id = {g.element_id: g for g in add_line_boxes(grounding, spec, source.text, lines)}
+
+    e1 = by_id["e1"]  # "dot product of the query with each key"
+    assert [w.text for w in e1.words or []] == [
+        "dot", "product", "of", "the", "query", "with", "each", "key,",
+    ]  # fmt: skip
+    first_line, second_line = (box.root for box in e1.boxes or [])
+    dot, key = (e1.words or [])[0], (e1.words or [])[-1]
+    assert first_line == [dot.box[0], 200, lines[0].box[2], 220]  # starts exactly at "dot"
+    assert second_line == [100, 230, key.box[2], 250]  # ends exactly after "key,"
+    for word in e1.words or []:
+        assert word.box[2] - word.box[0] == 10 * len(word.text)

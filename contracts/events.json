@@ -158,7 +158,16 @@
             "minItems": 4,
             "maxItems": 4
           },
-          "default": []
+          "default": [],
+          "description": "Screen boxes of the anchored text, one per line it spans (pixels of the screen it was captured on)."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GroundedWord"
+          },
+          "default": [],
+          "description": "The source words the anchor covers, each with its screen box, in reading order. Filled for OCR'd selections whose OCR gives word boxes; narration lights them up one by one."
         },
         "reason": {
           "type": [
@@ -166,6 +175,28 @@
             "null"
           ],
           "default": null
+        }
+      }
+    },
+    "GroundedWord": {
+      "title": "GroundedWord",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "box"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "box": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 4,
+          "maxItems": 4
         }
       }
     },

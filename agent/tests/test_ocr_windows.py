@@ -73,22 +73,40 @@ async def test_chinese_paragraph() -> None:
     assert "把二氧化碳固定成糖" in source.text
 
 
-def _word(x: float, y: float, w: float, h: float) -> SimpleNamespace:
-    return SimpleNamespace(bounding_rect=SimpleNamespace(x=x, y=y, width=w, height=h))
+def _word(text: str, x: float, y: float, w: float, h: float) -> SimpleNamespace:
+    rect = SimpleNamespace(x=x, y=y, width=w, height=h)
+    return SimpleNamespace(text=text, bounding_rect=rect)
 
 
 def test_lines_join_chinese_characters_and_scale_boxes_back() -> None:
+    words = [_word("光合作用", 20, 40, 60, 30), _word("uses", 100, 40, 40, 30)]
+    words.append(_word("ATP", 150, 40, 30, 30))
     result = SimpleNamespace(
         lines=[
-            SimpleNamespace(
-                text="光 合 作 用 uses ATP", words=[_word(20, 40, 60, 30), _word(100, 40, 80, 30)]
-            ),
-            SimpleNamespace(text="   ", words=[_word(0, 0, 1, 1)]),
+            SimpleNamespace(text="光 合 作 用 uses ATP", words=words),
+            SimpleNamespace(text="   ", words=[_word(" ", 0, 0, 1, 1)]),
         ]
     )
     (line,) = _lines(result, 2.0)
     assert line.text == "光合作用 uses ATP"
     assert line.box == (10, 20, 90, 35)
+    assert [(w.text, w.box) for w in line.words] == [
+        ("光合作用", (10, 20, 40, 35)),
+        ("uses", (50, 20, 70, 35)),
+        ("ATP", (75, 20, 90, 35)),
+    ]
+
+
+@real_ocr
+async def test_words_have_screen_boxes_inside_their_line() -> None:
+    _, ctx = await _read("ocr_paragraph.png")
+    line = ctx.ocr_lines[0]
+    assert [w.text for w in line.words][:3] == ["Photosynthesis", "happens", "in"]
+    for word in line.words:
+        assert line.box[0] <= word.box[0] < word.box[2] <= line.box[2]
+        assert line.box[1] <= word.box[1] < word.box[3] <= line.box[3]
+    xs = [w.box[0] for w in line.words]
+    assert xs == sorted(xs)  # reading order, left to right
 
 
 def test_chinese_ratio() -> None:

@@ -117,8 +117,23 @@ export interface GroundingResult {
    * @maxItems 2
    */
   char_range?: [number, number] | null;
+  /**
+   * Screen boxes of the anchored text, one per line it spans (pixels of the screen it was captured on).
+   */
   boxes?: [number, number, number, number][];
+  /**
+   * The source words the anchor covers, each with its screen box, in reading order. Filled for OCR'd selections whose OCR gives word boxes; narration lights them up one by one.
+   */
+  words?: GroundedWord[];
   reason?: string | null;
+}
+export interface GroundedWord {
+  text: string;
+  /**
+   * @minItems 4
+   * @maxItems 4
+   */
+  box: [number, number, number, number];
 }
 /**
  * What the user selected, after ingest. Built by the agent, never by a model.

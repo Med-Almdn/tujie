@@ -127,9 +127,7 @@ class IngestStep:
         if self._ocr is None:
             raise OcrEmptyError("no clipboard text, and local OCR is not installed")
         dx, dy = rect[0], rect[1]
-        lines = [
-            OcrLine(line.text, _shift(line.box, dx, dy)) for line in self._ocr.read_lines(image)
-        ]
+        lines = [line.shifted(dx, dy) for line in self._ocr.read_lines(image)]
         full: BoxT = (0, 0, rect[2] - rect[0], rect[3] - rect[1])
 
         blocks: list[LayoutBlock] = self._layout.detect(image) if self._layout else []

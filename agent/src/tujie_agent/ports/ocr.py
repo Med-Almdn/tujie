@@ -9,11 +9,33 @@ BoxT = tuple[int, int, int, int]
 
 
 @dataclass(frozen=True)
-class OcrLine:
-    """One line of recognised text. `box` is in the pixels of the image that was read."""
+class OcrWord:
+    """One recognised word (one character for Chinese), in the same pixels as its line."""
 
     text: str
     box: BoxT
+
+
+@dataclass(frozen=True)
+class OcrLine:
+    """One line of recognised text. `box` is in the pixels of the image that was read.
+
+    `words` are its words with their own boxes, in reading order, when the engine gives them
+    (Windows OCR does, PaddleOCR does not); they let narration light up one word at a time.
+    """
+
+    text: str
+    box: BoxT
+    words: tuple[OcrWord, ...] = ()
+
+    def shifted(self, dx: int, dy: int) -> OcrLine:
+        """The same line with every box moved by (dx, dy): image pixels → screen pixels."""
+
+        def move(box: BoxT) -> BoxT:
+            return (box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy)
+
+        words = tuple(OcrWord(w.text, move(w.box)) for w in self.words)
+        return OcrLine(self.text, move(self.box), words)
 
 
 @dataclass(frozen=True)

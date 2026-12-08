@@ -47,15 +47,12 @@ class Box(RootModel[list[int]]):
     root: list[int] = Field(..., max_length=4, min_length=4)
 
 
-class GroundingResult(BaseModel):
+class GroundedWord(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    element_id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
-    ok: bool
-    char_range: list[int] | None = Field(None, max_length=2, min_length=2)
-    boxes: list[Box] | None = Field([], validate_default=True)
-    reason: str | None = None
+    text: str
+    box: list[int] = Field(..., max_length=4, min_length=4)
 
 
 class AudioEvent(BaseModel):
@@ -103,6 +100,24 @@ class ErrorEvent(BaseModel):
     code: str
     message: str
     fallback: str | None = None
+
+
+class GroundingResult(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    element_id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
+    ok: bool
+    char_range: list[int] | None = Field(None, max_length=2, min_length=2)
+    boxes: list[Box] | None = Field([], validate_default=True)
+    """
+    Screen boxes of the anchored text, one per line it spans (pixels of the screen it was captured on).
+    """
+    words: list[GroundedWord] | None = Field([], validate_default=True)
+    """
+    The source words the anchor covers, each with its screen box, in reading order. Filled for OCR'd selections whose OCR gives word boxes; narration lights them up one by one.
+    """
+    reason: str | None = None
 
 
 class SpecFinalEvent(BaseModel):

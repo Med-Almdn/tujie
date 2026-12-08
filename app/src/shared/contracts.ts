@@ -14,6 +14,7 @@ export type {
   DoneEvent,
   ErrorEvent,
   GroundingResult,
+  GroundedWord,
 } from "@generated/events";
 export type {
   ExplainRequest,
