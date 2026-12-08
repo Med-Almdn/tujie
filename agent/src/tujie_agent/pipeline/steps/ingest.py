@@ -14,7 +14,7 @@ from tujie_agent.pipeline.plugins import ContentReader
 from tujie_agent.ports.ocr import BoxT, LayoutBlock, LayoutDetector, OcrEngine, OcrLine, RawRegion
 from tujie_agent.readers import compose_text, needs_vision, split_blocks
 from tujie_agent.readers.classify import classify
-from tujie_agent.readers.geometry import join_paragraph, looks_like_table
+from tujie_agent.readers.geometry import code_lines, join_paragraph, looks_like_table
 from tujie_agent.registry import Registry
 
 
@@ -29,6 +29,12 @@ def _reads_as_text(lines: list[OcrLine]) -> bool:
     short, so it stays a figure."""
     chars = sum(len(line.text.strip()) for line in lines)
     return len(lines) >= 2 and chars >= 60 and chars / len(lines) >= 20
+
+
+def _classify_lines(lines: list[OcrLine]) -> RegionKind:
+    """Kind of a block from its OCR lines, rebuilt into rows with their indentation first: OCR
+    splits a code line into pieces, and indentation is a strong sign of code."""
+    return classify("\n".join(code_lines(lines)))
 
 
 def _shift(box: BoxT, dx: int, dy: int) -> BoxT:
@@ -129,7 +135,7 @@ class IngestStep:
         blocks: list[LayoutBlock] = self._layout.detect(image) if self._layout else []
         if not blocks:
             # No layout model: one region, its kind guessed from the text (code, table, ...).
-            kind = classify("\n".join(line.text for line in lines)) if lines else "text"
+            kind = _classify_lines(lines) if lines else "text"
             blocks = [LayoutBlock(kind=kind, box=full)]
         blocks.sort(key=lambda b: (b.box[1], b.box[0]))
 
@@ -147,7 +153,7 @@ class IngestStep:
             block_lines = [lines[i] for i in mine]
             kind = block.kind
             if kind == "figure" and _reads_as_text(block_lines):
-                kind = classify("\n".join(line.text for line in block_lines))
+                kind = _classify_lines(block_lines)
             if kind == "text" and looks_like_table(block_lines):
                 kind = "table"  # a table drawn without borders
             raws.append(

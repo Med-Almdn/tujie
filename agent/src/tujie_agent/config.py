@@ -69,7 +69,9 @@ class Limits(_Strict):
 
 
 class OcrSettings(_Strict):
-    engine: Literal["paddle", "none"] = "paddle"
+    engine: Literal["windows", "paddle", "none"] = "windows"
+    """windows: built-in Windows OCR (fast, no layout model). paddle: PaddleOCR + PP-DocLayout
+    (`uv sync --extra ocr`; slower on CPU, finds formulas and figures). none: clipboard only."""
     lang: str = "ch"
     layout: bool = True
     layout_model: str = "PP-DocLayout-L"

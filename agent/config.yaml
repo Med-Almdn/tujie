@@ -48,9 +48,13 @@ stream_timeouts_s:
   filler: 25
 
 ocr:
-  engine: paddle # needs `uv sync --extra ocr`; without it only clipboard text can be explained
-  lang: ch # Chinese + English
-  layout: true # PP-DocLayout splits the crop into text / formula / table / code / figure
+  # windows: Windows' built-in OCR, ~0.1 s a selection (Chinese + English OCR languages installed).
+  #   No layout model: tables and code are recognised from the lines' text and positions.
+  # paddle: PaddleOCR + PP-DocLayout, 8-15 s a selection on CPU; finds formulas and figures.
+  #   Needs `uv sync --extra ocr`. none: clipboard text only.
+  engine: windows
+  lang: ch # paddle only: Chinese + English
+  layout: true # paddle only: PP-DocLayout splits the crop into text / formula / table / code / figure
   layout_model: PP-DocLayout-L
 
 voice:

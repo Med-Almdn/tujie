@@ -96,7 +96,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system design.
 | Part | Tools |
 |---|---|
 | Desktop overlay | Electron: transparent always-on-top window, global hotkey |
-| Text, tables and layout | PaddleOCR with PP-Structure, running locally |
+| Text, tables and layout | Windows' built-in OCR, running locally (~0.1 s); PaddleOCR with PP-DocLayout as an option |
 | Code | Clipboard or local OCR; Pygments to detect the language |
 | Formulas | sympy; Qwen-VL via API only when needed |
 | Explanations (main model) | Claude Sonnet 5.5 |
@@ -121,7 +121,7 @@ Needs Python 3.11+ with [uv](https://docs.astral.sh/uv/), Node 22+ and npm, on W
 
 ```powershell
 copy .env.example .env          # then fill in TUJIE_TOKEN and the API keys
-cd agent; uv sync --extra ocr; cd ..   # drop --extra ocr to skip PaddleOCR (clipboard text only)
+cd agent; uv sync; cd ..              # add --extra ocr only to use PaddleOCR instead of Windows OCR
 cd app; npm install; cd ..
 python scripts/codegen.py       # contracts/ → Python + TypeScript types
 ```
@@ -144,7 +144,7 @@ The agent runs the `live` pipeline (models, OCR, voice) from `agent/config.yaml`
 cd agent; $env:TUJIE_PIPELINE = "fixture"; uv run python -m tujie_agent
 ```
 
-PaddleOCR downloads its models on the first OCR request, so the first image selection is slow.
+Text on screen is read with Windows' built-in OCR, which needs the Chinese and English OCR languages (Settings → Time & language → Language & region). To use PaddleOCR instead, set `ocr.engine: paddle` in `agent/config.yaml` and run `uv sync --extra ocr`; it downloads its models on the first request and takes 8–15 s a selection on a CPU.
 
 `npm run build` then `npm start` runs the built app instead of the dev server.
 

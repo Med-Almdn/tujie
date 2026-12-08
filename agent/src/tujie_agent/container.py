@@ -14,7 +14,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tujie_agent.adapters.models import OpenAICompatibleClient
-from tujie_agent.adapters.ocr import PaddleLayoutDetector, PaddleOcrEngine, ocr_available
+from tujie_agent.adapters.ocr import (
+    PaddleLayoutDetector,
+    PaddleOcrEngine,
+    WindowsOcrEngine,
+    ocr_available,
+    windows_ocr_available,
+)
 from tujie_agent.adapters.storage import (
     InMemoryAudio,
     InMemoryCache,
@@ -95,7 +101,12 @@ def real_adapters(settings: Settings) -> Adapters:
     """Real adapters for whatever is installed and has a key. Missing ones are logged, not fatal:
     the agent still explains clipboard text without OCR, and draws without voice."""
     adapters = Adapters()
-    if settings.ocr.engine == "paddle":
+    if settings.ocr.engine == "windows":
+        if windows_ocr_available():
+            adapters.ocr = WindowsOcrEngine()
+        else:
+            log.warning("Windows OCR is not available (not Windows, or no OCR language)")
+    elif settings.ocr.engine == "paddle":
         if ocr_available():
             adapters.ocr = PaddleOcrEngine(settings.ocr.lang)
             if settings.ocr.layout:
