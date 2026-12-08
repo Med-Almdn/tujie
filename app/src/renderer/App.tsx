@@ -1,6 +1,6 @@
 // The panel's controller: connects the bridge (main process), the agent client, the audio queue
 // and the recorder to the reducer state, and hands plain props to <Panel>.
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, GlossaryEntry, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { Settings, UiLanguage } from "@shared/ipc/channels";
@@ -13,6 +13,7 @@ import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
 import { glossaryFileName, glossaryMarkdown } from "./panel/glossaryMarkdown";
 import { demoEvents } from "./state/demo";
+import { glassSceneFor } from "./state/glassScene";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
@@ -149,6 +150,24 @@ export function App() {
     if (grounding?.boxes && grounding.boxes.length > 0) window.tujie.showHighlight({ boxes: grounding.boxes });
     else window.tujie.clearHighlight();
   }, [grounding]);
+
+  // The glass: the script's notes and underlines, drawn over the real document. Esc wipes it
+  // (and stops the voice) until the next answer.
+  const [glassWipedFor, setGlassWipedFor] = useState<string | null>(null);
+  const { source, script, grounding: allGrounding } = state;
+  const scene = useMemo(() => glassSceneFor({ source, script, grounding: allGrounding }), [source, script, allGrounding]);
+  useEffect(() => {
+    if (scene && glassWipedFor !== state.requestId) window.tujie.showGlass(scene);
+    else window.tujie.clearGlass();
+  }, [scene, glassWipedFor, state.requestId]);
+  useEffect(
+    () =>
+      window.tujie.onGlassCleared(() => {
+        audioRef.current?.clear();
+        setGlassWipedFor(stateRef.current.requestId);
+      }),
+    [],
+  );
 
   const followup = useCallback(
     (request: Omit<FollowupRequest, "request_id">) => {

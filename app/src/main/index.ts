@@ -6,6 +6,7 @@ import { app, globalShortcut, ipcMain, screen, session } from "electron";
 import { config as loadEnv } from "dotenv";
 import { appConfig } from "@shared/appConfig";
 import { placePanel } from "@shared/geometry";
+import type { GlassScene } from "@shared/glass";
 import {
   Channels,
   type AgentInfo,
@@ -49,8 +50,11 @@ void app.whenReady().then(() => {
   const settings = new SettingsStore();
   const helper = new WindowsHelper();
   helper.start();
-  const highlighter = new Highlighter();
   const panel = createPanelWindow(appConfig.panel);
+  const highlighter = new Highlighter({
+    avoid: () => (panel.isVisible() ? [panel.getBounds()] : []),
+    onEscape: () => panel.webContents.send(Channels.glassCleared),
+  });
   const flow = new ExplainFlow({ panel, helper, highlighter, settings, config: appConfig });
 
   // Only the panel may use the microphone (push-to-talk); every other permission is refused.
@@ -68,7 +72,11 @@ void app.whenReady().then(() => {
   ipcMain.on(Channels.highlightShow, (event, request: HighlightRequest) => {
     if (fromPanel(event) && Array.isArray(request?.boxes)) highlighter.show(request.boxes);
   });
-  ipcMain.on(Channels.highlightClear, (event) => fromPanel(event) && highlighter.clear());
+  ipcMain.on(Channels.highlightClear, (event) => fromPanel(event) && highlighter.clearHover());
+  ipcMain.on(Channels.glassShow, (event, scene: GlassScene) => {
+    if (fromPanel(event) && Array.isArray(scene?.selection) && Array.isArray(scene.notes)) highlighter.showScene(scene);
+  });
+  ipcMain.on(Channels.glassClear, (event) => fromPanel(event) && highlighter.clearScene());
   ipcMain.handle(Channels.glossaryExport, (event, request: GlossaryExportRequest) =>
     fromPanel(event) ? exportGlossary(panel, request) : null,
   );

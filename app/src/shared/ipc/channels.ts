@@ -1,6 +1,7 @@
 // Every IPC channel between the Electron main process and the renderers is declared here, once.
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
 import type { Source, Spec } from "../contracts";
+import type { GlassScene, GlassSceneDraw } from "../glass";
 
 /** [x1, y1, x2, y2] */
 export type Box = [number, number, number, number];
@@ -73,8 +74,10 @@ export interface HighlightRequest {
 }
 
 export interface HighlightDraw {
-  /** Boxes in CSS pixels relative to the highlighter window. */
+  /** Hover boxes in CSS pixels relative to the highlighter (glass) window. */
   rects: OverlayRect[];
+  /** The glass drawing (notes, underlines, word marks), if any. */
+  scene: GlassSceneDraw | null;
 }
 
 export const Channels = {
@@ -87,6 +90,9 @@ export const Channels = {
   settingsSet: "settings:set", // panel → main (invoke)
   highlightShow: "highlight:show", // panel → main
   highlightClear: "highlight:clear", // panel → main
+  glassShow: "glass:show", // panel → main
+  glassClear: "glass:clear", // panel → main
+  glassCleared: "glass:cleared", // main → panel (the user pressed Esc)
   panelHide: "panel:hide", // panel → main
   demoReplay: "demo:replay", // main → panel
   glossaryExport: "glossary:export", // panel → main (invoke)
@@ -104,6 +110,9 @@ export interface PanelBridge {
   setSettings(patch: Partial<Settings>): Promise<Settings>;
   showHighlight(request: HighlightRequest): void;
   clearHighlight(): void;
+  /** Draws on the real screen; replaces the previous scene. */
+  showGlass(scene: GlassScene): void;
+  clearGlass(): void;
   hide(): void;
   /** Shows a save dialog and writes the glossary notes. */
   exportGlossary(request: GlossaryExportRequest): Promise<GlossaryExportResult>;
@@ -112,6 +121,8 @@ export interface PanelBridge {
   onVoiceToggle(callback: () => void): () => void;
   onSettingsChanged(callback: (settings: Settings) => void): () => void;
   onDemo(callback: (replay: DemoReplay) => void): () => void;
+  /** The glass was wiped by the user (Esc). */
+  onGlassCleared(callback: () => void): () => void;
 }
 
 /** `window.tujieOverlay` in the selection overlay. */

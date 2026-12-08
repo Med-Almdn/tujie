@@ -19,6 +19,17 @@ export const tokens = {
     /** Two series colours for side-by-side comparisons and plots. */
     series: ["#3b6fd8", "#d9822b"],
   },
+  /** The glass: a teacher's pen over the real document. */
+  glass: {
+    pen: "#d6336c",
+    halo: "rgba(255, 255, 255, 0.92)",
+    /** A faint sheet behind each note, so it reads over text, pictures or dark pages. */
+    paper: "rgba(255, 255, 255, 0.9)",
+    mark: "rgba(255, 212, 59, 0.38)",
+    markNow: "rgba(255, 196, 0, 0.62)",
+    handwriting: '"Ink Free", "Segoe Print", "Comic Sans MS", cursive',
+    brush: 'KaiTi, STKaiti, "楷体", "Microsoft YaHei", serif',
+  },
   font: {
     family: '"Segoe UI", "Microsoft YaHei", system-ui, sans-serif',
     mono: '"Cascadia Code", Consolas, "Courier New", monospace',
