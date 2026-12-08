@@ -19,6 +19,22 @@ export const tokens = {
     /** Two series colours for side-by-side comparisons and plots. */
     series: ["#3b6fd8", "#d9822b"],
   },
+  /** The toolbar: a dark floating bar; the explanation itself is drawn on the page. */
+  bar: {
+    surface: "linear-gradient(180deg, #363431 0%, #292826 100%)",
+    border: "rgba(255, 255, 255, 0.10)",
+    ink: "#ecebe8",
+    muted: "#9e9b95",
+    hover: "rgba(255, 255, 255, 0.08)",
+    pressed: "rgba(255, 255, 255, 0.15)",
+    mark: "linear-gradient(135deg, #ef5b8c 0%, #d6336c 55%, #b02556 100%)",
+    live: "#ff5f6d",
+    error: "#ff8a80",
+    shadow: "0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.30)",
+    radius: 18,
+    sheet: "#fbfbfa",
+    font: '"Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
+  },
   /** The glass: a teacher's pen over the real document. */
   glass: {
     pen: "#d6336c",

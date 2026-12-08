@@ -26,14 +26,17 @@ export function createPanelWindow(size: { width: number; height: number }): Brow
   const win = new BrowserWindow({
     width: size.width,
     height: size.height,
-    minWidth: 360,
-    minHeight: 320,
+    // The toolbar draws its own rounded, shadowed bar: the window itself is invisible.
     frame: false,
+    transparent: true,
+    hasShadow: false,
+    resizable: false,
+    maximizable: false,
     alwaysOnTop: true,
     show: false,
     skipTaskbar: false,
     title: "图解 TuJie",
-    backgroundColor: "#ffffff",
+    backgroundColor: "#00000000",
     webPreferences: secure("panel"),
   });
   void loadPage(win, "index");

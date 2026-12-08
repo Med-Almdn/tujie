@@ -30,6 +30,7 @@ const panel: PanelBridge = {
   showGlass: (scene) => ipcRenderer.send(Channels.glassShow, scene),
   clearGlass: () => ipcRenderer.send(Channels.glassClear),
   hide: () => ipcRenderer.send(Channels.panelHide),
+  resize: (height) => ipcRenderer.send(Channels.panelResize, height),
   exportGlossary: (request) => ipcRenderer.invoke(Channels.glossaryExport, request),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),

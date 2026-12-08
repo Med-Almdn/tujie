@@ -26,10 +26,6 @@
   "tabSource": "原文",
   "glossaryEmpty": "本文档还没有保存的术语。",
   "sourceEmpty": "本次讲解没有原文。",
-  "welcomeTitle": "欢迎使用 图解 TuJie",
-  "welcomeBody": "请选择讲解语言，之后可以随时切换。",
-  "chooseZh": "中文",
-  "chooseEn": "English",
   "added": "图解补充（原文中没有）",
   "notGrounded": "在原文中没有找到",
   "prev": "上一步",
@@ -49,9 +45,13 @@
   "glossaryNotesFrom": "文档",
   "glossaryNotesDate": "日期",
   "glossaryNotesFooter": "由图解 TuJie 导出。",
-  "demoBadge": "演示：预先录制的图解（无需智能体）",
   "demoNoFollowup": "追问需要智能体；演示图解是预先录制的。",
   "pauseNarration": "暂停",
   "playNarration": "播放",
-  "replayNarration": "在原文上重播"
+  "replayNarration": "在原文上重播",
+  "details": "详情",
+  "chooseLanguage": "选择讲解语言",
+  "askAbout": "关于“{title}”提问…",
+  "closeDetails": "收起详情",
+  "demoShort": "录制演示"
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUsableSelection, overlap, placePanel, rectFromDrag, toDisplayRect, toPhysicalBox } from "@shared/geometry";
+import { isUsableSelection, placeBar, rectFromDrag, resizeBar, toDisplayRect, toPhysicalBox } from "@shared/geometry";
 
 const display = { x: 1920, y: 0, width: 1280, height: 720 };
 
@@ -20,30 +20,21 @@ describe("geometry", () => {
     expect(toDisplayRect(box, display, 1.5)).toEqual(rect);
   });
 
-  it("puts the panel right of the selection, else left, else below, always on screen", () => {
-    const panel = { width: 520, height: 640 };
-    const work = { x: 0, y: 0, width: 1920, height: 1040 };
-    expect(placePanel({ x: 100, y: 100, width: 300, height: 100 }, panel, work).x).toBe(412);
-    expect(placePanel({ x: 1500, y: 100, width: 300, height: 100 }, panel, work).x).toBe(968);
-    const below = placePanel({ x: 300, y: 100, width: 1400, height: 100 }, panel, work);
-    expect(below).toMatchObject({ x: 300, y: 212 });
+  it("docks the toolbar at the bottom centre of the work area", () => {
+    const work = { x: 1920, y: 0, width: 1280, height: 680 };
+    expect(placeBar(work, { width: 720, height: 92 })).toEqual({ x: 2200, y: 572, width: 720, height: 92 });
+    // Never wider than the screen.
+    expect(placeBar({ x: 0, y: 0, width: 600, height: 400 }, { width: 720, height: 92 }).width).toBe(600);
   });
 
-  it("when nothing fits, covers as little of the selection as possible", () => {
-    const panel = { width: 520, height: 640 };
-    // Seen in real use on a 1.05-scaled laptop: a wide paragraph in the middle of a short screen.
-    const work = { x: 0, y: 0, width: 1529, height: 815 };
-    const selection = { x: 451, y: 342, width: 557, height: 34 };
-    const placed = placePanel(selection, panel, work);
-    expect(overlap(placed, selection)).toBe(0);
-    expect(placed.x + placed.width).toBeLessThanOrEqual(1529);
-    expect(placed.y + placed.height).toBeLessThanOrEqual(815);
-
-    const wide = { x: 300, y: 600, width: 1400, height: 100 };
-    const full = { x: 0, y: 0, width: 1920, height: 1040 };
-    const best = placePanel(wide, panel, full);
-    for (const other of [{ x: 300, y: 400 }, { x: 1400, y: 400 }]) {
-      expect(overlap(best, wide)).toBeLessThanOrEqual(overlap({ ...other, ...panel }, wide));
-    }
+  it("grows the toolbar upward for the details sheet and back, keeping its bottom edge", () => {
+    const work = { x: 0, y: 0, width: 1280, height: 680 };
+    const bar = placeBar(work, { width: 720, height: 92 });
+    const open = resizeBar(bar, 600, work);
+    expect(open).toEqual({ x: bar.x, y: bar.y + bar.height - 600, width: 720, height: 600 });
+    expect(resizeBar(open, 92, work)).toEqual(bar);
+    // Not above the work area, not smaller than the bar.
+    expect(resizeBar(bar, 5000, work).y).toBe(0);
+    expect(resizeBar(bar, 10, work).height).toBe(60);
   });
 });

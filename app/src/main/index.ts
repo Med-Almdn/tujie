@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { app, globalShortcut, ipcMain, screen, session } from "electron";
 import { config as loadEnv } from "dotenv";
 import { appConfig } from "@shared/appConfig";
-import { placePanel } from "@shared/geometry";
+import { placeBar, resizeBar } from "@shared/geometry";
 import type { GlassScene } from "@shared/glass";
 import {
   Channels,
@@ -82,6 +82,11 @@ void app.whenReady().then(() => {
   ipcMain.handle(Channels.glossaryExport, (event, request: GlossaryExportRequest) =>
     fromPanel(event) ? exportGlossary(panel, request) : null,
   );
+  ipcMain.on(Channels.panelResize, (event, height: number) => {
+    if (!fromPanel(event) || typeof height !== "number" || !Number.isFinite(height)) return;
+    const { workArea } = screen.getDisplayMatching(panel.getBounds());
+    panel.setBounds(resizeBar(panel.getBounds(), height, workArea));
+  });
   ipcMain.on(Channels.panelHide, (event) => {
     if (!fromPanel(event)) return;
     highlighter.clear();
@@ -89,8 +94,8 @@ void app.whenReady().then(() => {
     panel.hide();
   });
 
-  // Demo mode: replay a recorded drawing with no agent. The panel opens at its usual size, centred.
-  // A recording (a whole live run, with voice) also shows its page, and the panel sits beside it.
+  // Demo mode: replay a recorded drawing with no agent; the toolbar docks at the bottom as usual.
+  // A recording (a whole live run, with voice) also shows its page.
   const playDemo = (name: string) => {
     const loaded = loadDemo(name);
     if (!loaded) return;
@@ -103,11 +108,8 @@ void app.whenReady().then(() => {
       const shown = showDemoPage(loaded.page, "Sample page · TuJie demo (recorded, offline)");
       replay = shiftRun(replay, shown.origin.x, shown.origin.y);
       highlighter.setInk(shown.display.id, shown.ink);
-      panel.setBounds(placePanel(shown.bounds, { width, height }, workArea));
-    } else {
-      const centre = { x: workArea.x + workArea.width / 2, y: workArea.y + workArea.height / 2, width: 0, height: 0 };
-      panel.setBounds(placePanel({ ...centre, x: centre.x - width / 2 - 12 }, { width, height }, workArea));
     }
+    panel.setBounds(placeBar(workArea, { width, height }));
     const send = () => {
       panel.webContents.send(Channels.demoReplay, replay);
       panel.show();

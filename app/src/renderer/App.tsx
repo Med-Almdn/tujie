@@ -1,14 +1,12 @@
-// The panel's controller: connects the bridge (main process), the agent client, the audio queue
-// and the recorder to the reducer state, and hands plain props to <Panel>.
+// The toolbar's controller: connects the bridge (main process), the agent client, the audio queue
+// and the recorder to the reducer state, and hands plain props to <Toolbar>.
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, GlossaryEntry, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
 import type { Settings, UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "./i18n";
-import type { VoiceStatus } from "./panel/Composer";
-import { Panel, type PanelTab } from "./panel/Panel";
-import { Welcome } from "./panel/Welcome";
+import { Toolbar, type DetailsTab, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
@@ -330,12 +328,11 @@ export function App() {
   const setLanguage = (language: UiLanguage) => void window.tujie.setSettings({ language }).then(setSettings);
 
   if (!settings) return null;
-  if (settings.language === null) return <Welcome onChoose={setLanguage} />;
   const uiLanguage = settings.language;
   const shownGlossary = glossary.length > 0 ? glossary : (state.spec?.glossary ?? []);
 
   return (
-    <Panel
+    <Toolbar
       state={state}
       uiLanguage={uiLanguage}
       features={features}
@@ -347,16 +344,17 @@ export function App() {
       notice={notice}
       demo={demo}
       glossaryExportStatus={exportStatus}
-      onExportGlossary={() => void exportGlossary(shownGlossary, uiLanguage)}
+      onExportGlossary={() => void exportGlossary(shownGlossary, uiLanguage ?? "zh")}
       onHover={setHoveredId}
       narration={
         state.narration.length > 0 && voiceOn ? { paused, onPauseToggle: togglePause, onReplay: replay } : null
       }
       reveal={reveal}
-      onTab={(tab: PanelTab) => tab === "glossary" && void loadGlossary()}
+      onTab={(tab: DetailsTab) => tab === "glossary" && void loadGlossary()}
       onExample={() => followup({ kind: "example" })}
       onAsk={(question) => followup({ kind: "question", question })}
       onMicToggle={() => void toggleMic()}
+      onChooseLanguage={setLanguage}
       onToggleLanguage={() => {
         const next: UiLanguage = uiLanguage === "zh" ? "en" : "zh";
         setLanguage(next);

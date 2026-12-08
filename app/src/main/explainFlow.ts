@@ -2,7 +2,7 @@
 // then hand the selection to the panel. One run at a time.
 import { screen, type BrowserWindow } from "electron";
 import type { AppConfig } from "@shared/appConfig";
-import { isUsableSelection, placePanel } from "@shared/geometry";
+import { isUsableSelection, placeBar } from "@shared/geometry";
 import { Channels, type SelectionCaptured } from "@shared/ipc/channels";
 import { captureDisplay, cropSelection, inkMapOf } from "./capture";
 import { probeSelectedText } from "./clipboardProbe";
@@ -72,9 +72,8 @@ export class ExplainFlow {
       documentHint,
     };
 
-    const onScreen = { x: display.bounds.x + rect.x, y: display.bounds.y + rect.y, width: rect.width, height: rect.height };
     const [width, height] = panel.getSize() as [number, number];
-    panel.setBounds(placePanel(onScreen, { width, height }, display.workArea));
+    panel.setBounds(placeBar(display.workArea, { width, height }));
     panel.webContents.send(Channels.selectionCaptured, selection);
     panel.show();
   }

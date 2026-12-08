@@ -98,6 +98,7 @@ export const Channels = {
   glassClear: "glass:clear", // panel → main
   glassCleared: "glass:cleared", // main → panel (the user pressed Esc)
   panelHide: "panel:hide", // panel → main
+  panelResize: "panel:resize", // panel → main (the toolbar opens or closes its details)
   demoReplay: "demo:replay", // main → panel
   glossaryExport: "glossary:export", // panel → main (invoke)
   // overlay
@@ -118,6 +119,8 @@ export interface PanelBridge {
   showGlass(scene: GlassScene): void;
   clearGlass(): void;
   hide(): void;
+  /** The toolbar's window height (CSS px): it grows upward when its details open. */
+  resize(height: number): void;
   /** Shows a save dialog and writes the glossary notes. */
   exportGlossary(request: GlossaryExportRequest): Promise<GlossaryExportResult>;
   /** Each returns an unsubscribe function. */

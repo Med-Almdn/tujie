@@ -26,10 +26,6 @@
   "tabSource": "Source",
   "glossaryEmpty": "No terms saved for this document yet.",
   "sourceEmpty": "No source text for this explanation.",
-  "welcomeTitle": "Welcome to 图解 TuJie",
-  "welcomeBody": "Which language should TuJie explain in? You can switch any time.",
-  "chooseZh": "中文",
-  "chooseEn": "English",
   "added": "Added by TuJie (not in your text)",
   "notGrounded": "Could not find this in your text",
   "prev": "Previous",
@@ -49,9 +45,13 @@
   "glossaryNotesFrom": "Document",
   "glossaryNotesDate": "Date",
   "glossaryNotesFooter": "Exported from TuJie.",
-  "demoBadge": "Demo: a recorded drawing (no agent needed)",
   "demoNoFollowup": "Follow-up questions need the agent; demo drawings are recorded.",
   "pauseNarration": "Pause",
   "playNarration": "Play",
-  "replayNarration": "Replay on the page"
+  "replayNarration": "Replay on the page",
+  "details": "Details",
+  "chooseLanguage": "Choose the explanation language",
+  "askAbout": "Ask about “{title}”…",
+  "closeDetails": "Hide details",
+  "demoShort": "Recorded demo"
 }
