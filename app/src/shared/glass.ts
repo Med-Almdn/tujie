@@ -5,6 +5,7 @@
 // Pure: no Electron or DOM here, so placement is unit-tested.
 import type { Box, OverlayRect } from "./ipc/channels";
 import { InkCoverage, type InkMap } from "./inkMap";
+import type { BoardScene } from "./board";
 
 export interface GlassNote {
   /** Stable id (the element's): a note is written (animated) once, then stays. */
@@ -42,6 +43,9 @@ export interface GlassScene {
   underlines: GlassUnderline[];
   marks: GlassMark[];
   notes: GlassNote[];
+  /** The dark board: when there is one, the explanation is written on it instead of beside the
+   * selection. */
+  board?: BoardScene;
 }
 
 export interface GlassNoteDraw {
@@ -63,6 +67,7 @@ export interface GlassSceneDraw {
   viewport: { width: number; height: number };
   /** Where the screen was blank when the user selected; notes are written there when it is known. */
   ink?: InkMap;
+  board?: BoardScene;
 }
 
 // ---- note layout ----------------------------------------------------------------------------
@@ -97,7 +102,10 @@ export function noteSize(text: string, maxWidth = NOTE_MAX_WIDTH): { width: numb
 export const BADGE_W = 26;
 
 /** A note's size with its number badge, if it has one. */
-export function noteBox(note: Pick<GlassNoteDraw, "text" | "n">, maxWidth = NOTE_MAX_WIDTH): { width: number; height: number } {
+export function noteBox(
+  note: Pick<GlassNoteDraw, "text" | "n">,
+  maxWidth = NOTE_MAX_WIDTH,
+): { width: number; height: number } {
   if (note.n === undefined) return noteSize(note.text, maxWidth);
   const size = noteSize(note.text, maxWidth - BADGE_W);
   return { width: size.width + BADGE_W, height: size.height };
@@ -137,7 +145,8 @@ function chooseSide(scene: GlassSceneDraw, width: number, height: number): NoteS
   if (spaceBelow >= height || spaceBelow >= spaceAbove) {
     const rightRoom = viewport.width - (sel.x + sel.width) - GAP - MARGIN;
     const leftRoom = sel.x - GAP - MARGIN;
-    if (Math.max(rightRoom, leftRoom) >= width * 0.8 && spaceBelow < height) return rightRoom >= leftRoom ? "right" : "left";
+    if (Math.max(rightRoom, leftRoom) >= width * 0.8 && spaceBelow < height)
+      return rightRoom >= leftRoom ? "right" : "left";
     return "below";
   }
   return "above";
@@ -254,7 +263,12 @@ interface Rect {
   height: number;
 }
 
-const inflate = (r: Rect, by: number): Rect => ({ x: r.x - by, y: r.y - by, width: r.width + by * 2, height: r.height + by * 2 });
+const inflate = (r: Rect, by: number): Rect => ({
+  x: r.x - by,
+  y: r.y - by,
+  width: r.width + by * 2,
+  height: r.height + by * 2,
+});
 
 /** Gaps between two rects along x and y (0 when they overlap on that axis). */
 function gaps(a: Rect, b: Rect): { dx: number; dy: number } {
@@ -382,7 +396,8 @@ function segmentsCross(a: Segment, b: Segment): boolean {
   const side = (p: Segment["from"], q: Segment["from"], r: Segment["from"]) =>
     Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
   return (
-    side(a.from, a.to, b.from) * side(a.from, a.to, b.to) < 0 && side(b.from, b.to, a.from) * side(b.from, b.to, a.to) < 0
+    side(a.from, a.to, b.from) * side(a.from, a.to, b.to) < 0 &&
+    side(b.from, b.to, a.from) * side(b.from, b.to, a.to) < 0
   );
 }
 
@@ -421,16 +436,25 @@ function arrowTo(note: Rect, line: Rect): PlacedNote["arrow"] {
   const under = line.y + line.height + 3;
   switch (sideOf(note, line)) {
     case "right":
-      return { from: { x: note.x - 4, y: clamp(under, note.y + 6, note.y + note.height - 6) }, to: { x: line.x + line.width + 3, y: under } };
+      return {
+        from: { x: note.x - 4, y: clamp(under, note.y + 6, note.y + note.height - 6) },
+        to: { x: line.x + line.width + 3, y: under },
+      };
     case "left":
-      return { from: { x: note.x + note.width + 4, y: clamp(under, note.y + 6, note.y + note.height - 6) }, to: { x: line.x - 3, y: under } };
+      return {
+        from: { x: note.x + note.width + 4, y: clamp(under, note.y + 6, note.y + note.height - 6) },
+        to: { x: line.x - 3, y: under },
+      };
     case "below": {
       const x = clamp(note.x + note.width / 2, line.x + 6, line.x + line.width - 6);
       return { from: { x: clamp(x, note.x + 6, note.x + note.width - 6), y: note.y - 4 }, to: { x, y: under + 3 } };
     }
     case "above": {
       const x = clamp(note.x + note.width / 2, line.x + 6, line.x + line.width - 6);
-      return { from: { x: clamp(x, note.x + 6, note.x + note.width - 6), y: note.y + note.height + 4 }, to: { x, y: line.y - 3 } };
+      return {
+        from: { x: clamp(x, note.x + 6, note.x + note.width - 6), y: note.y + note.height + 4 },
+        to: { x, y: line.y - 3 },
+      };
     }
   }
 }
@@ -503,7 +527,10 @@ export function underlinePath(rect: OverlayRect, seed: number): string {
 }
 
 /** A gently curved arrow shaft (SVG path data) and its head. */
-export function arrowPaths(from: { x: number; y: number }, to: { x: number; y: number }): { shaft: string; head: string } {
+export function arrowPaths(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+): { shaft: string; head: string } {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const length = Math.hypot(dx, dy) || 1;

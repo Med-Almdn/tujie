@@ -19,6 +19,9 @@ export type {
   ScriptSegment,
   WordMark,
   ClipSection,
+  BoardBlock,
+  BoardMark,
+  BoardSketch,
 } from "@generated/events";
 export type {
   ExplainRequest,

@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import { boardColumns, boardRect, handArrow, markedParts, sketchShape } from "@shared/board";
+import { glassSceneAt, sceneKey } from "@renderer/state/conductor";
+import { initialPanelState, type NarrationClip } from "@renderer/state/panelState";
+import type { Source } from "@shared/contracts";
+
+describe("the board on the screen", () => {
+  it("covers most of the screen and ends above a toolbar in the lower half", () => {
+    const rect = boardRect({ width: 1600, height: 900 }, [{ x: 440, y: 800, width: 720, height: 76 }]);
+    expect(rect.x).toBe(Math.round((1600 - rect.width) / 2));
+    expect(rect.y + rect.height).toBe(800 - 18);
+    expect(rect.width).toBeGreaterThan(1400);
+  });
+
+  it("ignores windows in the upper half and never gets wider than its maximum", () => {
+    const rect = boardRect({ width: 3000, height: 1000 }, [{ x: 0, y: 10, width: 500, height: 80 }]);
+    expect(rect.width).toBe(1500);
+    expect(rect.y + rect.height).toBe(1000 - 35);
+  });
+
+  it("uses more columns on a wide board with many blocks", () => {
+    expect(boardColumns(700, 6)).toBe(1);
+    expect(boardColumns(1200, 1)).toBe(1);
+    expect(boardColumns(1200, 6)).toBe(2);
+    expect(boardColumns(1400, 6)).toBe(3);
+  });
+});
+
+describe("highlighter in a line", () => {
+  it("cuts the line around each mark, in order, skipping overlaps and missing text", () => {
+    const parts = markedParts("faster air → lower pressure", [
+      { text: "lower pressure", color: "yellow" },
+      { text: "faster", color: "green" },
+      { text: "pressure", color: "pink" },
+      { text: "nowhere", color: "blue" },
+    ]);
+    expect(parts).toEqual([
+      { text: "faster", color: "green" },
+      { text: " air → " },
+      { text: "lower pressure", color: "yellow" },
+    ]);
+    expect(markedParts("plain", [])).toEqual([{ text: "plain" }]);
+  });
+});
+
+describe("sketches", () => {
+  it("draws a cross with one arrow (shaft and head) and one label per side given", () => {
+    const shape = sketchShape({ kind: "cross", up: "Lift", down: "Weight", items: [], rows: [] })!;
+    expect(shape.strokes).toHaveLength(4);
+    expect(shape.labels.map((l) => l.text)).toEqual(["Lift", "Weight"]);
+  });
+
+  it("draws a cycle with an arc and a head between each pair, and a split with a line per item", () => {
+    const cycle = sketchShape({ kind: "cycle", items: ["a", "b", "c"], rows: [] })!;
+    expect(cycle.strokes).toHaveLength(6);
+    const split = sketchShape({ kind: "split", center: "x", items: ["a", "b"], rows: [] })!;
+    expect(split.strokes).toHaveLength(2);
+    expect(split.labels[0]).toMatchObject({ text: "x", main: true });
+  });
+
+  it("leaves chains and tables to text", () => {
+    expect(sketchShape({ kind: "chain", items: ["a", "b"], rows: [] })).toBeNull();
+    expect(sketchShape({ kind: "table", items: [], rows: [["a", "b"]] })).toBeNull();
+  });
+
+  it("draws arrows the same way every time", () => {
+    expect(handArrow({ x: 0, y: 0 }, { x: 100, y: 0 }, 3)).toEqual(handArrow({ x: 0, y: 0 }, { x: 100, y: 0 }, 3));
+  });
+});
+
+describe("the board follows the voice", () => {
+  const source = { screen_rect: [100, 200, 900, 400], origin: "ocr" } as unknown as Source;
+  const script = ["e1", "e2"].map((id) => ({
+    element_id: id,
+    read: "",
+    say: `say ${id}`,
+    note: `note ${id}`,
+    words: [],
+    board: { lines: [`line ${id}`], marks: [] },
+  }));
+  const clip: NarrationClip = {
+    elementId: "e1",
+    url: "/all",
+    durationMs: 6000,
+    part: "say",
+    marks: [],
+    sections: [
+      { elementId: "e1", ms: 0 },
+      { elementId: "e2", ms: 3000 },
+    ],
+  };
+  const spec = { title: "Boiling" } as unknown as typeof initialPanelState.spec;
+  const state = { ...initialPanelState, source, script, spec, narration: [clip] };
+
+  it("shows every block without a voice, and none before it starts", () => {
+    expect(glassSceneAt(state, null)?.board?.blocks.map((b) => b.shown)).toEqual([true, true]);
+    expect(glassSceneAt(state, { clip: -1, ms: 0 })?.board?.blocks.map((b) => b.shown)).toEqual([false, false]);
+    expect(glassSceneAt(state, null)?.board?.title).toBe("Boiling");
+  });
+
+  it("writes each block when the voice reaches its element", () => {
+    const first = glassSceneAt(state, { clip: 0, ms: 1000 })!;
+    expect(first.board?.blocks.map((b) => [b.id, b.shown, b.active])).toEqual([
+      ["e1", true, true],
+      ["e2", false, false],
+    ]);
+    const second = glassSceneAt(state, { clip: 0, ms: 3500 })!;
+    expect(second.board?.blocks.map((b) => [b.shown, b.active])).toEqual([
+      [true, false],
+      [true, true],
+    ]);
+    expect(sceneKey(first)).not.toBe(sceneKey(second));
+  });
+});

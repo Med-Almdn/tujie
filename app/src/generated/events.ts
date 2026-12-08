@@ -218,6 +218,54 @@ export interface ScriptSegment {
    * The screen words of `read`, in reading order, when the selection was OCR'd.
    */
   words?: GroundedWord[];
+  board?: BoardBlock;
+}
+/**
+ * The element's block on the dark board.
+ */
+export interface BoardBlock {
+  /**
+   * A short question or heading over the block.
+   */
+  heading?: string;
+  /**
+   * 1 to 3 short handwritten lines; arrows and symbols welcome (→, =, +, ↑, ↓).
+   */
+  lines: string[];
+  marks?: BoardMark[];
+  sketch?: BoardSketch;
+}
+/**
+ * A highlighter stroke over words of one of the block's lines.
+ */
+export interface BoardMark {
+  /**
+   * The highlighted words, exactly as they appear in one of the lines.
+   */
+  text: string;
+  color: "yellow" | "green" | "orange" | "blue" | "pink";
+}
+/**
+ * A small hand-drawn sketch: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells.
+ */
+export interface BoardSketch {
+  kind: "cross" | "chain" | "cycle" | "split" | "table";
+  /**
+   * chain, cycle, split: the labels, in order.
+   */
+  items?: string[];
+  /**
+   * split and cross: the label in the middle (optional for cross).
+   */
+  center?: string;
+  up?: string;
+  down?: string;
+  left?: string;
+  right?: string;
+  /**
+   * table: the rows, the first one is the header.
+   */
+  rows?: string[][];
 }
 export interface AudioEvent {
   event: "audio";

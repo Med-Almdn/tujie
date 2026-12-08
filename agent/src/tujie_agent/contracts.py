@@ -17,6 +17,9 @@ from tujie_agent.generated.api import (
 )
 from tujie_agent.generated.events import (
     AudioEvent,
+    BoardBlock,
+    BoardMark,
+    BoardSketch,
     ClipSection,
     DoneEvent,
     ErrorEvent,
@@ -83,6 +86,9 @@ __all__ = [
     "PROTOCOL_VERSION",
     "Anchor",
     "AudioEvent",
+    "BoardBlock",
+    "BoardMark",
+    "BoardSketch",
     "Cell",
     "CellAnchor",
     "ClipSection",

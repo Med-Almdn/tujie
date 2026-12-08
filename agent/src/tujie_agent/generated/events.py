@@ -96,6 +96,68 @@ class ClipSection(BaseModel):
     """
 
 
+class BoardMark(BaseModel):
+    """
+    A highlighter stroke over words of one of the block's lines.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: str
+    """
+    The highlighted words, exactly as they appear in one of the lines.
+    """
+    color: Literal["yellow", "green", "orange", "blue", "pink"]
+
+
+class BoardSketch(BaseModel):
+    """
+    A small hand-drawn sketch: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    kind: Literal["cross", "chain", "cycle", "split", "table"]
+    items: list[str] | None = []
+    """
+    chain, cycle, split: the labels, in order.
+    """
+    center: str | None = None
+    """
+    split and cross: the label in the middle (optional for cross).
+    """
+    up: str | None = None
+    down: str | None = None
+    left: str | None = None
+    right: str | None = None
+    rows: list[list[str]] | None = []
+    """
+    table: the rows, the first one is the header.
+    """
+
+
+class BoardBlock(BaseModel):
+    """
+    What is written on the dark board for one element while it is explained: a heading, a few handwritten lines with highlighter on the key words, and sometimes a small sketch.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    heading: str | None = None
+    """
+    A short question or heading over the block.
+    """
+    lines: list[str]
+    """
+    1 to 3 short handwritten lines; arrows and symbols welcome (→, =, +, ↑, ↓).
+    """
+    marks: list[BoardMark] | None = Field([], validate_default=True)
+    sketch: BoardSketch | None = None
+
+
 class ScriptSegment(BaseModel):
     """
     What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.
@@ -124,6 +186,10 @@ class ScriptSegment(BaseModel):
     words: list[GroundedWord] | None = Field([], validate_default=True)
     """
     The screen words of `read`, in reading order, when the selection was OCR'd.
+    """
+    board: BoardBlock | None = None
+    """
+    The element's block on the dark board.
     """
 
 

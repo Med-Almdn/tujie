@@ -204,7 +204,10 @@ export function App() {
           lastHeadRef.current?.clip === s.narration.length - 1;
         if (ended) {
           endedAtRef.current ??= Date.now();
-          const stillShown = Date.now() - endedAtRef.current < GLASS_LINGER_MS;
+          // Notes beside the selection fade soon after the voice ends; a board stays to be read
+          // until Esc, the close button or a new selection.
+          const hasBoard = s.script.some((segment) => segment.board);
+          const stillShown = hasBoard || Date.now() - endedAtRef.current < GLASS_LINGER_MS;
           scene = stillShown ? glassSceneAt(s, null) : null;
         } else {
           const head = lastHeadRef.current ?? { clip: -1, ms: 0 };

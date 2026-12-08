@@ -4,7 +4,8 @@ Runs after publish. For each element, in drawing order:
 
 - `read`: the element's source words, taken from its grounding (the words OCR found on screen)
   or from its anchor; never from a model, so what is read aloud is what is on screen;
-- `say` and `note`: written by the narrator model in one call, length-checked here.
+- `say`, `note` and `board` (the element's block on the dark board): written by the narrator
+  model in one call, checked and trimmed here.
 
 If the model fails, or skips an element, that element gets a script built from its label, so
 the glass and the voice always have something to show. Without a gateway (the offline fixture
@@ -27,6 +28,7 @@ from tujie_agent.contracts import (
 )
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.language import detect_language
+from tujie_agent.pipeline.board import clean_block
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import TuJieError
 from tujie_agent.pipeline.events import EventBus
@@ -116,15 +118,17 @@ class ScriptStep:
         for element in order:
             read = reads[element.id]
             words = grounding[element.id].words if element.id in grounding else None
-            say, note = written.get(element.id, (element.label, element.label))
+            say, note, board = written.get(element.id, (element.label, element.label, None))
+            note = short_note(note) or short_note(element.label)
             segments.append(
                 ScriptSegment(
                     element_id=element.id,
                     read=read,
                     read_language=source_language if read else None,
                     say=short_say(drop_repeat(say, read)) or short_say(note) or element.label,
-                    note=short_note(note) or short_note(element.label),
+                    note=note,
                     words=list(words or []) if read else [],
+                    board=clean_block(board, note),
                 )
             )
         ctx.script = segments
@@ -139,8 +143,9 @@ class ScriptStep:
 
     async def _write(
         self, ctx: RequestContext, spec: Spec, order: list[Element], reads: dict[str, str]
-    ) -> dict[str, tuple[str, str]]:
-        """(say, note) by element id from the narrator model; {} if there is none or it fails."""
+    ) -> dict[str, tuple[str, str, object]]:
+        """(say, note, raw board block) by element id from the narrator model; {} if there is
+        none or it fails."""
         if self._gateway is None or self._prompts is None:
             return {}
         payload = {
@@ -148,11 +153,11 @@ class ScriptStep:
             "title": spec.title,
             "summary": spec.summary,
             "elements": [
-                {"id": e.id, "label": e.label, "kind": e.kind, "read": reads[e.id]} for e in order
+                {"id": e.id, "label": e.label, "kind": e.kind, "source": reads[e.id]} for e in order
             ],
         }
         messages = [
-            Message(role="system", content=self._prompts.text("script.v1.md")),
+            Message(role="system", content=self._prompts.text("script.v2.md")),
             Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
         ]
         try:
@@ -171,17 +176,17 @@ async def _ignore(_text: str) -> None:
     """The script is used whole, once it has arrived."""
 
 
-def parse_script(text: str, known: set[str]) -> dict[str, tuple[str, str]]:
+def parse_script(text: str, known: set[str]) -> dict[str, tuple[str, str, object]]:
     try:
         raw = extract_object(text).get("segments", [])
     except (ValueError, json.JSONDecodeError):
         return {}
-    out: dict[str, tuple[str, str]] = {}
+    out: dict[str, tuple[str, str, object]] = {}
     for item in raw if isinstance(raw, list) else []:
         if not isinstance(item, dict):
             continue
         element_id = str(item.get("element_id", ""))
         say, note = str(item.get("say", "")).strip(), str(item.get("note", "")).strip()
         if element_id in known and element_id not in out and say:
-            out[element_id] = (say, note)
+            out[element_id] = (say, note, item.get("board"))
     return out

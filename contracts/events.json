@@ -289,6 +289,120 @@
         }
       }
     },
+    "BoardMark": {
+      "title": "BoardMark",
+      "description": "A highlighter stroke over words of one of the block's lines.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "color"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The highlighted words, exactly as they appear in one of the lines."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "yellow",
+            "green",
+            "orange",
+            "blue",
+            "pink"
+          ]
+        }
+      }
+    },
+    "BoardSketch": {
+      "title": "BoardSketch",
+      "description": "A small hand-drawn sketch: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "cross",
+            "chain",
+            "cycle",
+            "split",
+            "table"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "chain, cycle, split: the labels, in order."
+        },
+        "center": {
+          "type": "string",
+          "description": "split and cross: the label in the middle (optional for cross)."
+        },
+        "up": {
+          "type": "string"
+        },
+        "down": {
+          "type": "string"
+        },
+        "left": {
+          "type": "string"
+        },
+        "right": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": [],
+          "description": "table: the rows, the first one is the header."
+        }
+      }
+    },
+    "BoardBlock": {
+      "title": "BoardBlock",
+      "description": "What is written on the dark board for one element while it is explained: a heading, a few handwritten lines with highlighter on the key words, and sometimes a small sketch.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lines"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string",
+          "description": "A short question or heading over the block."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1 to 3 short handwritten lines; arrows and symbols welcome (→, =, +, ↑, ↓)."
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoardMark"
+          },
+          "default": []
+        },
+        "sketch": {
+          "$ref": "#/$defs/BoardSketch"
+        }
+      }
+    },
     "ScriptSegment": {
       "title": "ScriptSegment",
       "type": "object",
@@ -327,6 +441,10 @@
           },
           "default": [],
           "description": "The screen words of `read`, in reading order, when the selection was OCR'd."
+        },
+        "board": {
+          "$ref": "#/$defs/BoardBlock",
+          "description": "The element's block on the dark board."
         }
       }
     },

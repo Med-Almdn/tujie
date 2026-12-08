@@ -18,6 +18,7 @@ import {
   type GlassSceneDraw,
 } from "@shared/glass";
 import { color, tokens } from "@renderer/theme/tokens";
+import { clearBoard, drawBoard } from "./board";
 
 const PAD = 3;
 const SVG = "http://www.w3.org/2000/svg";
@@ -66,7 +67,8 @@ const markLayer = div("layer");
 const strokes = document.createElementNS(SVG, "svg");
 strokes.setAttribute("class", "layer");
 const noteLayer = div("layer");
-document.body.append(hoverLayer, markLayer, strokes, noteLayer);
+const boardLayer = div("layer");
+document.body.append(boardLayer, hoverLayer, markLayer, strokes, noteLayer);
 
 interface DrawnNote {
   el: HTMLDivElement;
@@ -273,7 +275,12 @@ function wipe(): void {
 
 window.tujieHighlighter.onDraw(({ rects, scene }: HighlightDraw) => {
   drawHover(rects);
-  if (!scene) return wipe();
+  if (!scene) {
+    clearBoard(boardLayer);
+    return wipe();
+  }
+  // With a board, the explanation is written on it, not beside the selection.
+  if (drawBoard(boardLayer, scene.board, scene.viewport, scene.avoid)) return wipe();
   drawMarks(scene);
   drawUnderlines(scene);
   drawNotes(scene);

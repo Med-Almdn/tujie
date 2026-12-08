@@ -72,7 +72,7 @@ def test_the_model_reply_is_parsed_and_unknown_or_empty_segments_are_dropped() -
             ]
         }
     )
-    assert parse_script(reply, {"e1", "e2"}) == {"e1": ("Compare the query.", "q·k")}
+    assert parse_script(reply, {"e1", "e2"}) == {"e1": ("Compare the query.", "q·k", None)}
     assert parse_script("not json at all", {"e1"}) == {}
 
 
@@ -99,7 +99,7 @@ async def test_the_script_event_reads_the_source_then_says_and_notes(
     system, user = clients[role_model(live_settings, "narrator")].calls[1]
     assert "note" in system.content
     payload = json.loads(user.content)
-    assert payload["elements"][3]["read"] == "weighted sum of the values"
+    assert payload["elements"][3]["source"] == "weighted sum of the values"
 
 
 async def test_without_a_script_reply_each_element_is_scripted_from_its_label(

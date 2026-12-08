@@ -16,7 +16,7 @@ export interface Playhead {
   ms: number;
 }
 
-type SceneState = Pick<PanelState, "source" | "script" | "grounding" | "narration">;
+type SceneState = Pick<PanelState, "source" | "script" | "grounding" | "narration"> & Partial<Pick<PanelState, "spec">>;
 
 /** One element's turn in the narration: a clip, or one section of a clip that explains several. */
 interface Turn {
@@ -45,7 +45,10 @@ export function glassSceneAt(state: SceneState, head: Playhead | null): GlassSce
   const full = glassSceneFor(state);
   if (!full || head === null) return full;
   const turns = turnsAt(state.narration, head);
-  if (turns.length === 0) return { ...full, underlines: [], notes: [], marks: [] };
+  if (turns.length === 0) {
+    const board = full.board && { ...full.board, blocks: full.board.blocks.map((b) => ({ ...b, shown: false })) };
+    return { ...full, underlines: [], notes: [], marks: [], ...(board ? { board } : {}) };
+  }
 
   const reached = new Set(turns.map((c) => c.elementId));
   // A note is written when its explanation starts; narration without a script has no "say"
@@ -60,6 +63,18 @@ export function glassSceneAt(state: SceneState, head: Playhead | null): GlassSce
       .map((u) => ({ ...u, active: u.id === current.elementId })),
     notes: full.notes.filter((n) => explained.has(n.id)).map((n) => ({ ...n, active: n.id === current.elementId })),
     marks: clip && clip.part === "read" ? marksAt(state, clip, head.ms) : [],
+    ...(full.board
+      ? {
+          board: {
+            ...full.board,
+            blocks: full.board.blocks.map((b) => ({
+              ...b,
+              shown: reached.has(b.id),
+              active: b.id === current.elementId,
+            })),
+          },
+        }
+      : {}),
   };
 }
 
@@ -87,6 +102,7 @@ export function sceneKey(scene: GlassScene | null): string {
     scene.notes.map((n) => `${n.id}${n.active === false ? "-" : ""}`).join(","),
     scene.marks.length,
     current.join(";"),
+    (scene.board?.blocks ?? []).map((b) => `${b.shown ? "+" : "-"}${b.active ? "*" : ""}`).join(""),
   ].join("|");
 }
 
