@@ -81,8 +81,9 @@ providers:
   bailian:
     base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
     api_key_env: DASHSCOPE_API_KEY
-  opendev:
-    base_url_env: OPENDEV_BASE_URL # check the OpenDev docs for the OpenAI-compatible URL
+  opendev: # the OpenDev gateway: one key serves Claude, Qwen, GLM, ... (OpenAI-compatible)
+    base_url: https://api.openai-next.com/v1
+    base_url_env: OPENDEV_BASE_URL # optional: overrides base_url when set in .env
     api_key_env: OPENDEV_API_KEY
   zhipu: # GLM (BigModel), OpenAI-compatible
     base_url: https://open.bigmodel.cn/api/paas/v4
@@ -114,19 +115,22 @@ model_sets:
       - { provider: zhipu, model: glm-4v-flash }
     narrator:
       - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
-  production: # the OpenDev id for Sonnet may differ: check the provider's model list
+  # production: everything through the OpenDev gateway (one key, OPENDEV_BASE_URL + OPENDEV_API_KEY),
+  # ids copied exactly from its model list; the GLM test key backs up each role if OpenDev fails.
+  production:
     router:
-      - { provider: bailian, model: qwen-turbo }
-      - { provider: bailian, model: qwen-plus }
+      - { provider: opendev, model: qwen-turbo }
+      - { provider: zhipu, model: glm-4-flash }
     filler:
       - { provider: opendev, model: claude-sonnet-5-5 }
-      - { provider: bailian, model: qwen-max }
+      - { provider: opendev, model: qwen-max }
+      - { provider: zhipu, model: glm-4-plus }
     vision:
-      - { provider: bailian, model: qwen-vl-plus }
-      - { provider: opendev, model: claude-sonnet-5-5 }
+      - { provider: opendev, model: qwen-vl-plus }
+      - { provider: zhipu, model: glm-4v-flash }
     narrator:
-      - { provider: bailian, model: qwen-turbo }
-      - { provider: bailian, model: qwen-plus }
+      - { provider: opendev, model: qwen-turbo }
+      - { provider: zhipu, model: glm-4-flash }
 
 # CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
 # and Anthropic's USD 3 / 15 at 7.2 CNY per USD for Sonnet. Verify before quoting them in the demo:
