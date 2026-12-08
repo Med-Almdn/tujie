@@ -70,7 +70,6 @@ export function Toolbar(props: ToolbarProps) {
         gap: 10,
         fontFamily: bar.font,
         color: bar.ink,
-        textShadow: bar.textShadow,
       }}
     >
       <div
@@ -86,7 +85,7 @@ export function Toolbar(props: ToolbarProps) {
             borderRadius: bar.radius,
             background: bar.surface,
             border: `1px solid ${bar.border}`,
-            boxShadow: `${bar.shadow}, ${bar.sheen}`,
+            boxShadow: bar.sheen,
             userSelect: "none",
           } as CSSProperties
         }
@@ -178,7 +177,6 @@ function Mark({ busy }: { busy: boolean }) {
         height: 38,
         flex: "0 0 38px",
         borderRadius: 11,
-        boxShadow: bar.accentGlow,
         animation: busy ? "tj-breathe 1.4s ease-in-out infinite" : undefined,
         marginRight: 6,
       }}
@@ -242,6 +240,7 @@ function Middle(props: MiddleProps) {
           caretColor: bar.accent,
           fontFamily: "inherit",
           fontSize: 15,
+          fontWeight: 500,
           padding: "8px 4px",
         }}
       />
@@ -277,7 +276,8 @@ function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live";
         display: "flex",
         alignItems: "center",
         gap: 10,
-        fontSize: 14.5,
+        fontSize: 15,
+        fontWeight: 500,
         color,
         whiteSpace: "nowrap",
         overflow: "hidden",

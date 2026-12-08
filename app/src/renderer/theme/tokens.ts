@@ -47,15 +47,13 @@ export const tokens = {
       "radial-gradient(70% 160% at 92% 130%, rgba(47, 128, 255, 0.42) 0%, rgba(47, 128, 255, 0) 62%), " +
       "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0.02) 100%), " +
       "rgba(20, 22, 28, 0.86)",
-    /** Text over the glass keeps a soft dark halo, so it reads over whatever is behind. */
-    textShadow: "0 1px 2px rgba(0, 0, 0, 0.55)",
     /** Light catching the glass's top edge, and its darker bottom edge. */
     sheen:
       "inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -1px 0 rgba(255, 255, 255, 0.08), inset 0 0 18px rgba(255, 255, 255, 0.05)",
     border: "rgba(255, 255, 255, 0.24)",
     ink: palette.white,
     /** Secondary text: light gray, softened (still above 4.5:1 on the bar). */
-    muted: "rgba(213, 213, 213, 0.74)",
+    muted: "rgba(225, 225, 228, 0.86)",
     /** A glass control: a faint steel-blue fill and a ring. */
     control: "rgba(255, 255, 255, 0.09)",
     controlBorder: "rgba(255, 255, 255, 0.22)",
@@ -74,9 +72,9 @@ export const tokens = {
     busy: "#c9ab52",
     live: "#d0808b",
     error: "#e8a9b1",
-    shadow: "0 14px 36px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25)",
     radius: 30,
-    font: '"Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
+    /** The Text cut of Segoe UI Variable is drawn for small sizes: crisper than Display at 13-15 px. */
+    font: '"Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
   },
   /** The glass: a teacher's pen over the real document. */
   glass: {
