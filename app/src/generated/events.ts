@@ -4,7 +4,7 @@
  * Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart.
  */
 export type StreamEvent =
-  RoutedEvent | SpecPartialEvent | SpecFinalEvent | AudioEvent | TraceEvent | DoneEvent | ErrorEvent;
+  RoutedEvent | SpecPartialEvent | SpecFinalEvent | ScriptEvent | AudioEvent | TraceEvent | DoneEvent | ErrorEvent;
 export type VisualTypeName =
   "flow" | "formula" | "stepper" | "concept_map" | "timeline" | "comparison" | "table" | "code_trace" | "text_card";
 export type Language = "zh" | "en";
@@ -17,6 +17,10 @@ export type RegionKind = "text" | "formula" | "table" | "code" | "figure";
  * @maxItems 4
  */
 export type Box = [number, number, number, number];
+/**
+ * Language of `read` (the source's), which may differ from the explanation's.
+ */
+export type Language1 = "zh" | "en";
 
 export interface RoutedEvent {
   event: "routed";
@@ -182,6 +186,38 @@ export interface Cell {
    * @maxItems 4
    */
   box?: [number, number, number, number] | null;
+}
+/**
+ * The narration script, sent once after spec_final, in drawing order. Audio for it follows in `audio` events.
+ */
+export interface ScriptEvent {
+  event: "script";
+  request_id: string;
+  language: Language;
+  segments: ScriptSegment[];
+}
+/**
+ * What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.
+ */
+export interface ScriptSegment {
+  element_id: ElementId;
+  /**
+   * The element's source text, read aloud first: its anchor's words as they are on screen. Empty for an added element.
+   */
+  read: string;
+  read_language?: Language1;
+  /**
+   * The spoken explanation that follows, in the spec's language: one or two short sentences.
+   */
+  say: string;
+  /**
+   * The short note written on the glass beside the words (at most about 10 words, or 16 Chinese characters).
+   */
+  note: string;
+  /**
+   * The screen words of `read`, in reading order, when the selection was OCR'd.
+   */
+  words?: GroundedWord[];
 }
 export interface AudioEvent {
   event: "audio";

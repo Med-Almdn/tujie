@@ -45,7 +45,12 @@ async def test_fixture_profile_emits_routed_spec_done(
     settings: Settings, attention_request: ExplainRequest
 ) -> None:
     recorder = await _run(settings, attention_request)
-    assert [name for name in recorder.names if name != "trace"] == ["routed", "spec_final", "done"]
+    assert [name for name in recorder.names if name != "trace"] == [
+        "routed",
+        "spec_final",
+        "script",
+        "done",
+    ]
     final = next(e for e in recorder.events if isinstance(e, SpecFinalEvent))
     assert final.grounding and all(result.ok for result in final.grounding)
 

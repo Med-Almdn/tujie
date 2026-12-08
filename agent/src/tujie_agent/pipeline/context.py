@@ -8,6 +8,7 @@ from tujie_agent.contracts import (
     FollowupRequest,
     GroundingResult,
     Language,
+    ScriptSegment,
     Source,
     Spec,
     VisualTypeName,
@@ -49,6 +50,8 @@ class RequestContext:
     """The filler's raw reply, kept for the repair call."""
     spec: Spec | None = None
     grounding: list[GroundingResult] = field(default_factory=list)
+    script: list[ScriptSegment] = field(default_factory=list)
+    """The narration script (read, say, note per element), written after publish."""
     problems: list[str] = field(default_factory=list)
     """What `check` found wrong with the spec; `repair` tries to fix it, `publish` refuses it."""
     repaired: bool = False

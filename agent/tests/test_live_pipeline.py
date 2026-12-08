@@ -30,6 +30,14 @@ ATTENTION_TEXT = json.loads(
     (FIXTURES / "sources" / "attention_paragraph.json").read_text(encoding="utf-8")
 )["text"]
 ROUTE_FLOW = json.dumps({"visual_type": "flow", "main_region": "r1", "level": "standard"})
+SCRIPT = json.dumps(
+    {
+        "segments": [
+            {"element_id": f"e{n}", "say": f"why step {n} matters", "note": f"step {n}"}
+            for n in range(1, 5)
+        ]
+    }
+)
 NARRATION = json.dumps(
     {"segments": [{"element_id": f"e{n}", "text": f"segment {n}"} for n in range(1, 5)]}
 )
@@ -79,8 +87,8 @@ async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_rememb
     live_settings: Settings,
 ) -> None:
     tts = FakeTts()
-    # Router and narrator share one small model; the second run is the cache-hit repeat.
-    small = [ROUTE_FLOW, NARRATION, ROUTE_FLOW, NARRATION]
+    # Router, script and narrator share one small model; the second run is the cache-hit repeat.
+    small = [ROUTE_FLOW, SCRIPT, NARRATION, ROUTE_FLOW, SCRIPT, NARRATION]
     replies = _replies(live_settings, router=small, filler=[ATTENTION_SPEC])
     container, clients = offline_container(live_settings, replies, Adapters(tts=tts))
 
@@ -165,7 +173,7 @@ async def test_a_failed_repair_falls_back_to_a_grounded_text_card(live_settings:
     )
     container, _ = offline_container(live_settings, replies)
     recorder, ctx = await _run(container, _request())
-    assert [n for n in recorder.names if n != "trace"][-2:] == ["spec_final", "done"]
+    assert [n for n in recorder.names if n != "trace"][-3:] == ["spec_final", "script", "done"]
     final = _final(recorder)
     assert final.spec.type == "text_card"
     assert all(r.ok for r in final.grounding)
@@ -178,19 +186,22 @@ async def test_with_every_model_down_the_text_is_still_shown_as_key_points(
 ) -> None:
     container, _ = offline_container(live_settings, {})
     recorder, _ = await _run(container, _request())
-    assert [n for n in recorder.names if n != "trace"] == ["routed", "spec_final", "done"]
+    assert [n for n in recorder.names if n != "trace"] == ["routed", "spec_final", "script", "done"]
     assert _final(recorder).spec.type == "text_card"
     notes = _notes(recorder)
     assert "router unavailable" in notes and "fill failed (model_unavailable)" in notes
 
 
 async def test_narration_failure_never_takes_the_drawing_away(live_settings: Settings) -> None:
-    replies = _replies(live_settings, router=[ROUTE_FLOW, NARRATION], filler=[ATTENTION_SPEC])
+    replies = _replies(
+        live_settings, router=[ROUTE_FLOW, SCRIPT, NARRATION], filler=[ATTENTION_SPEC]
+    )
     container, _ = offline_container(live_settings, replies, Adapters(tts=FakeTts(fail=True)))
     recorder, _ = await _run(container, _request())
     assert [n for n in recorder.names if n not in ("trace", "spec_partial")] == [
         "routed",
         "spec_final",
+        "script",
         "done",
     ]
     assert "TTS failed for 4 of 4 segments" in _notes(recorder)

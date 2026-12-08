@@ -13,6 +13,9 @@
       "$ref": "#/$defs/SpecFinalEvent"
     },
     {
+      "$ref": "#/$defs/ScriptEvent"
+    },
+    {
       "$ref": "#/$defs/AudioEvent"
     },
     {
@@ -121,6 +124,36 @@
         }
       }
     },
+    "ScriptEvent": {
+      "title": "ScriptEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The narration script, sent once after spec_final, in drawing order. Audio for it follows in `audio` events.",
+      "required": [
+        "event",
+        "request_id",
+        "language",
+        "segments"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "script"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "language": {
+          "$ref": "common.json#/$defs/Language"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScriptSegment"
+          }
+        }
+      }
+    },
     "GroundingResult": {
       "title": "GroundingResult",
       "type": "object",
@@ -197,6 +230,47 @@
           },
           "minItems": 4,
           "maxItems": 4
+        }
+      }
+    },
+    "ScriptSegment": {
+      "title": "ScriptSegment",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.",
+      "required": [
+        "element_id",
+        "read",
+        "say",
+        "note"
+      ],
+      "properties": {
+        "element_id": {
+          "$ref": "common.json#/$defs/ElementId"
+        },
+        "read": {
+          "type": "string",
+          "description": "The element's source text, read aloud first: its anchor's words as they are on screen. Empty for an added element."
+        },
+        "read_language": {
+          "$ref": "common.json#/$defs/Language",
+          "description": "Language of `read` (the source's), which may differ from the explanation's."
+        },
+        "say": {
+          "type": "string",
+          "description": "The spoken explanation that follows, in the spec's language: one or two short sentences."
+        },
+        "note": {
+          "type": "string",
+          "description": "The short note written on the glass beside the words (at most about 10 words, or 16 Chinese characters)."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GroundedWord"
+          },
+          "default": [],
+          "description": "The screen words of `read`, in reading order, when the selection was OCR'd."
         }
       }
     },

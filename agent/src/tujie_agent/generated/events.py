@@ -55,6 +55,37 @@ class GroundedWord(BaseModel):
     box: list[int] = Field(..., max_length=4, min_length=4)
 
 
+class ScriptSegment(BaseModel):
+    """
+    What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    element_id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
+    read: str
+    """
+    The element's source text, read aloud first: its anchor's words as they are on screen. Empty for an added element.
+    """
+    read_language: Literal["zh", "en"] | None = Field(None, title="Language")
+    """
+    Language of `read` (the source's), which may differ from the explanation's.
+    """
+    say: str
+    """
+    The spoken explanation that follows, in the spec's language: one or two short sentences.
+    """
+    note: str
+    """
+    The short note written on the glass beside the words (at most about 10 words, or 16 Chinese characters).
+    """
+    words: list[GroundedWord] | None = Field([], validate_default=True)
+    """
+    The screen words of `read`, in reading order, when the selection was OCR'd.
+    """
+
+
 class AudioEvent(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -102,6 +133,20 @@ class ErrorEvent(BaseModel):
     fallback: str | None = None
 
 
+class ScriptEvent(BaseModel):
+    """
+    The narration script, sent once after spec_final, in drawing order. Audio for it follows in `audio` events.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    event: Literal["script"]
+    request_id: str
+    language: Literal["zh", "en"] = Field(..., title="Language")
+    segments: list[ScriptSegment]
+
+
 class GroundingResult(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -139,6 +184,7 @@ class StreamEvent(
         RoutedEvent
         | SpecPartialEvent
         | SpecFinalEvent
+        | ScriptEvent
         | AudioEvent
         | TraceEvent
         | DoneEvent
@@ -149,6 +195,7 @@ class StreamEvent(
         RoutedEvent
         | SpecPartialEvent
         | SpecFinalEvent
+        | ScriptEvent
         | AudioEvent
         | TraceEvent
         | DoneEvent

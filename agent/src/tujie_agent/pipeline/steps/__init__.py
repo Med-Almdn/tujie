@@ -26,6 +26,7 @@ from tujie_agent.pipeline.steps.read_formula import ReadFormulaStep
 from tujie_agent.pipeline.steps.remember import RememberStep
 from tujie_agent.pipeline.steps.repair import RepairStep
 from tujie_agent.pipeline.steps.route import RouteStep
+from tujie_agent.pipeline.steps.script import ScriptStep
 from tujie_agent.ports.ocr import LayoutDetector, OcrEngine
 from tujie_agent.ports.storage import AudioRepo, CacheRepo, GlossaryRepo
 from tujie_agent.ports.voice import TtsEngine
@@ -105,6 +106,7 @@ def build_step_registry() -> Registry[str, StepFactory]:
         "repair", lambda d: RepairStep(d.need(d.gateway, "a gateway"), d.fill(), d.checker)
     )
     registry.register("publish", lambda d: PublishStep())
+    registry.register("script", lambda d: ScriptStep(d.gateway, d.prompts))
     registry.register(
         "narrate",
         lambda d: NarrateStep(

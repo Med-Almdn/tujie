@@ -47,5 +47,25 @@ describe("panel reducer", () => {
     const spoken = reducePanel(asking, { event: "audio", request_id: "r", element_id: "e1", url: "/a.mp3", duration_ms: 900 });
     expect(spoken.narration).toEqual([{ elementId: "e1", url: "/a.mp3", durationMs: 900 }]);
   });
+
+  it("keeps the narration script and clears it for a new request or follow-up", () => {
+    const segment = {
+      element_id: "e1",
+      read: "dot product of the query with each key",
+      read_language: "en" as const,
+      say: "Each query is compared with every key.",
+      note: "compare q·k",
+      words: [{ text: "dot", box: [10, 20, 30, 14] as [number, number, number, number] }],
+    };
+    const scripted = reducePanel(initialPanelState, {
+      event: "script",
+      request_id: "r",
+      language: "en",
+      segments: [segment],
+    });
+    expect(scripted.script).toEqual([segment]);
+    expect(reducePanel(scripted, { event: "local_followup_started", question: null }).script).toEqual([]);
+    expect(reducePanel(scripted, { event: "local_request_started" }).script).toEqual([]);
+  });
 });
 

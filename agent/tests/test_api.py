@@ -71,7 +71,7 @@ def test_explain_requires_token(settings: Settings) -> None:
 def test_explain_streams_events_to_done(settings: Settings) -> None:
     with _client(settings) as client:
         _, events = _explain(client)
-    assert _names(events) == ["routed", "spec_final", "done"]
+    assert _names(events) == ["routed", "spec_final", "script", "done"]
 
 
 def test_spec_final_always_carries_the_source(settings: Settings) -> None:
@@ -105,7 +105,7 @@ def test_followup_streams_like_explain_and_reuses_the_source(
         assert accepted["stream_path"] == f"/stream/{accepted['request_id']}"
         events = _stream(client, accepted["stream_path"])
 
-    assert _names(events) == ["routed", "spec_final", "done"]
+    assert _names(events) == ["routed", "spec_final", "script", "done"]
     original_source = _spec_final(original_events).source
     source = _spec_final(events).source
     assert source is not None and original_source is not None
@@ -265,7 +265,7 @@ def test_live_followup_sends_the_previous_spec_to_the_filler(live_settings: Sett
             "/followup", headers=AUTH, json={"request_id": original_id, "kind": "example"}
         ).json()
         events = _stream(client, accepted["stream_path"])
-    assert _names(events)[-2:] == ["spec_final", "done"]
+    assert _names(events)[-3:] == ["spec_final", "script", "done"]
     payload = json.loads(clients[filler].calls[1][-1].content)
     assert payload["previous_spec"]["type"] == "flow"
     assert "instruction" in payload

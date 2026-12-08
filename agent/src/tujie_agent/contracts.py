@@ -22,6 +22,8 @@ from tujie_agent.generated.events import (
     GroundedWord,
     GroundingResult,
     RoutedEvent,
+    ScriptEvent,
+    ScriptSegment,
     SpecFinalEvent,
     SpecPartialEvent,
     TraceEvent,
@@ -67,6 +69,7 @@ StreamEvent = (
     RoutedEvent
     | SpecPartialEvent
     | SpecFinalEvent
+    | ScriptEvent
     | AudioEvent
     | TraceEvent
     | DoneEvent
@@ -103,6 +106,8 @@ __all__ = [
     "Region",
     "RegionKind",
     "RoutedEvent",
+    "ScriptEvent",
+    "ScriptSegment",
     "Source",
     "Spec",
     "SpecFinalEvent",

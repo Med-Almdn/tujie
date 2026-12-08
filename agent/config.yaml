@@ -10,10 +10,11 @@ pipeline:
   profile: live
   profiles:
     # ARCHITECTURE.md section 4.1. Steps after `publish` can fail without taking the answer away.
-    live: [ingest, read_formula, route, cache, fill, check, repair, publish, narrate, remember]
+    live: [ingest, read_formula, route, cache, fill, check, repair, publish, script, narrate, remember]
     # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
     # a fixture source, else fixture_spec). Used by the tests and for offline demos.
-    fixture: [ingest, fixture_spec, check, publish, remember]
+    # `script` there has no model: each element's script is its label.
+    fixture: [ingest, fixture_spec, check, publish, script, remember]
   fixture_spec: ../contracts/fixtures/specs/flow_attention.json
   fixtures_dir: ../contracts/fixtures # also the worked examples appended to the filler prompt
 
@@ -46,6 +47,7 @@ timeouts_s:
 # A streamed answer is judged by when it finishes: the filler writes the whole spec in one stream.
 stream_timeouts_s:
   filler: 25
+  narrator: 15 # the narration script: every element's lines in one call
 
 ocr:
   # windows: Windows' built-in OCR, ~0.1 s a selection (Chinese + English OCR languages installed).
