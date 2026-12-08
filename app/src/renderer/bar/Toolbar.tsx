@@ -14,6 +14,7 @@ import { GlossaryView } from "../panel/GlossaryView";
 import { SourceView } from "../panel/SourceView";
 import { SpecView } from "../panel/SpecView";
 import { TracePanel } from "../panel/TracePanel";
+import logo from "../assets/logo.png";
 import { Icon } from "./icons";
 
 export type VoiceStatus = "idle" | "listening" | "transcribing";
@@ -200,29 +201,24 @@ export function Toolbar(props: ToolbarProps) {
   );
 }
 
-/** TuJie's mark: 图 on a blue glass disc; it breathes while TuJie works. */
+/** TuJie's logo; it breathes while TuJie works. */
 function Mark({ busy }: { busy: boolean }) {
   return (
-    <div
+    <img
+      src={logo}
+      alt=""
       aria-hidden="true"
+      draggable={false}
       style={{
-        width: 36,
-        height: 36,
-        flex: "0 0 36px",
-        borderRadius: 18,
-        background: bar.accentFill,
-        display: "grid",
-        placeItems: "center",
-        color: "#fff",
-        fontSize: 16,
-        fontWeight: 700,
-        boxShadow: `${bar.accentGlow}, inset 0 1px 0 rgba(255,255,255,0.35)`,
+        width: 38,
+        height: 38,
+        flex: "0 0 38px",
+        borderRadius: 11,
+        boxShadow: bar.accentGlow,
         animation: busy ? "tj-breathe 1.4s ease-in-out infinite" : undefined,
         marginRight: 6,
       }}
-    >
-      图
-    </div>
+    />
   );
 }
 
