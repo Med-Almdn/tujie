@@ -63,9 +63,12 @@ ocr:
 voice:
   # Speech out. windows: the voices installed in Windows (free, local, ~0.1-0.3 s a sentence)
   #   with word timings for the glass. bailian: CosyVoice (needs DASHSCOPE_API_KEY). none: silent.
-  # gateway: qwen3-tts-flash through the OpenDev gateway (natural voices, chosen by the user
-  # 2026-12-08: Cherry for Chinese, Katerina for English); the Windows voices if it fails.
-  tts_engine: gateway
+  # qwen: qwen3-tts-flash directly at DashScope, streamed (DASHSCOPE_API_KEY): a 4 s sentence in
+  #   1.5-3 s. gateway: the same voice through OpenDev, 5-7 s and throttled (measured 2026-12-08).
+  # Voices chosen by the user: Cherry for Chinese, Katerina for English. The Windows voice
+  # speaks a clip the cloud voice fails.
+  tts_engine: qwen
+  tts_provider: bailian
   gateway_tts_model: qwen3-tts-flash
   gateway_voices: { zh: Cherry, en: Katerina }
   windows_voices: { zh: Microsoft Huihui, en: Microsoft Zira }

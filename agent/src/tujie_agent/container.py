@@ -34,6 +34,7 @@ from tujie_agent.adapters.voice import (
     FallbackTts,
     GatewayTts,
     QwenAsr,
+    QwenTts,
     TranscriptionAsr,
     WindowsTts,
     windows_voices_available,
@@ -123,21 +124,34 @@ def real_adapters(settings: Settings) -> Adapters:
             log.warning("PaddleOCR is not installed (uv sync --extra ocr): clipboard text only")
     voice = settings.voice
     base_url, api_key = _provider_url_and_key(settings, voice.provider)
+    tts_url, tts_key = _provider_url_and_key(settings, voice.tts_provider or voice.provider)
     local = (
         WindowsTts(voice.windows_voices, voice.windows_rate)
-        if voice.tts_engine in ("windows", "gateway") and windows_voices_available()
+        if voice.tts_engine in ("windows", "gateway", "qwen") and windows_voices_available()
         else None
     )
-    if voice.tts_engine == "gateway" and api_key and base_url:
-        cloud = GatewayTts(
-            base_url=base_url,
-            api_key=api_key,
+    cloud: TtsEngine | None = None
+    if voice.tts_engine == "qwen" and tts_key and tts_url:
+        cloud = QwenTts(
+            base_url=tts_url,
+            api_key=tts_key,
             model=voice.gateway_tts_model,
             voices=dict(voice.gateway_voices),
             timeout_s=voice.tts_timeout_s,
         )
+    elif voice.tts_engine == "gateway" and tts_key and tts_url:
+        cloud = GatewayTts(
+            base_url=tts_url,
+            api_key=tts_key,
+            model=voice.gateway_tts_model,
+            voices=dict(voice.gateway_voices),
+            timeout_s=voice.tts_timeout_s,
+        )
+    if cloud is not None:
         adapters.tts = FallbackTts(cloud, local) if local else cloud
-    elif voice.tts_engine in ("windows", "gateway"):
+    elif voice.tts_engine in ("windows", "gateway", "qwen"):
+        if voice.tts_engine != "windows":
+            log.warning("no key for the %s voice: the Windows voice speaks", voice.tts_engine)
         adapters.tts = local
         if local is None:
             log.warning("no Windows voice is installed: narration is off")
@@ -239,7 +253,7 @@ def build_container(
         # Windows voices are free; the price is CosyVoice's.
         tts_cny_per_10k_chars=(
             settings.voice.tts_cny_per_10k_chars
-            if settings.voice.tts_engine in ("bailian", "gateway")
+            if settings.voice.tts_engine in ("bailian", "gateway", "qwen")
             else 0.0
         ),
     )

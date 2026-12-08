@@ -2,6 +2,7 @@
 
 - CosyVoiceTts: text to speech over the DashScope duplex WebSocket (run-task, continue-task,
   finish-task). Asks for 16-bit mono PCM and wraps it in a WAV header, so the duration is exact.
+- QwenTts: qwen3-tts-flash text to speech over the native API, streamed (SSE).
 - QwenAsr: speech to text with a Qwen ASR model over the OpenAI-compatible endpoint, which takes
   the recording as a base64 data URI (no file upload, no public URL).
 
@@ -158,3 +159,82 @@ class QwenAsr:
             )
         text = str(response.json()["choices"][0]["message"].get("content") or "").strip()
         return text, detect_language(text)
+
+
+QWEN_TTS_PATH = "/api/v1/services/aigc/multimodal-generation/generation"
+QWEN_TTS_RATE = 24_000
+"""qwen3-tts streams 16-bit mono PCM at 24 kHz."""
+_LANGUAGE_TYPE = {"zh": "Chinese", "en": "English"}
+
+
+def native_host(base_url: str) -> str:
+    """The DashScope host of a compatible-mode URL (the native API lives under /api/v1)."""
+    return base_url.split("/compatible-mode")[0].split("/api/v1")[0].rstrip("/")
+
+
+class QwenTts:
+    """qwen3-tts-flash called directly at DashScope, streamed (SSE): the PCM chunks are joined
+    into one WAV, so the duration is exact. Measured 2026-12-08: a 4 s sentence is ready in
+    1.5-3 s, against 5-7 s through the OpenDev gateway. No word timings: they are estimated."""
+
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        api_key: str,
+        model: str,
+        voices: dict[Language, str],
+        timeout_s: float = 10.0,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self._url = native_host(base_url) + QWEN_TTS_PATH
+        self._api_key = api_key
+        self._model = model
+        self._voices = voices
+        self._timeout = timeout_s
+        self._transport = transport
+
+    async def synthesize(self, text: str, language: Language) -> SpeechClip:
+        from tujie_agent.adapters.voice.speech import estimate_words
+
+        payload = {
+            "model": self._model,
+            "input": {
+                "text": text,
+                "voice": self._voices[language],
+                "language_type": _LANGUAGE_TYPE[language],
+            },
+        }
+        headers = {"Authorization": f"Bearer {self._api_key}", "X-DashScope-SSE": "enable"}
+        pcm = bytearray()
+        try:
+            async with (
+                httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client,
+                client.stream("POST", self._url, headers=headers, json=payload) as response,
+            ):
+                if response.status_code >= 400:
+                    body = (await response.aread())[:200].decode(errors="replace")
+                    raise ModelUnavailableError(
+                        f"{self._model}: HTTP {response.status_code} {body}"
+                    )
+                async for line in response.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    event = json.loads(line[5:])
+                    audio = (event.get("output") or {}).get("audio") or {}
+                    if audio.get("data"):
+                        pcm += base64.b64decode(audio["data"])
+        except httpx.TimeoutException as error:
+            raise ModelTimeoutError(f"{self._model} took too long") from error
+        except (httpx.HTTPError, json.JSONDecodeError) as error:
+            raise ModelUnavailableError(f"{self._model}: {error}") from error
+        if len(pcm) < 2:
+            raise ModelUnavailableError(f"{self._model}: no audio in the reply")
+        pcm = pcm[: len(pcm) - len(pcm) % 2]
+        duration = round(len(pcm) / 2 * 1000 / QWEN_TTS_RATE)
+        return SpeechClip(
+            audio=pcm_to_wav(bytes(pcm), QWEN_TTS_RATE),
+            mime_type="audio/wav",
+            duration_ms=duration,
+            words=estimate_words(text, duration),
+        )

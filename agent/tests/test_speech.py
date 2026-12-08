@@ -103,3 +103,57 @@ def test_a_streamed_wav_with_a_placeholder_size_gets_its_real_length() -> None:
     with wave.open(io.BytesIO(audio)) as wav:
         assert wav.getnframes() == 16 * 800
     assert clean_wav(b"not audio") == (b"", 0)
+
+
+async def test_qwen_voice_joins_the_streamed_chunks_into_one_timed_wav() -> None:
+    import base64
+    import json
+
+    from tujie_agent.adapters.voice import QwenTts
+
+    sent: dict[str, object] = {}
+    chunk = base64.b64encode(b"\x01\x00" * 12_000).decode()  # 0.5 s at 24 kHz
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        sent["url"] = str(request.url)
+        sent["sse"] = request.headers.get("x-dashscope-sse")
+        sent["body"] = json.loads(request.read())
+        events = [{"output": {"audio": {"data": chunk}}}] * 2 + [{"output": {"audio": {}}}]
+        stream = "".join(f"id:{i}\ndata:{json.dumps(e)}\n\n" for i, e in enumerate(events))
+        return httpx.Response(200, text=stream, headers={"content-type": "text/event-stream"})
+
+    tts = QwenTts(
+        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        api_key="k",
+        model="qwen3-tts-flash",
+        voices={"zh": "Cherry", "en": "Katerina"},
+        transport=httpx.MockTransport(handle),
+    )
+    clip = await tts.synthesize("光合作用", "zh")
+
+    assert sent["url"] == (
+        "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation"
+    )
+    assert sent["sse"] == "enable"
+    assert sent["body"] == {
+        "model": "qwen3-tts-flash",
+        "input": {"text": "光合作用", "voice": "Cherry", "language_type": "Chinese"},
+    }
+    assert clip.duration_ms == 1000
+    with wave.open(io.BytesIO(clip.audio)) as wav:
+        assert (wav.getframerate(), wav.getnframes()) == (24_000, 24_000)
+    assert len(clip.words) == 4
+
+
+async def test_qwen_voice_refusal_is_unavailable() -> None:
+    from tujie_agent.adapters.voice import QwenTts
+
+    tts = QwenTts(
+        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        api_key="k",
+        model="qwen3-tts-flash",
+        voices={"zh": "Cherry", "en": "Katerina"},
+        transport=httpx.MockTransport(lambda _: httpx.Response(401, text="bad key")),
+    )
+    with pytest.raises(ModelUnavailableError):
+        await tts.synthesize("hi", "en")
