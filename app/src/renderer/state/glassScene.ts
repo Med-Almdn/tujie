@@ -11,12 +11,15 @@ export function glassSceneFor(state: Pick<PanelState, "source" | "script" | "gro
   const selection = state.source?.screen_rect as Box | undefined;
   if (!selection || state.script.length === 0) return null;
   const scene: GlassScene = { selection, underlines: [], marks: [], notes: [] };
+  let n = 0;
   for (const segment of state.script) {
+    if (!segment.note && !state.grounding.some((g) => g.element_id === segment.element_id && g.ok)) continue;
+    n += 1;
     const grounding = state.grounding.find((g) => g.element_id === segment.element_id && g.ok);
     const boxes = (grounding?.boxes ?? []) as Box[];
-    if (boxes.length > 0) scene.underlines.push({ id: segment.element_id, boxes });
+    if (boxes.length > 0) scene.underlines.push({ id: segment.element_id, boxes, n });
     if (segment.note) {
-      scene.notes.push({ id: segment.element_id, text: segment.note, anchor: unionBox(boxes) ?? selection });
+      scene.notes.push({ id: segment.element_id, text: segment.note, anchor: unionBox(boxes) ?? selection, n });
     }
   }
   return scene.notes.length > 0 || scene.underlines.length > 0 ? scene : null;

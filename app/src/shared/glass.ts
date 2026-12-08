@@ -14,12 +14,15 @@ export interface GlassNote {
   anchor: Box;
   /** False for notes of elements already explained: their arrows fade. */
   active?: boolean;
+  /** The element's number (1, 2, 3…): shown on the note and at the start of its words. */
+  n?: number;
 }
 
 export interface GlassUnderline {
   id: string;
   /** One box per source line; each gets its own pen stroke. */
   boxes: Box[];
+  n?: number;
 }
 
 export interface GlassMark {
@@ -42,12 +45,13 @@ export interface GlassNoteDraw {
   text: string;
   anchor: OverlayRect;
   active?: boolean;
+  n?: number;
 }
 
 /** The same scene in CSS pixels of the glass window, plus what it must not cover. */
 export interface GlassSceneDraw {
   selection: OverlayRect;
-  underlines: { id: string; rects: OverlayRect[] }[];
+  underlines: { id: string; rects: OverlayRect[]; n?: number }[];
   marks: { rect: OverlayRect; current: boolean }[];
   notes: GlassNoteDraw[];
   /** Areas notes must not cover (the TuJie panel). */
@@ -85,6 +89,16 @@ export function noteSize(text: string, maxWidth = NOTE_MAX_WIDTH): { width: numb
   };
 }
 
+/** Width of the number badge written before a numbered note. */
+export const BADGE_W = 26;
+
+/** A note's size with its number badge, if it has one. */
+export function noteBox(note: Pick<GlassNoteDraw, "text" | "n">, maxWidth = NOTE_MAX_WIDTH): { width: number; height: number } {
+  if (note.n === undefined) return noteSize(note.text, maxWidth);
+  const size = noteSize(note.text, maxWidth - BADGE_W);
+  return { width: size.width + BADGE_W, height: size.height };
+}
+
 export type NoteSide = "right" | "left" | "below" | "above";
 
 export interface PlacedNote {
@@ -93,6 +107,8 @@ export interface PlacedNote {
   side: NoteSide;
   /** Arrow from the note's edge to the anchor's nearest edge. */
   arrow: { from: { x: number; y: number }; to: { x: number; y: number } };
+  /** False when the arrow would be long or cut through text: the matching numbers link them instead. */
+  showArrow: boolean;
 }
 
 function overlaps(a: OverlayRect, b: OverlayRect): boolean {
@@ -126,7 +142,7 @@ function chooseSide(scene: GlassSceneDraw, width: number, height: number): NoteS
 /** Places each note beside the selection, level with its anchor, without overlapping. */
 export function placeNotes(scene: GlassSceneDraw): PlacedNote[] {
   if (scene.ink && scene.notes.length > 0) return placeInBlank(scene, scene.ink);
-  const sized = scene.notes.map((note) => ({ note, size: noteSize(note.text) }));
+  const sized = scene.notes.map((note) => ({ note, size: noteBox(note) }));
   if (sized.length === 0) return [];
   const widest = Math.max(...sized.map((s) => s.size.width));
   const tallest = Math.max(...sized.map((s) => s.size.height));
@@ -159,6 +175,7 @@ export function placeNotes(scene: GlassSceneDraw): PlacedNote[] {
         rect,
         side,
         arrow: { from: { x: fromX, y: centreY(rect) }, to: { x: toX, y: centreY(target(note)) } },
+        showArrow: true,
       });
     }
   } else {
@@ -208,6 +225,7 @@ export function placeNotes(scene: GlassSceneDraw): PlacedNote[] {
           side === "below"
             ? { from: { x: rect.x + rect.width / 2, y: rect.y - 4 }, to: { x: lineX, y: sel.y + sel.height + 2 } }
             : { from: { x: rect.x + rect.width / 2, y: rect.y + rect.height + 4 }, to: { x: lineX, y: sel.y - 2 } },
+        showArrow: true,
       });
     }
   }
@@ -221,6 +239,9 @@ const REACH_X = 640; // how far from its words a note may go
 const REACH_Y = 260;
 const CLEAN = 0.04; // ink a note may cover (a stray pixel), as a fraction of its cells
 const WIDTHS = [NOTE_MAX_WIDTH, 220, 170, 130];
+const SHORT_ARROW = 150; // longer arrows are left out when the numbers can link note and words
+const ARROW_INK = 10; // px of text an arrow may cross (the gap between two lines)
+const NO_ARROW = 30; // a note with a clean arrow is worth this much distance
 
 interface Rect {
   x: number;
@@ -262,9 +283,11 @@ function placeInBlank(scene: GlassSceneDraw, ink: InkMap): PlacedNote[] {
   const placed: PlacedNote[] = [];
   for (const note of order) {
     const words = linesOf(note);
-    const sizes = [...new Map(WIDTHS.map((w) => noteSize(note.text, w)).map((s) => [`${s.width}x${s.height}`, s])).values()];
-    let best: { rect: Rect; score: number; line: Rect } | null = null;
-    let fallback: { rect: Rect; score: number; line: Rect } | null = null;
+    const sizes = [...new Map(WIDTHS.map((w) => noteBox(note, w)).map((s) => [`${s.width}x${s.height}`, s])).values()];
+    const numbered = note.n !== undefined;
+    type Choice = { rect: Rect; score: number; line: Rect; showArrow: boolean };
+    let best: Choice | null = null;
+    let fallback: Choice | null = null;
     const centre = unionRect(words);
     const xMin = Math.max(MARGIN, Math.floor((centre.x - REACH_X) / STEP) * STEP);
     const xMax = Math.min(viewport.width - MARGIN, centre.x + centre.width + REACH_X);
@@ -291,15 +314,30 @@ function placeInBlank(scene: GlassSceneDraw, ink: InkMap): PlacedNote[] {
           const share = coverage.of(rect);
           if (best && near + narrow >= best.score) continue; // cannot win: skip the arrow check
           const arrow = arrowTo(rect, line);
-          if (taken.some((t) => segmentHitsRect(arrow, t))) continue; // never through another note
-          const tangles = placed.filter((p) => segmentsCross(arrow, p.arrow)).length;
+          const throughNote = taken.some((t) => segmentHitsRect(arrow, t));
+          const tangles = placed.filter((p) => p.showArrow && segmentsCross(arrow, p.arrow)).length;
           const crossing = arrowInk(coverage, arrow);
-          const score = near + narrow + crossing * 1.5 + tangles * 250;
+          const length = Math.hypot(arrow.to.x - arrow.from.x, arrow.to.y - arrow.from.y);
+          const clean = !throughNote && tangles === 0 && crossing <= ARROW_INK && length <= SHORT_ARROW;
+          let score: number;
+          let showArrow: boolean;
+          if (clean) {
+            score = near + narrow + crossing;
+            showArrow = true;
+          } else if (numbered) {
+            // The numbers link this note to its words: no arrow, so nothing cuts through the text.
+            score = near + narrow + NO_ARROW;
+            showArrow = false;
+          } else {
+            if (throughNote) continue; // an unnumbered note needs its arrow: never through a note
+            score = near + narrow + crossing * 1.5 + tangles * 250;
+            showArrow = true;
+          }
           if (share <= CLEAN) {
-            if (!best || score < best.score) best = { rect, score, line };
+            if (!best || score < best.score) best = { rect, score, line, showArrow };
           } else if (!best) {
             const dirty = score + share * 4000;
-            if (!fallback || dirty < fallback.score) fallback = { rect, score: dirty, line };
+            if (!fallback || dirty < fallback.score) fallback = { rect, score: dirty, line, showArrow };
           }
         }
       }
@@ -307,7 +345,13 @@ function placeInBlank(scene: GlassSceneDraw, ink: InkMap): PlacedNote[] {
     const chosen = best ?? fallback;
     if (!chosen) continue;
     taken.push(chosen.rect);
-    placed.push({ id: note.id, rect: chosen.rect, side: sideOf(chosen.rect, chosen.line), arrow: arrowTo(chosen.rect, chosen.line) });
+    placed.push({
+      id: note.id,
+      rect: chosen.rect,
+      side: sideOf(chosen.rect, chosen.line),
+      arrow: arrowTo(chosen.rect, chosen.line),
+      showArrow: chosen.showArrow,
+    });
   }
   return placed;
 }

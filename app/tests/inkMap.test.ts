@@ -66,7 +66,7 @@ describe("notes in the blank space", () => {
     selection: paragraph,
     underlines: lines,
     marks: [],
-    notes: lines.map((l, i) => ({ id: l.id, text: ["Attention mechanism", "Solely attention-based", "Efficient training", "High BLEU score"][i]!, anchor: l.rects[0]! })),
+    notes: lines.map((l, i) => ({ id: l.id, n: i + 1, text: ["Attention mechanism", "Solely attention-based", "Efficient training", "High BLEU score"][i]!, anchor: l.rects[0]! })),
     avoid: [panel],
     viewport: { width: 1856, height: 900 },
     ink: mapOf(1856, 904, [paragraph, below, { x: 1060, y: 40, width: 140, height: 860 }, { x: 0, y: 0, width: 1856, height: 64 }]),
@@ -95,8 +95,26 @@ describe("notes in the blank space", () => {
     }
   });
 
-  it("never runs an arrow through another note", () => {
+  it("shows only short arrows that cross no text, note or other arrow; the numbers link the rest", () => {
     const placed = placeNotes(scene);
+    const cover = new InkCoverage(scene.ink!);
+    for (const p of placed.filter((p) => p.showArrow)) {
+      const length = Math.hypot(p.arrow.to.x - p.arrow.from.x, p.arrow.to.y - p.arrow.from.y);
+      expect(length).toBeLessThanOrEqual(150);
+      let inked = 0;
+      for (let t = 0.15; t < 0.85; t += 0.05) {
+        const x = p.arrow.from.x + (p.arrow.to.x - p.arrow.from.x) * t;
+        const y = p.arrow.from.y + (p.arrow.to.y - p.arrow.from.y) * t;
+        if (cover.of({ x: x - 1, y: y - 1, width: 2, height: 2 }) > 0) inked++;
+      }
+      expect((inked / 14) * length).toBeLessThanOrEqual(16); // px over text: at most the gap to its line
+    }
+  });
+
+  it("gives an unnumbered note an arrow, never through another note", () => {
+    const unnumbered = { ...scene, notes: scene.notes.map((note) => ({ ...note, n: undefined })) };
+    const placed = placeNotes(unnumbered);
+    expect(placed.every((p) => p.showArrow)).toBe(true);
     for (const p of placed)
       for (const q of placed) {
         if (q === p) continue;

@@ -124,8 +124,18 @@ describe("glass scene from the panel state", () => {
   it("underlines grounded elements and anchors each note on its lines", () => {
     const scene = glassSceneFor({ ...initialPanelState, source, script, grounding });
     expect(scene?.selection).toEqual([100, 200, 900, 400]);
-    expect(scene?.underlines).toEqual([{ id: "e1", boxes: grounding[0]!.boxes }]);
-    expect(scene?.notes).toEqual([{ id: "e1", text: "light in", anchor: [110, 210, 300, 255] }]);
+    expect(scene?.underlines).toEqual([{ id: "e1", boxes: grounding[0]!.boxes, n: 1 }]);
+    expect(scene?.notes).toEqual([{ id: "e1", text: "light in", anchor: [110, 210, 300, 255], n: 1 }]);
+  });
+
+  it("numbers the drawn elements in reading order, skipping ones with nothing to draw", () => {
+    const three = [
+      { element_id: "e0", read: "", say: "Added.", note: "", words: [] },
+      ...script.slice(0, 1),
+      { element_id: "e3", read: "", say: "More.", note: "an aside", words: [] },
+    ];
+    const scene = glassSceneFor({ ...initialPanelState, source, script: three, grounding });
+    expect(scene?.notes.map((n) => [n.id, n.n])).toEqual([["e1", 1], ["e3", 2]]);
   });
 
   it("draws nothing before the script arrives", () => {

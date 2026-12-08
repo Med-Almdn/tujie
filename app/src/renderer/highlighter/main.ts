@@ -37,6 +37,14 @@ style.textContent = `
   .note.cjk { font-family: ${pen.brush}; font-weight: 600; }
   .note.write { animation: write var(--ms) steps(var(--steps), end) var(--delay) both; }
   @keyframes write { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px -6px -6px -6px); } }
+  .badge, .num { box-sizing: content-box; width: 18px; height: 18px; border: 2px solid ${pen.pen}; border-radius: 50%;
+          background: ${pen.paper}; color: ${pen.pen}; font: 700 12px/18px "Segoe UI", sans-serif; text-align: center;
+          text-shadow: none; }
+  .badge { position: fixed; width: 14px; height: 14px; border-width: 1.6px; font-size: 10px; line-height: 14px;
+           background: transparent; text-shadow: 0 0 2px #fff, 0 0 3px #fff;
+           animation: pop 280ms ease-out var(--delay) both; }
+  .num { display: inline-block; margin-right: 6px; vertical-align: 3px; transform: rotate(1.2deg); }
+  @keyframes pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .mark { position: fixed; border-radius: 3px; mix-blend-mode: multiply; transition: background 120ms ease; }
   .hover { position: fixed; border: 3px solid ${color.highlight}; background: ${color.highlightFill};
            border-radius: 4px; box-sizing: border-box; box-shadow: 0 0 0 2px rgba(0,0,0,0.15); }
@@ -55,7 +63,11 @@ interface DrawnNote {
   shaft: SVGPathElement;
   head: SVGPathElement;
 }
-const underlines = new Map<string, SVGPathElement[]>();
+interface DrawnUnderline {
+  paths: SVGPathElement[];
+  badge: HTMLDivElement | null;
+}
+const underlines = new Map<string, DrawnUnderline>();
 const notes = new Map<string, DrawnNote>();
 
 function div(className: string): HTMLDivElement {
@@ -122,13 +134,14 @@ function drawMarks(scene: GlassSceneDraw): void {
 
 function drawUnderlines(scene: GlassSceneDraw): void {
   const wanted = new Set(scene.underlines.map((u) => u.id));
-  for (const [id, paths] of underlines) {
+  for (const [id, drawn] of underlines) {
     if (!wanted.has(id)) {
-      paths.forEach((p) => p.remove());
+      drawn.paths.forEach((p) => p.remove());
+      drawn.badge?.remove();
       underlines.delete(id);
     }
   }
-  for (const { id, rects } of scene.underlines) {
+  for (const { id, rects, n } of scene.underlines) {
     if (underlines.has(id)) continue;
     // Line after line, like one pen moving down the paragraph.
     let delay = 0;
@@ -138,7 +151,19 @@ function drawUnderlines(scene: GlassSceneDraw): void {
       delay += ms;
       return path;
     });
-    underlines.set(id, paths);
+    // The element's number at the start of its words, matching the number on its note.
+    let badge: HTMLDivElement | null = null;
+    const first = rects[0];
+    if (n !== undefined && first) {
+      badge = div("badge");
+      badge.textContent = String(n);
+      // A footnote-style mark just above the first letter: in the gap between lines, see-through.
+      badge.style.left = `${first.x - 9}px`;
+      badge.style.top = `${first.y - 12}px`;
+      badge.style.setProperty("--delay", "0ms");
+      noteLayer.append(badge);
+    }
+    underlines.set(id, { paths, badge });
   }
 }
 
@@ -165,13 +190,21 @@ function drawNotes(scene: GlassSceneDraw): void {
       existing.el.style.maxWidth = `${note.rect.width}px`;
       reshape(existing.shaft, shaft);
       reshape(existing.head, head);
+      existing.shaft.style.visibility = existing.head.style.visibility = note.showArrow ? "" : "hidden";
       existing.shaft.classList.toggle("faded", faded);
       existing.head.classList.toggle("faded", faded);
       continue;
     }
     const text = byId.get(note.id)?.text ?? "";
     const el = div(`note write ${isCjkNote(text) ? "cjk" : "latin"}`);
-    el.textContent = text;
+    const n = byId.get(note.id)?.n;
+    if (n !== undefined) {
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(n);
+      el.append(num);
+    }
+    el.append(text);
     el.style.left = `${note.rect.x}px`;
     el.style.top = `${note.rect.y}px`;
     el.style.maxWidth = `${note.rect.width}px`;
@@ -183,6 +216,7 @@ function drawNotes(scene: GlassSceneDraw): void {
     // The arrow is drawn once the note is written.
     const shaftPath = stroke(shaft, 380, delay + ms);
     const headPath = stroke(head, 160, delay + ms + 360);
+    if (!note.showArrow) shaftPath.style.visibility = headPath.style.visibility = "hidden";
     notes.set(note.id, { el, shaft: shaftPath, head: headPath });
     delay += ms + 600;
   }

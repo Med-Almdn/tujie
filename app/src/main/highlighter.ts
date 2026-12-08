@@ -95,12 +95,12 @@ export class Highlighter {
     const selection = local(scene.selection)!;
     return {
       selection,
-      underlines: scene.underlines.map((u) => ({ id: u.id, rects: many(u.boxes) })),
+      underlines: scene.underlines.map((u) => ({ id: u.id, rects: many(u.boxes), n: u.n })),
       marks: scene.marks.flatMap((m) => {
         const rect = local(m.box);
         return rect ? [{ rect, current: m.current }] : [];
       }),
-      notes: scene.notes.map((n) => ({ id: n.id, text: n.text, anchor: local(n.anchor) ?? selection, active: n.active })),
+      notes: scene.notes.map((n) => ({ id: n.id, text: n.text, anchor: local(n.anchor) ?? selection, active: n.active, n: n.n })),
       avoid: this.options
         .avoid()
         .map((r) => ({ x: r.x - display.bounds.x, y: r.y - display.bounds.y, width: r.width, height: r.height })),
