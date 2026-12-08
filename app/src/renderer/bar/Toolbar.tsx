@@ -39,7 +39,11 @@ export interface ToolbarProps {
   notice: MessageKey | null;
   demo: boolean;
   glossaryExportStatus: string | null;
-  narration: { paused: boolean; onPauseToggle: () => void; onReplay: () => void } | null;
+  narration: {
+    paused: boolean;
+    onPauseToggle: () => void;
+    onReplay: () => void;
+  } | null;
   reveal: Reveal | null;
   onExportGlossary: () => void;
   onHover: (elementId: string | null) => void;
@@ -92,13 +96,7 @@ export function Toolbar(props: ToolbarProps) {
       }}
     >
       {open ? (
-        <Sheet
-          {...props}
-          language={language}
-          tab={tab}
-          onTab={chooseTab}
-          onClose={() => setOpen(false)}
-        />
+        <Sheet {...props} language={language} tab={tab} onTab={chooseTab} onClose={() => setOpen(false)} />
       ) : null}
 
       <div
@@ -110,17 +108,25 @@ export function Toolbar(props: ToolbarProps) {
             display: "flex",
             alignItems: "center",
             gap: 6,
-            padding: "0 10px 0 12px",
+            padding: "0 11px 0 12px",
             borderRadius: bar.radius,
             background: bar.surface,
             border: `1px solid ${bar.border}`,
-            boxShadow: bar.shadow,
+            boxShadow: `${bar.shadow}, ${bar.sheen}`,
             userSelect: "none",
           } as CSSProperties
         }
       >
         <Mark busy={busy} />
-        <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", ...noDrag }}>
+        <div
+          style={{
+            flex: 1,
+            minWidth: 0,
+            display: "flex",
+            alignItems: "center",
+            ...noDrag,
+          }}
+        >
           {props.uiLanguage === null ? (
             <Choose onChoose={props.onChooseLanguage} />
           ) : (
@@ -169,7 +175,11 @@ export function Toolbar(props: ToolbarProps) {
               </IconButton>
             ) : null}
             {hasExplanation || state.status === "error" ? (
-              <IconButton label={t(language, open ? "closeDetails" : "details")} pressed={open} onClick={() => setOpen(!open)}>
+              <IconButton
+                label={t(language, open ? "closeDetails" : "details")}
+                pressed={open}
+                onClick={() => setOpen(!open)}
+              >
                 <Icon name="details" />
               </IconButton>
             ) : null}
@@ -190,23 +200,23 @@ export function Toolbar(props: ToolbarProps) {
   );
 }
 
-/** TuJie's mark: 图 on a pen-pink tile; it breathes while TuJie works. */
+/** TuJie's mark: 图 on a blue glass disc; it breathes while TuJie works. */
 function Mark({ busy }: { busy: boolean }) {
   return (
     <div
       aria-hidden="true"
       style={{
-        width: 30,
-        height: 30,
-        flex: "0 0 30px",
-        borderRadius: 9,
-        background: bar.mark,
+        width: 36,
+        height: 36,
+        flex: "0 0 36px",
+        borderRadius: 18,
+        background: bar.accentFill,
         display: "grid",
         placeItems: "center",
         color: "#fff",
         fontSize: 16,
         fontWeight: 700,
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.25)",
+        boxShadow: `${bar.accentGlow}, inset 0 1px 0 rgba(255,255,255,0.35)`,
         animation: busy ? "tj-breathe 1.4s ease-in-out infinite" : undefined,
         marginRight: 6,
       }}
@@ -229,14 +239,11 @@ interface MiddleProps extends ToolbarProps {
 function Middle(props: MiddleProps) {
   const { state, language } = props;
   if (props.voiceStatus !== "idle") {
-    return (
-      <Status tone="live">
-        {t(language, props.voiceStatus === "listening" ? "listening" : "transcribing")}
-      </Status>
-    );
+    return <Status tone="live">{t(language, props.voiceStatus === "listening" ? "listening" : "transcribing")}</Status>;
   }
   if (props.busy) {
-    const text = state.status === "waiting" ? t(language, "waiting") : `${t(language, "routed")} ${state.visualType ?? ""}`;
+    const text =
+      state.status === "waiting" ? t(language, "waiting") : `${t(language, "routed")} ${state.visualType ?? ""}`;
     return <Status tone="busy">{text}</Status>;
   }
   if (state.status === "error" && state.error) {
@@ -250,7 +257,15 @@ function Middle(props: MiddleProps) {
   if (!props.hasExplanation) return <Status tone="muted">{t(language, "idle")}</Status>;
   const title = state.spec?.title ?? "";
   return (
-    <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+    <div
+      style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        minWidth: 0,
+      }}
+    >
       {props.demo ? <Pill>{t(language, "demoShort")}</Pill> : null}
       <input
         value={props.question}
@@ -264,14 +279,14 @@ function Middle(props: MiddleProps) {
           border: "none",
           outline: "none",
           color: bar.ink,
-          caretColor: tokens.glass.pen,
+          caretColor: bar.accent,
           fontFamily: "inherit",
           fontSize: 15,
           padding: "8px 4px",
         }}
       />
       {props.question.trim() ? (
-        <IconButton label={t(language, "ask")} onClick={props.onSubmit}>
+        <IconButton label={t(language, "ask")} primary onClick={props.onSubmit}>
           <Icon name="send" />
         </IconButton>
       ) : null}
@@ -335,7 +350,13 @@ function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live";
 function Dot({ color }: { color: string }) {
   return (
     <span
-      style={{ width: 8, height: 8, borderRadius: 4, background: color, animation: "tj-breathe 1s ease-in-out infinite" }}
+      style={{
+        width: 8,
+        height: 8,
+        borderRadius: 4,
+        background: color,
+        animation: "tj-breathe 1s ease-in-out infinite",
+      }}
     />
   );
 }
@@ -350,7 +371,7 @@ function Dots() {
             width: 5,
             height: 5,
             borderRadius: 3,
-            background: tokens.glass.pen,
+            background: bar.accent,
             animation: `tj-bounce 1.1s ease-in-out ${i * 0.15}s infinite`,
           }}
         />
@@ -366,8 +387,9 @@ function Pill({ children }: { children: ReactNode }) {
         fontSize: 11.5,
         padding: "3px 8px",
         borderRadius: 999,
-        background: "rgba(214, 51, 108, 0.18)",
-        color: "#ff9cbc",
+        background: bar.accentSoft,
+        border: `1px solid rgba(47, 143, 255, 0.35)`,
+        color: "#9cc9ff",
         whiteSpace: "nowrap",
       }}
     >
@@ -377,7 +399,7 @@ function Pill({ children }: { children: ReactNode }) {
 }
 
 function Divider() {
-  return <span style={{ width: 1, height: 22, background: bar.border, margin: "0 4px" }} />;
+  return <span style={{ width: 1, height: 20, background: bar.border, margin: "0 3px" }} />;
 }
 
 interface IconButtonProps {
@@ -387,13 +409,24 @@ interface IconButtonProps {
   pressed?: boolean;
   live?: boolean;
   disabled?: boolean;
+  /** The blue, filled button (send). */
+  primary?: boolean;
 }
 
-function IconButton({ label, onClick, children, pressed = false, live = false, disabled = false }: IconButtonProps) {
+/** A round glass button: a faint fill and a ring; blue and filled when primary. */
+function IconButton({
+  label,
+  onClick,
+  children,
+  pressed = false,
+  live = false,
+  disabled = false,
+  primary = false,
+}: IconButtonProps) {
   return (
     <button
       type="button"
-      className="tj-icon"
+      className={primary ? "tj-icon tj-primary" : "tj-icon"}
       title={label}
       aria-label={label}
       aria-pressed={pressed}
@@ -406,10 +439,12 @@ function IconButton({ label, onClick, children, pressed = false, live = false, d
         flex: "0 0 36px",
         display: "grid",
         placeItems: "center",
-        border: "none",
-        borderRadius: 11,
-        background: pressed ? bar.pressed : "transparent",
-        color: live ? bar.live : pressed ? bar.ink : bar.muted,
+        boxSizing: "border-box",
+        border: primary ? "none" : `1px solid ${bar.controlBorder}`,
+        borderRadius: 18,
+        background: primary ? bar.accentFill : pressed ? bar.pressed : bar.control,
+        boxShadow: primary ? bar.accentGlow : "inset 0 1px 0 rgba(255,255,255,0.10)",
+        color: primary ? "#fff" : live ? bar.live : pressed ? bar.ink : bar.muted,
         cursor: disabled ? "default" : "pointer",
         opacity: disabled ? 0.4 : 1,
       }}
@@ -427,11 +462,11 @@ function TextButton({ label, onClick, strong = false }: { label: string; onClick
       onClick={onClick}
       style={{
         ...noDrag,
-        height: 32,
-        padding: "0 10px",
-        border: strong ? `1px solid ${bar.border}` : "none",
-        borderRadius: 10,
-        background: strong ? bar.hover : "transparent",
+        height: 34,
+        padding: strong ? "0 16px" : "0 10px",
+        border: strong ? `1px solid ${bar.controlBorder}` : "none",
+        borderRadius: 17,
+        background: strong ? bar.control : "transparent",
         color: strong ? bar.ink : bar.muted,
         fontFamily: "inherit",
         fontSize: 13,
@@ -466,37 +501,67 @@ function Sheet(props: SheetProps) {
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
-        borderRadius: bar.radius,
+        borderRadius: bar.sheetRadius,
         background: bar.surface,
         border: `1px solid ${bar.border}`,
-        boxShadow: bar.shadow,
+        boxShadow: `${bar.shadow}, ${bar.sheen}`,
         overflow: "hidden",
         animation: "tj-rise 220ms ease-out both",
       }}
     >
-      <nav style={{ display: "flex", alignItems: "center", gap: 4, padding: "10px 10px 8px 14px" }}>
-        {tabs.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            className="tj-icon"
-            onClick={() => props.onTab(id)}
-            style={{
-              height: 30,
-              padding: "0 12px",
-              border: "none",
-              borderRadius: 9,
-              background: props.tab === id ? bar.pressed : "transparent",
-              color: props.tab === id ? bar.ink : bar.muted,
-              fontFamily: "inherit",
-              fontSize: 13,
-              cursor: "pointer",
-            }}
-          >
-            {t(language, label)}
-          </button>
-        ))}
+      <nav
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "12px 12px 10px 18px",
+        }}
+      >
+        <span
+          style={{
+            fontSize: 17,
+            fontWeight: 600,
+            color: bar.ink,
+            letterSpacing: 0.2,
+          }}
+        >
+          {t(language, "details")}
+        </span>
         <span style={{ flex: 1 }} />
+        <div
+          style={{
+            display: "flex",
+            gap: 2,
+            padding: 3,
+            borderRadius: 18,
+            background: bar.control,
+            border: `1px solid ${bar.controlBorder}`,
+            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.10)",
+          }}
+        >
+          {tabs.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              className={props.tab === id ? "tj-icon tj-primary" : "tj-icon"}
+              onClick={() => props.onTab(id)}
+              style={{
+                height: 28,
+                padding: "0 14px",
+                border: "none",
+                borderRadius: 14,
+                background: props.tab === id ? bar.accentFill : "transparent",
+                boxShadow: props.tab === id ? bar.accentGlow : "none",
+                color: props.tab === id ? "#fff" : bar.muted,
+                fontFamily: "inherit",
+                fontSize: 13,
+                cursor: "pointer",
+              }}
+            >
+              {t(language, label)}
+            </button>
+          ))}
+        </div>
         <IconButton label={t(language, "closeDetails")} onClick={props.onClose}>
           <Icon name="close" size={15} />
         </IconButton>
@@ -506,9 +571,9 @@ function Sheet(props: SheetProps) {
           flex: 1,
           minHeight: 0,
           overflow: "auto",
-          margin: "0 10px 10px",
-          padding: "12px 14px",
-          borderRadius: 12,
+          margin: "0 12px 12px",
+          padding: "14px 18px",
+          borderRadius: 20,
           background: bar.sheet,
           color: tokens.color.ink,
           fontFamily: tokens.font.family,
@@ -518,12 +583,25 @@ function Sheet(props: SheetProps) {
           <>
             <h1 style={{ fontSize: tokens.font.size.title, margin: "0 0 4px" }}>{state.spec.title}</h1>
             <p style={{ color: tokens.color.muted, marginTop: 0 }}>{state.spec.summary}</p>
-            <SpecView spec={state.spec} source={state.source} highlightedId={props.highlightedId} onHover={props.onHover} reveal={props.reveal} />
+            <SpecView
+              spec={state.spec}
+              source={state.source}
+              highlightedId={props.highlightedId}
+              onHover={props.onHover}
+              reveal={props.reveal}
+            />
           </>
         ) : null}
-        {props.tab === "source" ? <SourceView language={language} source={state.source} range={props.sourceRange} /> : null}
+        {props.tab === "source" ? (
+          <SourceView language={language} source={state.source} range={props.sourceRange} />
+        ) : null}
         {props.tab === "glossary" ? (
-          <GlossaryView language={language} entries={props.glossary} onExport={props.onExportGlossary} exportStatus={props.glossaryExportStatus} />
+          <GlossaryView
+            language={language}
+            entries={props.glossary}
+            onExport={props.onExportGlossary}
+            exportStatus={props.glossaryExportStatus}
+          />
         ) : null}
         {state.status === "error" && state.error ? (
           <p role="alert" style={{ color: tokens.color.error }}>
@@ -541,7 +619,8 @@ function Sheet(props: SheetProps) {
 const css = document.createElement("style");
 css.textContent = `
   .tj-icon { transition: background 120ms ease, color 120ms ease; }
-  .tj-icon:not(:disabled):hover { background: ${bar.hover} !important; color: ${bar.ink} !important; }
+  .tj-icon:not(:disabled):not(.tj-primary):hover { background: ${bar.hover} !important; color: ${bar.ink} !important; }
+  .tj-primary:hover { filter: brightness(1.08); }
   input::placeholder { color: ${bar.muted}; }
   @keyframes tj-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
   @keyframes tj-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-4px); opacity: 1; } }

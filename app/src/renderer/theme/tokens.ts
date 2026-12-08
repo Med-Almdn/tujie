@@ -20,20 +20,33 @@ export const tokens = {
     series: ["#3b6fd8", "#d9822b"],
   },
   /** The toolbar: a dark floating bar; the explanation itself is drawn on the page. */
+  /** The toolbar: dark glass, silver at the top, deep blue-teal below; blue accents. Opaque: Electron
+   * cannot blur the page behind a window, and unblurred text showing through is hard to read. */
   bar: {
-    surface: "linear-gradient(180deg, #363431 0%, #292826 100%)",
-    border: "rgba(255, 255, 255, 0.10)",
-    ink: "#ecebe8",
-    muted: "#9e9b95",
-    hover: "rgba(255, 255, 255, 0.08)",
-    pressed: "rgba(255, 255, 255, 0.15)",
-    mark: "linear-gradient(135deg, #ef5b8c 0%, #d6336c 55%, #b02556 100%)",
+    surface:
+      "linear-gradient(180deg, rgb(96, 101, 110) 0%, rgb(56, 64, 76) 48%, rgb(15, 42, 60) 100%)",
+    /** Light catching the glass's top edge, and its darker bottom edge. */
+    sheen: "inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.28)",
+    border: "rgba(255, 255, 255, 0.16)",
+    ink: "#f3f6f9",
+    muted: "rgba(232, 238, 245, 0.64)",
+    /** A glass control: a faint fill and a ring. */
+    control: "rgba(255, 255, 255, 0.07)",
+    controlBorder: "rgba(255, 255, 255, 0.17)",
+    hover: "rgba(255, 255, 255, 0.15)",
+    pressed: "rgba(255, 255, 255, 0.22)",
+    accent: "#2f8fff",
+    accentFill: "linear-gradient(180deg, #47a0ff 0%, #1b78f2 100%)",
+    accentGlow: "0 4px 14px rgba(31, 128, 255, 0.40)",
+    accentSoft: "rgba(47, 143, 255, 0.20)",
     live: "#ff5f6d",
-    error: "#ff8a80",
-    shadow: "0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.30)",
-    radius: 18,
-    sheet: "#fbfbfa",
-    font: '"Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
+    error: "#ff9a8f",
+    shadow: "0 18px 44px rgba(4, 12, 24, 0.45), 0 3px 8px rgba(4, 12, 24, 0.30)",
+    radius: 30,
+    sheetRadius: 28,
+    /** The light card the diagram, source and glossary sit on, inside the sheet. */
+    sheet: "rgba(248, 250, 252, 0.97)",
+    font: '"Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif',
   },
   /** The glass: a teacher's pen over the real document. */
   glass: {
