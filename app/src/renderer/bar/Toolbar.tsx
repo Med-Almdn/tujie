@@ -321,6 +321,7 @@ function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live";
       }}
     >
       {tone === "live" ? <Dot color={bar.live} /> : null}
+      {tone === "error" ? <Dot color={bar.live} still /> : null}
       {tone === "busy" ? <Dots /> : null}
       <span
         style={{
@@ -343,7 +344,7 @@ function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live";
   );
 }
 
-function Dot({ color }: { color: string }) {
+function Dot({ color, still = false }: { color: string; still?: boolean }) {
   return (
     <span
       style={{
@@ -351,7 +352,8 @@ function Dot({ color }: { color: string }) {
         height: 8,
         borderRadius: 4,
         background: color,
-        animation: "tj-breathe 1s ease-in-out infinite",
+        flex: "0 0 8px",
+        animation: still ? undefined : "tj-breathe 1s ease-in-out infinite",
       }}
     />
   );
@@ -367,7 +369,7 @@ function Dots() {
             width: 5,
             height: 5,
             borderRadius: 3,
-            background: bar.accent,
+            background: bar.busy,
             animation: `tj-bounce 1.1s ease-in-out ${i * 0.15}s infinite`,
           }}
         />
@@ -384,8 +386,8 @@ function Pill({ children }: { children: ReactNode }) {
         padding: "3px 8px",
         borderRadius: 999,
         background: bar.accentSoft,
-        border: `1px solid rgba(47, 143, 255, 0.35)`,
-        color: "#9cc9ff",
+        border: `1px solid ${bar.accentSoftBorder}`,
+        color: bar.accentSoftInk,
         whiteSpace: "nowrap",
       }}
     >
@@ -409,7 +411,7 @@ interface IconButtonProps {
   primary?: boolean;
 }
 
-/** A round glass button: a faint fill and a ring; blue and filled when primary. */
+/** A round glass button: a faint steel-blue fill and a ring; steel blue and filled when primary. */
 function IconButton({
   label,
   onClick,
@@ -439,8 +441,8 @@ function IconButton({
         border: primary ? "none" : `1px solid ${bar.controlBorder}`,
         borderRadius: 18,
         background: primary ? bar.accentFill : pressed ? bar.pressed : bar.control,
-        boxShadow: primary ? bar.accentGlow : "inset 0 1px 0 rgba(255,255,255,0.10)",
-        color: primary ? "#fff" : live ? bar.live : pressed ? bar.ink : bar.muted,
+        boxShadow: primary ? bar.accentGlow : bar.controlSheen,
+        color: primary ? bar.accentInk : live ? bar.live : pressed ? bar.ink : bar.muted,
         cursor: disabled ? "default" : "pointer",
         opacity: disabled ? 0.4 : 1,
       }}
@@ -498,7 +500,7 @@ function Sheet(props: SheetProps) {
         display: "flex",
         flexDirection: "column",
         borderRadius: bar.sheetRadius,
-        background: bar.surface,
+        background: bar.sheetSurface,
         border: `1px solid ${bar.border}`,
         boxShadow: `${bar.shadow}, ${bar.sheen}`,
         overflow: "hidden",
@@ -532,7 +534,7 @@ function Sheet(props: SheetProps) {
             borderRadius: 18,
             background: bar.control,
             border: `1px solid ${bar.controlBorder}`,
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.10)",
+            boxShadow: bar.controlSheen,
           }}
         >
           {tabs.map(({ id, label }) => (
@@ -548,7 +550,7 @@ function Sheet(props: SheetProps) {
                 borderRadius: 14,
                 background: props.tab === id ? bar.accentFill : "transparent",
                 boxShadow: props.tab === id ? bar.accentGlow : "none",
-                color: props.tab === id ? "#fff" : bar.muted,
+                color: props.tab === id ? bar.accentInk : bar.muted,
                 fontFamily: "inherit",
                 fontSize: 13,
                 cursor: "pointer",
@@ -571,6 +573,7 @@ function Sheet(props: SheetProps) {
           padding: "14px 18px",
           borderRadius: 20,
           background: bar.sheet,
+          border: `1px solid ${bar.sheetBorder}`,
           color: tokens.color.ink,
           fontFamily: tokens.font.family,
         }}

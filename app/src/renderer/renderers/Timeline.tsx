@@ -17,9 +17,17 @@ export function Timeline({ spec, body, highlightedId, onHover }: RendererProps<"
           <li
             key={event.element_id}
             {...hoverProps(event.element_id, onHover)}
-            style={{ display: "grid", gridTemplateColumns: "80px 18px 1fr", alignItems: "start", gap: 4, padding: "6px 0" }}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "80px 18px 1fr",
+              alignItems: "start",
+              gap: 4,
+              padding: "6px 0",
+            }}
           >
-            <span style={{ textAlign: "right", fontWeight: 600, color: tokens.color.accent }}>{event.date_text}</span>
+            <span style={{ textAlign: "right", fontWeight: 600, color: tokens.color.accentText }}>
+              {event.date_text}
+            </span>
             <span
               aria-hidden
               style={{
