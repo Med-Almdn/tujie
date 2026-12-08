@@ -54,6 +54,7 @@ class StepDeps:
     glossary: GlossaryRepo | None = None
     cache: CacheRepo | None = None
     tts_cny_per_10k_chars: float = 0.0
+    repair_budget_s: float = 20.0
 
     @property
     def checker(self) -> SpecChecker:
@@ -103,7 +104,10 @@ def build_step_registry() -> Registry[str, StepFactory]:
     )
     registry.register("check", lambda d: CheckStep(d.checker))
     registry.register(
-        "repair", lambda d: RepairStep(d.need(d.gateway, "a gateway"), d.fill(), d.checker)
+        "repair",
+        lambda d: RepairStep(
+            d.need(d.gateway, "a gateway"), d.fill(), d.checker, d.repair_budget_s
+        ),
     )
     registry.register("publish", lambda d: PublishStep())
     registry.register("script", lambda d: ScriptStep(d.gateway, d.prompts))

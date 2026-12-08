@@ -16,6 +16,8 @@ import {
 } from "@shared/ipc/channels";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
+import { closeDemoPage, showDemoPage } from "./demoPage";
+import { shiftRun } from "@shared/demoRun";
 import { ExplainFlow } from "./explainFlow";
 import { exportGlossary } from "./glossaryExport";
 import { Highlighter } from "./highlighter";
@@ -83,17 +85,28 @@ void app.whenReady().then(() => {
   ipcMain.on(Channels.panelHide, (event) => {
     if (!fromPanel(event)) return;
     highlighter.clear();
+    closeDemoPage();
     panel.hide();
   });
 
   // Demo mode: replay a recorded drawing with no agent. The panel opens at its usual size, centred.
+  // A recording (a whole live run, with voice) also shows its page, and the panel sits beside it.
   const playDemo = (name: string) => {
-    const replay = loadDemo(name);
-    if (!replay) return;
+    const loaded = loadDemo(name);
+    if (!loaded) return;
+    closeDemoPage();
+    highlighter.clear();
+    let replay = loaded.replay;
     const [width, height] = panel.getSize() as [number, number];
     const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
-    const centre = { x: workArea.x + workArea.width / 2, y: workArea.y + workArea.height / 2, width: 0, height: 0 };
-    panel.setBounds(placePanel({ ...centre, x: centre.x - width / 2 - 12 }, { width, height }, workArea));
+    if (loaded.page) {
+      const shown = showDemoPage(loaded.page, "Sample page · TuJie demo (recorded, offline)");
+      replay = shiftRun(replay, shown.origin.x, shown.origin.y);
+      panel.setBounds(placePanel(shown.bounds, { width, height }, workArea));
+    } else {
+      const centre = { x: workArea.x + workArea.width / 2, y: workArea.y + workArea.height / 2, width: 0, height: 0 };
+      panel.setBounds(placePanel({ ...centre, x: centre.x - width / 2 - 12 }, { width, height }, workArea));
+    }
     const send = () => {
       panel.webContents.send(Channels.demoReplay, replay);
       panel.show();
@@ -104,10 +117,14 @@ void app.whenReady().then(() => {
 
   const tray = createTray(
     {
-      explain: () => void flow.run(),
+      explain: () => {
+        closeDemoPage();
+        void flow.run();
+      },
       showPanel: () => panel.show(),
       hidePanel: () => {
         highlighter.clear();
+        closeDemoPage();
         panel.hide();
       },
       demos: listDemos(),
@@ -125,7 +142,10 @@ void app.whenReady().then(() => {
   });
 
   registerHotkeys(appConfig.hotkeys, {
-    explain: () => flow.run(),
+    explain: () => {
+      closeDemoPage();
+      return flow.run();
+    },
     talk: () => {
       if (!appConfig.features.voiceInput) return;
       // globalShortcut cannot see key release, so push-to-talk is a toggle: press to start, press to stop.

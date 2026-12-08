@@ -1,6 +1,6 @@
 // Every IPC channel between the Electron main process and the renderers is declared here, once.
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
-import type { Source, Spec } from "../contracts";
+import type { Source, Spec, StreamEvent } from "../contracts";
 import type { GlassScene, GlassSceneDraw } from "../glass";
 
 /** [x1, y1, x2, y2] */
@@ -35,6 +35,10 @@ export interface DemoReplay {
   name: string;
   spec: Spec;
   source: Source;
+  /** A recorded live run: its events (voice, script, words) replayed instead of just the drawing. */
+  events?: StreamEvent[];
+  /** The run's voice clips (WAV bytes); its audio events point at them as `demo-clip:<n>`. */
+  clips?: Uint8Array[];
 }
 
 export interface GlossaryExportRequest {

@@ -66,6 +66,9 @@ class GroundingSettings(_Strict):
 
 class Limits(_Strict):
     source_chars: int = 1500
+    # Past this many seconds into a request, a broken spec is not sent back for repair: the
+    # fallback card is shown at once rather than after another slow model call.
+    repair_budget_s: float = Field(20.0, gt=0)
 
 
 class OcrSettings(_Strict):

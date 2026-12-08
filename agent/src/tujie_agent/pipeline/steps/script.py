@@ -73,6 +73,27 @@ def short_say(text: str) -> str:
     return cut[: end + 1] if end > SAY_MAX_CHARS // 2 else cut.rstrip() + "…"
 
 
+def _norm(text: str) -> str:
+    return "".join(ch for ch in text.lower() if ch.isalnum())
+
+
+def drop_repeat(say: str, read: str) -> str:
+    """`say` without a repeat of `read`, which the listener has just heard: the model sometimes
+    starts the explanation by reading the source again (seen in Chinese). Empty if nothing else
+    is left."""
+    target = _norm(read)
+    if len(target) < 2 or not _norm(say).startswith(target):
+        return say
+    seen = 0
+    for index, ch in enumerate(say):
+        if ch.isalnum():
+            seen += 1
+            if seen == len(target):
+                rest = say[index + 1 :].lstrip(" ,.;:，。；：、！？!?-—")
+                return rest
+    return say
+
+
 class ScriptStep:
     name = "script"
 
@@ -101,7 +122,7 @@ class ScriptStep:
                     element_id=element.id,
                     read=read,
                     read_language=source_language if read else None,
-                    say=short_say(say) or element.label,
+                    say=short_say(drop_repeat(say, read)) or short_say(note) or element.label,
                     note=short_note(note) or short_note(element.label),
                     words=list(words or []) if read else [],
                 )

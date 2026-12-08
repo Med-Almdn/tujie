@@ -148,7 +148,7 @@ Text on screen is read with Windows' built-in OCR, which needs the Chinese and E
 
 `npm run build` then `npm start` runs the built app instead of the dev server.
 
-**Demo mode (no agent, no network):** the tray menu's *Demo* submenu replays each recorded drawing in `contracts/fixtures/` with its source, including hover highlights. To open straight into one, launch with `--demo=flow_attention.json` (or set `TUJIE_DEMO`).
+**Demo mode (no agent, no network):** the tray menu's *Demo* submenu replays each recorded drawing in `contracts/fixtures/` with its source, including hover highlights. To open straight into one, launch with `--demo=flow_attention.json` (or set `TUJIE_DEMO`). Items marked 🔊 are whole recorded live runs (`contracts/fixtures/recordings/<name>/`: `run.json`, `page.png`, `clips/`): the sample page opens in its own window and TuJie reads it aloud, lighting each word, writing its notes on the glass and building the diagram in step, all offline. Launch with `--demo=recording:photosynthesis_en` for the presenter shortcut.
 
 **Glossary notes:** the Glossary tab's *Export as Markdown* button saves the terms as a Markdown table.
 

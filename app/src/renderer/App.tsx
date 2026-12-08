@@ -14,6 +14,7 @@ import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
 import { glossaryFileName, glossaryMarkdown } from "./panel/glossaryMarkdown";
 import { demoEvents } from "./state/demo";
+import { DEMO_CLIP, recordedEvents } from "@shared/demoRun";
 import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal } from "./state/conductor";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
@@ -114,6 +115,13 @@ export function App() {
     };
   }, [runStream]);
 
+  // A recorded demo's clips come with it (blob URLs); a live run's are fetched from the agent.
+  const demoClipsRef = useRef<string[]>([]);
+  const clipUrl = useCallback((url: string) => {
+    if (url.startsWith(DEMO_CLIP)) return demoClipsRef.current[Number(url.slice(DEMO_CLIP.length))] ?? "";
+    return clientRef.current ? clientRef.current.audioUrl(url) : "";
+  }, []);
+
   // Demo mode (tray): replay a recorded drawing locally, no agent involved.
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -128,9 +136,15 @@ export function App() {
       setGlossary([]);
       setExportStatus(null);
       setDocumentHint(null);
+      demoClipsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      demoClipsRef.current = (replay.clips ?? []).map((bytes) =>
+        URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "audio/wav" })),
+      );
+      setGlassWipedFor(null);
       dispatch({ event: "local_request_started" });
       // A short pause between events so the demo reads like a live run.
-      demoEvents(replay).forEach((event, i) => timers.push(setTimeout(() => dispatch(event), 350 * (i + 1))));
+      const events = replay.events ? recordedEvents(replay.events, `demo-${replay.name}`) : demoEvents(replay);
+      events.forEach((event, i) => timers.push(setTimeout(() => dispatch(event), 350 * (i + 1))));
     });
     return () => {
       unsubscribe();
@@ -140,11 +154,12 @@ export function App() {
 
   // Narration: play each new clip once, in order.
   useEffect(() => {
-    if (!clientRef.current) return;
     const fresh = state.narration.slice(playedRef.current);
+    if (fresh.length === 0) return;
+    if (!clientRef.current && !fresh.every((clip) => clip.url.startsWith(DEMO_CLIP))) return;
     playedRef.current = state.narration.length;
-    for (const clip of fresh) audio().enqueue({ elementId: clip.elementId, url: clientRef.current.audioUrl(clip.url) });
-  }, [audio, state.narration]);
+    for (const clip of fresh) audio().enqueue({ elementId: clip.elementId, url: clipUrl(clip.url) });
+  }, [audio, clipUrl, state.narration]);
 
   // The glass, conducted by the narration: every 50 ms the playhead (which clip, how far into
   // it) decides what is drawn over the real document; the glass is redrawn only when that
@@ -231,18 +246,17 @@ export function App() {
 
   /** Plays the whole narration again, drawing on the page from the start. */
   const replay = useCallback(() => {
-    const agent = clientRef.current;
     const s = stateRef.current;
-    if (!agent || s.narration.length === 0) return;
+    if (s.narration.length === 0) return;
     const queue = audio();
     queue.clear();
     lastHeadRef.current = null;
     endedAtRef.current = null;
     setPaused(false);
     setGlassWipedFor(null);
-    for (const clip of s.narration) queue.enqueue({ elementId: clip.elementId, url: agent.audioUrl(clip.url) });
+    for (const clip of s.narration) queue.enqueue({ elementId: clip.elementId, url: clipUrl(clip.url) });
     playedRef.current = s.narration.length;
-  }, [audio]);
+  }, [audio, clipUrl]);
 
   // Hover (or narration, when the glass is not showing it) → the element's source on screen.
   const highlightedId = hoveredId ?? speakingId;

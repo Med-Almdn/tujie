@@ -16,6 +16,7 @@ from tests.test_live_pipeline import (
 from tujie_agent.config import Settings
 from tujie_agent.contracts import GroundedWord, GroundingResult, ScriptEvent, Spec
 from tujie_agent.pipeline.steps.script import (
+    drop_repeat,
     join_words,
     parse_script,
     read_text,
@@ -110,3 +111,17 @@ async def test_without_a_script_reply_each_element_is_scripted_from_its_label(
     script = next(e for e in recorder.events if isinstance(e, ScriptEvent))
     assert (script.segments[0].say, script.segments[0].note) == ("计算相似度", "计算相似度")
     assert all(s.read for s in script.segments)
+
+
+def test_an_explanation_that_starts_by_rereading_the_source_loses_the_repeat() -> None:
+    assert (
+        drop_repeat("叶绿素吸收光能。也就是说，光变成了化学能。", "叶绿素吸收光能")
+        == "也就是说，光变成了化学能。"
+    )
+    assert drop_repeat("Light reactions: so the light is captured first.", "light reactions") == (
+        "so the light is captured first."
+    )
+    assert drop_repeat("So the light is captured first.", "light reactions") == (
+        "So the light is captured first."
+    )
+    assert drop_repeat("叶绿素吸收光能。", "叶绿素吸收光能") == ""

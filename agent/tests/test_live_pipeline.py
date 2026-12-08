@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from typing import Any
 
 from tests.conftest import FIXTURES, Replies, offline_container, role_model
@@ -351,3 +352,18 @@ async def test_without_ocr_an_image_only_selection_says_so(live_settings: Settin
     recorder, _ = await _run(container, request)
     last = recorder.events[-1]
     assert last.event == "error" and last.code == "ocr_empty"
+
+
+async def test_no_repair_call_once_the_request_is_past_its_repair_budget(
+    live_settings: Settings,
+) -> None:
+    replies = _replies(
+        live_settings, router=[ROUTE_FLOW], filler=[_invented_spec(), ATTENTION_SPEC]
+    )
+    container, clients = offline_container(live_settings, replies)
+    late = time.perf_counter() - live_settings.limits.repair_budget_s - 5
+    recorder, ctx = await _run(container, _request(), started_at=late)
+    assert len(clients[role_model(live_settings, "filler")].calls) == 1
+    assert _final(recorder).spec.type == "text_card"
+    assert ctx.fallback_used == "text_card"
+    assert "no repair after" in _notes(recorder)

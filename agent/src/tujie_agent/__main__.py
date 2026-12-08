@@ -11,6 +11,7 @@ import uvicorn
 from tujie_agent.api import create_app
 from tujie_agent.config import load_settings
 from tujie_agent.container import build_container
+from tujie_agent.log_redact import uvicorn_log_config
 
 
 def main() -> None:
@@ -20,7 +21,13 @@ def main() -> None:
     if "TUJIE_TOKEN" not in os.environ:
         print(f"TUJIE_TOKEN={token}  (set it in .env so the app can connect)")
     app = create_app(build_container(settings), token)
-    uvicorn.run(app, host=settings.server.host, port=settings.server.port, log_level="info")
+    uvicorn.run(
+        app,
+        host=settings.server.host,
+        port=settings.server.port,
+        log_level="info",
+        log_config=uvicorn_log_config(),
+    )
 
 
 if __name__ == "__main__":

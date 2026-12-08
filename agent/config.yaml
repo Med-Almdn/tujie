@@ -37,6 +37,7 @@ grounding:
 
 limits:
   source_chars: 1500
+  repair_budget_s: 20 # no repair call this late into a request; the fallback card instead
 
 timeouts_s:
   router: 3
