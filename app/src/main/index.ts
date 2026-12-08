@@ -102,6 +102,7 @@ void app.whenReady().then(() => {
     if (loaded.page) {
       const shown = showDemoPage(loaded.page, "Sample page · TuJie demo (recorded, offline)");
       replay = shiftRun(replay, shown.origin.x, shown.origin.y);
+      highlighter.setInk(shown.display.id, shown.ink);
       panel.setBounds(placePanel(shown.bounds, { width, height }, workArea));
     } else {
       const centre = { x: workArea.x + workArea.width / 2, y: workArea.y + workArea.height / 2, width: 0, height: 0 };

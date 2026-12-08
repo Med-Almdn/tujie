@@ -4,6 +4,7 @@
 // notes in free space beside the selection (placeNotes, below) and draws.
 // Pure: no Electron or DOM here, so placement is unit-tested.
 import type { Box, OverlayRect } from "./ipc/channels";
+import { InkCoverage, type InkMap } from "./inkMap";
 
 export interface GlassNote {
   /** Stable id (the element's): a note is written (animated) once, then stays. */
@@ -52,6 +53,8 @@ export interface GlassSceneDraw {
   /** Areas notes must not cover (the TuJie panel). */
   avoid: OverlayRect[];
   viewport: { width: number; height: number };
+  /** Where the screen was blank when the user selected; notes are written there when it is known. */
+  ink?: InkMap;
 }
 
 // ---- note layout ----------------------------------------------------------------------------
@@ -71,13 +74,13 @@ export function isCjkNote(text: string): boolean {
 }
 
 /** Estimated size of a note at NOTE_FONT_PX: Chinese characters ~1 em, others ~0.55 em. */
-export function noteSize(text: string): { width: number; height: number } {
+export function noteSize(text: string, maxWidth = NOTE_MAX_WIDTH): { width: number; height: number } {
   let units = 0;
   for (const char of text) units += CJK.test(char) ? 1 : 0.55;
   const oneLine = units * NOTE_FONT_PX + 8;
-  const lines = Math.max(1, Math.ceil(oneLine / NOTE_MAX_WIDTH));
+  const lines = Math.max(1, Math.ceil(oneLine / maxWidth));
   return {
-    width: Math.min(oneLine, NOTE_MAX_WIDTH),
+    width: Math.min(oneLine, maxWidth),
     height: Math.round(lines * NOTE_FONT_PX * LINE_HEIGHT + 6),
   };
 }
@@ -122,6 +125,7 @@ function chooseSide(scene: GlassSceneDraw, width: number, height: number): NoteS
 
 /** Places each note beside the selection, level with its anchor, without overlapping. */
 export function placeNotes(scene: GlassSceneDraw): PlacedNote[] {
+  if (scene.ink && scene.notes.length > 0) return placeInBlank(scene, scene.ink);
   const sized = scene.notes.map((note) => ({ note, size: noteSize(note.text) }));
   if (sized.length === 0) return [];
   const widest = Math.max(...sized.map((s) => s.size.width));
@@ -209,6 +213,181 @@ export function placeNotes(scene: GlassSceneDraw): PlacedNote[] {
   }
   return placed;
 }
+
+// ---- notes in the blank space ------------------------------------------------------------------
+
+const STEP = 8; // search grid (CSS px)
+const REACH_X = 640; // how far from its words a note may go
+const REACH_Y = 260;
+const CLEAN = 0.04; // ink a note may cover (a stray pixel), as a fraction of its cells
+const WIDTHS = [NOTE_MAX_WIDTH, 220, 170, 130];
+
+interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+const inflate = (r: Rect, by: number): Rect => ({ x: r.x - by, y: r.y - by, width: r.width + by * 2, height: r.height + by * 2 });
+
+/** Gaps between two rects along x and y (0 when they overlap on that axis). */
+function gaps(a: Rect, b: Rect): { dx: number; dy: number } {
+  return {
+    dx: Math.max(0, b.x - (a.x + a.width), a.x - (b.x + b.width)),
+    dy: Math.max(0, b.y - (a.y + a.height), a.y - (b.y + b.height)),
+  };
+}
+
+/**
+ * Each note, in reading order, takes the nearest spot where the screen is blank: beside its own
+ * line if the margin is free (being level with the line counts most), else above or below its
+ * words. Narrower wraps are tried for thin margins. Notes never cover each other, the panel or
+ * the screen's edge. Only if nothing blank is in reach does a note go over the least ink.
+ */
+function placeInBlank(scene: GlassSceneDraw, ink: InkMap): PlacedNote[] {
+  const coverage = new InkCoverage(ink);
+  const { viewport, avoid } = scene;
+  const lines = new Map(scene.underlines.map((u) => [u.id, u.rects]));
+  const linesOf = (note: GlassNoteDraw): Rect[] => {
+    const rects = lines.get(note.id);
+    return rects && rects.length > 0 ? rects : [note.anchor];
+  };
+  const order = [...scene.notes].sort((a, b) => {
+    const la = linesOf(a)[0]!;
+    const lb = linesOf(b)[0]!;
+    return la.y - lb.y || la.x - lb.x;
+  });
+  const taken: Rect[] = [];
+  const placed: PlacedNote[] = [];
+  for (const note of order) {
+    const words = linesOf(note);
+    const sizes = [...new Map(WIDTHS.map((w) => noteSize(note.text, w)).map((s) => [`${s.width}x${s.height}`, s])).values()];
+    let best: { rect: Rect; score: number; line: Rect } | null = null;
+    let fallback: { rect: Rect; score: number; line: Rect } | null = null;
+    const centre = unionRect(words);
+    const xMin = Math.max(MARGIN, Math.floor((centre.x - REACH_X) / STEP) * STEP);
+    const xMax = Math.min(viewport.width - MARGIN, centre.x + centre.width + REACH_X);
+    const yMin = Math.max(MARGIN, Math.floor((centre.y - REACH_Y) / STEP) * STEP);
+    const yMax = Math.min(viewport.height - MARGIN, centre.y + centre.height + REACH_Y);
+    for (const size of sizes) {
+      for (let y = yMin; y + size.height <= yMax; y += STEP) {
+        for (let x = xMin; x + size.width <= xMax; x += STEP) {
+          const rect = { x, y, width: size.width, height: size.height };
+          const padded = inflate(rect, SPACING / 2);
+          if (taken.some((t) => overlaps(t, padded)) || avoid.some((a) => overlaps(a, padded))) continue;
+          // The nearest of the element's lines; a note level with it reads as a margin note.
+          let line = words[0]!;
+          let near = Infinity;
+          for (const w of words) {
+            const g = gaps(rect, w);
+            const d = g.dx + g.dy * 2.2;
+            if (d < near) {
+              near = d;
+              line = w;
+            }
+          }
+          const narrow = (NOTE_MAX_WIDTH - size.width) * 0.15;
+          const share = coverage.of(rect);
+          if (best && near + narrow >= best.score) continue; // cannot win: skip the arrow check
+          const arrow = arrowTo(rect, line);
+          if (taken.some((t) => segmentHitsRect(arrow, t))) continue; // never through another note
+          const tangles = placed.filter((p) => segmentsCross(arrow, p.arrow)).length;
+          const crossing = arrowInk(coverage, arrow);
+          const score = near + narrow + crossing * 1.5 + tangles * 250;
+          if (share <= CLEAN) {
+            if (!best || score < best.score) best = { rect, score, line };
+          } else if (!best) {
+            const dirty = score + share * 4000;
+            if (!fallback || dirty < fallback.score) fallback = { rect, score: dirty, line };
+          }
+        }
+      }
+    }
+    const chosen = best ?? fallback;
+    if (!chosen) continue;
+    taken.push(chosen.rect);
+    placed.push({ id: note.id, rect: chosen.rect, side: sideOf(chosen.rect, chosen.line), arrow: arrowTo(chosen.rect, chosen.line) });
+  }
+  return placed;
+}
+
+/** How far (px) an arrow runs over ink, its ends left out: arrows should not cut through text. */
+function arrowInk(coverage: InkCoverage, arrow: PlacedNote["arrow"]): number {
+  const { from, to } = arrow;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  const n = Math.floor(length / 6);
+  if (n < 4) return 0;
+  let hit = 0;
+  for (let i = 2; i < n - 2; i++) {
+    const t = i / n;
+    const x = from.x + (to.x - from.x) * t;
+    const y = from.y + (to.y - from.y) * t;
+    hit += coverage.of({ x: x - 1, y: y - 1, width: 2, height: 2 }) > 0 ? 1 : 0;
+  }
+  return (hit * length) / n;
+}
+
+type Segment = PlacedNote["arrow"];
+
+function segmentsCross(a: Segment, b: Segment): boolean {
+  const side = (p: Segment["from"], q: Segment["from"], r: Segment["from"]) =>
+    Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  return (
+    side(a.from, a.to, b.from) * side(a.from, a.to, b.to) < 0 && side(b.from, b.to, a.from) * side(b.from, b.to, a.to) < 0
+  );
+}
+
+function segmentHitsRect(seg: Segment, rect: Rect): boolean {
+  const n = Math.max(2, Math.ceil(Math.hypot(seg.to.x - seg.from.x, seg.to.y - seg.from.y) / 6));
+  for (let i = 1; i < n; i++) {
+    const x = seg.from.x + ((seg.to.x - seg.from.x) * i) / n;
+    const y = seg.from.y + ((seg.to.y - seg.from.y) * i) / n;
+    if (x > rect.x && x < rect.x + rect.width && y > rect.y && y < rect.y + rect.height) return true;
+  }
+  return false;
+}
+
+function unionRect(rects: Rect[]): Rect {
+  const x = Math.min(...rects.map((r) => r.x));
+  const y = Math.min(...rects.map((r) => r.y));
+  return {
+    x,
+    y,
+    width: Math.max(...rects.map((r) => r.x + r.width)) - x,
+    height: Math.max(...rects.map((r) => r.y + r.height)) - y,
+  };
+}
+
+function sideOf(note: Rect, line: Rect): NoteSide {
+  if (note.x >= line.x + line.width) return "right";
+  if (note.x + note.width <= line.x) return "left";
+  return note.y >= line.y + line.height ? "below" : "above";
+}
+
+/**
+ * From the note's edge to its words' underline. Beside a line, the arrow runs in the gap under
+ * the line (where the underline is), so it never strikes through words.
+ */
+function arrowTo(note: Rect, line: Rect): PlacedNote["arrow"] {
+  const under = line.y + line.height + 3;
+  switch (sideOf(note, line)) {
+    case "right":
+      return { from: { x: note.x - 4, y: clamp(under, note.y + 6, note.y + note.height - 6) }, to: { x: line.x + line.width + 3, y: under } };
+    case "left":
+      return { from: { x: note.x + note.width + 4, y: clamp(under, note.y + 6, note.y + note.height - 6) }, to: { x: line.x - 3, y: under } };
+    case "below": {
+      const x = clamp(note.x + note.width / 2, line.x + 6, line.x + line.width - 6);
+      return { from: { x: clamp(x, note.x + 6, note.x + note.width - 6), y: note.y - 4 }, to: { x, y: under + 3 } };
+    }
+    case "above": {
+      const x = clamp(note.x + note.width / 2, line.x + 6, line.x + line.width - 6);
+      return { from: { x: clamp(x, note.x + 6, note.x + note.width - 6), y: note.y + note.height + 4 }, to: { x, y: line.y - 3 } };
+    }
+  }
+}
+
+const clamp = (v: number, lo: number, hi: number) => (hi < lo ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
 
 // ---- pen strokes ------------------------------------------------------------------------------
 

@@ -4,7 +4,7 @@ import { screen, type BrowserWindow } from "electron";
 import type { AppConfig } from "@shared/appConfig";
 import { isUsableSelection, placePanel } from "@shared/geometry";
 import { Channels, type SelectionCaptured } from "@shared/ipc/channels";
-import { captureDisplay, cropSelection } from "./capture";
+import { captureDisplay, cropSelection, inkMapOf } from "./capture";
 import { probeSelectedText } from "./clipboardProbe";
 import type { Highlighter } from "./highlighter";
 import { displayRectToPhysical } from "./screenCoords";
@@ -64,6 +64,7 @@ export class ExplainFlow {
     }
 
     const crop = cropSelection(screenshot, rect, display);
+    highlighter.setInk(display.id, inkMapOf(screenshot, display));
     const selection: SelectionCaptured = {
       clipboardText,
       cropPngBase64: crop.toPNG().toString("base64"),

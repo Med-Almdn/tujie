@@ -87,6 +87,14 @@ function stroke(d: string, ms: number, delay: number): SVGPathElement {
   return path;
 }
 
+/** A stroke that changes shape keeps a solid line: its dash length follows its new length. */
+function reshape(path: SVGPathElement, d: string): void {
+  path.setAttribute("d", d);
+  const length = Math.ceil(path.getTotalLength());
+  path.style.strokeDasharray = `${length}`;
+  path.style.setProperty("--len", `${length}`);
+}
+
 function writingMs(text: string): number {
   return Math.min(1800, Math.max(450, [...text].length * (isCjkNote(text) ? 150 : 70)));
 }
@@ -154,8 +162,9 @@ function drawNotes(scene: GlassSceneDraw): void {
     if (existing) {
       existing.el.style.left = `${note.rect.x}px`;
       existing.el.style.top = `${note.rect.y}px`;
-      existing.shaft.setAttribute("d", shaft);
-      existing.head.setAttribute("d", head);
+      existing.el.style.maxWidth = `${note.rect.width}px`;
+      reshape(existing.shaft, shaft);
+      reshape(existing.head, head);
       existing.shaft.classList.toggle("faded", faded);
       existing.head.classList.toggle("faded", faded);
       continue;
@@ -165,6 +174,7 @@ function drawNotes(scene: GlassSceneDraw): void {
     el.textContent = text;
     el.style.left = `${note.rect.x}px`;
     el.style.top = `${note.rect.y}px`;
+    el.style.maxWidth = `${note.rect.width}px`;
     const ms = writingMs(text);
     el.style.setProperty("--ms", `${ms}ms`);
     el.style.setProperty("--steps", `${Math.max(4, [...text].length * 2)}`);

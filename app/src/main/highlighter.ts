@@ -1,5 +1,6 @@
 import { globalShortcut, type BrowserWindow, type Display, type Rectangle } from "electron";
 import type { GlassScene, GlassSceneDraw } from "@shared/glass";
+import type { InkMap } from "@shared/inkMap";
 import { Channels, type Box, type HighlightDraw, type OverlayRect } from "@shared/ipc/channels";
 import { physicalToDisplayRect } from "./screenCoords";
 import { createHighlighterWindow } from "./windows";
@@ -20,6 +21,7 @@ export class Highlighter {
   private hover: Box[] = [];
   private scene: GlassScene | null = null;
   private escapeHeld = false;
+  private ink: { displayId: number; map: InkMap } | null = null;
 
   constructor(private readonly options: GlassOptions = { avoid: () => [], onEscape: () => undefined }) {}
 
@@ -31,6 +33,11 @@ export class Highlighter {
   clearHover(): void {
     this.hover = [];
     this.render();
+  }
+
+  /** Where the display was blank when the user selected (the screenshot of that moment). */
+  setInk(displayId: number, map: InkMap | null): void {
+    this.ink = map ? { displayId, map } : null;
   }
 
   showScene(scene: GlassScene): void {
@@ -98,6 +105,7 @@ export class Highlighter {
         .avoid()
         .map((r) => ({ x: r.x - display.bounds.x, y: r.y - display.bounds.y, width: r.width, height: r.height })),
       viewport: { width: display.bounds.width, height: display.bounds.height },
+      ink: this.ink?.displayId === display.id ? this.ink.map : undefined,
     };
   }
 

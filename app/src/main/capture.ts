@@ -1,5 +1,6 @@
 // One screenshot of one display, taken only when the hotkey fires. Kept in memory, never on disk.
 import { desktopCapturer, type Display, type NativeImage } from "electron";
+import { buildInkMap, type InkMap } from "@shared/inkMap";
 import type { OverlayRect } from "@shared/ipc/channels";
 
 export async function captureDisplay(display: Display): Promise<NativeImage> {
@@ -24,4 +25,10 @@ export function cropSelection(screenshot: NativeImage, rect: OverlayRect, displa
     width: Math.max(1, Math.round(rect.width * scaleX)),
     height: Math.max(1, Math.round(rect.height * scaleY)),
   });
+}
+
+/** Where the display was blank in the screenshot (for writing notes in empty space). */
+export function inkMapOf(screenshot: NativeImage, display: Display): InkMap {
+  const { width, height } = screenshot.getSize();
+  return buildInkMap(new Uint8Array(screenshot.toBitmap()), width, height, width / display.size.width);
 }
