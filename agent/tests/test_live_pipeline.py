@@ -111,15 +111,14 @@ async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_rememb
     assert all(result.ok for result in final.grounding)
 
     audio = [e for e in recorder.events if isinstance(e, AudioEvent)]
-    # Each element: its source words read aloud, then the script's explanation.
-    assert [(e.element_id, e.part) for e in audio[:2]] == [("e1", "read"), ("e1", "say")]
-    assert [e.element_id for e in audio] == ["e1", "e1", "e2", "e2", "e3", "e3", "e4", "e4"]
+    # The whole explanation is one clip; the source words are not read aloud.
+    assert [(e.element_id, e.part) for e in audio] == [("e1", "say")]
+    assert [s.element_id for s in audio[0].sections] == ["e1", "e2", "e3", "e4"]
+    starts = [s.ms for s in audio[0].sections]
+    assert starts[0] == 0 and starts == sorted(starts)
     clip = container.audio.get(audio[0].url.rsplit("/", 1)[1])
     assert clip is not None and clip[1] == "audio/wav"
-    assert tts.calls[:2] == [
-        ("dot product of the query with each key", "en"),
-        ("why step 1 matters", "zh"),
-    ]
+    assert tts.calls == [("".join(f"why step {n} matters" for n in range(1, 5)), "zh")]
 
     traces = {e.step: e for e in recorder.events if isinstance(e, TraceEvent)}
     assert traces["fill"].model == role_model(live_settings, "filler")
@@ -210,7 +209,7 @@ async def test_narration_failure_never_takes_the_drawing_away(live_settings: Set
         "script",
         "done",
     ]
-    assert "TTS failed for 8 of 8 segments" in _notes(recorder)
+    assert "TTS failed for 1 of 1 segments" in _notes(recorder)
 
 
 async def test_router_choice_outside_the_region_kind_uses_the_kinds_default(

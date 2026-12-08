@@ -18,6 +18,7 @@ export type {
   ScriptEvent,
   ScriptSegment,
   WordMark,
+  ClipSection,
 } from "@generated/events";
 export type {
   ExplainRequest,

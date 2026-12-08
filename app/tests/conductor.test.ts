@@ -8,7 +8,13 @@ type B = [number, number, number, number];
 const source = { screen_rect: [100, 200, 900, 400], origin: "ocr" } as unknown as Source;
 const word = (x: number): { text: string; box: B } => ({ text: `w${x}`, box: [x, 210, x + 40, 230] });
 const script = [
-  { element_id: "e1", read: "w100 w150 w200", say: "First idea.", note: "idea one", words: [word(100), word(150), word(200)] },
+  {
+    element_id: "e1",
+    read: "w100 w150 w200",
+    say: "First idea.",
+    note: "idea one",
+    words: [word(100), word(150), word(200)],
+  },
   { element_id: "e2", read: "w300", say: "Second idea.", note: "idea two", words: [word(300)] },
 ];
 const grounding = [
@@ -21,6 +27,7 @@ const clip = (elementId: string, part: "read" | "say", marks: NarrationClip["mar
   durationMs: 2000,
   part,
   marks,
+  sections: [],
 });
 const narration = [
   clip("e1", "read", [
@@ -79,6 +86,40 @@ describe("the conductor", () => {
     expect(a).toBe(b);
     expect(c).not.toBe(b);
     expect(sceneKey(null)).toBe("none");
+  });
+});
+
+describe("one clip that explains every element", () => {
+  const one: NarrationClip = {
+    elementId: "e1",
+    url: "/all",
+    durationMs: 6000,
+    part: "say",
+    marks: [],
+    sections: [
+      { elementId: "e1", ms: 0 },
+      { elementId: "e2", ms: 3000 },
+    ],
+  };
+  const whole = { ...state, narration: [one] };
+
+  it("follows the playhead inside the clip, element by element", () => {
+    const first = glassSceneAt(whole, { clip: 0, ms: 1000 });
+    expect(first?.underlines.map((u) => [u.id, u.active])).toEqual([["e1", true]]);
+    expect(first?.notes.map((n) => n.id)).toEqual(["e1"]);
+    expect(first?.marks).toEqual([]);
+
+    const second = glassSceneAt(whole, { clip: 0, ms: 3200 });
+    expect(second?.underlines.map((u) => [u.id, u.active])).toEqual([
+      ["e1", false],
+      ["e2", true],
+    ]);
+    expect(second?.notes.map((n) => n.id)).toEqual(["e1", "e2"]);
+  });
+
+  it("reveals the diagram the same way", () => {
+    expect(revealAt(whole, { clip: 0, ms: 1000 })).toEqual({ hidden: ["e2"], current: "e1" });
+    expect(revealAt(whole, { clip: 0, ms: 3200 })).toEqual({ hidden: [], current: "e2" });
   });
 });
 

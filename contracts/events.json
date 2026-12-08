@@ -269,6 +269,26 @@
         }
       }
     },
+    "ClipSection": {
+      "title": "ClipSection",
+      "description": "Where the explanation of one element starts inside a clip that explains several.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "ms"
+      ],
+      "properties": {
+        "element_id": {
+          "$ref": "common.json#/$defs/ElementId"
+        },
+        "ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Start of this element's part of the clip, in milliseconds."
+        }
+      }
+    },
     "ScriptSegment": {
       "title": "ScriptSegment",
       "type": "object",
@@ -354,6 +374,14 @@
           },
           "default": [],
           "description": "Word start times, when the voice reports them (Windows voices do)."
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClipSection"
+          },
+          "default": [],
+          "description": "For one clip that explains several elements in turn: where each one starts. element_id is then the first of them."
         }
       }
     },

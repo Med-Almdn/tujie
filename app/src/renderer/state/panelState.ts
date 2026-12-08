@@ -22,6 +22,8 @@ export interface NarrationClip {
   part: "read" | "say" | null;
   /** When each word starts in the clip (Windows voices report it). */
   marks: WordMark[];
+  /** For one clip that explains several elements: when each one's part starts. */
+  sections: { elementId: string; ms: number }[];
 }
 
 export interface PanelState {
@@ -124,6 +126,7 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
             durationMs: action.duration_ms,
             part: action.part ?? null,
             marks: action.marks ?? [],
+            sections: (action.sections ?? []).map((x) => ({ elementId: x.element_id, ms: x.ms })),
           },
         ],
       };

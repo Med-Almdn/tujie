@@ -233,6 +233,10 @@ export interface AudioEvent {
    * Word start times, when the voice reports them (Windows voices do).
    */
   marks?: WordMark[];
+  /**
+   * For one clip that explains several elements in turn: where each one starts. element_id is then the first of them.
+   */
+  sections?: ClipSection[];
 }
 /**
  * When one spoken word starts in an audio clip, and where it is in the clip's text.
@@ -254,6 +258,16 @@ export interface WordMark {
    * For a read clip: the indexes of the segment's on-screen words this spoken word covers.
    */
   words?: number[];
+}
+/**
+ * Where the explanation of one element starts inside a clip that explains several.
+ */
+export interface ClipSection {
+  element_id: ElementId;
+  /**
+   * Start of this element's part of the clip, in milliseconds.
+   */
+  ms: number;
 }
 export interface TraceEvent {
   event: "trace";

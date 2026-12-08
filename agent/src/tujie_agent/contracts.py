@@ -17,6 +17,7 @@ from tujie_agent.generated.api import (
 )
 from tujie_agent.generated.events import (
     AudioEvent,
+    ClipSection,
     DoneEvent,
     ErrorEvent,
     GroundedWord,
@@ -84,6 +85,7 @@ __all__ = [
     "AudioEvent",
     "Cell",
     "CellAnchor",
+    "ClipSection",
     "CodeTraceBody",
     "ComparisonBody",
     "ConceptMapBody",

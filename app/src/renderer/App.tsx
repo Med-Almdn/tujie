@@ -258,12 +258,15 @@ export function App() {
   }, [audio, clipUrl]);
 
   // Hover (or narration, when the glass is not showing it) → the element's source on screen.
-  const highlightedId = hoveredId ?? speakingId;
-  const screenId = hoveredId ?? (glassActive ? null : speakingId);
+  // Inside one clip that explains several elements, the conductor knows which one is spoken.
+  const spokenId = reveal?.current ?? speakingId;
+  const highlightedId = hoveredId ?? spokenId;
+  const screenId = hoveredId ?? (glassActive ? null : spokenId);
   const grounding = highlightedId ? groundingFor(state, highlightedId) : undefined;
   const screenGrounding = screenId ? groundingFor(state, screenId) : undefined;
   useEffect(() => {
-    if (screenGrounding?.boxes && screenGrounding.boxes.length > 0) window.tujie.showHighlight({ boxes: screenGrounding.boxes });
+    if (screenGrounding?.boxes && screenGrounding.boxes.length > 0)
+      window.tujie.showHighlight({ boxes: screenGrounding.boxes });
     else window.tujie.clearHighlight();
   }, [screenGrounding]);
 
@@ -272,7 +275,10 @@ export function App() {
       const requestId = stateRef.current.requestId;
       if (!requestId) return;
       if (requestId.startsWith("demo-")) return setNotice("demoNoFollowup");
-      dispatch({ event: "local_followup_started", question: request.kind === "question" ? (request.question ?? null) : null });
+      dispatch({
+        event: "local_followup_started",
+        question: request.kind === "question" ? (request.question ?? null) : null,
+      });
       void runStream((agent, onEvent) => agent.followup({ request_id: requestId, ...request }, onEvent));
     },
     [runStream],

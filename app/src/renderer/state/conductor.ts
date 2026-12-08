@@ -18,27 +18,48 @@ export interface Playhead {
 
 type SceneState = Pick<PanelState, "source" | "script" | "grounding" | "narration">;
 
+/** One element's turn in the narration: a clip, or one section of a clip that explains several. */
+interface Turn {
+  elementId: string;
+  part: NarrationClip["part"];
+}
+
+/** The turns the voice has reached at `head`, in order; the last one is being spoken. */
+export function turnsAt(narration: NarrationClip[], head: Playhead): Turn[] {
+  const turns: Turn[] = [];
+  narration.slice(0, head.clip + 1).forEach((clip, index) => {
+    if (clip.sections.length === 0) {
+      turns.push({ elementId: clip.elementId, part: clip.part });
+      return;
+    }
+    const playing = index === head.clip;
+    clip.sections.forEach((section, i) => {
+      if (i === 0 || !playing || section.ms <= head.ms) turns.push({ elementId: section.elementId, part: clip.part });
+    });
+  });
+  return turns;
+}
+
 /** The glass at `head`. Without a playhead (no voice) everything is shown at once. */
 export function glassSceneAt(state: SceneState, head: Playhead | null): GlassScene | null {
   const full = glassSceneFor(state);
   if (!full || head === null) return full;
-  const clips = state.narration.slice(0, head.clip + 1);
-  if (clips.length === 0) return { ...full, underlines: [], notes: [], marks: [] };
+  const turns = turnsAt(state.narration, head);
+  if (turns.length === 0) return { ...full, underlines: [], notes: [], marks: [] };
 
-  const reached = new Set(clips.map((c) => c.elementId));
+  const reached = new Set(turns.map((c) => c.elementId));
   // A note is written when its explanation starts; narration without a script has no "say"
   // clips, so there the note comes with the element's first clip.
-  const explained = new Set(clips.filter((c) => c.part !== "read").map((c) => c.elementId));
-  const current = clips[clips.length - 1]!;
+  const explained = new Set(turns.filter((c) => c.part !== "read").map((c) => c.elementId));
+  const current = turns[turns.length - 1]!;
+  const clip = state.narration[head.clip];
   return {
     selection: full.selection,
     underlines: full.underlines
       .filter((u) => reached.has(u.id))
       .map((u) => ({ ...u, active: u.id === current.elementId })),
-    notes: full.notes
-      .filter((n) => explained.has(n.id))
-      .map((n) => ({ ...n, active: n.id === current.elementId })),
-    marks: current.part === "read" ? marksAt(state, current, head.ms) : [],
+    notes: full.notes.filter((n) => explained.has(n.id)).map((n) => ({ ...n, active: n.id === current.elementId })),
+    marks: clip && clip.part === "read" ? marksAt(state, clip, head.ms) : [],
   };
 }
 
@@ -82,9 +103,13 @@ export interface Reveal {
 export function revealAt(state: Pick<PanelState, "script" | "narration">, head: Playhead | null): Reveal | null {
   if (head === null) return null;
   const spoken = new Set(state.script.map((s) => s.element_id));
-  for (const clip of state.narration) spoken.add(clip.elementId);
-  const reached = new Set(state.narration.slice(0, head.clip + 1).map((c) => c.elementId));
-  const current = head.clip >= 0 ? (state.narration[head.clip]?.elementId ?? null) : null;
+  for (const clip of state.narration) {
+    spoken.add(clip.elementId);
+    for (const section of clip.sections) spoken.add(section.elementId);
+  }
+  const turns = turnsAt(state.narration, head);
+  const reached = new Set(turns.map((c) => c.elementId));
+  const current = turns.length > 0 ? turns[turns.length - 1]!.elementId : null;
   return { hidden: [...spoken].filter((id) => !reached.has(id)), current };
 }
 

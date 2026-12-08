@@ -81,6 +81,21 @@ class WordMark(BaseModel):
     """
 
 
+class ClipSection(BaseModel):
+    """
+    Where the explanation of one element starts inside a clip that explains several.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    element_id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
+    ms: int = Field(..., ge=0)
+    """
+    Start of this element's part of the clip, in milliseconds.
+    """
+
+
 class ScriptSegment(BaseModel):
     """
     What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.
@@ -128,6 +143,10 @@ class AudioEvent(BaseModel):
     marks: list[WordMark] | None = Field([], validate_default=True)
     """
     Word start times, when the voice reports them (Windows voices do).
+    """
+    sections: list[ClipSection] | None = Field([], validate_default=True)
+    """
+    For one clip that explains several elements in turn: where each one starts. element_id is then the first of them.
     """
 
 

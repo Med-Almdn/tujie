@@ -5,7 +5,14 @@ import json
 from dataclasses import dataclass
 from typing import Literal
 
-from tujie_agent.contracts import AudioEvent, Language, ScriptSegment, Spec, WordMark
+from tujie_agent.contracts import (
+    AudioEvent,
+    ClipSection,
+    Language,
+    ScriptSegment,
+    Spec,
+    WordMark,
+)
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import TuJieError
@@ -30,26 +37,46 @@ class Segment:
     part: Literal["read", "say"] | None = None
     screen_words: tuple[str, ...] = ()
     """For a read clip: the on-screen words its text was joined from, for the word marks."""
+    sections: tuple[tuple[str, int], ...] = ()
+    """For a clip that explains several elements: each one's id and where its text starts."""
 
 
 def clips_from_script(script: list[ScriptSegment], language: Language) -> list[Segment]:
-    """Each element's source words read aloud, then its explanation."""
-    clips: list[Segment] = []
+    """The whole explanation as one clip, element after element, so it is spoken in one breath
+    (the source words are not read aloud: they are on screen already). Empty without any."""
+    gap = " " if language == "en" else ""
+    text, sections = "", []
     for item in script:
-        if item.read:
-            words = tuple(w.text for w in item.words or [])
-            clips.append(
-                Segment(
-                    item.element_id,
-                    item.read[:MAX_SEGMENT_CHARS],
-                    item.read_language or language,
-                    "read",
-                    words,
-                )
-            )
-        if item.say:
-            clips.append(Segment(item.element_id, item.say[:MAX_SEGMENT_CHARS], language, "say"))
-    return clips
+        said = (item.say or "").strip()[:MAX_SEGMENT_CHARS]
+        if not said:
+            continue
+        if text:
+            text += gap
+        sections.append((item.element_id, len(text)))
+        text += said
+    if not sections:
+        return []
+    return [Segment(sections[0][0], text, language, "say", sections=tuple(sections))]
+
+
+def section_starts(
+    clip: Segment, spoken: tuple[SpokenWord, ...], duration_ms: int
+) -> list[ClipSection]:
+    """When each element's explanation starts in the clip: the first spoken word of its text, or,
+    if the voice gave no word timings, its share of the text."""
+    starts: list[ClipSection] = []
+    for index, (element_id, offset) in enumerate(clip.sections):
+        word = next((w for w in spoken if w.start >= offset), None)
+        if index == 0:
+            ms = 0
+        elif word is not None:
+            ms = word.ms
+        else:
+            ms = round(duration_ms * offset / max(len(clip.text), 1))
+        starts.append(
+            ClipSection(element_id=element_id, ms=max(ms, starts[-1].ms if starts else 0))
+        )
+    return starts
 
 
 def word_marks(clip: Segment, spoken: tuple[SpokenWord, ...]) -> list[WordMark]:
@@ -108,8 +135,8 @@ def segments_from_reply(text: str, spec: Spec) -> list[Segment]:
 
 
 class NarrateStep:
-    """Speaks the narration script (each element's source words, then its explanation), or,
-    without one, one segment per element written by the small model. Audio events are sent in
+    """Speaks the narration script (the whole explanation as one clip), or, without one, one
+    segment per element written by the small model. Audio events are sent in
     drawing order as soon as each clip is ready, so playback starts early.
 
     Runs after publish: if it fails, the drawing is already shown (the orchestrator only notes it).
@@ -174,7 +201,8 @@ class NarrateStep:
                         url=f"/audio/{audio_id}",
                         duration_ms=clip.duration_ms,
                         part=segment.part,
-                        marks=word_marks(segment, clip.words),
+                        marks=word_marks(segment, clip.words) if segment.part == "read" else [],
+                        sections=section_starts(segment, clip.words, clip.duration_ms),
                     )
                 )
         finally:

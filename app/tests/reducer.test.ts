@@ -44,8 +44,16 @@ describe("panel reducer", () => {
     expect(asking.status).toBe("waiting");
     expect(asking.spec).toBe(done.spec);
     expect(asking.question).toBe("why scale?");
-    const spoken = reducePanel(asking, { event: "audio", request_id: "r", element_id: "e1", url: "/a.mp3", duration_ms: 900 });
-    expect(spoken.narration).toEqual([{ elementId: "e1", url: "/a.mp3", durationMs: 900, part: null, marks: [] }]);
+    const spoken = reducePanel(asking, {
+      event: "audio",
+      request_id: "r",
+      element_id: "e1",
+      url: "/a.mp3",
+      duration_ms: 900,
+    });
+    expect(spoken.narration).toEqual([
+      { elementId: "e1", url: "/a.mp3", durationMs: 900, part: null, marks: [], sections: [] },
+    ]);
     const read = reducePanel(spoken, {
       event: "audio",
       request_id: "r",
@@ -78,4 +86,3 @@ describe("panel reducer", () => {
     expect(reducePanel(scripted, { event: "local_request_started" }).script).toEqual([]);
   });
 });
-
