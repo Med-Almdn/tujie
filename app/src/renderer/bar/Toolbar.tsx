@@ -182,12 +182,15 @@ interface MiddleProps extends ToolbarProps {
 function Middle(props: MiddleProps) {
   const { state, language } = props;
   if (props.voiceStatus !== "idle") {
-    return <Status tone="live">{t(language, props.voiceStatus === "listening" ? "listening" : "transcribing")}</Status>;
+    const listening = props.voiceStatus === "listening";
+    return (
+      <Wave mode={listening ? "listening" : "working"} label={t(language, listening ? "listening" : "transcribing")} />
+    );
   }
   if (props.busy) {
     const text =
       state.status === "waiting" ? t(language, "waiting") : `${t(language, "routed")} ${state.visualType ?? ""}`;
-    return <Status tone="busy">{text}</Status>;
+    return <Wave mode="working" label={text} />;
   }
   if (state.status === "error" && state.error) {
     return (
@@ -273,7 +276,7 @@ function LanguageChip(props: { language: Language; value: ExplainLanguage; onCli
   );
 }
 
-function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live"; children: ReactNode }) {
+function Status({ tone, children }: { tone: "error" | "muted"; children: ReactNode }) {
   const color = tone === "error" ? bar.error : tone === "muted" ? bar.muted : bar.ink;
   return (
     <div
@@ -292,31 +295,13 @@ function Status({ tone, children }: { tone: "busy" | "error" | "muted" | "live";
         textOverflow: "ellipsis",
       }}
     >
-      {tone === "live" ? <Dot color={bar.live} /> : null}
-      {tone === "error" ? <Dot color={bar.live} still /> : null}
-      {tone === "busy" ? <Dots /> : null}
-      <span
-        style={{
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          ...(tone === "busy"
-            ? {
-                background: `linear-gradient(90deg, ${bar.muted} 0%, ${bar.ink} 45%, ${bar.muted} 90%)`,
-                backgroundSize: "200% 100%",
-                WebkitBackgroundClip: "text",
-                color: "transparent",
-                animation: "tj-shimmer 1.8s linear infinite",
-              }
-            : {}),
-        }}
-      >
-        {children}
-      </span>
+      {tone === "error" ? <Dot color={bar.live} /> : null}
+      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{children}</span>
     </div>
   );
 }
 
-function Dot({ color, still = false }: { color: string; still?: boolean }) {
+function Dot({ color }: { color: string }) {
   return (
     <span
       style={{
@@ -325,28 +310,73 @@ function Dot({ color, still = false }: { color: string; still?: boolean }) {
         borderRadius: 4,
         background: color,
         flex: "0 0 8px",
-        animation: still ? undefined : "tj-breathe 1s ease-in-out infinite",
       }}
     />
   );
 }
 
-function Dots() {
+const WAVE_BARS = 56;
+/** The rim's colours, left to right: cyan, electric blue, purple, violet, magenta. */
+const WAVE_STOPS = [
+  [22, 200, 245],
+  [52, 120, 246],
+  [112, 72, 239],
+  [164, 60, 224],
+  [227, 75, 203],
+];
+
+function waveColor(at: number): string {
+  const x = at * (WAVE_STOPS.length - 1);
+  const i = Math.min(WAVE_STOPS.length - 2, Math.floor(x));
+  const f = x - i;
+  const [a, b] = [WAVE_STOPS[i]!, WAVE_STOPS[i + 1]!];
+  return `rgb(${[0, 1, 2].map((k) => Math.round(a[k]! + (b[k]! - a[k]!) * f)).join(",")})`;
+}
+
+/**
+ * The bar's voice: a row of slim bars in the rim's colours. While listening they jump on their own
+ * rhythms (alive, like a voice); while TuJie reads or thinks a calm wave travels along them.
+ */
+function Wave({ mode, label }: { mode: "listening" | "working"; label: string }) {
   return (
-    <span style={{ display: "flex", gap: 4 }} aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          style={{
-            width: 5,
-            height: 5,
-            borderRadius: 3,
-            background: bar.busy,
-            animation: `tj-bounce 1.1s ease-in-out ${i * 0.15}s infinite`,
-          }}
-        />
-      ))}
-    </span>
+    <div
+      role="status"
+      aria-label={label}
+      title={label}
+      style={{
+        flex: 1,
+        minWidth: 0,
+        height: 36,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        overflow: "hidden",
+      }}
+    >
+      {Array.from({ length: WAVE_BARS }, (_, i) => {
+        // Deterministic spread so the bars never move in step.
+        const spread = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+        const r = Math.abs(spread);
+        return (
+          <span
+            key={i}
+            aria-hidden="true"
+            style={{
+              flex: "0 0 3px",
+              height: 28,
+              borderRadius: 2,
+              background: waveColor(i / (WAVE_BARS - 1)),
+              transformOrigin: "center",
+              transform: "scaleY(0.14)",
+              animation:
+                mode === "listening"
+                  ? `tj-voice ${(0.55 + r * 0.7).toFixed(2)}s ease-in-out ${(-r * 1.2).toFixed(2)}s infinite`
+                  : `tj-travel 1.8s ease-in-out ${(i * -0.06).toFixed(2)}s infinite`,
+            }}
+          />
+        );
+      })}
+    </div>
   );
 }
 
@@ -428,8 +458,8 @@ css.textContent = `
   input::placeholder { color: ${bar.muted}; }
   @keyframes tj-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
   @keyframes tj-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
-  @keyframes tj-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-4px); opacity: 1; } }
-  @keyframes tj-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @keyframes tj-voice { 0%, 100% { transform: scaleY(0.14); } 50% { transform: scaleY(1); } }
+  @keyframes tj-travel { 0%, 100% { transform: scaleY(0.14); opacity: 0.55; } 50% { transform: scaleY(0.62); opacity: 1; } }
   @keyframes tj-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 `;
 if (typeof document !== "undefined") document.head.append(css);

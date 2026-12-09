@@ -70,7 +70,7 @@ export const tokens = {
     /** Status: sage = ok, gold = busy or warning, red = error or recording (lifted to read on the bar). */
     ok: palette.sage,
     busy: "#c9ab52",
-    live: "#d0808b",
+    live: "#E34BCB",
     error: "#e8a9b1",
     radius: 30,
     /** The Text cut of Segoe UI Variable is drawn for small sizes: crisper than Display at 13-15 px. */
