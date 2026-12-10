@@ -98,9 +98,14 @@ class VoiceSettings(_Strict):
     """Speaking rate of the Windows voices (0.5-6.0; 1.0 is normal)."""
     provider: str = "bailian"
     asr_model: str = "qwen3-asr-flash"
-    asr_api: Literal["chat", "transcriptions"] = "chat"
-    """chat: audio in a chat request (Qwen ASR). transcriptions: the OpenAI `/audio/transcriptions`
-    endpoint (whisper-1 and the like)."""
+    asr_api: Literal["local", "chat", "transcriptions"] = "chat"
+    """local: SenseVoice on this computer (no key, offline; the cloud one below backs it up when
+    a key is set). chat: audio in a chat request (Qwen ASR). transcriptions: the OpenAI
+    `/audio/transcriptions` endpoint (whisper-1 and the like)."""
+    sensevoice_dir: str = "~/.tujie/models/sense-voice"
+    """Where scripts/download_sensevoice.py put SenseVoice-Small (`asr_api: local`)."""
+    asr_threads: int = 4
+    """CPU threads for local speech in."""
     tts_model: str = "cosyvoice-v2"
     voices: dict[Literal["zh", "en"], str] = {"zh": "longxiaochun_v2", "en": "longxiaochun_v2"}
     sample_rate: int = 22050

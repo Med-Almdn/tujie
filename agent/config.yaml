@@ -73,11 +73,15 @@ voice:
   gateway_voices: { zh: Cherry, en: Katerina }
   windows_voices: { zh: Microsoft Huihui, en: Microsoft Zira }
   windows_rate: 1.0
-  # The provider below serves speech in (ASR). tts_engine bailian needs provider: bailian.
-  # Speech in (push-to-talk) through the OpenDev gateway's transcription endpoint: whisper-1,
-  # 1-1.5 s a clip (measured 2026-12-08; scribe and gpt-4o-*-transcribe were unavailable).
+  # Speech in (push-to-talk): SenseVoice-Small on this laptop, offline and free (zh + en, the
+  # language found on its own; ~1 s a question on the CPU). Download it once with
+  #   uv run --no-sync python scripts/download_sensevoice.py
+  # The provider below backs it up: the OpenDev gateway's transcription endpoint (whisper-1).
+  # tts_engine bailian needs provider: bailian.
+  asr_api: local
+  sensevoice_dir: ~/.tujie/models/sense-voice
+  asr_threads: 4
   provider: opendev
-  asr_api: transcriptions
   asr_model: whisper-1
   tts_model: cosyvoice-v2
   voices: { zh: longxiaochun_v2, en: longxiaochun_v2 } # check the CosyVoice voice list

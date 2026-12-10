@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,12 +32,15 @@ from tujie_agent.adapters.storage import (
 )
 from tujie_agent.adapters.voice import (
     CosyVoiceTts,
+    FallbackAsr,
     FallbackTts,
     GatewayTts,
     QwenAsr,
     QwenTts,
+    SenseVoiceAsr,
     TranscriptionAsr,
     WindowsTts,
+    sensevoice_available,
     windows_voices_available,
 )
 from tujie_agent.anchors import build_anchor_registry
@@ -163,22 +167,38 @@ def real_adapters(settings: Settings) -> Adapters:
             sample_rate=voice.sample_rate,
             timeout_s=voice.tts_timeout_s,
         )
-    if api_key and base_url and voice.asr_api == "transcriptions":
-        adapters.asr = TranscriptionAsr(
+    cloud_asr: AsrEngine | None = None
+    if api_key and base_url and voice.asr_api in ("local", "transcriptions"):
+        # With `local`, the transcription endpoint is the backup when SenseVoice fails.
+        cloud_asr = TranscriptionAsr(
             base_url=base_url,
             api_key=api_key,
             model=voice.asr_model,
             timeout_s=voice.asr_timeout_s,
         )
     elif api_key and base_url:
-        adapters.asr = QwenAsr(
+        cloud_asr = QwenAsr(
             base_url=base_url,
             api_key=api_key,
             model=voice.asr_model,
             timeout_s=voice.asr_timeout_s,
         )
-    if not api_key:
-        log.warning("no %s key: voice input is off", voice.provider)
+    if voice.asr_api == "local" and sensevoice_available(voice.sensevoice_dir):
+        local_asr = SenseVoiceAsr(
+            voice.sensevoice_dir, num_threads=voice.asr_threads, timeout_s=voice.asr_timeout_s
+        )
+        # Load the model now, off the request path: the first question is then as fast as any.
+        threading.Thread(target=local_asr.warm_up, name="sensevoice-load", daemon=True).start()
+        adapters.asr = FallbackAsr(local_asr, cloud_asr) if cloud_asr else local_asr
+    else:
+        if voice.asr_api == "local":
+            log.warning(
+                "no SenseVoice in %s (or no ffmpeg): run scripts/download_sensevoice.py",
+                voice.sensevoice_dir,
+            )
+        adapters.asr = cloud_asr
+    if adapters.asr is None:
+        log.warning("no speech recogniser: voice input is off")
     return adapters
 
 
