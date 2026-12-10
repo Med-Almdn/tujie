@@ -55,5 +55,6 @@
   "closeDetails": "Hide details",
   "demoShort": "Recorded demo",
   "languageAuto": "Auto",
-  "explainLanguage": "Explanation language: Auto follows the selected text"
+  "explainLanguage": "Explanation language: Auto follows the selected text",
+  "languageAutoHint": "Follows the selected text"
 }

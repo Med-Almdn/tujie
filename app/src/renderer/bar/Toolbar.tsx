@@ -14,6 +14,8 @@ import { Icon } from "./icons";
 export type VoiceStatus = "idle" | "listening" | "transcribing";
 /** The toolbar window's height (CSS px). */
 export const BAR_WINDOW_HEIGHT = 104;
+/** Extra window height while the language menu is open above the bar. */
+const MENU_ROOM = 150;
 
 const bar = tokens.bar;
 const noDrag = { WebkitAppRegion: "no-drag" } as CSSProperties;
@@ -33,7 +35,7 @@ export interface ToolbarProps {
   demo: boolean;
   onAsk: (question: string) => void;
   onMicToggle: () => void;
-  onCycleLanguage: () => void;
+  onLanguage: (language: ExplainLanguage) => void;
   onToggleVoice: () => void;
   onHide: () => void;
 }
@@ -141,7 +143,7 @@ export function Toolbar(props: ToolbarProps) {
               <Icon name={props.voiceOutput ? "sound" : "muted"} />
             </IconButton>
           ) : null}
-          <LanguageChip language={language} value={props.explainLanguage} onClick={props.onCycleLanguage} />
+          <LanguageMenu language={language} value={props.explainLanguage} onChoose={props.onLanguage} />
           <IconButton label={t(language, "hide")} onClick={props.onHide}>
             <Icon name="close" size={16} />
           </IconButton>
@@ -247,38 +249,146 @@ function Middle(props: MiddleProps) {
   );
 }
 
-/** The explanation's language, small: Auto follows the selected text; a click cycles Auto → 中文 → EN. */
-function LanguageChip(props: { language: Language; value: ExplainLanguage; onClick: () => void }) {
-  const label = props.value === "zh" ? "中文" : props.value === "en" ? "EN" : t(props.language, "languageAuto");
+const LANGUAGES: ExplainLanguage[] = ["auto", "zh", "en"];
+
+function languageLabel(language: Language, value: ExplainLanguage): string {
+  return value === "zh" ? "中文" : value === "en" ? "English" : t(language, "languageAuto");
+}
+
+/**
+ * The explanation's language: a small chip that opens a menu above the bar. Auto follows the
+ * selected text; 中文 and English fix it. The window grows upward while the menu is open.
+ */
+function LanguageMenu(props: {
+  language: Language;
+  value: ExplainLanguage;
+  onChoose: (value: ExplainLanguage) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const short = props.value === "zh" ? "中文" : props.value === "en" ? "EN" : t(props.language, "languageAuto");
+
+  useEffect(() => {
+    if (!open) return;
+    window.tujie.resize(BAR_WINDOW_HEIGHT + MENU_ROOM);
+    const close = () => setOpen(false);
+    const onPointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) close();
+    };
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("blur", close);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("blur", close);
+      window.tujie.resize(BAR_WINDOW_HEIGHT);
+    };
+  }, [open]);
+
+  const choose = (value: ExplainLanguage) => {
+    setOpen(false);
+    props.onChoose(value);
+  };
+
   return (
-    <button
-      type="button"
-      className="tj-icon"
-      aria-label={t(props.language, "explainLanguage")}
-      title={t(props.language, "explainLanguage")}
-      onClick={props.onClick}
-      style={{
-        ...noDrag,
-        height: 30,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        padding: "0 9px 0 13px",
-        margin: "0 4px",
-        borderRadius: 15,
-        border: `1px solid ${bar.chipBorder}`,
-        background: bar.chip,
-        color: bar.ink,
-        font: `${bar.weight} 13px ${bar.font}`,
-        letterSpacing: 0.2,
-        cursor: "pointer",
-      }}
-    >
-      {label}
-      <span style={{ color: bar.muted }}>
-        <Icon name="chevron" size={14} />
-      </span>
-    </button>
+    <div ref={root} style={{ position: "relative", ...noDrag }}>
+      <button
+        type="button"
+        className="tj-icon"
+        aria-label={t(props.language, "explainLanguage")}
+        title={t(props.language, "explainLanguage")}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        style={{
+          height: 30,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          padding: "0 9px 0 13px",
+          margin: "0 4px",
+          borderRadius: 15,
+          border: `1px solid ${open ? "rgba(255, 255, 255, 0.28)" : bar.chipBorder}`,
+          background: open ? bar.hover : bar.chip,
+          color: bar.ink,
+          font: `${bar.weight} 13px ${bar.font}`,
+          letterSpacing: 0.2,
+          cursor: "pointer",
+        }}
+      >
+        {short}
+        <span
+          style={{
+            color: bar.muted,
+            display: "inline-flex",
+            transition: "transform 160ms ease",
+            transform: open ? "rotate(180deg)" : "none",
+          }}
+        >
+          <Icon name="chevron" size={14} />
+        </span>
+      </button>
+      {open ? (
+        <div
+          role="listbox"
+          aria-label={t(props.language, "explainLanguage")}
+          style={{
+            position: "absolute",
+            right: 0,
+            bottom: "calc(100% + 14px)",
+            minWidth: 210,
+            padding: 6,
+            borderRadius: 16,
+            border: "1px solid transparent",
+            background: `${bar.surface} padding-box, ${bar.rim} border-box`,
+            boxShadow: "0 12px 32px rgba(0, 0, 0, 0.55)",
+            animation: "tj-rise 140ms ease-out",
+          }}
+        >
+          {LANGUAGES.map((value) => {
+            const selected = value === props.value;
+            return (
+              <button
+                key={value}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                className="tj-option"
+                onClick={() => choose(value)}
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "8px 10px",
+                  border: "none",
+                  borderRadius: 10,
+                  background: selected ? "rgba(255, 255, 255, 0.06)" : "transparent",
+                  color: bar.ink,
+                  font: `${bar.weight} 13.5px ${bar.font}`,
+                  textAlign: "left",
+                  cursor: "pointer",
+                }}
+              >
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  {languageLabel(props.language, value)}
+                  {value === "auto" ? (
+                    <span style={{ display: "block", fontSize: 11.5, color: bar.muted, marginTop: 2 }}>
+                      {t(props.language, "languageAutoHint")}
+                    </span>
+                  ) : null}
+                </span>
+                <span style={{ width: 16, color: "#16C8F5", display: "inline-flex" }}>
+                  {selected ? <Icon name="check" size={16} /> : null}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -508,6 +618,7 @@ css.textContent = `
   .tj-icon { transition: background 120ms ease, color 120ms ease; }
   .tj-icon:not(:disabled):not(.tj-primary):hover { background: ${bar.hover} !important; color: ${bar.ink} !important; }
   .tj-primary:hover { filter: brightness(1.08); }
+  .tj-option:hover { background: ${bar.hover} !important; }
   input::placeholder { color: ${bar.muted}; }
   @keyframes tj-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
   @keyframes tj-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }

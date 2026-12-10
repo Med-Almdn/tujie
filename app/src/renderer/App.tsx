@@ -4,7 +4,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
-import type { ExplainLanguage, Settings, UiLanguage } from "@shared/ipc/channels";
+import type { Settings, UiLanguage } from "@shared/ipc/channels";
 import type { MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
@@ -16,8 +16,6 @@ import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
-const NEXT_LANGUAGE: Record<ExplainLanguage, ExplainLanguage> = { auto: "zh", zh: "en", en: "auto" };
-
 function explainOverride(settings: Settings | null): UiLanguage | null {
   return settings?.explainLanguage === "zh" || settings?.explainLanguage === "en" ? settings.explainLanguage : null;
 }
@@ -313,8 +311,8 @@ export function App() {
       onAsk={(question) => followup({ kind: "question", question })}
       onMicToggle={() => void toggleMic()}
       explainLanguage={settings.explainLanguage}
-      onCycleLanguage={() => {
-        const next = NEXT_LANGUAGE[settings.explainLanguage];
+      onLanguage={(next) => {
+        if (next === settings.explainLanguage) return;
         void window.tujie.setSettings({ explainLanguage: next }).then(setSettings);
         // Re-explain what is on screen when a fixed language differs from the answer's.
         if (next !== "auto" && state.spec && state.spec.language !== next)

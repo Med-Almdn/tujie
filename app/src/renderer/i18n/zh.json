@@ -55,5 +55,6 @@
   "closeDetails": "收起详情",
   "demoShort": "录制演示",
   "languageAuto": "自动",
-  "explainLanguage": "讲解语言：自动 = 跟随所选文字"
+  "explainLanguage": "讲解语言：自动 = 跟随所选文字",
+  "languageAutoHint": "跟随所选文字"
 }
