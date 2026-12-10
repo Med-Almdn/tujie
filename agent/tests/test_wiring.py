@@ -98,7 +98,8 @@ def test_roles_come_from_the_chosen_model_set(
 
 def test_every_model_set_covers_every_role_and_has_prices(settings: Settings) -> None:
     for name, roles in settings.model_sets.items():
-        assert set(roles) == {"router", "filler", "vision", "narrator"}, name
+        # planner is optional: without it a lesson is planned by the filler.
+        assert set(roles) - {"planner"} == {"router", "filler", "vision", "narrator"}, name
         for chain in roles.values():
             for choice in chain:
                 assert choice.provider in settings.providers, (name, choice)

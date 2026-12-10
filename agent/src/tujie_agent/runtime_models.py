@@ -20,7 +20,7 @@ from tujie_agent.gateway import (
 from tujie_agent.pipeline.errors import ConfigError, ModelTimeoutError, ModelUnavailableError
 from tujie_agent.ports.models import Message, ModelClient, Role
 
-TEXT_ROLES: tuple[Role, ...] = ("router", "filler", "narrator")
+TEXT_ROLES: tuple[Role, ...] = ("router", "filler", "narrator", "planner")
 ALL_ROLES: tuple[Role, ...] = (*TEXT_ROLES, "vision")
 LOCAL_URL = "http://127.0.0.1:11434/v1"  # Ollama's OpenAI-compatible endpoint
 # A local model on a laptop CPU/GPU is several times slower than a cloud one.

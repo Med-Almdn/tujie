@@ -33,6 +33,7 @@ def test_a_cloud_key_serves_every_role_and_vision(settings: Settings) -> None:
             "router": ["qwen-plus"],
             "filler": ["qwen-plus"],
             "narrator": ["qwen-plus"],
+            "planner": ["qwen-plus"],
             "vision": ["qwen-vl-max"],
         },
     }

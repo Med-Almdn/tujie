@@ -55,11 +55,13 @@ timeouts_s:
   filler: 8 # one repair call (not streamed)
   vision: 6
   narrator: 4
+  planner: 8
 
 # A streamed answer is judged by when it finishes: the filler writes the whole spec in one stream.
 stream_timeouts_s:
   filler: 40 # with the narration in the same call (profile one) it writes about twice as much
   narrator: 20 # the narration script: every element's lines in one call (measured 4-15 s)
+  planner: 40 # a lesson's plan and its board 1, in one stream
 
 ocr:
   # windows: Windows' built-in OCR, ~0.1 s a selection (Chinese + English OCR languages installed).
@@ -169,6 +171,13 @@ model_sets:
     narrator:
       - { provider: opendev, model: qwen-flash }
       - { provider: opendev, model: qwen-plus }
+    # A lesson's plan and board 1, which the learner waits for. Through the gateway, the same
+    # lesson prompt (2 questions, 2026-12-11): gpt-5.4 shows board 1's first block at 3.1-3.3 s,
+    # claude-sonnet-5-5 at 5.8-7.4 s, qwen-max 5.9-6.9 s (flatter boards), gemini-3.5-flash
+    # 10-12 s. Boards 2+ (nobody waits for them) stay with the filler.
+    planner:
+      - { provider: opendev, model: gpt-5.4 }
+      - { provider: opendev, model: claude-sonnet-5-5 }
 
 # CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
 # and Anthropic's USD 3 / 15 at 7.2 CNY per USD for Sonnet. Verify before quoting them in the demo:
@@ -179,6 +188,7 @@ prices_cny_per_million:
   qwen-max: [2.4, 9.6]
   qwen-vl-plus: [1.5, 4.5]
   claude-sonnet-5-5: [21.6, 108.0]
+  gpt-5.4: [17.8, 106.5] # stand-in: OpenAI's list price ($2.50 / $15); the gateway's is not published to us. Verify.
   # GLM test set: list prices to verify on the BigModel price page (flash models have been free).
   # Gateway prices not published to us: stand-ins at the rates of the models they replace. Verify.
   qwen-flash: [0.3, 0.6]

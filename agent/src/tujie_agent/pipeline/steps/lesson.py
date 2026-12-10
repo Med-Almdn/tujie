@@ -36,13 +36,13 @@ from tujie_agent.contracts import (
 )
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.pipeline.context import RequestContext
-from tujie_agent.pipeline.early_voice import EarlyClip, EarlyVoice
+from tujie_agent.pipeline.early_voice import EarlyClip, EarlyVoice, stop
 from tujie_agent.pipeline.errors import SpecInvalidError, TuJieError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.pipeline.source_view import NO_SELECTION, source_view
 from tujie_agent.pipeline.spec_json import extract_object, parse_partial
-from tujie_agent.ports.models import Message
+from tujie_agent.ports.models import Message, Role
 from tujie_agent.ports.storage import AudioRepo
 from tujie_agent.ports.voice import StreamingTts, TtsEngine
 
@@ -61,6 +61,11 @@ KINDS = {"note", "steps", "callout", "example"}
 COLORS = {"yellow", "green", "orange", "blue", "pink"}
 MAX_BOARDS = 6
 MAX_BLOCKS = 6
+
+# Said the moment a lesson starts, while board 1 is still being written: the learner hears
+# something within about a second. Its own id: it reveals no block of the board.
+OPENERS = {"en": "Let's take this slowly.", "zh": "我们慢慢来看。"}
+OPENER_ID = "e100"
 
 
 # ---- reading the model's replies ---------------------------------------------------------------
@@ -343,12 +348,11 @@ class LessonStep:
         bus: EventBus,
         writers: list[BoardWriter],
         outlined: asyncio.Event,
+        opening: EarlyVoice | None,
     ) -> None:
         """Says the boards in order, one clip each, each line as soon as its block is written.
-        `writers` grows when the rest of the lesson is outlined (then `outlined` is set)."""
-        if not isinstance(self._tts, StreamingTts) or self._audio is None:
-            ctx.notes.append("no streaming voice; the lesson is not spoken")
-            return
+        `writers` grows when the rest of the lesson is outlined (then `outlined` is set).
+        Board 1's clip is `opening`, which has started with the opening line."""
         index = 0
         while True:
             if index >= len(writers):
@@ -358,20 +362,27 @@ class LessonStep:
                 continue
             writer = writers[index]
             index += 1
-            voice = EarlyVoice(
-                ctx.request_id,
-                bus,
-                self._tts,
-                self._audio,
-                ctx.language,
-                board_id=writer.outline.id,
-                shorten=False,
-            )
+            voice = opening if index == 1 and opening else self._voice(ctx, bus, writer.outline.id)
+            if voice is None:
+                return
             while (item := await writer.lines.get()) is not None:
                 voice.say(*item)
             clip = await voice.result()
             if clip is not None:
                 await self._finish(ctx, bus, writer.outline.id, clip)
+
+    def _voice(self, ctx: RequestContext, bus: EventBus, board_id: str) -> EarlyVoice | None:
+        if not isinstance(self._tts, StreamingTts) or self._audio is None:
+            return None
+        return EarlyVoice(
+            ctx.request_id,
+            bus,
+            self._tts,
+            self._audio,
+            ctx.language,
+            board_id=board_id,
+            shorten=False,
+        )
 
     async def _finish(
         self, ctx: RequestContext, bus: EventBus, board_id: str, clip: EarlyClip
@@ -424,6 +435,11 @@ class LessonStep:
         writers: list[BoardWriter] = []
         tasks: list[asyncio.Task[Any]] = []
         outlined = asyncio.Event()  # every board of the lesson is known
+        opening = self._voice(ctx, bus, "b1")
+        if opening is None:
+            ctx.notes.append("no streaming voice; the lesson is not spoken")
+        else:
+            opening.say(OPENER_ID, OPENERS.get(ctx.language, OPENERS["en"]))
 
         async def show(plan: LessonPlanEvent) -> None:
             """The lesson is known as far as `plan`: show it, write and voice its new boards."""
@@ -431,7 +447,7 @@ class LessonStep:
             ctx.published = True  # from here a failure leaves the lesson as far as it got
             fresh = [BoardWriter(ctx, bus, plan, i) for i in range(len(writers), len(plan.boards))]
             if not writers:
-                tasks.append(asyncio.create_task(self._speak(ctx, bus, writers, outlined)))
+                tasks.append(asyncio.create_task(self._speak(ctx, bus, writers, outlined, opening)))
             else:
                 tasks.extend(asyncio.create_task(self._write(ctx, w)) for w in fresh)
             writers.extend(fresh)
@@ -452,9 +468,9 @@ class LessonStep:
                 await writers[0].grow(first)
 
         try:
-            completion = await self._gateway.stream(
-                "filler", self.plan_messages(ctx), on_text=on_text
-            )
+            # The plan and board 1 are what the learner waits for: a fast model if one is set.
+            role: Role = "planner" if self._gateway.has("planner") else "filler"
+            completion = await self._gateway.stream(role, self.plan_messages(ctx), on_text=on_text)
             ctx.record(completion)
             try:
                 data = extract_object(completion.text)
@@ -480,6 +496,8 @@ class LessonStep:
             outlined.set()
             await asyncio.gather(*tasks)
         except BaseException:
+            if not tasks:  # the lesson never started: the opening line is all that was said
+                await stop(opening)
             for task in tasks:
                 task.cancel()
             for writer in writers:  # let the voice end with what was said
