@@ -101,7 +101,7 @@ def test_a_board_that_failed_stands_in_with_its_plan() -> None:
     assert board.beats[0].say == "Recap"
 
 
-async def test_a_lesson_is_planned_written_board_by_board_and_spoken_in_order() -> None:
+async def test_without_a_first_board_in_the_plan_each_board_gets_its_own_call() -> None:
     settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
     replies = _replies(settings, filler=[PLAN, _board("A"), _board("B")])
     container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
@@ -124,6 +124,26 @@ async def test_a_lesson_is_planned_written_board_by_board_and_spoken_in_order() 
     assert isinstance(recorder.events[-1], DoneEvent)
     assert recorder.events[-1].total_cost_cny > 0
     assert any("lesson: 2 boards" in note for note in ctx.notes)
+
+
+async def test_the_plan_writes_the_first_board_itself_so_one_call_less_is_made() -> None:
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    plan = json.loads(PLAN)
+    plan["first_board"] = json.loads(_board("A"))
+    replies = _replies(settings, filler=[json.dumps(plan), _board("B")])
+    container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+
+    recorder, _ = await _run(container, _request())
+
+    names = [e.event for e in recorder.events if e.event != "trace"]
+    assert names.index("lesson_plan") < names.index("lesson_board")
+    final = {
+        e.index: e.board for e in recorder.events if isinstance(e, LessonBoardEvent) and e.complete
+    }
+    assert final[0].blocks[0].heading == "A one" and final[1].blocks[0].heading == "B one"
+    assert len(clients[role_model(settings, "filler")].calls) == 2  # plan + board 1, then board 2
+    clips = [e for e in recorder.events if isinstance(e, AudioEvent) and not e.streaming]
+    assert [c.board_id for c in clips] == ["b1", "b2"]
 
 
 async def test_a_lesson_that_cannot_be_planned_fails_honestly_instead_of_restating() -> None:

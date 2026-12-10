@@ -84,8 +84,15 @@ async def ask(case: dict[str, Any]) -> dict[str, Any]:
         while True:
             event = json.loads(await ws.recv())
             kind = event["event"]
+            if kind == "audio" and "first_sound" not in answer:
+                answer["first_sound"] = round(time.time() - started, 1)
             if kind == "spec_final":
                 answer["spec"] = event["spec"]
+            elif kind == "lesson_plan":
+                answer["lesson"] = {k: event[k] for k in ("title", "goal", "boards")}
+                answer["lesson_boards"] = {}
+            elif kind == "lesson_board" and event.get("complete"):
+                answer["lesson_boards"][str(event["index"])] = event["board"]
             elif kind == "script":
                 answer["script"] = event["segments"]
             elif kind == "audio" and not event.get("streaming"):
@@ -101,8 +108,29 @@ async def ask(case: dict[str, Any]) -> dict[str, Any]:
 
 def what_was_shown(answer: dict[str, Any]) -> dict[str, Any]:
     """The answer as the learner meets it, for the judge (boards, visuals, narration)."""
+    if answer.get("lesson"):
+        lesson = answer["lesson"]
+        written = answer.get("lesson_boards") or {}
+        boards = [written[k] for k in sorted(written, key=int)]
+        return {
+            "title": lesson["title"],
+            "goal": lesson["goal"],
+            "board_count": len(boards),
+            "boards": [
+                {
+                    "title": b["title"],
+                    "purpose": b["purpose"],
+                    "blocks": [
+                        {k: v for k, v in block.items() if v and k != "id"} for block in b["blocks"]
+                    ],
+                }
+                for b in boards
+            ],
+            "narration": [beat["say"] for b in boards for beat in b["beats"]],
+            "spoken_seconds": round(answer.get("audio_ms", 0) / 1000, 1),
+        }
     spec = answer.get("spec") or {}
-    boards = answer.get("lessons_boards")  # later versions: several boards
+    boards = None
     if boards is None:
         boards = [
             {

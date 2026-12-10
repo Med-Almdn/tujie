@@ -10,7 +10,14 @@ from typing import Any
 import numpy as np
 import pytest
 
-from tujie_agent.adapters.voice.kokoro import KokoroTts, kokoro_available, speakable, to_wav
+from tujie_agent.adapters.voice.kokoro import (
+    KokoroTts,
+    build_forms,
+    kokoro_available,
+    speakable,
+    to_wav,
+    word_forms,
+)
 from tujie_agent.pipeline.errors import ModelUnavailableError
 
 
@@ -86,3 +93,33 @@ async def test_streaming_hands_over_each_sentence_in_order() -> None:
     clip = await tts.synthesize_stream("One. Two.", "en", on_pcm)
     assert pieces == [(2000, 1000), (2000, 1000)]  # 1000 16-bit samples each
     assert clip.duration_ms == 2000
+
+
+def test_regular_forms_get_the_ending_sound_english_gives_them() -> None:
+    forms = dict(word_forms("make", "m A k"))
+    assert forms["makes"] == "m A k s"  # after a voiceless sound: s
+    assert forms["maked"] == "m A k t"  # a regular past; real irregulars are in the lexicon
+    assert forms["making"] == "m A k ɪ ŋ"
+    assert dict(word_forms("box", "b ɑ k s"))["boxes"] == "b ɑ k s ᵻ z"  # after s: ᵻz
+    assert dict(word_forms("need", "n i d"))["needed"] == "n i d ᵻ d"  # after d: ᵻd
+    carry = dict(word_forms("carry", "k ɛ ɹ i"))
+    assert carry["carries"] == "k ɛ ɹ i z" and carry["carried"] == "k ɛ ɹ i d"
+    assert dict(word_forms("that", "ð æ t"))["that's"] == "ð æ t s"
+
+
+def test_only_forms_the_lexicon_lacks_are_written(tmp_path: Path) -> None:
+    lexicon = tmp_path / "lexicon.txt"
+    lexicon.write_text("make m A k\nmakes m A k s\nUSA j u ɛ s A\n", encoding="utf-8")
+    build_forms(lexicon, tmp_path / "forms.txt")
+    written = dict(
+        line.split(" ", 1)
+        for line in (tmp_path / "forms.txt").read_text(encoding="utf-8").splitlines()
+    )
+    assert "makes" not in written and written["making"] == "m A k ɪ ŋ"
+    assert not any(word.lower().startswith("usa") for word in written)  # not a lowercase word
+
+
+def test_unknown_acronyms_are_spelled_and_known_ones_kept() -> None:
+    assert speakable("TCP vs UDP", {"tcp"}) == "TCP vs U D P"
+    assert speakable("two ACKs", {"tcp"}) == "two A C K's"
+    assert speakable("UDP") == "UDP"  # without a word list nothing is spelled

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import io
+import re
 import threading
 import wave
 from pathlib import Path
@@ -26,6 +27,10 @@ from tujie_agent.ports.voice import OnPcm, SpeechClip
 MODEL_FILES = ("model.onnx", "model.int8.onnx")
 NEEDED = ("voices.bin", "tokens.txt", "espeak-ng-data")
 LEXICONS = ("lexicon-us-en.txt", "lexicon-zh.txt")
+# Made from lexicon-us-en.txt on first load: the regular forms it lacks ("makes", "molecules",
+# "arrived", "that's"). Without them Kokoro silently skips the word. The version in the name
+# rebuilds it when the rules change.
+EXTRA_LEXICON = "lexicon-forms-en.v1.txt"
 RULE_FSTS = ("date-zh.fst", "phone-zh.fst", "number-zh.fst")
 
 # Speaker ids in kokoro-multi-lang-v1_0 (voices in alphabetical order).
@@ -57,10 +62,84 @@ def to_wav(samples: np.ndarray, sample_rate: int) -> bytes:
     return out.getvalue()
 
 
-def speakable(text: str) -> str:
-    """Kokoro reads a few symbols badly: say them as words, and drop the rest."""
+# ---- words the lexicon lacks -------------------------------------------------------------------
+
+SIBILANT = {"s", "z", "ʃ", "ʒ", "ʧ", "ʤ"}
+VOICELESS = {"p", "t", "k", "f", "θ"}
+
+
+def _plural(phones: str) -> str:
+    last = phones.split()[-1]
+    return phones + (" ᵻ z" if last in SIBILANT else " s" if last in VOICELESS else " z")
+
+
+def _past(phones: str) -> str:
+    last = phones.split()[-1]
+    if last in {"t", "d"}:
+        return phones + " ᵻ d"
+    return phones + (" t" if last in VOICELESS | {"s", "ʃ", "ʧ"} else " d")
+
+
+def word_forms(word: str, phones: str) -> list[tuple[str, str]]:
+    """The regular -s, 's, -ed and -ing forms of a base word, with their pronunciations."""
+    forms: list[tuple[str, str]] = []
+    consonant_y = len(word) > 2 and word.endswith("y") and word[-2] not in "aeiou"
+    if word.endswith(("s", "x", "z", "ch", "sh")):
+        forms.append((word + "es", _plural(phones)))
+    elif consonant_y:
+        forms.append((word[:-1] + "ies", _plural(phones)))
+    else:
+        forms.append((word + "s", _plural(phones)))
+    forms.append((word + "'s", _plural(phones)))
+    if word.endswith("e"):
+        forms.append((word + "d", _past(phones)))
+    elif consonant_y:
+        forms.append((word[:-1] + "ied", _past(phones)))
+    else:
+        forms.append((word + "ed", _past(phones)))
+    if word.endswith("e") and not word.endswith(("ee", "ye", "oe", "ie")):
+        forms.append((word[:-1] + "ing", phones + " ɪ ŋ"))
+    elif not word.endswith("ie"):
+        forms.append((word + "ing", phones + " ɪ ŋ"))
+    return forms
+
+
+def build_forms(lexicon: Path, target: Path) -> None:
+    """Writes the forms lexicon.txt lacks (see word_forms) next to it."""
+    entries: dict[str, str] = {}
+    for line in lexicon.read_text(encoding="utf-8").splitlines():
+        word, _, phones = line.partition(" ")
+        if word and phones:
+            entries.setdefault(word, phones)
+    extra: dict[str, str] = {}
+    for word, phones in entries.items():
+        if len(word) < 3 or not word.isalpha() or not word.islower():
+            continue
+        for form, sound in word_forms(word, phones):
+            if form not in entries and form not in extra:
+                extra[form] = sound
+    temp = target.with_suffix(".tmp")
+    temp.write_text("".join(f"{w} {p}\n" for w, p in extra.items()), encoding="utf-8")
+    temp.replace(target)
+
+
+ACRONYM = re.compile(r"\b([A-Z]{2,6})(s?)\b")
+
+
+def speakable(text: str, known: set[str] | frozenset[str] = frozenset()) -> str:
+    """Kokoro reads a few symbols badly: say them as words. An acronym it does not know
+    ("UDP") is spelled out letter by letter, or it would be skipped."""
     for symbol, word in (("→", ", "), ("≈", " about "), ("×", " times "), ("%", " percent")):
         text = text.replace(symbol, word)
+    if known:
+
+        def spell(match: re.Match[str]) -> str:
+            letters, plural = match.group(1), match.group(2)
+            if (letters + plural).lower() in known:
+                return match.group(0)
+            return " ".join(letters) + ("'s" if plural else "")
+
+        text = ACRONYM.sub(spell, text)
     return " ".join(text.split())
 
 
@@ -84,6 +163,7 @@ class KokoroTts:
         self._threads = num_threads
         self._timeout = timeout_s
         self._tts: Any = None
+        self._known: set[str] = set()
         self._lock = threading.Lock()
 
     def _load(self) -> Any:
@@ -95,7 +175,14 @@ class KokoroTts:
                 if model is None:
                     raise ModelUnavailableError(f"no Kokoro model in {self._dir}")
                 folder = self._dir
-                lexicons = [str(folder / n) for n in LEXICONS if (folder / n).is_file()]
+                english = folder / LEXICONS[0]
+                if english.is_file() and not (folder / EXTRA_LEXICON).is_file():
+                    build_forms(english, folder / EXTRA_LEXICON)
+                names = (*LEXICONS, EXTRA_LEXICON)
+                lexicons = [str(folder / n) for n in names if (folder / n).is_file()]
+                for path in lexicons[:1] + lexicons[2:]:  # the English ones
+                    with open(path, encoding="utf-8") as file:
+                        self._known.update(line.split(" ", 1)[0] for line in file)
                 fsts = [str(folder / n) for n in RULE_FSTS if (folder / n).is_file()]
                 config = sherpa_onnx.OfflineTtsConfig(
                     model=sherpa_onnx.OfflineTtsModelConfig(
@@ -125,7 +212,7 @@ class KokoroTts:
     def _speak(self, text: str, language: Language) -> SpeechClip:
         tts = self._load()
         sid = self._voices.get(language, self._voices["en"])
-        audio = tts.generate(speakable(text), sid=sid, speed=self._speed)
+        audio = tts.generate(speakable(text, self._known), sid=sid, speed=self._speed)
         samples = np.asarray(audio.samples, dtype=np.float32)
         if samples.size == 0:
             raise ModelUnavailableError("Kokoro made no audio")
@@ -159,7 +246,9 @@ class KokoroTts:
             asyncio.run_coroutine_threadsafe(_hand(on_pcm, pcm.tobytes(), rate), loop).result()
             return 1
 
-        audio = tts.generate(speakable(text), sid=sid, speed=self._speed, callback=chunk)
+        audio = tts.generate(
+            speakable(text, self._known), sid=sid, speed=self._speed, callback=chunk
+        )
         samples = np.asarray(audio.samples, dtype=np.float32)
         if samples.size == 0:
             raise ModelUnavailableError("Kokoro made no audio")
