@@ -36,7 +36,15 @@ from tujie_agent.contracts import (
     VoiceRequest,
     VoiceResult,
 )
-from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
+from tujie_agent.pipeline.errors import ConfigError, ModelTimeoutError, ModelUnavailableError
+from tujie_agent.runtime_models import (
+    ALL_ROLES,
+    ModelRuntime,
+    RuntimeModels,
+    RuntimeStatus,
+    RuntimeTest,
+    test_runtime,
+)
 
 UNPROCESSABLE = 422  # Starlette renamed the constant; the number is stable
 
@@ -102,6 +110,33 @@ def create_app(container: Container, token: str) -> FastAPI:
         except ModelUnavailableError as error:
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, error.message) from error
         return VoiceResult(text=text, language=language)
+
+    runtime = container.runtime or RuntimeModels(container.gateway)
+
+    def runtime_status() -> RuntimeStatus:
+        gateway = container.gateway
+        models = {r: gateway.models_for(r) for r in ALL_ROLES if gateway.has(r)}
+        return RuntimeStatus(mode=runtime.mode, models=models)
+
+    @app.put("/runtime/models", response_model=RuntimeStatus, dependencies=[Depends(require_token)])
+    async def set_models(request: ModelRuntime) -> RuntimeStatus:
+        """The user's model choice from Settings: their own API, a local model, or the default."""
+        try:
+            runtime.apply(request)
+        except ConfigError as error:
+            raise HTTPException(UNPROCESSABLE, error.message) from error
+        return runtime_status()
+
+    @app.get("/runtime/models", response_model=RuntimeStatus, dependencies=[Depends(require_token)])
+    async def get_models() -> RuntimeStatus:
+        return runtime_status()
+
+    @app.post(
+        "/runtime/models/test", response_model=RuntimeTest, dependencies=[Depends(require_token)]
+    )
+    async def check_models(request: ModelRuntime) -> RuntimeTest:
+        """Checks an address, key and model before the user saves them."""
+        return await test_runtime(request)
 
     @app.get(
         "/document/{document_id}/glossary",

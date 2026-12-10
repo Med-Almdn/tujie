@@ -40,6 +40,8 @@ export interface ToolbarProps {
   boardShown: boolean;
   canToggleBoard: boolean;
   onToggleBoard: () => void;
+  /** Opens Settings and History. */
+  onOpenHome: () => void;
   onToggleVoice: () => void;
   onHide: () => void;
 }
@@ -156,6 +158,9 @@ export function Toolbar(props: ToolbarProps) {
               <Icon name="board" />
             </IconButton>
           ) : null}
+          <IconButton label={t(language, "homeSettings")} onClick={props.onOpenHome}>
+            <Icon name="gear" />
+          </IconButton>
           <IconButton label={t(language, "hide")} onClick={props.onHide}>
             <Icon name="close" size={16} />
           </IconButton>

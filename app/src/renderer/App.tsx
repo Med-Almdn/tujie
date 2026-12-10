@@ -345,6 +345,7 @@ export function App() {
         setBoardHidden(!boardHidden);
       }}
       onToggleVoice={() => void window.tujie.setSettings({ voiceOutput: !settings.voiceOutput }).then(setSettings)}
+      onOpenHome={() => window.tujie.openHome("settings")}
       onHide={() => {
         setPending(null);
         audio().clear();

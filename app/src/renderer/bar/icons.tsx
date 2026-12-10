@@ -13,7 +13,8 @@ type IconName =
   | "send"
   | "chevron"
   | "check"
-  | "board";
+  | "board"
+  | "gear";
 
 const PATHS: Record<IconName, string> = {
   bulb: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z",
@@ -28,6 +29,7 @@ const PATHS: Record<IconName, string> = {
   send: "M5 12h13 M13 6l6 6-6 6",
   chevron: "M6 9l6 6 6-6",
   check: "M5 12.5l4.5 4.5L19 7",
+  gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",
   board: "M3.5 5h17v11.5h-17z M7 9h6 M7 12.5h9 M9 16.5l-2 3.5 M15 16.5l2 3.5",
 };
 

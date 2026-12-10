@@ -1,0 +1,239 @@
+// History: every saved explanation, newest first, grouped by day, with a search box; the chosen
+// one is shown as rendered Markdown (sanitised: the files are plain text anyone can edit).
+import { useEffect, useMemo, useState } from "react";
+import DOMPurify from "dompurify";
+import { marked } from "marked";
+import type { HistoryEntry, UiLanguage } from "@shared/ipc/channels";
+import { t } from "../i18n";
+import { Button, ui } from "./ui";
+
+const css = document.createElement("style");
+css.textContent = `
+  .md { font-size: 15px; line-height: 1.7; color: ${ui.ink}; max-width: 760px; }
+  .md h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; }
+  .md h2 { font-size: 17px; font-weight: 600; margin: 26px 0 8px; color: #fff; }
+  .md h3 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; color: ${ui.cyan}; }
+  .md p { margin: 8px 0; }
+  .md ul, .md ol { padding-left: 22px; margin: 8px 0; }
+  .md li { margin: 3px 0; }
+  .md blockquote { margin: 12px 0; padding: 10px 16px; border-left: 3px solid #7048EF;
+                   background: rgba(112, 72, 239, 0.08); border-radius: 0 10px 10px 0; color: ${ui.muted}; }
+  .md code { font-family: Consolas, monospace; font-size: 13px; background: rgba(255,255,255,0.07);
+             padding: 1px 5px; border-radius: 5px; }
+  .md pre { background: #0A0E18; border: 1px solid ${ui.line}; border-radius: 12px; padding: 14px 16px; overflow: auto; }
+  .md pre code { background: none; padding: 0; }
+  .md table { border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  .md th, .md td { border: 1px solid ${ui.lineStrong}; padding: 6px 12px; text-align: left; }
+  .md th { background: rgba(255,255,255,0.05); font-weight: 600; }
+  .md img { max-width: 100%; border-radius: 12px; border: 1px solid ${ui.line}; margin: 6px 0; }
+  .md hr { border: none; border-top: 1px solid ${ui.line}; margin: 22px 0; }
+  .md mark { background: rgba(22, 200, 245, 0.22); color: inherit; padding: 0 3px; border-radius: 4px; }
+  .md a { color: ${ui.cyan}; }
+`;
+document.head.append(css);
+
+function dayLabel(iso: string, lang: UiLanguage): string {
+  const d = new Date(iso);
+  const today = new Date();
+  const yesterday = new Date(today.getTime() - 86_400_000);
+  const same = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+  if (same(d, today)) return t(lang, "today");
+  if (same(d, yesterday)) return t(lang, "yesterday");
+  return d.toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+const time = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+export function HistoryView(props: { language: UiLanguage }) {
+  const lang = props.language;
+  const bridge = window.tujieHome;
+  const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+  const [markdown, setMarkdown] = useState<string | null>(null);
+
+  const load = () => void bridge.listHistory().then(setEntries);
+  useEffect(() => {
+    load();
+    return bridge.onHistoryChanged(load);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Open the newest one by default.
+  useEffect(() => {
+    if (!open && entries && entries.length > 0) setOpen(entries[0]!.file);
+  }, [entries, open]);
+  useEffect(() => {
+    setMarkdown(null);
+    if (open) void bridge.readHistory(open).then(setMarkdown);
+  }, [bridge, open]);
+
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!entries) return [];
+    if (!q) return entries;
+    return entries.filter((e) => `${e.title} ${e.question ?? ""} ${e.excerpt}`.toLowerCase().includes(q));
+  }, [entries, query]);
+
+  const html = useMemo(() => {
+    if (!markdown) return "";
+    const body = markdown.replace(/^---[\s\S]*?---\s*/, "");
+    return DOMPurify.sanitize(marked.parse(body, { async: false }) as string);
+  }, [markdown]);
+
+  const remove = async () => {
+    if (!open || !window.confirm(t(lang, "deleteConfirm"))) return;
+    await bridge.deleteHistory(open);
+    setOpen(null);
+    load();
+  };
+
+  if (entries && entries.length === 0)
+    return (
+      <div
+        style={{
+          display: "grid",
+          placeItems: "center",
+          height: "100%",
+          color: ui.muted,
+          fontSize: 14,
+          textAlign: "center",
+        }}
+      >
+        <div className="h-fade" style={{ maxWidth: 360, lineHeight: 1.6 }}>
+          <div style={{ fontSize: 36, marginBottom: 10 }}>🗒️</div>
+          {t(lang, "historyEmpty")}
+        </div>
+      </div>
+    );
+
+  let lastDay = "";
+  return (
+    <div style={{ display: "flex", height: "100%", minHeight: 0 }}>
+      <div
+        style={{
+          width: 300,
+          flex: "0 0 300px",
+          borderRight: `1px solid ${ui.line}`,
+          display: "flex",
+          flexDirection: "column",
+          minHeight: 0,
+        }}
+      >
+        <div style={{ padding: "14px 14px 10px" }}>
+          <input
+            className="h-input"
+            value={query}
+            placeholder={t(lang, "historySearch")}
+            onChange={(event) => setQuery(event.target.value)}
+            style={{
+              width: "100%",
+              height: 36,
+              padding: "0 12px",
+              borderRadius: 10,
+              border: `1px solid ${ui.line}`,
+              background: ui.raised,
+              color: ui.ink,
+              font: `400 13.5px ${ui.font}`,
+            }}
+          />
+        </div>
+        <div style={{ overflowY: "auto", flex: 1, padding: "0 8px 12px" }}>
+          {shown.map((entry) => {
+            const day = dayLabel(entry.date, lang);
+            const header = day !== lastDay ? day : null;
+            lastDay = day;
+            const active = entry.file === open;
+            return (
+              <div key={entry.file}>
+                {header ? (
+                  <div
+                    style={{
+                      fontSize: 11.5,
+                      color: ui.faint,
+                      fontWeight: 600,
+                      letterSpacing: 0.4,
+                      padding: "12px 8px 6px",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {header}
+                  </div>
+                ) : null}
+                <button
+                  type="button"
+                  className="h-row"
+                  onClick={() => setOpen(entry.file)}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    textAlign: "left",
+                    padding: "10px 10px",
+                    borderRadius: 10,
+                    border: "none",
+                    cursor: "pointer",
+                    color: ui.ink,
+                    background: active ? "rgba(52, 120, 246, 0.16)" : "transparent",
+                    boxShadow: active ? "inset 2px 0 0 #16C8F5" : "none",
+                    font: `400 13px ${ui.font}`,
+                  }}
+                >
+                  <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
+                    <span
+                      style={{
+                        flex: 1,
+                        fontWeight: 500,
+                        fontSize: 13.5,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {entry.title}
+                    </span>
+                    <span style={{ color: ui.faint, fontSize: 11.5 }}>{time(entry.date)}</span>
+                  </div>
+                  <div
+                    style={{
+                      color: ui.muted,
+                      fontSize: 12,
+                      marginTop: 3,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {entry.question ? `“${entry.question}”` : entry.excerpt}
+                  </div>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div style={{ flex: 1, minWidth: 0, overflowY: "auto", padding: "26px 36px 40px" }}>
+        {open && markdown ? (
+          <div className="h-fade" key={open}>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 6 }}>
+              <Button onClick={() => bridge.openHistoryFolder()}>{t(lang, "openFolder")}</Button>
+              <Button danger onClick={() => void remove()}>
+                {t(lang, "delete")}
+              </Button>
+            </div>
+            {/* Sanitised by DOMPurify above. */}
+            <article className="md" dangerouslySetInnerHTML={{ __html: html }} />
+          </div>
+        ) : (
+          <div style={{ color: ui.faint, fontSize: 14, paddingTop: 40, textAlign: "center" }}>
+            {t(lang, "historyPick")}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

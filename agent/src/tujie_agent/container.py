@@ -62,6 +62,7 @@ from tujie_agent.ports.ocr import LayoutDetector, OcrEngine
 from tujie_agent.ports.storage import AudioRepo, CacheRepo, GlossaryRepo
 from tujie_agent.ports.voice import AsrEngine, TtsEngine
 from tujie_agent.readers import build_reader_registry
+from tujie_agent.runtime_models import RuntimeModels
 from tujie_agent.visuals import build_visual_registry
 
 log = logging.getLogger(__name__)
@@ -90,6 +91,8 @@ class Container:
     asr: AsrEngine | None = None
     """None when no speech recogniser is available: POST /voice then answers 501."""
     adapters: Adapters = field(default_factory=Adapters)
+    runtime: RuntimeModels | None = None
+    """The user's own models (Settings), swapped in while the agent runs."""
 
 
 def _provider_url_and_key(settings: Settings, provider_name: str) -> tuple[str, str]:
@@ -292,6 +295,7 @@ def build_container(
         audio=audio,
         asr=used.asr,
         adapters=used,
+        runtime=RuntimeModels(gateway),
     )
 
 

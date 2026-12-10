@@ -10,13 +10,60 @@ export type Box = [number, number, number, number];
 export type UiLanguage = "zh" | "en";
 
 /** Which TuJie window a renderer is; the preload exposes only that window's bridge. */
-export type WindowKind = "panel" | "overlay" | "highlighter";
+export type WindowKind = "panel" | "overlay" | "highlighter" | "home";
+
+/** default: the models in the agent's config. cloud: the user's own API key. local: a model on
+ * this computer (Ollama, LM Studio), text only. */
+export type ModelMode = "default" | "cloud" | "local";
+
+export interface ModelSettings {
+  mode: ModelMode;
+  /** A preset id from providers.ts ("custom" for any other OpenAI-compatible API). */
+  provider: string;
+  baseUrl: string;
+  textModel: string;
+  /** Optional: reads charts, formulas and the page around the selection. */
+  visionModel: string;
+  localUrl: string;
+  localModel: string;
+}
 
 export interface Settings {
   /** The interface's language; null follows the system's. */
   language: UiLanguage | null;
   /** Speak explanations aloud. */
   voiceOutput: boolean;
+  model: ModelSettings;
+  /** Save each explanation as a Markdown file. */
+  historyEnabled: boolean;
+  /** Where; null = Documents/TuJie History. */
+  historyDir: string | null;
+  /** Read only: whether a key is saved, and its last characters. The key never leaves main. */
+  apiKey: { set: boolean; hint: string };
+}
+
+/** What the Settings page sends to check a model before saving it. */
+export interface ModelCheck {
+  model: ModelSettings;
+  /** A key typed but not saved yet; else the saved one is used. */
+  apiKey?: string;
+}
+
+export interface ModelCheckResult {
+  ok: boolean;
+  ms: number;
+  message: string;
+}
+
+/** One saved explanation in the history folder. */
+export interface HistoryEntry {
+  /** Path relative to the history folder, e.g. "2026-12-10/1432 Photosynthesis.md". */
+  file: string;
+  title: string;
+  /** ISO date-time. */
+  date: string;
+  question: string | null;
+  excerpt: string;
 }
 
 export interface SelectionCaptured {
@@ -90,6 +137,19 @@ export const Channels = {
   panelHide: "panel:hide", // panel → main
   panelResize: "panel:resize", // panel → main (the toolbar opens or closes its details)
   demoReplay: "demo:replay", // main → panel
+  homeOpen: "home:open", // panel → main (the settings button)
+  // home (settings and history)
+  apiKeySet: "settings:api-key", // home → main (invoke)
+  modelCheck: "settings:model-check", // home → main (invoke)
+  historyList: "history:list", // home → main (invoke)
+  historyRead: "history:read", // home → main (invoke)
+  historyFolder: "history:folder", // home → main (open in Explorer)
+  historyChooseDir: "history:choose-dir", // home → main (invoke: folder picker)
+  historyDelete: "history:delete", // home → main (invoke)
+  historyChanged: "history:changed", // main → home
+  homeSection: "home:section", // main → home (which section to show)
+  homeClose: "home:close", // home → main
+  homeMinimize: "home:minimize", // home → main
   // overlay
   overlayInit: "overlay:init", // main → overlay
   overlayDone: "overlay:done", // overlay → main
@@ -108,6 +168,8 @@ export interface PanelBridge {
   showGlass(scene: GlassScene): void;
   clearGlass(): void;
   hide(): void;
+  /** Opens Settings and History. */
+  openHome(section?: HomeSection): void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */
@@ -117,6 +179,28 @@ export interface PanelBridge {
   onDemo(callback: (replay: DemoReplay) => void): () => void;
   /** The glass was wiped by the user (Esc). */
   onGlassCleared(callback: () => void): () => void;
+}
+
+export type HomeSection = "history" | "settings";
+
+/** `window.tujieHome` in the settings and history window. */
+export interface HomeBridge {
+  getSettings(): Promise<Settings>;
+  setSettings(patch: Partial<Omit<Settings, "apiKey">>): Promise<Settings>;
+  /** Saves (or, with null, removes) the API key, encrypted by the system. */
+  setApiKey(key: string | null): Promise<Settings>;
+  checkModel(check: ModelCheck): Promise<ModelCheckResult>;
+  listHistory(): Promise<HistoryEntry[]>;
+  readHistory(file: string): Promise<string | null>;
+  deleteHistory(file: string): Promise<boolean>;
+  openHistoryFolder(): void;
+  chooseHistoryDir(): Promise<Settings>;
+  close(): void;
+  minimize(): void;
+  onSettingsChanged(callback: (settings: Settings) => void): () => void;
+  onHistoryChanged(callback: () => void): () => void;
+  /** The section to show (the bar's button opens Settings; the tray can open History). */
+  onShowSection(callback: (section: HomeSection) => void): () => void;
 }
 
 /** `window.tujieOverlay` in the selection overlay. */

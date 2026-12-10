@@ -111,6 +111,24 @@ class ModelGateway:
         self._timeouts = dict(timeouts_s)
         self._stream_timeouts = dict(stream_timeouts_s or {})
 
+    def replace(
+        self,
+        chains: Mapping[Role, FallbackChain],
+        timeouts_s: Mapping[Role, float],
+        stream_timeouts_s: Mapping[Role, float] | None = None,
+    ) -> None:
+        """Swaps the models (the user chose their own key or a local model). A role left out is
+        unavailable: e.g. no `vision` for a text-only local model."""
+        self._chains = dict(chains)
+        self._timeouts = dict(timeouts_s)
+        self._stream_timeouts = dict(stream_timeouts_s or {})
+
+    def snapshot(
+        self,
+    ) -> tuple[dict[Role, FallbackChain], dict[Role, float], dict[Role, float]]:
+        """The current models and time limits, to restore later."""
+        return dict(self._chains), dict(self._timeouts), dict(self._stream_timeouts)
+
     def models_for(self, role: Role) -> list[str]:
         return self._chains[role].models
 

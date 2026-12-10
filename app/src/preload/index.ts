@@ -7,6 +7,8 @@ import {
   type DemoReplay,
   type HighlightDraw,
   type HighlighterBridge,
+  type HomeBridge,
+  type HomeSection,
   type OverlayBridge,
   type OverlayInit,
   type PanelBridge,
@@ -30,6 +32,7 @@ const panel: PanelBridge = {
   showGlass: (scene) => ipcRenderer.send(Channels.glassShow, scene),
   clearGlass: () => ipcRenderer.send(Channels.glassClear),
   hide: () => ipcRenderer.send(Channels.panelHide),
+  openHome: (section) => ipcRenderer.send(Channels.homeOpen, section ?? "settings"),
   resize: (height) => ipcRenderer.send(Channels.panelResize, height),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),
@@ -47,8 +50,26 @@ const highlighter: HighlighterBridge = {
   onDraw: (callback) => subscribe<HighlightDraw>(Channels.highlightDraw, callback),
 };
 
+const home: HomeBridge = {
+  getSettings: () => ipcRenderer.invoke(Channels.settingsGet),
+  setSettings: (patch) => ipcRenderer.invoke(Channels.settingsSet, patch),
+  setApiKey: (key) => ipcRenderer.invoke(Channels.apiKeySet, key),
+  checkModel: (check) => ipcRenderer.invoke(Channels.modelCheck, check),
+  listHistory: () => ipcRenderer.invoke(Channels.historyList),
+  readHistory: (file) => ipcRenderer.invoke(Channels.historyRead, file),
+  deleteHistory: (file) => ipcRenderer.invoke(Channels.historyDelete, file),
+  openHistoryFolder: () => ipcRenderer.send(Channels.historyFolder),
+  chooseHistoryDir: () => ipcRenderer.invoke(Channels.historyChooseDir),
+  close: () => ipcRenderer.send(Channels.homeClose),
+  minimize: () => ipcRenderer.send(Channels.homeMinimize),
+  onSettingsChanged: (callback) => subscribe<Settings>(Channels.settingsChanged, callback),
+  onHistoryChanged: (callback) => subscribe<void>(Channels.historyChanged, () => callback()),
+  onShowSection: (callback) => subscribe<HomeSection>(Channels.homeSection, callback),
+};
+
 const kind = process.argv.find((arg) => arg.startsWith("--tujie-window="))?.split("=")[1] as WindowKind | undefined;
 
 if (kind === "panel") contextBridge.exposeInMainWorld("tujie", panel);
 else if (kind === "overlay") contextBridge.exposeInMainWorld("tujieOverlay", overlay);
 else if (kind === "highlighter") contextBridge.exposeInMainWorld("tujieHighlighter", highlighter);
+else if (kind === "home") contextBridge.exposeInMainWorld("tujieHome", home);

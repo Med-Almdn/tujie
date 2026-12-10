@@ -11,6 +11,7 @@ export interface TrayActions {
   demos: DemoItem[];
   playDemo: (name: string) => void;
   setLanguage: (language: UiLanguage) => void;
+  openHome: (section: "history" | "settings") => void;
   quit: () => void;
 }
 
@@ -37,6 +38,9 @@ export function createTray(actions: TrayActions, language: () => UiLanguage | nu
         { label: `Explain a selection (${hotkey.replace("CommandOrControl", "Ctrl")})`, click: actions.explain },
         { label: "Show panel", click: actions.showPanel },
         { label: "Hide panel", click: actions.hidePanel },
+        { type: "separator" },
+        { label: "History / 历史", click: () => actions.openHome("history") },
+        { label: "Settings / 设置", click: () => actions.openHome("settings") },
         {
           label: "Demo (no agent needed) / 演示",
           enabled: actions.demos.length > 0,

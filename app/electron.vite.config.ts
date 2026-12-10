@@ -25,6 +25,7 @@ export default defineConfig({
           index: here("./src/renderer/index.html"),
           overlay: here("./src/renderer/overlay.html"),
           highlighter: here("./src/renderer/highlighter.html"),
+          home: here("./src/renderer/home.html"),
         },
       },
     },

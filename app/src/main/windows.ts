@@ -4,7 +4,7 @@ import { Channels, type OverlayRect, type UiLanguage, type WindowKind } from "@s
 
 const PRELOAD = join(__dirname, "../preload/index.js");
 
-function loadPage(win: BrowserWindow, page: "index" | "overlay" | "highlighter"): Promise<void> {
+function loadPage(win: BrowserWindow, page: "index" | "overlay" | "highlighter" | "home"): Promise<void> {
   if (process.env.ELECTRON_RENDERER_URL) {
     return win.loadURL(`${process.env.ELECTRON_RENDERER_URL}/${page}.html`);
   }
@@ -54,7 +54,11 @@ export function createPanelWindow(size: { width: number; height: number }): Brow
  * Shows the frozen screenshot full-screen and lets the user drag a box.
  * Resolves with the box (CSS px relative to the display), or null if cancelled.
  */
-export function selectRegion(display: Display, screenshotDataUrl: string, language: UiLanguage): Promise<OverlayRect | null> {
+export function selectRegion(
+  display: Display,
+  screenshotDataUrl: string,
+  language: UiLanguage,
+): Promise<OverlayRect | null> {
   return new Promise((resolve) => {
     const { x, y, width, height } = display.bounds;
     const win = new BrowserWindow({
@@ -99,6 +103,25 @@ export function selectRegion(display: Display, screenshotDataUrl: string, langua
       win.focus();
     });
   });
+}
+
+/** Settings and History: a normal (movable, resizable) dark window, frameless with its own title
+ * bar, in the taskbar while open. */
+export function createHomeWindow(): BrowserWindow {
+  const win = new BrowserWindow({
+    width: 1040,
+    height: 700,
+    minWidth: 760,
+    minHeight: 520,
+    frame: false,
+    show: false,
+    backgroundColor: "#0B0F1A",
+    title: "TuJie",
+    webPreferences: secure("home"),
+  });
+  void loadPage(win, "home");
+  win.once("ready-to-show", () => win.show());
+  return win;
 }
 
 /** A transparent, click-through window over one display that draws highlight boxes. */

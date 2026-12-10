@@ -1,0 +1,93 @@
+// History: every explanation is saved as a Markdown file, one folder per day, in the user's
+// history folder (Documents/TuJie History by default). This module lists, reads and deletes
+// them for the History page; the files stay plain Markdown, readable anywhere.
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, normalize, relative, sep } from "node:path";
+import { app } from "electron";
+import type { HistoryEntry } from "@shared/ipc/channels";
+
+export function defaultHistoryDir(): string {
+  return join(app.getPath("documents"), "TuJie History");
+}
+
+/** A path inside the history folder, or null when `file` tries to leave it. */
+export function inside(dir: string, file: string): string | null {
+  const full = normalize(join(dir, file));
+  const rel = relative(dir, full);
+  if (!rel || rel.startsWith("..") || rel.includes(`..${sep}`) || !full.toLowerCase().endsWith(".md")) return null;
+  return full;
+}
+
+/** The front matter a saved file starts with (see historyFile.ts). */
+export function parseFrontMatter(text: string): Record<string, string> {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const out: Record<string, string> = {};
+  if (!match) return out;
+  for (const line of match[1]!.split(/\r?\n/)) {
+    const at = line.indexOf(":");
+    if (at > 0)
+      out[line.slice(0, at).trim()] = line
+        .slice(at + 1)
+        .trim()
+        .replace(/^"(.*)"$/, "$1");
+  }
+  return out;
+}
+
+function excerptOf(text: string): string {
+  const body = text.replace(/^---[\s\S]*?---/, "");
+  const line = body
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^[#>*\-\s|]+/, "").trim())
+    .find((l) => l.length > 20 && !l.startsWith("!["));
+  return (line ?? "").slice(0, 160);
+}
+
+export function listHistory(dir: string): HistoryEntry[] {
+  if (!existsSync(dir)) return [];
+  const entries: HistoryEntry[] = [];
+  for (const day of readdirSync(dir)) {
+    const dayDir = join(dir, day);
+    if (!statSync(dayDir).isDirectory()) continue;
+    for (const name of readdirSync(dayDir)) {
+      if (!name.endsWith(".md")) continue;
+      const full = join(dayDir, name);
+      try {
+        const text = readFileSync(full, "utf8");
+        const meta = parseFrontMatter(text);
+        entries.push({
+          file: `${day}/${name}`,
+          title: meta.title || name.replace(/\.md$/, ""),
+          date: meta.date || statSync(full).mtime.toISOString(),
+          question: meta.question || null,
+          excerpt: excerptOf(text),
+        });
+      } catch {
+        // An unreadable file is skipped, not fatal.
+      }
+    }
+  }
+  return entries.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function readHistory(dir: string, file: string): string | null {
+  const full = inside(dir, file);
+  return full && existsSync(full) ? readFileSync(full, "utf8") : null;
+}
+
+export function deleteHistory(dir: string, file: string): boolean {
+  const full = inside(dir, file);
+  if (!full || !existsSync(full)) return false;
+  rmSync(full);
+  return true;
+}
+
+/** Writes one explanation; returns its path relative to the folder. */
+export function writeHistory(dir: string, day: string, name: string, markdown: string): string {
+  const dayDir = join(dir, day);
+  mkdirSync(dayDir, { recursive: true });
+  let file = `${name}.md`;
+  for (let n = 2; existsSync(join(dayDir, file)); n++) file = `${name} (${n}).md`;
+  writeFileSync(join(dayDir, file), markdown, "utf8");
+  return `${day}/${file}`;
+}

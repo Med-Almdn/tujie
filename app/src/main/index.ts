@@ -2,12 +2,21 @@
 // tray and IPC to them. The explain flow itself lives in explainFlow.ts.
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { app, globalShortcut, ipcMain, screen, session } from "electron";
+import { app, dialog, globalShortcut, ipcMain, screen, session, shell, type BrowserWindow } from "electron";
 import { config as loadEnv } from "dotenv";
 import { appConfig } from "@shared/appConfig";
 import { placeBar, resizeBar } from "@shared/geometry";
 import type { GlassScene } from "@shared/glass";
-import { Channels, type AgentInfo, type HighlightRequest, type Settings } from "@shared/ipc/channels";
+import {
+  Channels,
+  type AgentInfo,
+  type HighlightRequest,
+  type HomeSection,
+  type ModelCheck,
+  type Settings,
+} from "@shared/ipc/channels";
+import { AgentRuntime } from "./agentRuntime";
+import { defaultHistoryDir, deleteHistory, listHistory, readHistory } from "./history";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
@@ -18,7 +27,7 @@ import { registerHotkeys } from "./hotkeys";
 import { SettingsStore } from "./settings";
 import { createTray } from "./tray";
 import { WindowsHelper } from "./windowsHelper";
-import { createPanelWindow } from "./windows";
+import { createHomeWindow, createPanelWindow } from "./windows";
 
 /**
  * .env holds TUJIE_TOKEN (shared with the agent). Packaged, it is read from next to the exe
@@ -51,6 +60,24 @@ void app.whenReady().then(() => {
     onEscape: () => panel.webContents.send(Channels.glassCleared),
   });
   const flow = new ExplainFlow({ panel, helper, highlighter, settings, config: appConfig });
+  const runtime = new AgentRuntime(agentInfo);
+  runtime.push(settings.get().model, settings.apiKey());
+
+  // Settings and History: one window, opened from the bar's button or the tray.
+  let home: BrowserWindow | null = null;
+  const openHome = (section: HomeSection) => {
+    if (!home || home.isDestroyed()) {
+      home = createHomeWindow();
+      home.webContents.once("did-finish-load", () => home?.webContents.send(Channels.homeSection, section));
+      home.on("closed", () => (home = null));
+    } else {
+      home.webContents.send(Channels.homeSection, section);
+      if (home.isMinimized()) home.restore();
+      home.show();
+      home.focus();
+    }
+  };
+  const historyDir = () => settings.get().historyDir ?? defaultHistoryDir();
 
   // Only the panel may use the microphone (push-to-talk); every other permission is refused.
   session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
@@ -61,11 +88,43 @@ void app.whenReady().then(() => {
 
   // IPC: only the panel's own webContents is answered.
   const fromPanel = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) => event.sender === panel.webContents;
+  const fromHome = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) =>
+    home !== null && !home.isDestroyed() && event.sender === home.webContents;
+  const trusted = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) => fromPanel(event) || fromHome(event);
   ipcMain.handle(Channels.agentInfo, (event) => (fromPanel(event) ? agentInfo() : null));
-  ipcMain.handle(Channels.settingsGet, (event) => (fromPanel(event) ? settings.get() : null));
+  ipcMain.handle(Channels.settingsGet, (event) => (trusted(event) ? settings.get() : null));
   ipcMain.handle(Channels.settingsSet, (event, patch: Partial<Settings>) =>
-    fromPanel(event) ? settings.set(patch) : null,
+    trusted(event) ? settings.set(patch) : null,
   );
+  ipcMain.on(Channels.homeOpen, (event, section: HomeSection) => {
+    if (fromPanel(event)) openHome(section === "history" ? "history" : "settings");
+  });
+  ipcMain.handle(Channels.apiKeySet, (event, key: string | null) =>
+    fromHome(event) ? settings.setApiKey(typeof key === "string" ? key : null) : null,
+  );
+  ipcMain.handle(Channels.modelCheck, (event, check: ModelCheck) =>
+    fromHome(event) ? runtime.check(check, settings.apiKey()) : null,
+  );
+  ipcMain.handle(Channels.historyList, (event) => (fromHome(event) ? listHistory(historyDir()) : []));
+  ipcMain.handle(Channels.historyRead, (event, file: string) =>
+    fromHome(event) && typeof file === "string" ? readHistory(historyDir(), file) : null,
+  );
+  ipcMain.handle(Channels.historyDelete, (event, file: string) =>
+    fromHome(event) && typeof file === "string" ? deleteHistory(historyDir(), file) : false,
+  );
+  ipcMain.on(Channels.historyFolder, (event) => {
+    if (fromHome(event)) void shell.openPath(historyDir());
+  });
+  ipcMain.handle(Channels.historyChooseDir, async (event) => {
+    if (!fromHome(event) || !home) return settings.get();
+    const picked = await dialog.showOpenDialog(home, {
+      defaultPath: historyDir(),
+      properties: ["openDirectory", "createDirectory"],
+    });
+    return picked.canceled || !picked.filePaths[0] ? settings.get() : settings.set({ historyDir: picked.filePaths[0] });
+  });
+  ipcMain.on(Channels.homeClose, (event) => fromHome(event) && home?.close());
+  ipcMain.on(Channels.homeMinimize, (event) => fromHome(event) && home?.minimize());
   ipcMain.on(Channels.highlightShow, (event, request: HighlightRequest) => {
     if (fromPanel(event) && Array.isArray(request?.boxes)) highlighter.show(request.boxes);
   });
@@ -125,15 +184,23 @@ void app.whenReady().then(() => {
       demos: listDemos(),
       playDemo,
       setLanguage: (language) => settings.set({ language }),
+      openHome: (section) => openHome(section),
       quit: () => app.quit(),
     },
     () => settings.get().language,
     appConfig.hotkeys.explain,
   );
 
+  let lastModel = JSON.stringify(settings.get().model) + settings.get().apiKey.hint;
   settings.onChange((current) => {
     panel.webContents.send(Channels.settingsChanged, current);
+    if (home && !home.isDestroyed()) home.webContents.send(Channels.settingsChanged, current);
     tray.refresh();
+    const model = JSON.stringify(current.model) + current.apiKey.hint;
+    if (model !== lastModel) {
+      lastModel = model;
+      runtime.push(current.model, settings.apiKey());
+    }
   });
 
   registerHotkeys(appConfig.hotkeys, {
@@ -153,9 +220,6 @@ void app.whenReady().then(() => {
   // handy as a presenter's desktop shortcut when the network is gone.
   const startDemo = process.argv.find((arg) => arg.startsWith("--demo="))?.slice(7) ?? process.env.TUJIE_DEMO;
   if (startDemo) panel.webContents.once("did-finish-load", () => setTimeout(() => playDemo(startDemo), 300));
-
-  // First launch: show the panel so the user can choose a language.
-  if (settings.get().language === null) panel.once("ready-to-show", () => panel.show());
 
   app.on("second-instance", () => panel.show());
   app.on("before-quit", () => {

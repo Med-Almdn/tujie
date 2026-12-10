@@ -1,0 +1,68 @@
+// Tells the agent which models to use: the user's own API key, a local model, or the agent's
+// defaults (Settings → AI model). Sent at start (retrying until the agent is up) and on change.
+// The key goes from here straight to the agent on 127.0.0.1; renderers never see it.
+import type { AgentInfo, ModelCheck, ModelCheckResult, ModelSettings } from "@shared/ipc/channels";
+
+interface RuntimeBody {
+  mode: ModelSettings["mode"];
+  base_url?: string;
+  api_key?: string;
+  text_model?: string;
+  vision_model?: string;
+}
+
+export function runtimeBody(model: ModelSettings, apiKey: string | null): RuntimeBody {
+  if (model.mode === "cloud")
+    return {
+      mode: "cloud",
+      base_url: model.baseUrl,
+      api_key: apiKey ?? "",
+      text_model: model.textModel,
+      vision_model: model.visionModel || undefined,
+    };
+  if (model.mode === "local") return { mode: "local", base_url: model.localUrl, text_model: model.localModel };
+  return { mode: "default" };
+}
+
+async function call(info: AgentInfo, method: string, path: string, body: unknown): Promise<Response> {
+  return fetch(`${info.baseUrl.replace(/\/$/, "")}${path}`, {
+    method,
+    headers: { "Content-Type": "application/json", "X-TuJie-Token": info.token },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  });
+}
+
+export class AgentRuntime {
+  private timer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor(private readonly info: () => AgentInfo) {}
+
+  /** Sends the choice; retries every 2 s for a minute while the agent starts. */
+  push(model: ModelSettings, apiKey: string | null): void {
+    if (this.timer) clearTimeout(this.timer);
+    const body = runtimeBody(model, apiKey);
+    let tries = 0;
+    const attempt = async () => {
+      try {
+        const reply = await call(this.info(), "PUT", "/runtime/models", body);
+        if (!reply.ok) console.warn("[models]", reply.status, await reply.text());
+      } catch {
+        if (++tries < 30) this.timer = setTimeout(() => void attempt(), 2000);
+      }
+    };
+    void attempt();
+  }
+
+  async check(check: ModelCheck, savedKey: string | null): Promise<ModelCheckResult> {
+    const body = runtimeBody(check.model, check.apiKey?.trim() || savedKey);
+    if (body.mode === "default") return { ok: true, ms: 0, message: "default" };
+    try {
+      const reply = await call(this.info(), "POST", "/runtime/models/test", body);
+      if (!reply.ok) return { ok: false, ms: 0, message: `agent: HTTP ${reply.status}` };
+      return (await reply.json()) as ModelCheckResult;
+    } catch {
+      return { ok: false, ms: 0, message: "agent-down" };
+    }
+  }
+}
