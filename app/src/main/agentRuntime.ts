@@ -35,13 +35,29 @@ async function call(info: AgentInfo, method: string, path: string, body: unknown
 
 export class AgentRuntime {
   private timer: ReturnType<typeof setTimeout> | null = null;
+  private watch: ReturnType<typeof setInterval> | null = null;
 
   constructor(private readonly info: () => AgentInfo) {}
 
-  /** Sends the choice; retries every 2 s for a minute while the agent starts. */
+  /** Sends the choice; retries every 2 s for a minute while the agent starts. Then checks every
+   * 20 s that the agent still has it (a restarted agent forgets it) and sends it again if not. */
   push(model: ModelSettings, apiKey: string | null): void {
     if (this.timer) clearTimeout(this.timer);
+    if (this.watch) clearInterval(this.watch);
     const body = runtimeBody(model, apiKey);
+    if (body.mode !== "default") {
+      this.watch = setInterval(() => {
+        void fetch(`${this.info().baseUrl.replace(/\/$/, "")}/runtime/models`, {
+          headers: { "X-TuJie-Token": this.info().token },
+          signal: AbortSignal.timeout(5000),
+        })
+          .then((reply) => (reply.ok ? (reply.json() as Promise<{ mode: string }>) : null))
+          .then((status) => {
+            if (status && status.mode !== body.mode) void call(this.info(), "PUT", "/runtime/models", body);
+          })
+          .catch(() => undefined); // the agent is down: the next check will tell
+      }, 20_000);
+    }
     let tries = 0;
     const attempt = async () => {
       try {

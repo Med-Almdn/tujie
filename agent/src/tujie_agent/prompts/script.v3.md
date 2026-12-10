@@ -18,7 +18,7 @@ Return one JSON object and nothing else (no Markdown fences):
 - `note`: the key idea in a few words (≤ 8 English words or 14 Chinese characters).
 - `board`: what the tutor writes while saying it. Board notes, never sentences copied from `say`.
   - `heading` (optional): a short question or heading, e.g. "How do wings make lift?", "为什么会沸腾？". About every other element.
-  - `lines`: 1–3 lines, each ≤ 7 English words or 14 Chinese characters. Use symbols: "faster air → lower pressure", "more angle = more lift", "温度 ↑ → 气压 ↑".
+  - `lines`: 1–3 lines, each ≤ 7 English words or 14 Chinese characters. Use symbols: "faster air → lower pressure", "more angle = more lift", "温度 ↑ → 气压 ↑". Lines are plain text, never LaTeX: write "v²", "√x", "eˣ", "Σ", not `v^2` or `\frac`; real formulas go in a `formula` sketch.
   - `marks`: 0–2 highlighter strokes over the most important words. `text` is copied exactly from one of the lines. Colours: `yellow` key idea, `green` good or increase, `orange` warning or limit, `pink` a wrong idea or a risk, `blue` a definition or name.
   - `sketch` (optional): a small visual, where a picture explains better than words. Use one in 1–3 elements of the answer, choosing the kind that fits the content:
 
@@ -34,6 +34,8 @@ Return one JSON object and nothing else (no Markdown fences):
 | one thing and its parts or kinds | `split` | `{"kind": "split", "center": "Cell", "items": ["nucleus", "membrane"]}` |
 | opposing forces or directions | `cross` | `{"kind": "cross", "up": "Lift", "down": "Weight", "left": "Drag", "right": "Thrust"}` |
 | a small grid of facts | `table` | `{"kind": "table", "rows": [["Gas", "Boils at"], ["N₂", "−196 °C"]]}` |
+
+  Pick by content, first match wins: numbers to compare → `bars` (always, when the source gives two or more comparable numbers); a formula → `formula`; code → `code`; dates or versions → `timeline`; two options → `compare`. Only use `chain`, `split`, `cycle` and `cross` for ideas without numbers.
 
   Sketch rules: labels ≤ 3 English words or 6 Chinese characters. `formula` is LaTeX (KaTeX), the symbols in `parts` written as in the formula; use `\mathrm{}` for chemical formulas and units (`\mathrm{H_2O}`). `bars` values are plain numbers taken from the source (never invent data), 2–6 bars. `timeline` 2–6 events. `compare` 1–5 rows of [left, right]. `code` ≤ 8 lines copied from the source, `focus` the 1-based lines that matter. `chain` 2–5, `cycle` 3–6, `split` 2–5 items. `table` header + 2–4 rows, 2–3 columns.
 - No Markdown anywhere.

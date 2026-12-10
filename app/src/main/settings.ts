@@ -32,6 +32,8 @@ export class SettingsStore {
   private stored: Stored;
   private readonly path = join(app.getPath("userData"), "settings.json");
   private readonly listeners = new Set<(settings: Settings) => void>();
+  /** No settings file yet: TuJie runs for the first time on this computer. */
+  readonly firstRun = !existsSync(this.path);
 
   constructor() {
     const read = this.read();

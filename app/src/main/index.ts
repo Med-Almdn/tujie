@@ -81,6 +81,11 @@ void app.whenReady().then(() => {
     }
   };
   const historyDir = () => settings.get().historyDir ?? defaultHistoryDir();
+  // First run: show Settings once (model, voice, language), then save so it is not shown again.
+  if (settings.firstRun) {
+    settings.set({});
+    openHome("settings");
+  }
 
   // Only the panel may use the microphone (push-to-talk); every other permission is refused.
   session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
