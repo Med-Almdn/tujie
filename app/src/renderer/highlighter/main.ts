@@ -18,6 +18,7 @@ import {
   type GlassSceneDraw,
 } from "@shared/glass";
 import { color, tokens } from "@renderer/theme/tokens";
+import { boardRect } from "@shared/board";
 import { clearBoard, drawBoard } from "./board";
 import { createInk } from "./ink";
 
@@ -285,6 +286,8 @@ window.tujieHighlighter.onInkClear(() => ink.clear());
 
 window.tujieHighlighter.onDraw(({ rects, scene }: HighlightDraw) => {
   drawHover(rects);
+  // The user draws on the board only.
+  ink.setArea(scene?.board ? boardRect(scene.viewport, scene.avoid) : null);
   if (!scene) {
     clearBoard(boardLayer);
     return wipe();

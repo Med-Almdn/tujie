@@ -76,8 +76,23 @@ const icon = (d: string) =>
 
 export interface InkLayer {
   setMode(on: boolean): void;
+  /** Where drawing is allowed (the board); null: nowhere. */
+  setArea(area: Area | null): void;
   clear(): void;
 }
+
+interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+const inside = (a: Area, p: Pt) => p.x >= a.x && p.x <= a.x + a.width && p.y >= a.y && p.y <= a.y + a.height;
+const clamp = (a: Area, p: Pt): Pt => ({
+  x: Math.min(Math.max(p.x, a.x), a.x + a.width),
+  y: Math.min(Math.max(p.y, a.y), a.y + a.height),
+});
 
 export function createInk(labels: { done: string }, onDone: () => void): InkLayer {
   const doc = new InkDoc();
@@ -86,6 +101,7 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
   let drawing: InkShape | null = null;
   let erasing = false;
   let on = false;
+  let area: Area | null = null;
   document.body.dataset.tool = tool;
 
   const canvas = document.createElement("canvas");
@@ -245,14 +261,24 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
 
   function paint() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (!area) return;
+    // Only the board is drawn on: anything reaching past its edge is cut there.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(area.x, area.y, area.width, area.height);
+    ctx.clip();
     for (const s of doc.all()) drawShape(s);
     if (drawing) drawShape(drawing);
+    ctx.restore();
   }
 
-  const point = (e: PointerEvent): Pt => ({ x: e.clientX, y: e.clientY });
+  const point = (e: PointerEvent): Pt => {
+    const p = { x: e.clientX, y: e.clientY };
+    return area ? clamp(area, p) : p;
+  };
 
   canvas.addEventListener("pointerdown", (e) => {
-    if (!on || e.button !== 0) return;
+    if (!on || e.button !== 0 || !area || !inside(area, { x: e.clientX, y: e.clientY })) return;
     const p = point(e);
     if (tool === "text") {
       startText(p);
@@ -277,6 +303,8 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
   });
 
   canvas.addEventListener("pointermove", (e) => {
+    // Off the board the pen does nothing, and the cursor says so.
+    canvas.style.cursor = area && inside(area, { x: e.clientX, y: e.clientY }) ? "" : "not-allowed";
     const p = point(e);
     if (erasing) {
       if (doc.eraseAt(p, ERASER)) {
@@ -407,6 +435,18 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
         finish();
       }
       document.body.classList.toggle("drawing", next);
+    },
+    setArea(next) {
+      const same =
+        next &&
+        area &&
+        next.x === area.x &&
+        next.y === area.y &&
+        next.width === area.width &&
+        next.height === area.height;
+      if (same || (!next && !area)) return;
+      area = next;
+      paint();
     },
     clear() {
       editor?.remove();

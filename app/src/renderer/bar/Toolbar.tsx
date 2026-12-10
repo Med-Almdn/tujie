@@ -173,13 +173,16 @@ export function Toolbar(props: ToolbarProps) {
               <Icon name="board" />
             </IconButton>
           ) : null}
-          <IconButton
-            label={t(language, props.drawing ? "stopDrawing" : "draw")}
-            pressed={props.drawing}
-            onClick={props.onToggleDraw}
-          >
-            <Icon name="pen" />
-          </IconButton>
+          {props.drawing || (props.canToggleBoard && props.boardShown) ? (
+            // Drawing is on the board, so the pen is offered only while a board is shown.
+            <IconButton
+              label={t(language, props.drawing ? "stopDrawing" : "draw")}
+              pressed={props.drawing}
+              onClick={props.onToggleDraw}
+            >
+              <Icon name="pen" />
+            </IconButton>
+          ) : null}
           <IconButton label={t(language, "homeSettings")} onClick={props.onOpenHome}>
             <Icon name="gear" />
           </IconButton>

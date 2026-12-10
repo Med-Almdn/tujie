@@ -366,6 +366,10 @@ export function App() {
   // The interface's language is the user's choice (Settings), else the system's.
   const uiLanguage: UiLanguage = settings?.language ?? systemLanguage();
   const hasBoard = state.script.some((segment) => segment.board) || state.spec !== null;
+  // Drawing happens on the board: when the board goes away, so does the pen.
+  useEffect(() => {
+    if (drawing && (boardHidden || !hasBoard)) window.tujie.setDrawing(false, "");
+  }, [drawing, boardHidden, hasBoard]);
 
   if (!settings) return null;
 
