@@ -52,12 +52,29 @@ style.textContent = `
     font: 600 13px "Inter", "Microsoft YaHei UI", sans-serif;
     background: linear-gradient(100deg, #16C8F5, #3478F6 30%, #7048EF 65%, #E34BCB); }
   .ink-done:hover { filter: brightness(1.1); }
-  /* Beside the board: a column next to its edge. */
-  .ink-palette.side { flex-direction: column; bottom: auto; left: var(--x); top: var(--y);
-    transform: translate(var(--slide), -50%); padding: 6px; }
-  body.drawing .ink-palette.side { transform: translate(0, -50%); }
-  .ink-palette.side .ink-sep { width: 22px; height: 1px; margin: 4px 0; }
-  .ink-palette.side .ink-done { width: 36px; height: 36px; padding: 0; font-size: 11px; }
+  /* Beside the board: a slim column next to its edge. */
+  .ink-palette.side { flex-direction: column; gap: 2px; bottom: auto; left: var(--x); top: var(--y);
+    padding: 8px 6px; border-radius: 22px; transform: translate(var(--slide), -50%) scale(0.96);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.9,.3,1.2);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06), 0 0 28px rgba(112,72,239,0.18); }
+  body.drawing .ink-palette.side { transform: translate(0, -50%) scale(1); }
+  .ink-palette.side .ink-sep { width: 20px; height: 1px; margin: 6px 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); }
+  .ink-palette.side .ink-btn { width: 38px; height: 38px; border-radius: 12px; position: relative; }
+  .ink-palette.side .ink-btn:hover:not(:disabled) { transform: scale(1.06); }
+  .ink-palette.side .ink-btn { transition: background 120ms, color 120ms, transform 120ms; }
+  /* The active tool carries the current color under its icon. */
+  .ink-palette.side .ink-btn.on::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 4px;
+    height: 3px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 6px var(--ink); }
+  .ink-palette.side .ink-dot { width: 20px; height: 20px; margin: 3px 0; }
+  .ink-palette.side .ink-dot.on { border-color: transparent; transform: scale(1.15);
+    box-shadow: inset 0 0 0 2px #0B0F1A, 0 0 0 2px #fff, 0 0 10px var(--ink); }
+  .ink-palette.side .ink-done { width: 38px; height: 38px; padding: 0; border-radius: 12px; margin-top: 2px;
+    display: grid; place-items: center; box-shadow: 0 4px 14px rgba(52,120,246,0.45); }
+  .ink-palette.side .ink-done:hover { transform: scale(1.06); }
+  .ink-done .ink-done-icon { display: none; }
+  .ink-palette.side .ink-done .ink-done-icon { display: block; }
+  .ink-palette.side .ink-done .ink-done-label { display: none; }
   .ink-text { position: fixed; min-width: 40px; outline: none; border: 1.5px dashed rgba(255,255,255,0.6);
     border-radius: 6px; padding: 2px 6px; background: rgba(11,15,26,0.35); white-space: pre;
     font-size: ${TEXT_SIZE}px; line-height: 1.25; font-family: ${FONT}; }
@@ -183,7 +200,9 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
   sep();
   const done = document.createElement("button");
   done.className = "ink-done";
-  done.textContent = labels.done;
+  done.innerHTML = `<span class="ink-done-icon">${icon("M5 12.5l4.5 4.5L19 7.5")}</span><span class="ink-done-label"></span>`;
+  done.querySelector(".ink-done-label")!.textContent = labels.done;
+  done.title = labels.done;
   done.addEventListener("click", () => onDone());
   palette.append(done);
 
@@ -192,7 +211,7 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
   resize();
 
   // Beside the board's right edge; on its left if there is no room; over its edge at worst.
-  const SIDE = 48;
+  const SIDE = 54;
   const GAP = 14;
   function placePalette() {
     palette.classList.toggle("side", area !== null);
@@ -222,6 +241,7 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
   function refresh() {
     for (const [name, b] of toolButtons) b.classList.toggle("on", name === tool);
     dots.forEach((d, i) => d.classList.toggle("on", INK_COLORS[i] === color));
+    palette.style.setProperty("--ink", color);
     undoBtn.disabled = !doc.canUndo();
     redoBtn.disabled = !doc.canRedo();
     clearBtn.disabled = doc.all().length === 0;

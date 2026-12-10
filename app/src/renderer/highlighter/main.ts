@@ -279,8 +279,12 @@ function wipe(): void {
 const ink = createInk({ done: "Done" }, () => window.tujieHighlighter.inkDone());
 window.tujieHighlighter.onInkMode(({ on, doneLabel }) => {
   ink.setMode(on);
-  const done = document.querySelector(".ink-done");
-  if (done) done.textContent = doneLabel;
+  const done = document.querySelector<HTMLElement>(".ink-done");
+  const label = done?.querySelector(".ink-done-label");
+  if (done && label) {
+    label.textContent = doneLabel;
+    done.title = doneLabel;
+  }
 });
 window.tujieHighlighter.onInkClear(() => ink.clear());
 
