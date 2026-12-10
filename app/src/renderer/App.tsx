@@ -232,9 +232,13 @@ export function App() {
   const voiceOn = features.voiceOutput && (settings?.voiceOutput ?? true);
   const lastHeadRef = useRef<Playhead | null>(null);
   const endedAtRef = useRef<number | null>(null);
+  // Set when the user opens the board again after closing it: it is then shown whole, not
+  // conducted (the voice was stopped, so the playhead would leave it half drawn).
+  const wholeRef = useRef(false);
   useEffect(() => {
     lastHeadRef.current = null;
     endedAtRef.current = null;
+    wholeRef.current = false;
   }, [state.requestId]);
   useEffect(() => {
     let lastKey = "";
@@ -248,7 +252,7 @@ export function App() {
       let shown: Reveal | null = null;
       const voiced = voiceOn && !(s.status === "done" && s.narration.length === 0);
       if (boardHidden) scene = null;
-      else if (!voiced) scene = glassSceneAt(s, null);
+      else if (!voiced || wholeRef.current) scene = glassSceneAt(s, null);
       else {
         const now = queue?.now() ?? null;
         if (now) {
@@ -389,6 +393,7 @@ export function App() {
       canToggleBoard={hasBoard && pending === null}
       onToggleBoard={() => {
         if (!boardHidden) audio().clear();
+        else wholeRef.current = true;
         setBoardHidden(!boardHidden);
       }}
       onToggleVoice={() => void window.tujie.setSettings({ voiceOutput: !settings.voiceOutput }).then(setSettings)}
