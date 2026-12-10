@@ -57,6 +57,17 @@ void app.whenReady().then(() => {
   const helper = new WindowsHelper();
   helper.start();
   const panel = createPanelWindow(appConfig.panel);
+  /** Shows the bar at the bottom middle of the screen with the mouse (where it always opens). */
+  const showPanel = () => {
+    if (!panel.isVisible()) {
+      const [width, height] = panel.getSize() as [number, number];
+      const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+      panel.setBounds(placeBar(workArea, { width, height }));
+    }
+    panel.show();
+  };
+  // Opening the app shows the bar right away, bottom middle.
+  panel.once("ready-to-show", showPanel);
   const highlighter = new Highlighter({
     avoid: () => (panel.isVisible() ? [panel.getBounds()] : []),
     onEscape: () => panel.webContents.send(Channels.glassCleared),
@@ -207,7 +218,7 @@ void app.whenReady().then(() => {
         closeDemoPage();
         void flow.run();
       },
-      showPanel: () => panel.show(),
+      showPanel,
       hidePanel: () => {
         highlighter.clear();
         closeDemoPage();
@@ -243,7 +254,7 @@ void app.whenReady().then(() => {
     talk: () => {
       if (!appConfig.features.voiceInput) return;
       // globalShortcut cannot see key release, so push-to-talk is a toggle: press to start, press to stop.
-      if (!panel.isVisible()) panel.show();
+      if (!panel.isVisible()) showPanel();
       panel.webContents.send(Channels.voiceToggle);
     },
   });
@@ -253,7 +264,7 @@ void app.whenReady().then(() => {
   const startDemo = process.argv.find((arg) => arg.startsWith("--demo="))?.slice(7) ?? process.env.TUJIE_DEMO;
   if (startDemo) panel.webContents.once("did-finish-load", () => setTimeout(() => playDemo(startDemo), 300));
 
-  app.on("second-instance", () => panel.show());
+  app.on("second-instance", showPanel);
   app.on("before-quit", () => {
     (globalThis as { tujieQuitting?: boolean }).tujieQuitting = true;
   });
