@@ -49,3 +49,41 @@ def test_sketches_need_what_they_draw() -> None:
     assert clean_sketch({"kind": "doodle"}) is None
     table = clean_sketch({"kind": "table", "rows": [["Factor", "Effect"], ["Speed"], []]})
     assert table is not None and table.rows == [["Factor", "Effect"], ["Speed", ""]]
+
+
+def test_a_formula_keeps_its_labelled_symbols() -> None:
+    sketch = clean_sketch(
+        {
+            "kind": "formula",
+            "formula": r"E = m c^2",
+            "parts": [{"symbol": "m", "meaning": "mass"}, {"symbol": "c", "meaning": ""}, "x"],
+        }
+    )
+    assert sketch is not None
+    assert sketch.formula == "E = m c^2"
+    assert [(p.symbol, p.meaning) for p in sketch.parts or []] == [("m", "mass")]
+
+
+def test_bars_need_numbers_and_timelines_need_dates() -> None:
+    bars = clean_sketch({"kind": "bars", "items": ["A", "B", "C"], "values": ["12%", 30, "n/a"]})
+    assert bars is not None
+    assert bars.items == ["A", "B"]
+    assert bars.values == [12.0, 30.0]
+    assert clean_sketch({"kind": "bars", "items": ["A"], "values": [1]}) is None
+    line = clean_sketch({"kind": "timeline", "items": ["start", "end"], "dates": ["1990", "2000"]})
+    assert line is not None
+    assert line.dates == ["1990", "2000"]
+    assert clean_sketch({"kind": "timeline", "items": ["start", "end"], "dates": ["1990"]}) is None
+
+
+def test_compare_needs_both_titles_and_code_keeps_real_focus_lines() -> None:
+    assert clean_sketch({"kind": "compare", "left": "TCP", "rows": [["a", "b"]]}) is None
+    both = clean_sketch(
+        {"kind": "compare", "left": "TCP", "right": "UDP", "rows": [["ordered", "fast"]]}
+    )
+    assert both is not None
+    assert both.rows == [["ordered", "fast"]]
+    code = clean_sketch({"kind": "code", "code": "\n\tx = 1\ny = x + 1", "focus": [2, 9]})
+    assert code is not None
+    assert code.code == "    x = 1\ny = x + 1"
+    assert code.focus == [2]

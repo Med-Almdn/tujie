@@ -63,7 +63,7 @@ class FillStep:
         assert ctx.source is not None and ctx.route is not None
         visual = self._visuals.get(ctx.route.visual_type)
         system = (
-            self._prompts.text("system.v1.md") + "\n\n" + self._prompts.text(visual.prompt_file)
+            self._prompts.text("system.v2.md") + "\n\n" + self._prompts.text(visual.prompt_file)
         )
         for n, (source, spec) in enumerate(self._prompts.examples(visual.name), start=1):
             system += f"\n\n## Worked example {n}\n\nSource:\n{source}\n\nSpec:\n{spec}"

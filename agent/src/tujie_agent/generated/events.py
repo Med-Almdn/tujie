@@ -111,18 +111,40 @@ class BoardMark(BaseModel):
     color: Literal["yellow", "green", "orange", "blue", "pink"]
 
 
+class Part(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    symbol: str
+    """
+    The symbol in LaTeX, as in the formula.
+    """
+    meaning: str
+
+
 class BoardSketch(BaseModel):
     """
-    A small hand-drawn sketch: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells.
+    A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit.
     """
 
     model_config = ConfigDict(
         extra="forbid",
     )
-    kind: Literal["cross", "chain", "cycle", "split", "table"]
+    kind: Literal[
+        "cross",
+        "chain",
+        "cycle",
+        "split",
+        "table",
+        "formula",
+        "bars",
+        "timeline",
+        "compare",
+        "code",
+    ]
     items: list[str] | None = []
     """
-    chain, cycle, split: the labels, in order.
+    chain, cycle, split, bars, timeline: the labels, in order.
     """
     center: str | None = None
     """
@@ -131,10 +153,48 @@ class BoardSketch(BaseModel):
     up: str | None = None
     down: str | None = None
     left: str | None = None
+    """
+    cross: the left arrow. compare: the left column's title.
+    """
     right: str | None = None
+    """
+    cross: the right arrow. compare: the right column's title.
+    """
     rows: list[list[str]] | None = []
     """
-    table: the rows, the first one is the header.
+    table: the rows, the first one is the header. compare: [left, right] pairs, one per point.
+    """
+    formula: str | None = None
+    """
+    formula: the formula in LaTeX, e.g. rac{a}{b} = c^2.
+    """
+    parts: list[Part] | None = Field([], validate_default=True)
+    """
+    formula: its symbols and what each means.
+    """
+    values: list[float] | None = []
+    """
+    bars: one number per item.
+    """
+    unit: str | None = None
+    """
+    bars: the unit of the values (%, kg, ¥…).
+    """
+    dates: list[str] | None = []
+    """
+    timeline: one date or step label per item.
+    """
+    code: str | None = None
+    """
+    code: up to 8 lines, newline-separated.
+    """
+    language: str | None = None
+    """
+    code: the programming language.
+    """
+    focus: list[int] | None = []
+    """
+    code: the 1-based lines to light up.
     """
 
 

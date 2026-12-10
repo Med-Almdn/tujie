@@ -33,6 +33,9 @@ from tujie_agent.generated.events import (
     TraceEvent,
     WordMark,
 )
+from tujie_agent.generated.events import (
+    Part as SketchPart,
+)
 from tujie_agent.generated.source import Cell, Region, Source
 from tujie_agent.generated.spec import (
     CellAnchor,
@@ -117,6 +120,7 @@ __all__ = [
     "RoutedEvent",
     "ScriptEvent",
     "ScriptSegment",
+    "SketchPart",
     "Source",
     "Spec",
     "SpecFinalEvent",

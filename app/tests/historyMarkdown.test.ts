@@ -54,3 +54,35 @@ describe("file names", () => {
     expect(dayFolder(d)).toBe("2026-12-10");
   });
 });
+
+describe("new visuals in history", () => {
+  it("keeps formulas, comparisons and code readable", () => {
+    const md = historyMarkdown({
+      spec,
+      source: null,
+      script: [
+        {
+          element_id: "e1",
+          read: "",
+          say: "",
+          note: "",
+          board: {
+            lines: ["x"],
+            sketch: { kind: "formula", formula: "E = mc^2", parts: [{ symbol: "m", meaning: "mass" }] },
+          },
+        },
+        {
+          element_id: "e1",
+          read: "",
+          say: "",
+          note: "",
+          board: { lines: ["y"], sketch: { kind: "compare", left: "TCP", right: "UDP", rows: [["safe", "fast"]] } },
+        },
+      ],
+      question: null,
+      date: new Date(),
+    });
+    expect(md).toContain("```latex\nE = mc^2\n```\n- `m` — mass");
+    expect(md).toContain("| TCP | UDP |\n| --- | --- |\n| safe | fast |");
+  });
+});

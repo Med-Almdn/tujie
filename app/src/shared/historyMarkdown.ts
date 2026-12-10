@@ -27,6 +27,24 @@ function sketch(s: BoardSketch): string[] {
   if (s.kind === "split") return [`${s.center ?? ""} → ${(s.items ?? []).join(" · ")}`];
   if (s.kind === "cross")
     return [`${s.center ?? ""}: ↑ ${s.up ?? ""} · ↓ ${s.down ?? ""} · ← ${s.left ?? ""} · → ${s.right ?? ""}`.trim()];
+  if (s.kind === "formula")
+    return ["```latex", s.formula ?? "", "```", ...(s.parts ?? []).map((p) => `- \`${p.symbol}\` — ${p.meaning}`)];
+  if (s.kind === "bars") {
+    const values = s.values ?? [];
+    const top = Math.max(...values.map(Math.abs), 1e-9);
+    return (s.items ?? []).map(
+      (item, i) =>
+        `- ${item}: ${"█".repeat(Math.max(1, Math.round((Math.abs(values[i] ?? 0) / top) * 12)))} ${values[i] ?? ""}${s.unit ? ` ${s.unit}` : ""}`,
+    );
+  }
+  if (s.kind === "timeline") return (s.items ?? []).map((item, i) => `- **${s.dates?.[i] ?? ""}** ${item}`);
+  if (s.kind === "compare")
+    return [
+      `| ${cell(s.left ?? "")} | ${cell(s.right ?? "")} |`,
+      "| --- | --- |",
+      ...(s.rows ?? []).map((r) => `| ${cell(r[0] ?? "")} | ${cell(r[1] ?? "")} |`),
+    ];
+  if (s.kind === "code") return ["```" + (s.language ?? ""), s.code ?? "", "```"];
   return [];
 }
 

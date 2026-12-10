@@ -148,7 +148,8 @@ class ScriptStep:
         none or it fails."""
         if self._gateway is None or self._prompts is None:
             return {}
-        payload = {
+        question = ctx.followup.question if ctx.followup else ctx.request.question
+        payload: dict[str, object] = {
             "language": spec.language,
             "title": spec.title,
             "summary": spec.summary,
@@ -156,8 +157,10 @@ class ScriptStep:
                 {"id": e.id, "label": e.label, "kind": e.kind, "source": reads[e.id]} for e in order
             ],
         }
+        if question:
+            payload["question"] = question
         messages = [
-            Message(role="system", content=self._prompts.text("script.v2.md")),
+            Message(role="system", content=self._prompts.text("script.v3.md")),
             Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
         ]
         try:

@@ -246,12 +246,12 @@ export interface BoardMark {
   color: "yellow" | "green" | "orange" | "blue" | "pink";
 }
 /**
- * A small hand-drawn sketch: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells.
+ * A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit.
  */
 export interface BoardSketch {
-  kind: "cross" | "chain" | "cycle" | "split" | "table";
+  kind: "cross" | "chain" | "cycle" | "split" | "table" | "formula" | "bars" | "timeline" | "compare" | "code";
   /**
-   * chain, cycle, split: the labels, in order.
+   * chain, cycle, split, bars, timeline: the labels, in order.
    */
   items?: string[];
   /**
@@ -260,12 +260,56 @@ export interface BoardSketch {
   center?: string;
   up?: string;
   down?: string;
+  /**
+   * cross: the left arrow. compare: the left column's title.
+   */
   left?: string;
+  /**
+   * cross: the right arrow. compare: the right column's title.
+   */
   right?: string;
   /**
-   * table: the rows, the first one is the header.
+   * table: the rows, the first one is the header. compare: [left, right] pairs, one per point.
    */
   rows?: string[][];
+  /**
+   * formula: the formula in LaTeX, e.g. rac{a}{b} = c^2.
+   */
+  formula?: string;
+  /**
+   * formula: its symbols and what each means.
+   */
+  parts?: {
+    /**
+     * The symbol in LaTeX, as in the formula.
+     */
+    symbol: string;
+    meaning: string;
+  }[];
+  /**
+   * bars: one number per item.
+   */
+  values?: number[];
+  /**
+   * bars: the unit of the values (%, kg, ¥…).
+   */
+  unit?: string;
+  /**
+   * timeline: one date or step label per item.
+   */
+  dates?: string[];
+  /**
+   * code: up to 8 lines, newline-separated.
+   */
+  code?: string;
+  /**
+   * code: the programming language.
+   */
+  language?: string;
+  /**
+   * code: the 1-based lines to light up.
+   */
+  focus?: number[];
 }
 export interface AudioEvent {
   event: "audio";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boardColumns, boardRect, handArrow, markedParts, sketchShape } from "@shared/board";
+import { boardColumns, boardRect, handArrow, markedParts, shortNumber, sketchShape } from "@shared/board";
 import { glassSceneAt, sceneKey } from "@renderer/state/conductor";
 import { initialPanelState, type NarrationClip } from "@renderer/state/panelState";
 import type { Source } from "@shared/contracts";
@@ -110,5 +110,25 @@ describe("the board follows the voice", () => {
       [true, true],
     ]);
     expect(sceneKey(first)).not.toBe(sceneKey(second));
+  });
+});
+
+describe("new sketches", () => {
+  it("draws bars to scale with their values written", () => {
+    const shape = sketchShape({ kind: "bars", items: ["A", "B"], values: [50, 100], unit: "%" })!;
+    expect(shape.labels.map((l) => l.text)).toEqual(["A", "50%", "B", "100%"]);
+    const ends = shape.labels.filter((l) => l.main).map((l) => l.x);
+    expect(ends[1]! - 130).toBeGreaterThan((ends[0]! - 130) * 1.6);
+  });
+  it("puts every event of a timeline on the line, left to right", () => {
+    const shape = sketchShape({ kind: "timeline", items: ["a", "b", "c"], dates: ["1", "2", "3"] })!;
+    const xs = shape.labels.filter((l) => l.main).map((l) => l.x);
+    expect(xs).toEqual([...xs].sort((a, b) => a - b));
+    expect(Math.max(...xs)).toBeLessThan(shape.width);
+  });
+  it("writes numbers short", () => {
+    expect(shortNumber(1_500_000)).toBe("1.5M");
+    expect(shortNumber(12.5, "kg")).toBe("12.5 kg");
+    expect(shortNumber(3.14159)).toBe("3.14");
   });
 });

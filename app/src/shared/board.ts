@@ -140,7 +140,73 @@ export function sketchShape(sketch: BoardSketch, seed = 1): SketchShape | null {
   if (sketch.kind === "cross") return crossShape(sketch, seed);
   if (sketch.kind === "cycle") return cycleShape(sketch.items ?? [], seed);
   if (sketch.kind === "split") return splitShape(sketch.center ?? "", sketch.items ?? [], seed);
+  if (sketch.kind === "bars") return barsShape(sketch.items ?? [], sketch.values ?? [], sketch.unit ?? "", seed);
+  if (sketch.kind === "timeline") return timelineShape(sketch.items ?? [], sketch.dates ?? [], seed);
   return null;
+}
+
+/** A number as written on a bar: short, no trailing zeros. */
+export function shortNumber(value: number, unit = ""): string {
+  const abs = Math.abs(value);
+  const text =
+    abs >= 1e9
+      ? `${+(value / 1e9).toFixed(1)}B`
+      : abs >= 1e6
+        ? `${+(value / 1e6).toFixed(1)}M`
+        : abs >= 1e4
+          ? `${+(value / 1e3).toFixed(1)}k`
+          : `${+value.toFixed(abs < 10 ? 2 : 1)}`;
+  return unit === "%" ? `${text}%` : unit ? `${text} ${unit}` : text;
+}
+
+/** Quantities as horizontal bars (from zero), each hatched by hand, its value at the end. */
+function barsShape(items: string[], values: number[], unit: string, seed: number): SketchShape {
+  const n = Math.min(items.length, values.length);
+  const row = 40;
+  const labelWidth = 130;
+  const barMax = 230;
+  const width = labelWidth + barMax + 90;
+  const height = n * row + 8;
+  const top = Math.max(...values.slice(0, n).map(Math.abs), 1e-9);
+  const strokes: string[] = [];
+  const labels: SketchLabel[] = [];
+  for (let i = 0; i < n; i++) {
+    const y = 6 + i * row;
+    const length = Math.max(6, (Math.abs(values[i]!) / top) * barMax);
+    const x0 = labelWidth;
+    const x1 = x0 + length;
+    const h = row - 16;
+    const w = (k: number) => wobble(seed * 7 + i * 3 + k) * 1.5;
+    // The bar's outline, then a few hatch strokes inside it.
+    strokes.push(
+      `M ${f(x0)} ${f(y + w(1))} L ${f(x1 + w(2))} ${f(y + w(3))} L ${f(x1 + w(4))} ${f(y + h)} L ${f(x0)} ${f(y + h + w(5))} Z`,
+    );
+    for (let x = x0 + 10; x < x1 - 4; x += 14)
+      strokes.push(`M ${f(x)} ${f(y + h - 2)} L ${f(Math.min(x + 10, x1 - 2))} ${f(y + 3)}`);
+    labels.push({ x: labelWidth - 12, y: y + h - 3, text: items[i]!, align: "end" });
+    labels.push({ x: x1 + 10, y: y + h - 3, text: shortNumber(values[i]!, unit), align: "start", main: true });
+  }
+  strokes.push(handLine({ x: labelWidth, y: 0 }, { x: labelWidth, y: height }, seed));
+  return { width, height, strokes, labels };
+}
+
+/** Events along a line: dates above their tick, the event below (alternating rows when many). */
+function timelineShape(items: string[], dates: string[], seed: number): SketchShape {
+  const n = Math.min(items.length, dates.length);
+  const step = n > 4 ? 105 : 130;
+  const width = 40 + (n - 1) * step + 40 + 40;
+  const many = n > 3;
+  const height = many ? 150 : 110;
+  const y = 46;
+  const strokes: string[] = [...handArrow({ x: 10, y }, { x: width - 8, y }, seed)];
+  const labels: SketchLabel[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = 50 + i * step;
+    strokes.push(`M ${f(x)} ${f(y - 8)} L ${f(x)} ${f(y + 8)}`);
+    labels.push({ x, y: y - 16, text: dates[i]!, align: "middle", main: true });
+    labels.push({ x, y: y + 36 + (many && i % 2 === 1 ? 34 : 0), text: items[i]!, align: "middle" });
+  }
+  return { width, height, strokes, labels };
 }
 
 /** Four forces or directions from one point, each labelled past its arrow's tip. */

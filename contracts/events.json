@@ -317,7 +317,7 @@
     },
     "BoardSketch": {
       "title": "BoardSketch",
-      "description": "A small hand-drawn sketch: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells.",
+      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -331,7 +331,12 @@
             "chain",
             "cycle",
             "split",
-            "table"
+            "table",
+            "formula",
+            "bars",
+            "timeline",
+            "compare",
+            "code"
           ]
         },
         "items": {
@@ -340,7 +345,7 @@
             "type": "string"
           },
           "default": [],
-          "description": "chain, cycle, split: the labels, in order."
+          "description": "chain, cycle, split, bars, timeline: the labels, in order."
         },
         "center": {
           "type": "string",
@@ -353,10 +358,12 @@
           "type": "string"
         },
         "left": {
-          "type": "string"
+          "type": "string",
+          "description": "cross: the left arrow. compare: the left column's title."
         },
         "right": {
-          "type": "string"
+          "type": "string",
+          "description": "cross: the right arrow. compare: the right column's title."
         },
         "rows": {
           "type": "array",
@@ -367,7 +374,69 @@
             }
           },
           "default": [],
-          "description": "table: the rows, the first one is the header."
+          "description": "table: the rows, the first one is the header. compare: [left, right] pairs, one per point."
+        },
+        "formula": {
+          "type": "string",
+          "description": "formula: the formula in LaTeX, e.g. \frac{a}{b} = c^2."
+        },
+        "parts": {
+          "type": "array",
+          "default": [],
+          "description": "formula: its symbols and what each means.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "symbol",
+              "meaning"
+            ],
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "description": "The symbol in LaTeX, as in the formula."
+              },
+              "meaning": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "default": [],
+          "description": "bars: one number per item."
+        },
+        "unit": {
+          "type": "string",
+          "description": "bars: the unit of the values (%, kg, ¥…)."
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "timeline: one date or step label per item."
+        },
+        "code": {
+          "type": "string",
+          "description": "code: up to 8 lines, newline-separated."
+        },
+        "language": {
+          "type": "string",
+          "description": "code: the programming language."
+        },
+        "focus": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "default": [],
+          "description": "code: the 1-based lines to light up."
         }
       }
     },

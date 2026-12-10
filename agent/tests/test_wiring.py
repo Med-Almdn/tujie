@@ -47,7 +47,7 @@ def test_every_enabled_visual_has_its_prompt(settings: Settings) -> None:
     prompts, visuals = PromptLibrary(), build_visual_registry()
     for name in settings.visuals.enabled:
         assert prompts.has(visuals.get(name).prompt_file), name
-    for name in ("system.v1.md", "router.v1.md", "narrator.v1.md", "formula_reader.v1.md"):
+    for name in ("system.v2.md", "router.v1.md", "narrator.v1.md", "formula_reader.v1.md"):
         assert prompts.has(name), name
 
 
