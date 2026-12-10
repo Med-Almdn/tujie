@@ -19,6 +19,7 @@ import {
 } from "@shared/glass";
 import { color, tokens } from "@renderer/theme/tokens";
 import { clearBoard, drawBoard } from "./board";
+import { createInk } from "./ink";
 
 const PAD = 3;
 const SVG = "http://www.w3.org/2000/svg";
@@ -272,6 +273,15 @@ function wipe(): void {
   underlines.clear();
   notes.clear();
 }
+
+// The user's own drawing, above everything else.
+const ink = createInk({ done: "Done" }, () => window.tujieHighlighter.inkDone());
+window.tujieHighlighter.onInkMode(({ on, doneLabel }) => {
+  ink.setMode(on);
+  const done = document.querySelector(".ink-done");
+  if (done) done.textContent = doneLabel;
+});
+window.tujieHighlighter.onInkClear(() => ink.clear());
 
 window.tujieHighlighter.onDraw(({ rects, scene }: HighlightDraw) => {
   drawHover(rects);

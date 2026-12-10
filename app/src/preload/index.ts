@@ -9,6 +9,7 @@ import {
   type HighlighterBridge,
   type HomeBridge,
   type HomeSection,
+  type InkMode,
   type OverlayBridge,
   type OverlayInit,
   type PanelBridge,
@@ -34,6 +35,8 @@ const panel: PanelBridge = {
   hide: () => ipcRenderer.send(Channels.panelHide),
   openHome: (section) => ipcRenderer.send(Channels.homeOpen, section ?? "settings"),
   saveHistory: (entry) => ipcRenderer.send(Channels.historySave, entry),
+  setDrawing: (on, doneLabel) => ipcRenderer.send(Channels.drawSet, { on, doneLabel }),
+  onDrawingChanged: (callback) => subscribe<boolean>(Channels.drawChanged, callback),
   resize: (height) => ipcRenderer.send(Channels.panelResize, height),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),
@@ -49,6 +52,9 @@ const overlay: OverlayBridge = {
 
 const highlighter: HighlighterBridge = {
   onDraw: (callback) => subscribe<HighlightDraw>(Channels.highlightDraw, callback),
+  onInkMode: (callback) => subscribe<InkMode>(Channels.inkMode, callback),
+  onInkClear: (callback) => subscribe<void>(Channels.inkClear, () => callback()),
+  inkDone: () => ipcRenderer.send(Channels.inkDone),
 };
 
 const home: HomeBridge = {

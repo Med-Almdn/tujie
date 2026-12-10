@@ -60,6 +60,7 @@ void app.whenReady().then(() => {
   const highlighter = new Highlighter({
     avoid: () => (panel.isVisible() ? [panel.getBounds()] : []),
     onEscape: () => panel.webContents.send(Channels.glassCleared),
+    onDrawing: (on) => panel.webContents.send(Channels.drawChanged, on),
   });
   const flow = new ExplainFlow({ panel, helper, highlighter, settings, config: appConfig });
   const runtime = new AgentRuntime(agentInfo);
@@ -153,6 +154,12 @@ void app.whenReady().then(() => {
     if (fromPanel(event) && Array.isArray(scene?.selection) && Array.isArray(scene.notes)) highlighter.showScene(scene);
   });
   ipcMain.on(Channels.glassClear, (event) => fromPanel(event) && highlighter.clearScene());
+  ipcMain.on(Channels.drawSet, (event, request: { on?: unknown; doneLabel?: unknown }) => {
+    if (!fromPanel(event)) return;
+    const label = typeof request?.doneLabel === "string" ? request.doneLabel.slice(0, 20) : undefined;
+    highlighter.setDrawing(request?.on === true, label);
+  });
+  ipcMain.on(Channels.inkDone, (event) => highlighter.owns(event.sender) && highlighter.setDrawing(false));
   ipcMain.on(Channels.panelResize, (event, height: number) => {
     if (!fromPanel(event) || typeof height !== "number" || !Number.isFinite(height)) return;
     const { workArea } = screen.getDisplayMatching(panel.getBounds());

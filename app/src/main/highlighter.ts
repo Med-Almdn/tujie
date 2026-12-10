@@ -1,4 +1,4 @@
-import { globalShortcut, type BrowserWindow, type Display, type Rectangle } from "electron";
+import { globalShortcut, screen, type BrowserWindow, type Display, type Rectangle, type WebContents } from "electron";
 import type { GlassScene, GlassSceneDraw } from "@shared/glass";
 import type { InkMap } from "@shared/inkMap";
 import { Channels, type Box, type HighlightDraw, type OverlayRect } from "@shared/ipc/channels";
@@ -10,6 +10,8 @@ export interface GlassOptions {
   avoid: () => Rectangle[];
   /** Called when the user wipes the glass with Esc. */
   onEscape: () => void;
+  /** Called when drawing on the board starts or stops. */
+  onDrawing?: (on: boolean) => void;
 }
 
 /** The glass: a click-through window over the real screen, on the display of the selection.
@@ -22,6 +24,9 @@ export class Highlighter {
   private scene: GlassScene | null = null;
   private escapeHeld = false;
   private ink: { displayId: number; map: InkMap } | null = null;
+  private drawing = false;
+  private doneLabel = "Done";
+  private drawDisplay: Display | null = null;
 
   constructor(private readonly options: GlassOptions = { avoid: () => [], onEscape: () => undefined }) {}
 
@@ -50,11 +55,38 @@ export class Highlighter {
     this.render();
   }
 
-  /** Wipes everything (a new selection, the panel hidden). */
+  /** Wipes everything (a new selection, the panel hidden), the user's drawing too. */
   clear(): void {
     this.hover = [];
     this.scene = null;
+    this.drawing = false;
+    if (this.win && !this.win.isDestroyed()) this.win.webContents.send(Channels.inkClear);
     this.render();
+    this.options.onDrawing?.(false);
+  }
+
+  /** Drawing on the board: the glass takes the mouse and the keyboard until Done or Esc. */
+  setDrawing(on: boolean, doneLabel = this.doneLabel): void {
+    this.doneLabel = doneLabel;
+    if (on === this.drawing) return;
+    this.drawing = on;
+    if (on) {
+      const anchor = this.scene?.selection ?? this.hover[0];
+      this.drawDisplay = anchor
+        ? physicalToDisplayRect(anchor).display
+        : screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+    }
+    this.render();
+    this.options.onDrawing?.(on);
+  }
+
+  get isDrawing(): boolean {
+    return this.drawing;
+  }
+
+  /** Whether an IPC message came from the glass. */
+  owns(sender: WebContents): boolean {
+    return this.win !== null && !this.win.isDestroyed() && sender === this.win.webContents;
   }
 
   destroy(): void {
@@ -64,17 +96,18 @@ export class Highlighter {
   }
 
   private render(): void {
-    this.setEscape(this.scene !== null);
+    this.setEscape(this.scene !== null || this.drawing);
     const anchor = this.scene?.selection ?? this.hover[0];
-    if (!anchor) {
+    if (!anchor && !this.drawing) {
       if (this.win && !this.win.isDestroyed()) {
         this.win.webContents.send(Channels.highlightDraw, { rects: [], scene: null } satisfies HighlightDraw);
+        this.mode(this.win);
         this.win.hide();
       }
       return;
     }
     // Everything is drawn on the display of the selection (or of the first hover box).
-    const display = physicalToDisplayRect(anchor).display;
+    const display = anchor ? physicalToDisplayRect(anchor).display : this.drawDisplay!;
     const win = this.windowFor(display);
     const local = (box: Box): OverlayRect | null => {
       const placed = physicalToDisplayRect(box);
@@ -84,7 +117,11 @@ export class Highlighter {
     const draw: HighlightDraw = { rects, scene: this.scene ? this.sceneDraw(this.scene, display, local) : null };
     const send = () => {
       win.webContents.send(Channels.highlightDraw, draw);
-      win.showInactive();
+      this.mode(win);
+      if (this.drawing) {
+        win.show();
+        win.focus();
+      } else win.showInactive();
     };
     if (win.webContents.isLoading()) win.webContents.once("did-finish-load", send);
     else send();
@@ -122,11 +159,20 @@ export class Highlighter {
     };
   }
 
+  /** Click-through, or (drawing) taking the mouse and keys. */
+  private mode(win: BrowserWindow): void {
+    win.setIgnoreMouseEvents(!this.drawing);
+    win.setFocusable(this.drawing);
+    win.webContents.send(Channels.inkMode, { on: this.drawing, doneLabel: this.doneLabel });
+  }
+
   /** Esc is taken only while there is something on the glass, then given back. */
   private setEscape(wanted: boolean): void {
     if (wanted === this.escapeHeld) return;
     if (wanted) {
       this.escapeHeld = globalShortcut.register("Escape", () => {
+        // While drawing, Esc only ends drawing; the next Esc wipes the glass.
+        if (this.drawing) return this.setDrawing(false);
         this.clear();
         this.options.onEscape();
       });

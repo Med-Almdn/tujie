@@ -105,5 +105,8 @@
   "deleteConfirm": "Delete this explanation?",
   "today": "Today",
   "yesterday": "Yesterday",
-  "yourQuestion": "Your question"
+  "yourQuestion": "Your question",
+  "draw": "Draw on the screen",
+  "stopDrawing": "Stop drawing",
+  "drawDone": "Done"
 }

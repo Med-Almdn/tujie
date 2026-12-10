@@ -40,6 +40,9 @@ export interface ToolbarProps {
   boardShown: boolean;
   canToggleBoard: boolean;
   onToggleBoard: () => void;
+  /** Drawing on the screen with the pen palette. */
+  drawing: boolean;
+  onToggleDraw: () => void;
   /** Opens Settings and History. */
   onOpenHome: () => void;
   onToggleVoice: () => void;
@@ -158,6 +161,13 @@ export function Toolbar(props: ToolbarProps) {
               <Icon name="board" />
             </IconButton>
           ) : null}
+          <IconButton
+            label={t(language, props.drawing ? "stopDrawing" : "draw")}
+            pressed={props.drawing}
+            onClick={props.onToggleDraw}
+          >
+            <Icon name="pen" />
+          </IconButton>
           <IconButton label={t(language, "homeSettings")} onClick={props.onOpenHome}>
             <Icon name="gear" />
           </IconButton>

@@ -105,5 +105,8 @@
   "deleteConfirm": "删除这条讲解？",
   "today": "今天",
   "yesterday": "昨天",
-  "yourQuestion": "你的问题"
+  "yourQuestion": "你的问题",
+  "draw": "在屏幕上画",
+  "stopDrawing": "停止绘画",
+  "drawDone": "完成"
 }

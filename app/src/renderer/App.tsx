@@ -5,7 +5,7 @@ import type { FollowupRequest, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
 import type { SelectionCaptured, Settings, UiLanguage } from "@shared/ipc/channels";
-import type { MessageKey } from "./i18n";
+import { t, type MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
@@ -34,6 +34,8 @@ export function App() {
   const [pending, setPending] = useState<SelectionCaptured | null>(null);
   /** The board is hidden (the board button or Esc) until shown again or the next answer. */
   const [boardHidden, setBoardHidden] = useState(false);
+  const [drawing, setDrawing] = useState(false);
+  useEffect(() => window.tujie.onDrawingChanged(setDrawing), []);
 
   const clientRef = useRef<AgentClient | null>(null);
   const closeStreamRef = useRef<(() => void) | null>(null);
@@ -360,6 +362,8 @@ export function App() {
       }}
       onToggleVoice={() => void window.tujie.setSettings({ voiceOutput: !settings.voiceOutput }).then(setSettings)}
       onOpenHome={() => window.tujie.openHome("settings")}
+      drawing={drawing}
+      onToggleDraw={() => window.tujie.setDrawing(!drawing, t(uiLanguage, "drawDone"))}
       onHide={() => {
         setPending(null);
         audio().clear();

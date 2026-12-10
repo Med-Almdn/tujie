@@ -156,6 +156,12 @@ export const Channels = {
   historyDelete: "history:delete", // home → main (invoke)
   historyChanged: "history:changed", // main → home
   historySave: "history:save", // panel → main (a finished explanation)
+  // drawing on the board
+  drawSet: "draw:set", // panel → main ({ on, doneLabel })
+  drawChanged: "draw:changed", // main → panel (boolean)
+  inkMode: "ink:mode", // main → highlighter ({ on, doneLabel })
+  inkClear: "ink:clear", // main → highlighter
+  inkDone: "ink:done", // highlighter → main (Done, Esc)
   homeSection: "home:section", // main → home (which section to show)
   homeClose: "home:close", // home → main
   homeMinimize: "home:minimize", // home → main
@@ -181,6 +187,9 @@ export interface PanelBridge {
   openHome(section?: HomeSection): void;
   /** Saves a finished explanation to the history folder (when History is on). */
   saveHistory(entry: HistorySave): void;
+  /** Turns drawing on the board on or off (the glass takes the mouse while on). */
+  setDrawing(on: boolean, doneLabel: string): void;
+  onDrawingChanged(callback: (on: boolean) => void): () => void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */
@@ -221,6 +230,15 @@ export interface OverlayBridge {
 }
 
 /** `window.tujieHighlighter` in the screen highlighter. */
+export interface InkMode {
+  on: boolean;
+  doneLabel: string;
+}
+
 export interface HighlighterBridge {
   onDraw(callback: (draw: HighlightDraw) => void): () => void;
+  onInkMode(callback: (mode: InkMode) => void): () => void;
+  onInkClear(callback: () => void): () => void;
+  /** The user left drawing (Done or Esc). */
+  inkDone(): void;
 }
