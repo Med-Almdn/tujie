@@ -20,7 +20,7 @@ import numpy as np
 from tujie_agent.adapters.voice.speech import estimate_words
 from tujie_agent.contracts import Language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
-from tujie_agent.ports.voice import SpeechClip
+from tujie_agent.ports.voice import OnPcm, SpeechClip
 
 MODEL_FILES = ("model.int8.onnx", "model.onnx")
 NEEDED = ("voices.bin", "tokens.txt", "espeak-ng-data")
@@ -61,6 +61,10 @@ def speakable(text: str) -> str:
     for symbol, word in (("→", ", "), ("≈", " about "), ("×", " times "), ("%", " percent")):
         text = text.replace(symbol, word)
     return " ".join(text.split())
+
+
+async def _hand(on_pcm: OnPcm, pcm: bytes, rate: int) -> None:
+    await on_pcm(pcm, rate)
 
 
 class KokoroTts:
@@ -132,6 +136,58 @@ class KokoroTts:
             duration_ms=duration,
             words=estimate_words(text, duration),
         )
+
+    def _speak_stream(
+        self,
+        text: str,
+        language: Language,
+        on_pcm: OnPcm,
+        loop: asyncio.AbstractEventLoop,
+        stop: threading.Event,
+    ) -> SpeechClip:
+        """Like `_speak`, but hands each sentence's audio to `on_pcm` as soon as it is made."""
+        tts = self._load()
+        sid = self._voices.get(language, self._voices["en"])
+        rate = int(tts.sample_rate)
+
+        def chunk(samples: Any, _progress: float) -> int:
+            if stop.is_set():
+                return 0
+            pcm = (np.clip(np.asarray(samples, dtype=np.float32), -1.0, 1.0) * 32767).astype("<i2")
+            # Wait for it to be taken, so the pieces stay in order.
+            asyncio.run_coroutine_threadsafe(_hand(on_pcm, pcm.tobytes(), rate), loop).result()
+            return 1
+
+        audio = tts.generate(speakable(text), sid=sid, speed=self._speed, callback=chunk)
+        samples = np.asarray(audio.samples, dtype=np.float32)
+        if samples.size == 0:
+            raise ModelUnavailableError("Kokoro made no audio")
+        duration = round(samples.size * 1000 / rate)
+        return SpeechClip(
+            audio=to_wav(samples, rate),
+            mime_type="audio/wav",
+            duration_ms=duration,
+            words=estimate_words(text, duration),
+        )
+
+    async def synthesize_stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
+        """Speaks sentence by sentence: the first one plays while the rest are still being made.
+        The time limit grows with the text (Kokoro on a laptop CPU can be slower than speech)."""
+        stop = threading.Event()
+        loop = asyncio.get_running_loop()
+        limit = self._timeout + 0.4 * len(text)
+        try:
+            return await asyncio.wait_for(
+                asyncio.to_thread(self._speak_stream, text, language, on_pcm, loop, stop),
+                timeout=limit,
+            )
+        except TimeoutError as error:
+            stop.set()
+            raise ModelTimeoutError("Kokoro timed out") from error
+        except (ModelUnavailableError, ModelTimeoutError):
+            raise
+        except Exception as error:
+            raise ModelUnavailableError(f"Kokoro: {error}") from error
 
     async def synthesize(self, text: str, language: Language) -> SpeechClip:
         try:

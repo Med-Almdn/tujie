@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import wave
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -42,11 +43,16 @@ class _Audio:
 
 
 class _Engine:
+    sample_rate = 1000
+
     def __init__(self) -> None:
         self.calls: list[tuple[str, int]] = []
 
-    def generate(self, text: str, sid: int, speed: float) -> _Audio:
+    def generate(self, text: str, sid: int, speed: float, callback: Any = None) -> _Audio:
         self.calls.append((text, sid))
+        if callback is not None:  # two sentences, handed over one at a time
+            for _ in range(2):
+                callback(np.full(1000, 0.1, dtype=np.float32), 0.5)
         return _Audio([0.1] * 2000 if text else [])
 
 
@@ -67,3 +73,16 @@ async def test_no_audio_is_an_unavailable_voice_so_the_backup_speaks() -> None:
     tts._tts = _Engine()
     with pytest.raises(ModelUnavailableError):
         await tts.synthesize("", "en")
+
+
+async def test_streaming_hands_over_each_sentence_in_order() -> None:
+    tts = KokoroTts("unused")
+    tts._tts = _Engine()
+    pieces: list[tuple[int, int]] = []
+
+    async def on_pcm(pcm: bytes, rate: int) -> None:
+        pieces.append((len(pcm), rate))
+
+    clip = await tts.synthesize_stream("One. Two.", "en", on_pcm)
+    assert pieces == [(2000, 1000), (2000, 1000)]  # 1000 16-bit samples each
+    assert clip.duration_ms == 2000
