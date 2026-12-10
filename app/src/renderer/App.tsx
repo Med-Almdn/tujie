@@ -29,6 +29,8 @@ export function App() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("idle");
   const [notice, setNotice] = useState<MessageKey | null>(null);
+  /** What the microphone heard, waiting to be put in the bar's text field (id: each time anew). */
+  const [dictation, setDictation] = useState<{ text: string; id: number } | null>(null);
   const [demo, setDemo] = useState(false);
   /** A selection waiting for the user's question (Enter with none = explain). */
   const [pending, setPending] = useState<SelectionCaptured | null>(null);
@@ -307,22 +309,21 @@ export function App() {
       if (!recording) return setVoiceStatus("idle");
       const result = await (await client()).voice({ audio_base64: recording.base64, mime_type: recording.mimeType });
       setVoiceStatus("idle");
-      const question = result.text.trim();
-      if (!question) return;
-      // A spoken question about a fresh selection explains it; otherwise it follows up.
-      if (pendingRef.current) explainPendingRef.current(question);
-      else followup({ kind: "question", question });
+      const text = result.text.trim();
+      if (!text) return setNotice("voiceNothingHeard");
+      // The words go into the bar's text field, to check (or fix) and send with Enter. With nothing
+      // selected or explained yet, they wait there for the next selection.
+      setDictation({ text, id: Date.now() });
+      if (!pendingRef.current && !stateRef.current.requestId) setNotice("voiceSelectFirst");
     } catch (error) {
       console.error("[voice]", error);
       setVoiceStatus("idle");
       setNotice("voiceUnavailable");
     }
-  }, [audio, client, followup]);
+  }, [audio, client]);
   const pendingRef = useRef(pending);
-  const explainPendingRef = useRef(explainPending);
   useEffect(() => {
     pendingRef.current = pending;
-    explainPendingRef.current = explainPending;
   });
 
   const voiceLevels = useCallback(() => recorderRef.current?.levels() ?? null, []);
@@ -347,6 +348,8 @@ export function App() {
       notice={notice}
       demo={demo}
       asking={pending !== null}
+      dictation={dictation}
+      onDictationUsed={() => setDictation(null)}
       onExplain={explainPending}
       onCancelAsk={() => {
         setPending(null);

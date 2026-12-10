@@ -37,6 +37,9 @@ export interface ToolbarProps {
   onCancelAsk: () => void;
   onAsk: (question: string) => void;
   onMicToggle: () => void;
+  /** Words the microphone heard, to put in the text field; `onDictationUsed` once they are there. */
+  dictation: { text: string; id: number } | null;
+  onDictationUsed: () => void;
   boardShown: boolean;
   canToggleBoard: boolean;
   onToggleBoard: () => void;
@@ -57,6 +60,15 @@ export function Toolbar(props: ToolbarProps) {
   const hasExplanation = state.spec !== null;
 
   useEffect(() => window.tujie.resize(BAR_WINDOW_HEIGHT), []);
+
+  // Heard words after an explanation: into the follow-up field (the ask field takes them otherwise).
+  const { dictation, onDictationUsed, asking } = props;
+  useEffect(() => {
+    if (!dictation || asking || !hasExplanation) return;
+    setQuestion((current) => joinWords(current, dictation.text));
+    onDictationUsed();
+    window.focus();
+  }, [dictation, asking, hasExplanation, onDictationUsed]);
 
   const submit = () => {
     const text = question.trim();
@@ -285,6 +297,13 @@ function AskField(props: MiddleProps) {
     window.focus();
     input.current?.focus();
   }, []);
+  const { dictation, onDictationUsed } = props;
+  useEffect(() => {
+    if (!dictation) return;
+    setText((current) => joinWords(current, dictation.text));
+    onDictationUsed();
+    input.current?.focus();
+  }, [dictation, onDictationUsed]);
   const go = () => props.onExplain(text.trim() || null);
   return (
     <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
@@ -332,6 +351,11 @@ function AskField(props: MiddleProps) {
       </button>
     </div>
   );
+}
+
+/** Adds heard words after what is typed already. */
+function joinWords(current: string, heard: string): string {
+  return current.trim() ? `${current.trimEnd()} ${heard}` : heard;
 }
 
 function Status({ tone, children }: { tone: "error" | "muted"; children: ReactNode }) {

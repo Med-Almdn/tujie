@@ -16,6 +16,8 @@
   "listening": "Listening… press the talk key again to stop.",
   "transcribing": "Understanding your question…",
   "voiceUnavailable": "Voice input is not available right now.",
+  "voiceNothingHeard": "Didn't catch that: speak a little closer to the mic and try again.",
+  "voiceSelectFirst": "Got it. Now press Ctrl+Shift+E and select what you mean.",
   "followupUnavailable": "The agent does not support this yet.",
   "mute": "Mute voice",
   "unmute": "Turn voice on",
