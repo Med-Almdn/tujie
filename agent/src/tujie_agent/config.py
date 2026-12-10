@@ -115,7 +115,7 @@ class VoiceSettings(_Strict):
     kokoro_voices: dict[Literal["zh", "en"], int] = {"zh": 47, "en": 3}
     """Kokoro speaker ids: 47 = zf_xiaoxiao, 3 = af_heart (see the model's voice list)."""
     kokoro_speed: float = 1.0
-    kokoro_threads: int = 2
+    kokoro_threads: int = 4
     tts_model: str = "cosyvoice-v2"
     voices: dict[Literal["zh", "en"], str] = {"zh": "longxiaochun_v2", "en": "longxiaochun_v2"}
     sample_rate: int = 22050

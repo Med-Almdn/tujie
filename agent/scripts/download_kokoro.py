@@ -1,10 +1,11 @@
-"""Downloads Kokoro multi-lingual v1.0 (Chinese + English, int8) for the offline voice, once.
+"""Downloads Kokoro multi-lingual v1.0 (Chinese + English) for the offline voice, once.
 
     uv run --no-sync python scripts/download_kokoro.py [target_dir]
 
 The default target is ~/.tujie/models/kokoro, which config.yaml's `kokoro_dir` reads. The model
-comes from the sherpa-onnx releases on GitHub (the int8 build, about 130 MB to download); if
-that fails, the full-precision build is tried.
+comes from the sherpa-onnx releases on GitHub: the full-precision build (334 MB to download),
+or the int8 build (126 MB) if that fails. On laptop CPUs the full build was ~4x faster (int8
+ran at half real time, too slow to speak without pauses).
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 RELEASE = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models"
-ARCHIVES = ("kokoro-int8-multi-lang-v1_0", "kokoro-multi-lang-v1_0")
+ARCHIVES = ("kokoro-multi-lang-v1_0", "kokoro-int8-multi-lang-v1_0")
 
 
 def download(url: str, out: Path) -> None:

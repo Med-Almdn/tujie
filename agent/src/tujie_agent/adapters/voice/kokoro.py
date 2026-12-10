@@ -22,7 +22,8 @@ from tujie_agent.contracts import Language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
 from tujie_agent.ports.voice import OnPcm, SpeechClip
 
-MODEL_FILES = ("model.int8.onnx", "model.onnx")
+# The full build first: on CPUs without fast int8 it is ~4x quicker than the int8 build.
+MODEL_FILES = ("model.onnx", "model.int8.onnx")
 NEEDED = ("voices.bin", "tokens.txt", "espeak-ng-data")
 LEXICONS = ("lexicon-us-en.txt", "lexicon-zh.txt")
 RULE_FSTS = ("date-zh.fst", "phone-zh.fst", "number-zh.fst")
@@ -74,7 +75,7 @@ class KokoroTts:
         *,
         voices: dict[str, int] | None = None,
         speed: float = 1.0,
-        num_threads: int = 2,
+        num_threads: int = 4,
         timeout_s: float = 20.0,
     ) -> None:
         self._dir = Path(model_dir).expanduser()
