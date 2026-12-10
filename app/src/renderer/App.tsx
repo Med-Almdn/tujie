@@ -283,6 +283,8 @@ export function App() {
     }
   }, [audio, client, followup]);
 
+  const voiceLevels = useCallback(() => recorderRef.current?.levels() ?? null, []);
+
   // The talk hotkey toggles recording.
   useEffect(() => window.tujie.onVoiceToggle(() => void toggleMic()), [toggleMic]);
 
@@ -305,6 +307,7 @@ export function App() {
       features={features}
       voiceOutput={settings.voiceOutput}
       voiceStatus={voiceStatus}
+      voiceLevels={voiceLevels}
       notice={notice}
       demo={demo}
       onAsk={(question) => followup({ kind: "question", question })}

@@ -1,7 +1,7 @@
 // The toolbar: a minimal dark pill docked at the bottom of the screen. The explanation is written
 // on the dark board over the screen; the bar only says what TuJie is doing, takes a question, and
 // holds the essentials: talk, voice on/off, the explanation's language (Auto by default), close.
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Language } from "@shared/contracts";
 import type { AppConfig } from "@shared/appConfig";
 import type { ExplainLanguage, UiLanguage } from "@shared/ipc/channels";
@@ -27,6 +27,8 @@ export interface ToolbarProps {
   features: AppConfig["features"];
   voiceOutput: boolean;
   voiceStatus: VoiceStatus;
+  /** The microphone's spectrum while listening (0-255 per band), so the bars follow the voice. */
+  voiceLevels?: () => Uint8Array | null;
   notice: MessageKey | null;
   demo: boolean;
   onAsk: (question: string) => void;
@@ -184,7 +186,11 @@ function Middle(props: MiddleProps) {
   if (props.voiceStatus !== "idle") {
     const listening = props.voiceStatus === "listening";
     return (
-      <Wave mode={listening ? "listening" : "working"} label={t(language, listening ? "listening" : "transcribing")} />
+      <Wave
+        mode={listening ? "listening" : "working"}
+        label={t(language, listening ? "listening" : "transcribing")}
+        levels={listening ? props.voiceLevels : undefined}
+      />
     );
   }
   if (props.busy) {
@@ -333,11 +339,51 @@ function waveColor(at: number): string {
   return `rgb(${[0, 1, 2].map((k) => Math.round(a[k]! + (b[k]! - a[k]!) * f)).join(",")})`;
 }
 
+/** The bars' resting height (a fraction of full). */
+const WAVE_FLOOR = 0.12;
+
 /**
- * The bar's voice: a row of slim bars in the rim's colours. While listening they jump on their own
- * rhythms (alive, like a voice); while TuJie reads or thinks a calm wave travels along them.
+ * The bar's voice: a row of slim bars in the rim's colours. While listening they follow the
+ * microphone (low pitches in the middle, higher ones toward the ends); while TuJie reads or thinks
+ * a calm wave travels along them. Without a meter, listening falls back to bars on their own rhythms.
  */
-function Wave({ mode, label }: { mode: "listening" | "working"; label: string }) {
+function Wave({
+  mode,
+  label,
+  levels,
+}: {
+  mode: "listening" | "working";
+  label: string;
+  levels?: (() => Uint8Array | null) | undefined;
+}) {
+  const bars = useRef<(HTMLSpanElement | null)[]>([]);
+  const metered = mode === "listening" && levels !== undefined;
+
+  useEffect(() => {
+    if (!metered) return;
+    const heights = new Float32Array(WAVE_BARS).fill(WAVE_FLOOR);
+    const mid = (WAVE_BARS - 1) / 2;
+    let frame = 0;
+    const tick = () => {
+      const bins = levels();
+      for (let i = 0; i < WAVE_BARS; i++) {
+        const edge = Math.abs(i - mid) / mid; // 0 in the middle, 1 at the ends
+        const band = bins ? (bins[2 + Math.round(edge * 34)] ?? 0) / 255 : 0;
+        const target = Math.min(
+          1,
+          Math.max(WAVE_FLOOR, band ** 1.3 * 1.4 * (0.8 + 0.4 * jitter(i)) * (1 - edge * 0.3)),
+        );
+        const now = heights[i]!;
+        // Rise fast, fall slowly: speech reads as a lively, smooth shape.
+        heights[i] = now + (target - now) * (target > now ? 0.55 : 0.15);
+        bars.current[i]?.style.setProperty("transform", `scaleY(${heights[i]!.toFixed(3)})`);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [metered, levels]);
+
   return (
     <div
       role="status"
@@ -354,12 +400,13 @@ function Wave({ mode, label }: { mode: "listening" | "working"; label: string })
       }}
     >
       {Array.from({ length: WAVE_BARS }, (_, i) => {
-        // Deterministic spread so the bars never move in step.
-        const spread = (Math.sin(i * 12.9898) * 43758.5453) % 1;
-        const r = Math.abs(spread);
+        const r = jitter(i);
         return (
           <span
             key={i}
+            ref={(el) => {
+              bars.current[i] = el;
+            }}
             aria-hidden="true"
             style={{
               flex: "0 0 3px",
@@ -367,9 +414,10 @@ function Wave({ mode, label }: { mode: "listening" | "working"; label: string })
               borderRadius: 2,
               background: waveColor(i / (WAVE_BARS - 1)),
               transformOrigin: "center",
-              transform: "scaleY(0.14)",
-              animation:
-                mode === "listening"
+              transform: `scaleY(${WAVE_FLOOR})`,
+              animation: metered
+                ? undefined
+                : mode === "listening"
                   ? `tj-voice ${(0.55 + r * 0.7).toFixed(2)}s ease-in-out ${(-r * 1.2).toFixed(2)}s infinite`
                   : `tj-travel 1.8s ease-in-out ${(i * -0.06).toFixed(2)}s infinite`,
             }}
@@ -378,6 +426,11 @@ function Wave({ mode, label }: { mode: "listening" | "working"; label: string })
       })}
     </div>
   );
+}
+
+/** A fixed pseudo-random 0-1 per bar, so neighbours never move in step. */
+function jitter(i: number): number {
+  return Math.abs((Math.sin(i * 12.9898) * 43758.5453) % 1);
 }
 
 function Pill({ children }: { children: ReactNode }) {
