@@ -15,7 +15,9 @@ pipeline:
     # the 9 samples: first board piece 7.6 s vs 9.7 s, the right type 8/9 vs 6/9.
     fast: [ingest, read_formula, look, pick, cache, fill, check, repair, publish, script, narrate, remember]
     # Like fast, and the same call also writes the narration: `script` makes no model call.
-    # Measured on the 9 samples: first sound 14.6 s vs 18.7 s (fast) and 20.7 s (live).
+    # Each element carries its spoken line, voiced as soon as the element is complete. Measured
+    # on the 9 samples: first sound 9.9 s vs 18.7 s (fast) and 20.7 s (live). Costs about twice
+    # as much (~0.30 vs ~0.15 CNY): the filler model also writes the narration.
     one: [ingest, read_formula, look, pick, cache, fill_all, check, repair, publish, script, narrate, remember]
     # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
     # a fixture source, else fixture_spec). Used by the tests and for offline demos.

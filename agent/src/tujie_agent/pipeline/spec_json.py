@@ -91,6 +91,24 @@ def complete_elements(partial: dict[str, Any]) -> int:
     return sum(1 for e in elements if isinstance(e, dict) and {"id", "label", "kind"} <= e.keys())
 
 
+NARRATION_KEYS = ("say", "note", "board")
+
+
+def take_narration(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Removes the spoken line, note and board block the filler wrote inside each element (the
+    one-call profile), which are not part of the spec, and returns them as script segments."""
+    data.pop("segments", None)
+    drafts: list[dict[str, Any]] = []
+    elements = data.get("elements")
+    for element in elements if isinstance(elements, list) else []:
+        if not isinstance(element, dict):
+            continue
+        found = {key: element.pop(key) for key in NARRATION_KEYS if key in element}
+        if found:
+            drafts.append({"element_id": str(element.get("id", "")), **found})
+    return drafts
+
+
 def parse_spec(
     text: str, visual_type: VisualTypeName, language: Language
 ) -> tuple[Spec | None, list[str]]:
@@ -102,7 +120,7 @@ def parse_spec(
         data = extract_object(text)
     except (ValueError, json.JSONDecodeError) as error:
         return None, [f"invalid JSON: {error}"]
-    data.pop("segments", None)  # spoken lines written with the spec (one-call profile)
+    take_narration(data)  # spoken lines written with the spec (one-call profile)
     data.update(version=1, type=visual_type, language=language)
     data.setdefault("glossary", [])
     try:

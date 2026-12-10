@@ -134,10 +134,8 @@ async def test_one_call_writes_the_spec_and_its_script_and_the_narrator_is_not_a
         update={"pipeline": live_settings.pipeline.with_profile("one")}
     )
     spec = json.loads(ATTENTION_SPEC)
-    spec["segments"] = [
-        {"element_id": e, "say": f"one call says {e}", "note": f"note {e}"}
-        for e in ("e1", "e2", "e3", "e4")
-    ]
+    for element in spec["elements"]:  # each element carries its own spoken line
+        element.update(say=f"one call says {element['id']}", note=f"note {element['id']}")
     replies = _replies(settings, router=[], filler=[json.dumps(spec)])
     container, clients = offline_container(settings, replies)
     recorder, ctx = await _run(container, _request())

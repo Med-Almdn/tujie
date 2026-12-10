@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
+from typing import Any
 
 from tujie_agent.contracts import (
     ExplainRequest,
@@ -61,6 +62,9 @@ class RequestContext:
     script_draft: list[object] = field(default_factory=list)
     """Spoken lines the filler wrote with the spec (the `one` profile): `script` uses them
     instead of a second model call when they cover every element."""
+    early_voice: Any = None
+    """The voice already speaking while the filler writes (pipeline.early_voice.EarlyVoice);
+    `narrate` finishes its clip."""
     problems: list[str] = field(default_factory=list)
     """What `check` found wrong with the spec; `repair` tries to fix it, `publish` refuses it."""
     repaired: bool = False

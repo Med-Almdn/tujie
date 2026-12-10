@@ -7,6 +7,7 @@ from typing import Any
 from tujie_agent.contracts import SpecPartialEvent, VisualTypeName
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.pipeline.context import RequestContext
+from tujie_agent.pipeline.early_voice import EarlyVoice, ready_lines, stop
 from tujie_agent.pipeline.errors import SpecInvalidError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.plugins import VisualType
@@ -17,8 +18,11 @@ from tujie_agent.pipeline.spec_json import (
     extract_object,
     parse_partial,
     parse_spec,
+    take_narration,
 )
 from tujie_agent.ports.models import Message
+from tujie_agent.ports.storage import AudioRepo
+from tujie_agent.ports.voice import StreamingTts, TtsEngine
 from tujie_agent.registry import Registry
 
 LANGUAGE_NAMES = {"zh": "Simplified Chinese (简体中文)", "en": "English"}
@@ -61,10 +65,15 @@ class FillStep:
         max_chars: int,
         *,
         with_script: bool = False,
+        tts: TtsEngine | None = None,
+        audio: AudioRepo | None = None,
     ) -> None:
         # with_script (the `one` profile): the same call also writes the spoken lines and board
-        # notes, so `script` needs no second model call.
+        # notes, so `script` needs no second model call; with a streaming voice, each line is
+        # spoken as soon as its element is complete.
         self._with_script = with_script
+        self._tts = tts
+        self._audio = audio
         self.name = "fill_all" if with_script else "fill"
         self._gateway = gateway
         self._prompts = prompts
@@ -131,30 +140,51 @@ class FillStep:
                 return value  # type: ignore[return-value]  # choices are VisualTypeNames
             return route.visual_type
 
+        voice: EarlyVoice | None = None
+        if (
+            self._with_script
+            and isinstance(self._tts, StreamingTts)
+            and self._audio is not None
+            and ctx.followup is None
+        ):
+            voice = EarlyVoice(ctx.request_id, bus, self._tts, self._audio, route.language)
+
         async def on_text(chunk: str) -> None:
             nonlocal shown
             buffer.append(chunk)
             partial = parse_partial("".join(buffer))
             if partial is None:
                 return
+            if voice is not None:
+                for element_id, say in ready_lines(partial.get("elements")):
+                    voice.say(element_id, say)
             count = complete_elements(partial)
             if count > shown:
                 shown = count
-                partial.pop("segments", None)  # spoken lines (with_script) are not the spec
+                take_narration(partial)  # spoken lines (with_script) are not the spec
                 partial.update(type=picked(partial.get("type")), language=route.language)
                 await bus.publish(
                     SpecPartialEvent(event="spec_partial", request_id=ctx.request_id, spec=partial)
                 )
 
-        completion = await self._gateway.stream("filler", self.messages(ctx), on_text=on_text)
+        try:
+            completion = await self._gateway.stream("filler", self.messages(ctx), on_text=on_text)
+        except BaseException:
+            await stop(voice)
+            raise
         ctx.record(completion)
         ctx.draft_text = completion.text
         if self._with_script:
             try:
-                segments = extract_object(completion.text).get("segments")
+                drafts = take_narration(extract_object(completion.text))
             except (ValueError, json.JSONDecodeError):
-                segments = None
-            ctx.script_draft = list(segments) if isinstance(segments, list) else []
+                drafts = []
+            ctx.script_draft = list(drafts)
+            if voice is not None:
+                for draft in drafts:  # the last element is complete only now
+                    voice.say(draft["element_id"], draft.get("say"))
+                voice.close()
+                ctx.early_voice = voice
         if route.auto:
             try:
                 chosen = picked(extract_object(completion.text).get("type"))

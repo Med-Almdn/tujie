@@ -1,0 +1,76 @@
+"""Speaking while the answer is written: complete elements, the growing clip, its starts."""
+
+from __future__ import annotations
+
+from tujie_agent.contracts import AudioEvent, Language
+from tujie_agent.pipeline.early_voice import EarlyVoice, ready_lines
+from tujie_agent.pipeline.events import EventBus
+from tujie_agent.pipeline.spec_json import take_narration
+from tujie_agent.ports.voice import OnPcm, SpeechClip
+
+
+def test_an_element_is_ready_once_the_next_one_has_started() -> None:
+    elements = [{"id": "e1", "say": "one"}, {"id": "e2", "say": "tw"}]
+    assert ready_lines(elements) == [("e1", "one")]
+    assert ready_lines([{"id": "e1", "say": "one"}]) == []
+    assert ready_lines(None) == []
+
+
+def test_spoken_lines_are_taken_out_of_the_elements() -> None:
+    data = {"elements": [{"id": "e1", "label": "x", "say": "hi", "board": {"lines": ["a"]}}]}
+    drafts = take_narration(data)
+    assert drafts == [{"element_id": "e1", "say": "hi", "board": {"lines": ["a"]}}]
+    assert data["elements"] == [{"id": "e1", "label": "x"}]
+
+
+class _Repo:
+    def __init__(self) -> None:
+        self.streamed = bytearray()
+        self.whole: bytes | None = None
+
+    def open_stream(self, header: bytes, mime_type: str) -> str:
+        return "clip1"
+
+    def append(self, audio_id: str, data: bytes) -> None:
+        self.streamed.extend(data)
+
+    def finish(self, audio_id: str, whole: bytes | None) -> None:
+        self.whole = whole
+
+    def put(self, audio: bytes, mime_type: str) -> str:
+        return "x"
+
+
+class _Voice:
+    """1000 samples per line at 1000 Hz: each line lasts exactly one second."""
+
+    async def synthesize_stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
+        await on_pcm(b"\x00\x00" * 1000, 1000)
+        return SpeechClip(audio=b"", mime_type="audio/wav", duration_ms=1000, words=())
+
+    async def synthesize(self, text: str, language: Language) -> SpeechClip:
+        raise AssertionError("streamed only")
+
+
+async def test_lines_grow_one_clip_and_each_element_starts_where_its_line_does() -> None:
+    bus = EventBus()
+    seen: list[AudioEvent] = []
+
+    async def keep(event: object) -> None:
+        if isinstance(event, AudioEvent):
+            seen.append(event)
+
+    bus.subscribe(keep)
+    repo = _Repo()
+    voice = EarlyVoice("r1", bus, _Voice(), repo, "en")  # type: ignore[arg-type]
+    voice.say("e1", "First idea.")
+    voice.say("e1", "said twice")  # once per element
+    voice.say("e2", "Second idea.")
+    clip = await voice.result()
+
+    assert clip is not None
+    assert clip.sections == [("e1", 0), ("e2", 1000)]
+    assert clip.duration_ms == 2000
+    assert len(repo.streamed) == 4000 and repo.whole is not None
+    assert all(e.streaming and e.url == "/audio/clip1" for e in seen)
+    assert [s.element_id for s in seen[-1].sections] == ["e1", "e2"]

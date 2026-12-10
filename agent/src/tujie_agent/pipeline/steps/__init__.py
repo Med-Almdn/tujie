@@ -123,6 +123,8 @@ def build_step_registry() -> Registry[str, StepFactory]:
             d.visuals,
             d.source_chars,
             with_script=True,
+            tts=d.tts,
+            audio=d.audio,
         ),
     )
     registry.register(

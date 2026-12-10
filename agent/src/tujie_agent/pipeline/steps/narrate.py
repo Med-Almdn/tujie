@@ -4,7 +4,7 @@ import asyncio
 import json
 import struct
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 from tujie_agent.contracts import (
     AudioEvent,
@@ -180,6 +180,28 @@ class NarrateStep:
         self._audio = audio
         self._tts_price = tts_cny_per_10k_chars
 
+    async def _finish_early(self, ctx: RequestContext, bus: EventBus, early: Any) -> None:
+        """The early clip's final event: exact length, and the starts of the elements the script
+        kept (a repaired spec may have dropped some)."""
+        kept = {s.element_id for s in ctx.script} or {e for e, _ in early.sections}
+        sections = [ClipSection(element_id=e, ms=ms) for e, ms in early.sections if e in kept]
+        if not sections:
+            return
+        ctx.cost_cny += early.chars * self._tts_price / 10_000
+        ctx.notes.append(f"spoken while writing: {len(sections)} elements")
+        await bus.publish(
+            AudioEvent(
+                event="audio",
+                request_id=ctx.request_id,
+                element_id=sections[0].element_id,
+                url=f"/audio/{early.audio_id}",
+                duration_ms=early.duration_ms,
+                part="say",
+                sections=sections,
+                streaming=False,
+            )
+        )
+
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
         spec = ctx.spec
         if spec is None:
@@ -188,6 +210,13 @@ class NarrateStep:
             ctx.notes.append("no TTS configured; narration skipped")
             return
         tts = self._tts
+        if ctx.early_voice is not None:
+            # Already speaking since the filler wrote the first element: finish that clip.
+            early = await ctx.early_voice.result()
+            if early is not None:
+                await self._finish_early(ctx, bus, early)
+                return
+            ctx.notes.append("the early voice said nothing; narrating as usual")
         if ctx.script:
             segments = clips_from_script(ctx.script, spec.language)
             if len(segments) == 1 and isinstance(tts, StreamingTts):
