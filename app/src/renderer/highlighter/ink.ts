@@ -52,6 +52,12 @@ style.textContent = `
     font: 600 13px "Inter", "Microsoft YaHei UI", sans-serif;
     background: linear-gradient(100deg, #16C8F5, #3478F6 30%, #7048EF 65%, #E34BCB); }
   .ink-done:hover { filter: brightness(1.1); }
+  /* Beside the board: a column next to its edge. */
+  .ink-palette.side { flex-direction: column; bottom: auto; left: var(--x); top: var(--y);
+    transform: translate(var(--slide), -50%); padding: 6px; }
+  body.drawing .ink-palette.side { transform: translate(0, -50%); }
+  .ink-palette.side .ink-sep { width: 22px; height: 1px; margin: 4px 0; }
+  .ink-palette.side .ink-done { width: 36px; height: 36px; padding: 0; font-size: 11px; }
   .ink-text { position: fixed; min-width: 40px; outline: none; border: 1.5px dashed rgba(255,255,255,0.6);
     border-radius: 6px; padding: 2px 6px; background: rgba(11,15,26,0.35); white-space: pre;
     font-size: ${TEXT_SIZE}px; line-height: 1.25; font-family: ${FONT}; }
@@ -184,6 +190,27 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
   document.body.append(canvas, palette);
   window.addEventListener("resize", resize);
   resize();
+
+  // Beside the board's right edge; on its left if there is no room; over its edge at worst.
+  const SIDE = 48;
+  const GAP = 14;
+  function placePalette() {
+    palette.classList.toggle("side", area !== null);
+    if (!area) return;
+    let x = area.x + area.width + GAP;
+    let slide = -12;
+    if (x + SIDE > innerWidth - 4) {
+      x = area.x - GAP - SIDE;
+      slide = 12;
+      if (x < 4) x = area.x + area.width - SIDE - 8;
+    }
+    palette.style.setProperty("--x", `${Math.round(x)}px`);
+    const half = (palette.offsetHeight || 640) / 2;
+    const y = Math.min(Math.max(area.y + area.height / 2, half + 8), innerHeight - half - 8);
+    palette.style.setProperty("--y", `${Math.round(y)}px`);
+    palette.style.setProperty("--slide", `${slide}px`);
+  }
+  window.addEventListener("resize", placePalette);
 
   function choose(next: InkTool) {
     commitText();
@@ -446,6 +473,7 @@ export function createInk(labels: { done: string }, onDone: () => void): InkLaye
         next.height === area.height;
       if (same || (!next && !area)) return;
       area = next;
+      placePalette();
       paint();
     },
     clear() {
