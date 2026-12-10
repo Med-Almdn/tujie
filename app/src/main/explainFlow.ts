@@ -79,5 +79,7 @@ export class ExplainFlow {
     panel.setBounds(placeBar(display.workArea, { width, height }));
     panel.webContents.send(Channels.selectionCaptured, selection);
     panel.show();
+    // The bar now asks what to explain: give it the keyboard.
+    panel.focus();
   }
 }

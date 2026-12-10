@@ -50,11 +50,11 @@
   "playNarration": "Play",
   "replayNarration": "Replay on the page",
   "details": "Details",
-  "chooseLanguage": "Choose the explanation language",
   "askAbout": "Ask about “{title}”…",
   "closeDetails": "Hide details",
   "demoShort": "Recorded demo",
-  "languageAuto": "Auto",
-  "explainLanguage": "Explanation language: Auto follows the selected text",
-  "languageAutoHint": "Follows the selected text"
+  "askOrExplain": "Ask about the selection, or press Enter to explain",
+  "explain": "Explain",
+  "showBoard": "Show the board",
+  "hideBoard": "Hide the board"
 }

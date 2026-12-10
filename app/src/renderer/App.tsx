@@ -4,7 +4,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { FollowupRequest, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
-import type { Settings, UiLanguage } from "@shared/ipc/channels";
+import type { SelectionCaptured, Settings, UiLanguage } from "@shared/ipc/channels";
 import type { MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
@@ -16,9 +16,6 @@ import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
-function explainOverride(settings: Settings | null): UiLanguage | null {
-  return settings?.explainLanguage === "zh" || settings?.explainLanguage === "en" ? settings.explainLanguage : null;
-}
 
 function systemLanguage(): UiLanguage {
   return navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
@@ -33,6 +30,10 @@ export function App() {
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("idle");
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const [demo, setDemo] = useState(false);
+  /** A selection waiting for the user's question (Enter with none = explain). */
+  const [pending, setPending] = useState<SelectionCaptured | null>(null);
+  /** The board is hidden (the board button or Esc) until shown again or the next answer. */
+  const [boardHidden, setBoardHidden] = useState(false);
 
   const clientRef = useRef<AgentClient | null>(null);
   const closeStreamRef = useRef<(() => void) | null>(null);
@@ -87,11 +88,32 @@ export function App() {
     audio().setMuted(!(features.voiceOutput && (settings?.voiceOutput ?? true)));
   }, [audio, settings?.voiceOutput]);
 
-  // A new selection from the hotkey.
+  // A new selection from the hotkey: the bar asks for a question first.
   useEffect(() => {
     const unsubscribe = window.tujie.onSelection((selection) => {
-      dispatch({ event: "local_request_started" });
+      closeStreamRef.current?.();
+      closeStreamRef.current = null;
+      audioRef.current?.clear();
       setDemo(false);
+      setNotice(null);
+      setPending(selection);
+    });
+    return () => {
+      unsubscribe();
+      closeStreamRef.current?.();
+      audioRef.current?.clear();
+    };
+  }, []);
+
+  /** Explains the waiting selection: the question when there is one, else a plain explanation.
+   * The answer is in the selected text's language, or the question's. */
+  const explainPending = useCallback(
+    (question: string | null) => {
+      const selection = pending;
+      if (!selection) return;
+      setPending(null);
+      setBoardHidden(false);
+      dispatch({ event: "local_request_started" });
       void runStream((agent, onEvent) =>
         agent.explain(
           {
@@ -100,19 +122,15 @@ export function App() {
             screen_jpeg_base64: selection.screenJpegBase64,
             clipboard_text: selection.clipboardText,
             document_hint: selection.documentHint,
-            // "auto": the agent answers in the selected text's language.
-            language_override: explainOverride(settingsRef.current),
+            question: question?.trim() || null,
+            language_override: null,
           },
           onEvent,
         ),
       );
-    });
-    return () => {
-      unsubscribe();
-      closeStreamRef.current?.();
-      audioRef.current?.clear();
-    };
-  }, [runStream]);
+    },
+    [pending, runStream],
+  );
 
   // A recorded demo's clips come with it (blob URLs); a live run's are fetched from the agent.
   const demoClipsRef = useRef<string[]>([]);
@@ -136,7 +154,8 @@ export function App() {
       demoClipsRef.current = (replay.clips ?? []).map((bytes) =>
         URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "audio/wav" })),
       );
-      setGlassWipedFor(null);
+      setBoardHidden(false);
+      setPending(null);
       dispatch({ event: "local_request_started" });
       // A short pause between events so the demo reads like a live run.
       const events = replay.events ? recordedEvents(replay.events, `demo-${replay.name}`) : demoEvents(replay);
@@ -160,9 +179,8 @@ export function App() {
   // The glass, conducted by the narration: every 50 ms the playhead (which clip, how far into
   // it) decides what is drawn over the real document; the glass is redrawn only when that
   // changes. Without a voice everything is drawn at once. When the narration ends the glass
-  // stays a few seconds, then clears. Esc wipes it (and stops the voice) until a replay or the
-  // next answer.
-  const [glassWipedFor, setGlassWipedFor] = useState<string | null>(null);
+  // stays a few seconds, then clears. Esc or the board button hides it (Esc also stops the voice)
+  // until it is shown again or the next answer.
   const [glassActive, setGlassActive] = useState(false);
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const voiceOn = features.voiceOutput && (settings?.voiceOutput ?? true);
@@ -183,7 +201,7 @@ export function App() {
       // being conducted (no voice, wiped, or the narration has ended).
       let shown: Reveal | null = null;
       const voiced = voiceOn && !(s.status === "done" && s.narration.length === 0);
-      if (glassWipedFor !== null && glassWipedFor === s.requestId) scene = null;
+      if (boardHidden) scene = null;
       else if (!voiced) scene = glassSceneAt(s, null);
       else {
         const now = queue?.now() ?? null;
@@ -223,12 +241,12 @@ export function App() {
       else window.tujie.clearGlass();
     }, 50);
     return () => clearInterval(timer);
-  }, [voiceOn, glassWipedFor]);
+  }, [voiceOn, boardHidden]);
   useEffect(
     () =>
       window.tujie.onGlassCleared(() => {
         audioRef.current?.clear();
-        setGlassWipedFor(stateRef.current.requestId);
+        setBoardHidden(true);
       }),
     [],
   );
@@ -273,28 +291,32 @@ export function App() {
       if (!recording) return setVoiceStatus("idle");
       const result = await (await client()).voice({ audio_base64: recording.base64, mime_type: recording.mimeType });
       setVoiceStatus("idle");
-      if (result.text.trim()) followup({ kind: "question", question: result.text.trim() });
+      const question = result.text.trim();
+      if (!question) return;
+      // A spoken question about a fresh selection explains it; otherwise it follows up.
+      if (pendingRef.current) explainPendingRef.current(question);
+      else followup({ kind: "question", question });
     } catch (error) {
       console.error("[voice]", error);
       setVoiceStatus("idle");
       setNotice("voiceUnavailable");
     }
   }, [audio, client, followup]);
+  const pendingRef = useRef(pending);
+  const explainPendingRef = useRef(explainPending);
+  useEffect(() => {
+    pendingRef.current = pending;
+    explainPendingRef.current = explainPending;
+  });
 
   const voiceLevels = useCallback(() => recorderRef.current?.levels() ?? null, []);
 
   // The talk hotkey toggles recording.
   useEffect(() => window.tujie.onVoiceToggle(() => void toggleMic()), [toggleMic]);
 
-  // The interface speaks the explanation's language: the fixed one, else the last answer's.
-  const uiLanguage: UiLanguage =
-    settings?.explainLanguage === "zh" || settings?.explainLanguage === "en"
-      ? settings.explainLanguage
-      : (state.language ?? settings?.language ?? systemLanguage());
-  // Main uses the saved language for its own text (the selection hint, the tray).
-  useEffect(() => {
-    if (settings && settings.language !== uiLanguage) void window.tujie.setSettings({ language: uiLanguage });
-  }, [settings, uiLanguage]);
+  // The interface's language is the user's choice (Settings), else the system's.
+  const uiLanguage: UiLanguage = settings?.language ?? systemLanguage();
+  const hasBoard = state.script.some((segment) => segment.board) || state.spec !== null;
 
   if (!settings) return null;
 
@@ -308,18 +330,23 @@ export function App() {
       voiceLevels={voiceLevels}
       notice={notice}
       demo={demo}
+      asking={pending !== null}
+      onExplain={explainPending}
+      onCancelAsk={() => {
+        setPending(null);
+        window.tujie.hide();
+      }}
       onAsk={(question) => followup({ kind: "question", question })}
       onMicToggle={() => void toggleMic()}
-      explainLanguage={settings.explainLanguage}
-      onLanguage={(next) => {
-        if (next === settings.explainLanguage) return;
-        void window.tujie.setSettings({ explainLanguage: next }).then(setSettings);
-        // Re-explain what is on screen when a fixed language differs from the answer's.
-        if (next !== "auto" && state.spec && state.spec.language !== next)
-          followup({ kind: "language", language: next });
+      boardShown={!boardHidden}
+      canToggleBoard={hasBoard && pending === null}
+      onToggleBoard={() => {
+        if (!boardHidden) audio().clear();
+        setBoardHidden(!boardHidden);
       }}
       onToggleVoice={() => void window.tujie.setSettings({ voiceOutput: !settings.voiceOutput }).then(setSettings)}
       onHide={() => {
+        setPending(null);
         audio().clear();
         window.tujie.hide();
       }}

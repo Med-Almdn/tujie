@@ -1,7 +1,19 @@
 // Line icons for the toolbar: one stroke width, drawn on a 24-unit grid, coloured by the button.
 
 type IconName =
-  "bulb" | "mic" | "pause" | "play" | "replay" | "details" | "close" | "sound" | "muted" | "send" | "chevron" | "check";
+  | "bulb"
+  | "mic"
+  | "pause"
+  | "play"
+  | "replay"
+  | "details"
+  | "close"
+  | "sound"
+  | "muted"
+  | "send"
+  | "chevron"
+  | "check"
+  | "board";
 
 const PATHS: Record<IconName, string> = {
   bulb: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z",
@@ -16,6 +28,7 @@ const PATHS: Record<IconName, string> = {
   send: "M5 12h13 M13 6l6 6-6 6",
   chevron: "M6 9l6 6 6-6",
   check: "M5 12.5l4.5 4.5L19 7",
+  board: "M3.5 5h17v11.5h-17z M7 9h6 M7 12.5h9 M9 16.5l-2 3.5 M15 16.5l2 3.5",
 };
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {

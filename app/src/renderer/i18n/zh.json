@@ -50,11 +50,11 @@
   "playNarration": "播放",
   "replayNarration": "在原文上重播",
   "details": "详情",
-  "chooseLanguage": "选择讲解语言",
   "askAbout": "关于“{title}”提问…",
   "closeDetails": "收起详情",
   "demoShort": "录制演示",
-  "languageAuto": "自动",
-  "explainLanguage": "讲解语言：自动 = 跟随所选文字",
-  "languageAutoHint": "跟随所选文字"
+  "askOrExplain": "问点什么，或直接按回车讲解",
+  "explain": "讲解",
+  "showBoard": "显示黑板",
+  "hideBoard": "隐藏黑板"
 }

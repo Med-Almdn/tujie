@@ -1,10 +1,11 @@
 // The toolbar: a minimal dark pill docked at the bottom of the screen. The explanation is written
-// on the dark board over the screen; the bar only says what TuJie is doing, takes a question, and
-// holds the essentials: talk, voice on/off, the explanation's language (Auto by default), close.
+// on the dark board over the screen; the bar asks what to explain about a fresh selection (Enter
+// with nothing typed = explain), says what TuJie is doing, takes follow-up questions, and holds
+// the essentials: talk, show/hide the board, voice on/off, close.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Language } from "@shared/contracts";
 import type { AppConfig } from "@shared/appConfig";
-import type { ExplainLanguage, UiLanguage } from "@shared/ipc/channels";
+import type { UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "../i18n";
 import type { PanelState } from "../state/panelState";
 import { tokens } from "../theme/tokens";
@@ -14,18 +15,14 @@ import { Icon } from "./icons";
 export type VoiceStatus = "idle" | "listening" | "transcribing";
 /** The toolbar window's height (CSS px). */
 export const BAR_WINDOW_HEIGHT = 104;
-/** Extra window height while the language menu is open above the bar. */
-const MENU_ROOM = 150;
 
 const bar = tokens.bar;
 const noDrag = { WebkitAppRegion: "no-drag" } as CSSProperties;
 
 export interface ToolbarProps {
   state: PanelState;
-  /** The interface's language (the explanation's). */
+  /** The interface's language. */
   uiLanguage: UiLanguage;
-  /** The explanation's language: auto (the selected text's) or fixed. */
-  explainLanguage: ExplainLanguage;
   features: AppConfig["features"];
   voiceOutput: boolean;
   voiceStatus: VoiceStatus;
@@ -33,9 +30,16 @@ export interface ToolbarProps {
   voiceLevels?: () => Uint8Array | null;
   notice: MessageKey | null;
   demo: boolean;
+  /** A fresh selection is waiting for the user's question. */
+  asking: boolean;
+  /** Explains the waiting selection; null or empty = a plain explanation. */
+  onExplain: (question: string | null) => void;
+  onCancelAsk: () => void;
   onAsk: (question: string) => void;
   onMicToggle: () => void;
-  onLanguage: (language: ExplainLanguage) => void;
+  boardShown: boolean;
+  canToggleBoard: boolean;
+  onToggleBoard: () => void;
   onToggleVoice: () => void;
   onHide: () => void;
 }
@@ -143,7 +147,15 @@ export function Toolbar(props: ToolbarProps) {
               <Icon name={props.voiceOutput ? "sound" : "muted"} />
             </IconButton>
           ) : null}
-          <LanguageMenu language={language} value={props.explainLanguage} onChoose={props.onLanguage} />
+          {props.canToggleBoard ? (
+            <IconButton
+              label={t(language, props.boardShown ? "hideBoard" : "showBoard")}
+              pressed={props.boardShown}
+              onClick={props.onToggleBoard}
+            >
+              <Icon name="board" />
+            </IconButton>
+          ) : null}
           <IconButton label={t(language, "hide")} onClick={props.onHide}>
             <Icon name="close" size={16} />
           </IconButton>
@@ -185,6 +197,7 @@ interface MiddleProps extends ToolbarProps {
 /** What the bar says: progress, a problem, the voice listening, or the ask field. */
 function Middle(props: MiddleProps) {
   const { state, language } = props;
+  if (props.asking && props.voiceStatus === "idle") return <AskField {...props} />;
   if (props.voiceStatus !== "idle") {
     const listening = props.voiceStatus === "listening";
     return (
@@ -249,145 +262,59 @@ function Middle(props: MiddleProps) {
   );
 }
 
-const LANGUAGES: ExplainLanguage[] = ["auto", "zh", "en"];
-
-function languageLabel(language: Language, value: ExplainLanguage): string {
-  return value === "zh" ? "中文" : value === "en" ? "English" : t(language, "languageAuto");
-}
-
-/**
- * The explanation's language: a small chip that opens a menu above the bar. Auto follows the
- * selected text; 中文 and English fix it. The window grows upward while the menu is open.
- */
-function LanguageMenu(props: {
-  language: Language;
-  value: ExplainLanguage;
-  onChoose: (value: ExplainLanguage) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const short = props.value === "zh" ? "中文" : props.value === "en" ? "EN" : t(props.language, "languageAuto");
-
+/** A fresh selection: what should TuJie explain? Enter with nothing typed explains it all. */
+function AskField(props: MiddleProps) {
+  const [text, setText] = useState("");
+  const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (!open) return;
-    window.tujie.resize(BAR_WINDOW_HEIGHT + MENU_ROOM);
-    const close = () => setOpen(false);
-    const onPointer = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) close();
-    };
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("blur", close);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("blur", close);
-      window.tujie.resize(BAR_WINDOW_HEIGHT);
-    };
-  }, [open]);
-
-  const choose = (value: ExplainLanguage) => {
-    setOpen(false);
-    props.onChoose(value);
-  };
-
+    window.focus();
+    input.current?.focus();
+  }, []);
+  const go = () => props.onExplain(text.trim() || null);
   return (
-    <div ref={root} style={{ position: "relative", ...noDrag }}>
+    <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+      <input
+        ref={input}
+        value={text}
+        placeholder={t(props.language, "askOrExplain")}
+        onChange={(event) => setText(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") go();
+          if (event.key === "Escape") props.onCancelAsk();
+        }}
+        style={{
+          flex: 1,
+          minWidth: 0,
+          background: "transparent",
+          border: "none",
+          outline: "none",
+          color: bar.ink,
+          caretColor: "#16C8F5",
+          fontFamily: "inherit",
+          fontSize: 15,
+          fontWeight: bar.weight,
+          padding: "8px 4px",
+        }}
+      />
       <button
         type="button"
-        className="tj-icon"
-        aria-label={t(props.language, "explainLanguage")}
-        title={t(props.language, "explainLanguage")}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        className="tj-explain"
+        onClick={go}
         style={{
-          height: 30,
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          padding: "0 9px 0 13px",
-          margin: "0 4px",
-          borderRadius: 15,
-          border: `1px solid ${open ? "rgba(255, 255, 255, 0.28)" : bar.chipBorder}`,
-          background: open ? bar.hover : bar.chip,
-          color: bar.ink,
-          font: `${bar.weight} 13px ${bar.font}`,
-          letterSpacing: 0.2,
+          height: 32,
+          padding: "0 14px",
+          borderRadius: 16,
+          border: "none",
+          background: bar.rim,
+          color: "#fff",
+          font: `500 13px ${bar.font}`,
           cursor: "pointer",
+          whiteSpace: "nowrap",
+          ...noDrag,
         }}
       >
-        {short}
-        <span
-          style={{
-            color: bar.muted,
-            display: "inline-flex",
-            transition: "transform 160ms ease",
-            transform: open ? "rotate(180deg)" : "none",
-          }}
-        >
-          <Icon name="chevron" size={14} />
-        </span>
+        {text.trim() ? t(props.language, "ask") : t(props.language, "explain")} ↵
       </button>
-      {open ? (
-        <div
-          role="listbox"
-          aria-label={t(props.language, "explainLanguage")}
-          style={{
-            position: "absolute",
-            right: 0,
-            bottom: "calc(100% + 14px)",
-            minWidth: 210,
-            padding: 6,
-            borderRadius: 16,
-            border: "1px solid transparent",
-            background: `${bar.surface} padding-box, ${bar.rim} border-box`,
-            boxShadow: "0 12px 32px rgba(0, 0, 0, 0.55)",
-            animation: "tj-rise 140ms ease-out",
-          }}
-        >
-          {LANGUAGES.map((value) => {
-            const selected = value === props.value;
-            return (
-              <button
-                key={value}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                className="tj-option"
-                onClick={() => choose(value)}
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "8px 10px",
-                  border: "none",
-                  borderRadius: 10,
-                  background: selected ? "rgba(255, 255, 255, 0.06)" : "transparent",
-                  color: bar.ink,
-                  font: `${bar.weight} 13.5px ${bar.font}`,
-                  textAlign: "left",
-                  cursor: "pointer",
-                }}
-              >
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  {languageLabel(props.language, value)}
-                  {value === "auto" ? (
-                    <span style={{ display: "block", fontSize: 11.5, color: bar.muted, marginTop: 2 }}>
-                      {t(props.language, "languageAutoHint")}
-                    </span>
-                  ) : null}
-                </span>
-                <span style={{ width: 16, color: "#16C8F5", display: "inline-flex" }}>
-                  {selected ? <Icon name="check" size={16} /> : null}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
     </div>
   );
 }
@@ -618,7 +545,9 @@ css.textContent = `
   .tj-icon { transition: background 120ms ease, color 120ms ease; }
   .tj-icon:not(:disabled):not(.tj-primary):hover { background: ${bar.hover} !important; color: ${bar.ink} !important; }
   .tj-primary:hover { filter: brightness(1.08); }
-  .tj-option:hover { background: ${bar.hover} !important; }
+  .tj-explain { transition: filter 120ms ease, transform 120ms ease; }
+  .tj-explain:hover { filter: brightness(1.12); }
+  .tj-explain:active { transform: scale(0.97); }
   input::placeholder { color: ${bar.muted}; }
   @keyframes tj-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
   @keyframes tj-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
