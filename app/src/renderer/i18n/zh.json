@@ -109,8 +109,5 @@
   "yourQuestion": "你的问题",
   "draw": "在屏幕上画",
   "stopDrawing": "停止绘画",
-  "drawDone": "完成",
-  "boards": "黑板",
-  "prevBoard": "上一块黑板",
-  "nextBoard": "下一块黑板"
+  "drawDone": "完成"
 }

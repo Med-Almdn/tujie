@@ -25,6 +25,7 @@ export class Highlighter {
   private escapeHeld = false;
   private ink: { displayId: number; map: InkMap } | null = null;
   private drawing = false;
+  private buttonHover = false;
   private doneLabel = "Done";
   private drawDisplay: Display | null = null;
 
@@ -52,6 +53,7 @@ export class Highlighter {
 
   clearScene(): void {
     this.scene = null;
+    this.buttonHover = false;
     this.render();
   }
 
@@ -60,6 +62,7 @@ export class Highlighter {
     this.hover = [];
     this.scene = null;
     this.drawing = false;
+    this.buttonHover = false;
     if (this.win && !this.win.isDestroyed()) this.win.webContents.send(Channels.inkClear);
     this.render();
     this.options.onDrawing?.(false);
@@ -159,11 +162,23 @@ export class Highlighter {
     };
   }
 
-  /** Click-through, or (drawing) taking the mouse and keys. */
+  /** The mouse is over a button on the board (or left it): take clicks there only. */
+  setButtonHover(on: boolean): void {
+    this.buttonHover = on;
+    if (this.win && !this.win.isDestroyed() && !this.drawing) this.clicks(this.win);
+  }
+
+  /** Click-through (mouse moves still reach the page, so it can tell when the mouse is on a
+   * board button), taking clicks over a button, or (drawing) taking the mouse and keys. */
   private mode(win: BrowserWindow): void {
-    win.setIgnoreMouseEvents(!this.drawing);
+    this.clicks(win);
     win.setFocusable(this.drawing);
     win.webContents.send(Channels.inkMode, { on: this.drawing, doneLabel: this.doneLabel });
+  }
+
+  private clicks(win: BrowserWindow): void {
+    if (this.drawing || this.buttonHover) win.setIgnoreMouseEvents(false);
+    else win.setIgnoreMouseEvents(true, { forward: true });
   }
 
   /** Esc is taken only while there is something on the glass, then given back. */

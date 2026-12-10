@@ -44,7 +44,6 @@ export interface ToolbarProps {
   canToggleBoard: boolean;
   onToggleBoard: () => void;
   /** A lesson of several boards: which one is shown, and going to another. */
-  lessonNav?: { index: number; count: number; onGo: (index: number) => void };
   /** Drawing on the screen with the pen palette. */
   drawing: boolean;
   onToggleDraw: () => void;
@@ -165,27 +164,6 @@ export function Toolbar(props: ToolbarProps) {
             <IconButton label={t(language, props.voiceOutput ? "mute" : "unmute")} onClick={props.onToggleVoice}>
               <Icon name={props.voiceOutput ? "sound" : "muted"} />
             </IconButton>
-          ) : null}
-          {props.lessonNav && props.lessonNav.count > 1 ? (
-            <div className="tj-deck" role="group" aria-label={t(language, "boards")}>
-              <IconButton
-                label={t(language, "prevBoard")}
-                disabled={props.lessonNav.index === 0}
-                onClick={() => props.lessonNav!.onGo(props.lessonNav!.index - 1)}
-              >
-                <Icon name="prev" size={16} />
-              </IconButton>
-              <span className="tj-deck-count">
-                {props.lessonNav.index + 1}/{props.lessonNav.count}
-              </span>
-              <IconButton
-                label={t(language, "nextBoard")}
-                disabled={props.lessonNav.index >= props.lessonNav.count - 1}
-                onClick={() => props.lessonNav!.onGo(props.lessonNav!.index + 1)}
-              >
-                <Icon name="next" size={16} />
-              </IconButton>
-            </div>
           ) : null}
           {props.canToggleBoard ? (
             <IconButton
@@ -608,10 +586,6 @@ function IconButton({
 const css = document.createElement("style");
 css.textContent = `
   .tj-icon { transition: background 120ms ease, color 120ms ease; }
-  .tj-deck { display: flex; align-items: center; gap: 0; padding: 0 2px; border-radius: 10px;
-    background: rgba(255,255,255,0.05); }
-  .tj-deck-count { min-width: 30px; text-align: center; font: 600 12px "Inter", "Microsoft YaHei UI", sans-serif;
-    color: rgba(230,234,242,0.85); font-variant-numeric: tabular-nums; }
   .tj-icon:not(:disabled):not(.tj-primary):hover { background: ${bar.hover} !important; color: ${bar.ink} !important; }
   .tj-primary:hover { filter: brightness(1.08); }
   .tj-explain { transition: filter 120ms ease, transform 120ms ease; }

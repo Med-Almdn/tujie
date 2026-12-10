@@ -162,6 +162,10 @@ export const Channels = {
   inkMode: "ink:mode", // main → highlighter ({ on, doneLabel })
   inkClear: "ink:clear", // main → highlighter
   inkDone: "ink:done", // highlighter → main (Done, Esc)
+  // a lesson's boards: the board's own previous/next buttons
+  boardHover: "board:hover", // highlighter → main (boolean: the mouse is on a button)
+  boardNav: "board:nav", // highlighter → main (board index)
+  boardGo: "board:go", // main → panel (board index)
   homeSection: "home:section", // main → home (which section to show)
   homeClose: "home:close", // home → main
   homeMinimize: "home:minimize", // home → main
@@ -190,6 +194,8 @@ export interface PanelBridge {
   /** Turns drawing on the board on or off (the glass takes the mouse while on). */
   setDrawing(on: boolean, doneLabel: string): void;
   onDrawingChanged(callback: (on: boolean) => void): () => void;
+  /** The board's previous/next button was clicked: show this board of the lesson. */
+  onBoardGo(callback: (index: number) => void): () => void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */
@@ -241,4 +247,8 @@ export interface HighlighterBridge {
   onInkClear(callback: () => void): () => void;
   /** The user left drawing (Done or Esc). */
   inkDone(): void;
+  /** The mouse is over (or left) a button on the board: the glass takes clicks only there. */
+  boardHover(on: boolean): void;
+  /** Show this board of the lesson. */
+  boardNav(index: number): void;
 }

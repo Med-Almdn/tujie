@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from tujie_agent.contracts import AudioEvent, Language
-from tujie_agent.pipeline.early_voice import EarlyVoice, ready_lines
+from tujie_agent.pipeline.early_voice import LEAD_MS, EarlyVoice, ready_lines
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.spec_json import take_narration
 from tujie_agent.ports.voice import OnPcm, SpeechClip
@@ -74,3 +74,33 @@ async def test_lines_grow_one_clip_and_each_element_starts_where_its_line_does()
     assert len(repo.streamed) == 4000 and repo.whole is not None
     assert all(e.streaming and e.url == "/audio/clip1" for e in seen)
     assert [s.element_id for s in seen[-1].sections] == ["e1", "e2"]
+
+
+class _SlowStart:
+    """Speaks each line as four 1-second pieces, so playback could start after the first."""
+
+    async def synthesize_stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
+        for _ in range(4):
+            await on_pcm(b"\x00\x00" * 1000, 1000)
+        return SpeechClip(audio=b"", mime_type="audio/wav", duration_ms=4000, words=())
+
+    async def synthesize(self, text: str, language: Language) -> SpeechClip:
+        raise AssertionError("streamed only")
+
+
+async def test_the_app_hears_of_a_clip_only_once_its_lead_is_made() -> None:
+    bus = EventBus()
+    made_when_told: list[int] = []
+    repo = _Repo()
+    voice = EarlyVoice("r1", bus, _SlowStart(), repo, "en")  # type: ignore[arg-type]
+
+    async def keep(event: object) -> None:
+        if isinstance(event, AudioEvent):
+            made_when_told.append(voice._now_ms())
+
+    bus.subscribe(keep)
+    voice.say("e1", "A long first line.")
+    voice.say("e2", "Another.")
+    await voice.result()
+    assert made_when_told[0] >= LEAD_MS  # not after the first second
+    assert len(made_when_told) == 2  # then once more when e2 starts

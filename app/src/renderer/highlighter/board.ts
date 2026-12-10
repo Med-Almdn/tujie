@@ -109,6 +109,17 @@ style.textContent = `
   .deck-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(243, 243, 243, 0.22); }
   .deck-dots i.on { width: 22px; border-radius: 4px; background: linear-gradient(90deg, #16C8F5, #7048EF); }
   .deck-dots i.done { background: rgba(243, 243, 243, 0.5); }
+  .deck-nav { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .deck-nav .deck-dots { margin-left: 0; }
+  .deck-btn { pointer-events: auto; cursor: pointer; display: grid; place-items: center;
+              width: calc(30px * var(--scale, 1)); height: calc(30px * var(--scale, 1)); padding: 0;
+              border-radius: 50%; border: 1px solid rgba(243, 243, 243, 0.18);
+              background: rgba(255, 255, 255, 0.06); color: rgba(243, 243, 243, 0.85);
+              transition: background 140ms, border-color 140ms, transform 140ms; }
+  .deck-btn svg { width: 55%; height: 55%; }
+  .deck-btn:hover { background: rgba(22, 200, 245, 0.18); border-color: rgba(22, 200, 245, 0.6); color: #fff; }
+  .deck-btn:active { transform: scale(0.92); }
+  .deck-btn:disabled { pointer-events: none; opacity: 0.25; }
   .board.slide-in-next { animation: slide-in-next 420ms cubic-bezier(.2,.8,.2,1) both; }
   .board.slide-in-prev { animation: slide-in-prev 420ms cubic-bezier(.2,.8,.2,1) both; }
   .board.slide-out-next { animation: slide-out-next 380ms ease-in both; }
@@ -358,15 +369,67 @@ function deckColumns(width: number): number {
   return width >= 1100 ? 2 : 1;
 }
 
+/** What the board's previous/next buttons do (set by the glass's page). */
+export interface DeckNav {
+  go(index: number): void;
+  /** The mouse is on a button (true) or left it: the glass takes clicks only on the buttons. */
+  hover(on: boolean): void;
+}
+
+let deckNav: DeckNav | null = null;
+let onButton = false;
+
+export function setDeckNav(nav: DeckNav): void {
+  deckNav = nav;
+  // Mouse moves reach the click-through glass, so the button under the mouse is known; a
+  // button replaced by the next board's (no mouseleave) is handled the same way.
+  document.addEventListener("mousemove", (event) => {
+    const on = event.target instanceof Element && event.target.closest(".deck-btn:not(:disabled)") !== null;
+    if (on !== onButton) {
+      onButton = on;
+      deckNav?.hover(on);
+    }
+  });
+}
+
+const NAV_LABELS = {
+  prev: { latin: "Previous board", cjk: "上一块黑板" },
+  next: { latin: "Next board", cjk: "下一块黑板" },
+} as const;
+
+const ARROWS = {
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+};
+
+function deckButton(way: "prev" | "next", target: number, enabled: boolean, title: string): HTMLButtonElement {
+  const label = NAV_LABELS[way][face(title)];
+  const button = document.createElement("button");
+  button.className = `deck-btn ${way}`;
+  button.type = "button";
+  button.innerHTML = ARROWS[way];
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.disabled = !enabled;
+  button.addEventListener("click", () => deckNav?.go(target));
+  return button;
+}
+
 function deckHead(board: BoardScene): HTMLDivElement | null {
   const deck = board.deck;
   if (!deck) return null;
   const head = el("div", "deck-head");
   head.append(el("span", "lesson", deck.lessonTitle));
   if (deck.count > 1) {
+    const nav = el("span", "deck-nav");
     const dots = el("span", "deck-dots");
     for (let i = 0; i < deck.count; i++) dots.append(el("i", i === deck.index ? "on" : i < deck.index ? "done" : ""));
-    head.append(dots);
+    nav.append(
+      deckButton("prev", deck.index - 1, deck.index > 0, deck.lessonTitle),
+      dots,
+      deckButton("next", deck.index + 1, deck.index < deck.count - 1, deck.lessonTitle),
+    );
+    head.append(nav);
   }
   return head;
 }

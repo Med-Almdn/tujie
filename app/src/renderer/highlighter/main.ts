@@ -19,7 +19,7 @@ import {
 } from "@shared/glass";
 import { color, tokens } from "@renderer/theme/tokens";
 import { boardRect } from "@shared/board";
-import { clearBoard, drawBoard } from "./board";
+import { clearBoard, drawBoard, setDeckNav } from "./board";
 import { createInk } from "./ink";
 
 const PAD = 3;
@@ -277,6 +277,10 @@ function wipe(): void {
 
 // The user's own drawing, above everything else.
 const ink = createInk({ done: "Done" }, () => window.tujieHighlighter.inkDone());
+setDeckNav({
+  go: (index) => window.tujieHighlighter.boardNav(index),
+  hover: (on) => window.tujieHighlighter.boardHover(on),
+});
 window.tujieHighlighter.onInkMode(({ on, doneLabel }) => {
   ink.setMode(on);
   const done = document.querySelector<HTMLElement>(".ink-done");

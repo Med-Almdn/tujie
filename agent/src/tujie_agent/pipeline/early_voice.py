@@ -30,6 +30,9 @@ from tujie_agent.pipeline.steps.script import short_say
 from tujie_agent.ports.storage import AudioRepo
 from tujie_agent.ports.voice import StreamingTts
 
+# How much of a clip is made before the app starts playing it (see EarlyVoice._announced).
+LEAD_MS = 2500
+
 
 @dataclass(frozen=True)
 class EarlyClip:
@@ -83,6 +86,10 @@ class EarlyVoice:
         self._rate = 0
         self._pcm = bytearray()
         self._sections: list[tuple[str, int]] = []
+        # The app is told the clip exists only once LEAD_MS of it is made (or a line is done):
+        # the local voice is barely faster than speech, so playing from its first sentence
+        # lets the player catch up with it and the voice cuts out mid-sentence.
+        self._announced = False
         self._task = asyncio.create_task(self._run())
 
     def say(self, element_id: str, text: object) -> None:
@@ -142,8 +149,16 @@ class EarlyVoice:
         if not self._sections or self._sections[-1][0] != element_id:
             # This element's line has started: tell the app, so the board follows.
             self._sections.append((element_id, start))
-            guess = self._now_ms() + estimated_ms(line, self._language)
-            await self._publish(self._live, guess, self._sections)
+            if self._announced:
+                await self._announce(line)
+        elif not self._announced and self._now_ms() >= LEAD_MS:
+            await self._announce(line)
+
+    async def _announce(self, line: str) -> None:
+        assert self._live is not None
+        self._announced = True
+        guess = self._now_ms() + estimated_ms(line, self._language)
+        await self._publish(self._live, guess, self._sections)
 
     async def _speak(self, element_id: str, line: str) -> bool:
         """Says one line into the clip; False if the voice failed (the clip then stops)."""
@@ -157,6 +172,8 @@ class EarlyVoice:
         try:
             clip = await self._tts.synthesize_stream(line, self._language, on_pcm)
         except TuJieError:
+            if self._live is not None and not self._announced:
+                await self._announce(line)
             return False  # keep what was said; the rest is shown without a voice
         if not heard:
             # The backup voice made the line at once, without streaming it.
@@ -164,6 +181,8 @@ class EarlyVoice:
             if self._live is None or sample_rate != self._rate:
                 return False
             await self._add(frames, sample_rate, element_id, line)
+        if self._live is not None and not self._announced:
+            await self._announce(line)  # a short first line: play it now it is whole
         return True
 
     async def _run(self) -> EarlyClip | None:

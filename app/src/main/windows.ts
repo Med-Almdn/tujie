@@ -140,7 +140,7 @@ export function createHighlighterWindow(display: Display): BrowserWindow {
     hasShadow: false,
     webPreferences: secure("highlighter"),
   });
-  win.setIgnoreMouseEvents(true);
+  win.setIgnoreMouseEvents(true, { forward: true }); // mouse moves reach the page: board buttons
   win.setAlwaysOnTop(true, "screen-saver");
   void loadPage(win, "highlighter");
   return win;

@@ -37,6 +37,7 @@ const panel: PanelBridge = {
   saveHistory: (entry) => ipcRenderer.send(Channels.historySave, entry),
   setDrawing: (on, doneLabel) => ipcRenderer.send(Channels.drawSet, { on, doneLabel }),
   onDrawingChanged: (callback) => subscribe<boolean>(Channels.drawChanged, callback),
+  onBoardGo: (callback) => subscribe<number>(Channels.boardGo, callback),
   resize: (height) => ipcRenderer.send(Channels.panelResize, height),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),
@@ -55,6 +56,8 @@ const highlighter: HighlighterBridge = {
   onInkMode: (callback) => subscribe<InkMode>(Channels.inkMode, callback),
   onInkClear: (callback) => subscribe<void>(Channels.inkClear, () => callback()),
   inkDone: () => ipcRenderer.send(Channels.inkDone),
+  boardHover: (on) => ipcRenderer.send(Channels.boardHover, on === true),
+  boardNav: (index) => ipcRenderer.send(Channels.boardNav, index),
 };
 
 const home: HomeBridge = {

@@ -176,6 +176,13 @@ void app.whenReady().then(() => {
     highlighter.setDrawing(request?.on === true, label);
   });
   ipcMain.on(Channels.inkDone, (event) => highlighter.owns(event.sender) && highlighter.setDrawing(false));
+  ipcMain.on(Channels.boardHover, (event, on: unknown) => {
+    if (highlighter.owns(event.sender)) highlighter.setButtonHover(on === true);
+  });
+  ipcMain.on(Channels.boardNav, (event, index: unknown) => {
+    if (!highlighter.owns(event.sender) || typeof index !== "number" || !Number.isInteger(index) || index < 0) return;
+    panel.webContents.send(Channels.boardGo, index);
+  });
   ipcMain.on(Channels.panelResize, (event, height: number) => {
     if (!fromPanel(event) || typeof height !== "number" || !Number.isFinite(height)) return;
     const { workArea } = screen.getDisplayMatching(panel.getBounds());

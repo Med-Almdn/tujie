@@ -245,28 +245,21 @@ export function App() {
   const wholeRef = useRef(false);
   // A lesson's board on screen: it follows the voice, unless the user went to a board the voice
   // has not reached (then that board is pinned, shown whole, and the voice waits).
-  const [boardIndex, setBoardIndex] = useState(0);
   const pinnedRef = useRef<number | null>(null);
   useEffect(() => {
     lastHeadRef.current = null;
     endedAtRef.current = null;
     wholeRef.current = false;
     pinnedRef.current = null;
-    setBoardIndex(0);
   }, [state.requestId]);
   useEffect(() => {
     let lastKey = "";
     let lastReveal = "all";
-    let lastIndex = -1;
     const timer = setInterval(() => {
       const s = stateRef.current;
       const queue = audioRef.current;
       const live = queue?.now() ?? null;
       const index = pinnedRef.current ?? lessonBoardAt(s, live ?? lastHeadRef.current) ?? 0;
-      if (index !== lastIndex) {
-        lastIndex = index;
-        setBoardIndex(index);
-      }
       let scene: GlassScene | null;
       // The diagram in the panel follows the same playhead; it is whole whenever the glass is not
       // being conducted (no voice, wiped, or the narration has ended).
@@ -404,10 +397,11 @@ export function App() {
         if (audio().isBusy()) audio().pause();
       }
       setBoardHidden(false);
-      setBoardIndex(index);
     },
     [state.lesson, state.narration, voiceOn, audio],
   );
+  // The board's own ◀ ▶ buttons (on the glass).
+  useEffect(() => window.tujie.onBoardGo(goToBoard), [goToBoard]);
   // Drawing happens on the board: when the board goes away, so does the pen.
   useEffect(() => {
     if (drawing && (boardHidden || !hasBoard)) window.tujie.setDrawing(false, "");
@@ -437,7 +431,6 @@ export function App() {
       onMicToggle={() => void toggleMic()}
       boardShown={!boardHidden}
       canToggleBoard={hasBoard && pending === null}
-      lessonNav={state.lesson ? { index: boardIndex, count: state.lesson.outline.length, onGo: goToBoard } : undefined}
       onToggleBoard={() => {
         if (!boardHidden) audio().clear();
         else wholeRef.current = true;

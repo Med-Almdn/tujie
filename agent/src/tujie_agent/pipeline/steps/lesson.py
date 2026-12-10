@@ -1,8 +1,9 @@
 """The lesson: TuJie's answer as a short course of boards (the `tutor` profile).
 
-1. Plan (strong model, streamed): the lesson's title, goal and 1-6 boards, each with a purpose
-   and a concrete plan, then board 1 written in full in the same reply. As soon as the
-   outline is complete it is sent as `lesson_plan`.
+1. Plan (strong model, streamed): the lesson's title and goal, board 1 written in full, then
+   the outline of boards 2-6 (each a purpose and a concrete plan). Board 1 is shown and
+   spoken as it is written: `lesson_plan` is sent with board 1 alone as soon as its title is
+   known, and again with every board once the outline is complete.
 2. Boards 2..n (strong model, one call each, all at once, streamed) start at that moment.
    Every time another block of a board is complete, `lesson_board` is sent again with the
    blocks so far; the last time with `complete: true`.
@@ -66,8 +67,14 @@ MAX_BLOCKS = 6
 
 
 def outline_from(data: dict[str, Any]) -> list[BoardOutline]:
+    """The lesson's boards: `first_board` then `next_boards` (the plan's reply), or `boards`."""
     boards: list[BoardOutline] = []
-    for raw in data.get("boards") or []:
+    first = data.get("first_board")
+    if isinstance(first, dict) and str(first.get("title") or "").strip():
+        listed = [first, *(data.get("next_boards") or [])]
+    else:
+        listed = data.get("boards") or []
+    for raw in listed:
         if not isinstance(raw, dict) or not str(raw.get("title") or "").strip():
             continue
         purpose = raw.get("purpose") if raw.get("purpose") in PURPOSES else "example"
@@ -330,12 +337,27 @@ class LessonStep:
             data = parse_partial("".join(buffer))
         return await writer.finish(data)
 
-    async def _speak(self, ctx: RequestContext, bus: EventBus, writers: list[BoardWriter]) -> None:
-        """Says the boards in order, one clip each, each line as soon as its block is written."""
+    async def _speak(
+        self,
+        ctx: RequestContext,
+        bus: EventBus,
+        writers: list[BoardWriter],
+        outlined: asyncio.Event,
+    ) -> None:
+        """Says the boards in order, one clip each, each line as soon as its block is written.
+        `writers` grows when the rest of the lesson is outlined (then `outlined` is set)."""
         if not isinstance(self._tts, StreamingTts) or self._audio is None:
             ctx.notes.append("no streaming voice; the lesson is not spoken")
             return
-        for writer in writers:
+        index = 0
+        while True:
+            if index >= len(writers):
+                if outlined.is_set():
+                    return
+                await outlined.wait()
+                continue
+            writer = writers[index]
+            index += 1
             voice = EarlyVoice(
                 ctx.request_id,
                 bus,
@@ -369,14 +391,20 @@ class LessonStep:
             )
         )
 
-    def plan_event(self, ctx: RequestContext, data: dict[str, Any]) -> LessonPlanEvent | None:
-        boards = outline_from(data)
+    def plan_event(
+        self,
+        ctx: RequestContext,
+        data: dict[str, Any],
+        lesson_id: str | None = None,
+        boards: list[BoardOutline] | None = None,
+    ) -> LessonPlanEvent | None:
+        boards = boards if boards is not None else outline_from(data)
         if not boards:
             return None
         return LessonPlanEvent(
             event="lesson_plan",
             request_id=ctx.request_id,
-            lesson_id=uuid.uuid4().hex[:12],
+            lesson_id=lesson_id or uuid.uuid4().hex[:12],
             title=str(data.get("title") or boards[0].title).strip(),
             goal=str(data.get("goal") or "").strip(),
             language=ctx.language,
@@ -395,27 +423,33 @@ class LessonStep:
         buffer: list[str] = []
         writers: list[BoardWriter] = []
         tasks: list[asyncio.Task[Any]] = []
+        outlined = asyncio.Event()  # every board of the lesson is known
 
-        async def start(plan: LessonPlanEvent) -> None:
-            """The plan is complete: show it, write boards 2..n, start the voice."""
+        async def show(plan: LessonPlanEvent) -> None:
+            """The lesson is known as far as `plan`: show it, write and voice its new boards."""
             await bus.publish(plan)
             ctx.published = True  # from here a failure leaves the lesson as far as it got
-            writers.extend(BoardWriter(ctx, bus, plan, i) for i in range(len(plan.boards)))
-            tasks.extend(asyncio.create_task(self._write(ctx, w)) for w in writers[1:])
-            tasks.append(asyncio.create_task(self._speak(ctx, bus, writers)))
+            fresh = [BoardWriter(ctx, bus, plan, i) for i in range(len(writers), len(plan.boards))]
+            if not writers:
+                tasks.append(asyncio.create_task(self._speak(ctx, bus, writers, outlined)))
+            else:
+                tasks.extend(asyncio.create_task(self._write(ctx, w)) for w in fresh)
+            writers.extend(fresh)
 
         async def on_text(chunk: str) -> None:
             buffer.append(chunk)
             partial = parse_partial("".join(buffer))
             if partial is None:
                 return
-            if not writers and "first_board" in partial:  # the outline before it is complete
-                plan = self.plan_event(ctx, partial)
+            first = partial.get("first_board")
+            if not isinstance(first, dict):
+                return
+            if not writers and "blocks" in first:  # its title and purpose are complete
+                plan = self.plan_event(ctx, partial, boards=outline_from(partial)[:1])
                 if plan is not None:
-                    await start(plan)
+                    await show(plan)
             if writers:
-                first = partial.get("first_board")
-                await writers[0].grow(first if isinstance(first, dict) else None)
+                await writers[0].grow(first)
 
         try:
             completion = await self._gateway.stream(
@@ -428,15 +462,22 @@ class LessonStep:
                 if not writers:
                     raise SpecInvalidError("the lesson plan is not JSON") from error
                 data = parse_partial(completion.text) or {}
-            if not writers:  # the model wrote no first board: plan now, board 1 on its own
+            if not writers:  # the model wrote no first board: board 1 gets its own call too
                 plan = self.plan_event(ctx, data)
                 if plan is None:
                     raise SpecInvalidError("the lesson plan has no boards")
-                await start(plan)
-                tasks.append(asyncio.create_task(self._write(ctx, writers[0])))
+                await show(plan)
+                tasks.extend(asyncio.create_task(self._write(ctx, w)) for w in writers)
             else:
                 first = data.get("first_board")
                 await writers[0].finish(first if isinstance(first, dict) else None)
+                outline = outline_from(data)
+                if len(outline) > 1:
+                    outline[0] = writers[0].outline
+                    plan = self.plan_event(ctx, data, writers[0].plan.lesson_id, outline)
+                    if plan is not None:
+                        await show(plan)
+            outlined.set()
             await asyncio.gather(*tasks)
         except BaseException:
             for task in tasks:

@@ -109,8 +109,5 @@
   "yourQuestion": "Your question",
   "draw": "Draw on the screen",
   "stopDrawing": "Stop drawing",
-  "drawDone": "Done",
-  "boards": "Boards",
-  "prevBoard": "Previous board",
-  "nextBoard": "Next board"
+  "drawDone": "Done"
 }

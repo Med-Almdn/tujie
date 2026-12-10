@@ -146,6 +146,34 @@ async def test_the_plan_writes_the_first_board_itself_so_one_call_less_is_made()
     assert [c.board_id for c in clips] == ["b1", "b2"]
 
 
+async def test_board_one_is_shown_before_the_rest_of_the_lesson_is_outlined() -> None:
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    first = {"title": "A feel for it", "purpose": "intuition", **json.loads(_board("A"))}
+    reply = {
+        "title": "Why speed matters so much",
+        "goal": "You'll see why 2x speed means 4x energy.",
+        "first_board": first,
+        "next_boards": [{"title": "Work it out", "purpose": "worked_example", "plan": "Numbers."}],
+    }
+    replies = _replies(settings, filler=[json.dumps(reply), _board("B")])
+    container, _ = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+
+    recorder, _ = await _run(container, _request())
+
+    plans = [e for e in recorder.events if isinstance(e, LessonPlanEvent)]
+    assert [len(p.boards) for p in plans] == [1, 2]  # board 1 alone, then the whole lesson
+    assert plans[0].lesson_id == plans[1].lesson_id
+    assert [b.title for b in plans[1].boards] == ["A feel for it", "Work it out"]
+    first_board = next(i for i, e in enumerate(recorder.events) if isinstance(e, LessonBoardEvent))
+    assert first_board < recorder.events.index(plans[1])
+    final = {
+        e.index: e.board for e in recorder.events if isinstance(e, LessonBoardEvent) and e.complete
+    }
+    assert final[1].blocks[0].heading == "B one"
+    clips = [e for e in recorder.events if isinstance(e, AudioEvent) and not e.streaming]
+    assert [c.board_id for c in clips] == ["b1", "b2"]
+
+
 async def test_a_lesson_that_cannot_be_planned_fails_honestly_instead_of_restating() -> None:
     settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
     replies = _replies(settings, filler=["not json", "still not json"])

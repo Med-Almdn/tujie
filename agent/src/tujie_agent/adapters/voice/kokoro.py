@@ -206,8 +206,14 @@ class KokoroTts:
             return self._tts
 
     def warm_up(self) -> None:
-        """Loads the model now (a second or two), so the first sentence is not slower."""
-        self._load()
+        """Loads the model and says a sentence in each language, unheard: the first sentences
+        after loading are made about twice as slowly, which would make the voice cut out."""
+        tts = self._load()
+        for language, text in (
+            ("en", "Let's take this slowly, one step at a time."),
+            ("zh", "我们一步一步来看。"),
+        ):
+            tts.generate(text, sid=self._voices[language], speed=self._speed)
 
     def _speak(self, text: str, language: Language) -> SpeechClip:
         tts = self._load()
