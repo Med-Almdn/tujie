@@ -53,7 +53,7 @@ class Source(BaseModel):
     """
     sha256 of the normalised text.
     """
-    origin: Literal["clipboard", "ocr"]
+    origin: Literal["clipboard", "ocr", "question"]
     text: str
     regions: list[Region]
     screen_rect: list[int] = Field(..., max_length=4, min_length=4, title="Box")

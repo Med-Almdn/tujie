@@ -30,3 +30,9 @@ def source_view(source: Source, max_chars: int) -> dict[str, Any]:
 
 def spec_view(spec: Spec) -> dict[str, Any]:
     return spec.model_dump(mode="json", exclude_none=True)
+
+
+NO_SELECTION = (
+    "Nothing is selected on screen: the source is only the user's question. Answer it from "
+    "your own knowledge; anchors may quote words of the question."
+)

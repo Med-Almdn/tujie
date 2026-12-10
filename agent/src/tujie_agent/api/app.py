@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import base64
 import binascii
+import logging
+import os
 import secrets
+from pathlib import Path
 
 from fastapi import (
     Depends,
@@ -45,6 +48,8 @@ from tujie_agent.runtime_models import (
     RuntimeTest,
     test_runtime,
 )
+
+log = logging.getLogger(__name__)
 
 UNPROCESSABLE = 422  # Starlette renamed the constant; the number is stable
 
@@ -109,6 +114,12 @@ def create_app(container: Container, token: str) -> FastAPI:
             raise HTTPException(status.HTTP_504_GATEWAY_TIMEOUT, error.message) from error
         except ModelUnavailableError as error:
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, error.message) from error
+        log.info("voice: %d bytes of %s -> %d chars", len(audio), request.mime_type, len(text))
+        if os.environ.get("TUJIE_DEBUG_VOICE"):
+            # Keeps the last recording, to hear what the microphone gave.
+            (Path.home() / ".tujie" / f"last_voice.{request.mime_type.split('/')[-1]}").write_bytes(
+                audio
+            )
         return VoiceResult(text=text, language=language)
 
     runtime = container.runtime or RuntimeModels(container.gateway)

@@ -147,7 +147,7 @@ export interface Source {
    * sha256 of the normalised text.
    */
   source_id: string;
-  origin: "clipboard" | "ocr";
+  origin: "clipboard" | "ocr" | "question";
   text: string;
   regions: Region[];
   screen_rect: Box;

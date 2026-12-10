@@ -18,7 +18,7 @@ from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.plugins import VisualType
 from tujie_agent.pipeline.prompts import PromptLibrary
-from tujie_agent.pipeline.source_view import source_view
+from tujie_agent.pipeline.source_view import NO_SELECTION, source_view
 from tujie_agent.pipeline.spec_json import extract_object
 from tujie_agent.ports.models import Message
 from tujie_agent.ports.storage import GlossaryRepo
@@ -147,6 +147,8 @@ class RouteStep:
             "enabled_types": {t: sorted(self._visuals.get(t).accepts) for t in types},
             "glossary_terms": [e.en for e in self._glossary.list(source.document_id)][:30],
         }
+        if source.origin == "question":
+            payload["note"] = NO_SELECTION
         if ctx.page_context:
             payload["page_context"] = ctx.page_context
         if ctx.previous_spec is not None:

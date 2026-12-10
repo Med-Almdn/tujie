@@ -136,6 +136,34 @@ export function App() {
     [pending, runStream],
   );
 
+  /** A question with nothing selected: answered on its own, the board in the upper middle of
+   * the screen (physical pixels, like a selection's rectangle). */
+  const askAlone = useCallback(
+    (question: string) => {
+      const scale = window.devicePixelRatio || 1;
+      const w = window.screen.width * scale;
+      const h = window.screen.height * scale;
+      const rect = [w * 0.3, h * 0.15, w * 0.7, h * 0.35].map(Math.round) as [number, number, number, number];
+      setBoardHidden(false);
+      dispatch({ event: "local_request_started" });
+      void runStream((agent, onEvent) =>
+        agent.explain(
+          {
+            screen_rect: rect,
+            crop_png_base64: null,
+            screen_jpeg_base64: null,
+            clipboard_text: null,
+            document_hint: null,
+            question,
+            language_override: null,
+          },
+          onEvent,
+        ),
+      );
+    },
+    [runStream],
+  );
+
   // A recorded demo's clips come with it (blob URLs); a live run's are fetched from the agent.
   const demoClipsRef = useRef<string[]>([]);
   const clipUrl = useCallback((url: string) => {
@@ -311,16 +339,16 @@ export function App() {
       setVoiceStatus("idle");
       const text = result.text.trim();
       if (!text) return setNotice("voiceNothingHeard");
-      // The words go into the bar's text field, to check (or fix) and send with Enter. With nothing
-      // selected or explained yet, they wait there for the next selection.
+      // Nothing selected and nothing explained yet: the question is answered on its own.
+      if (!pendingRef.current && !stateRef.current.requestId) return askAlone(text);
+      // Otherwise the words go into the bar's text field, to check (or fix) and send with Enter.
       setDictation({ text, id: Date.now() });
-      if (!pendingRef.current && !stateRef.current.requestId) setNotice("voiceSelectFirst");
     } catch (error) {
       console.error("[voice]", error);
       setVoiceStatus("idle");
       setNotice("voiceUnavailable");
     }
-  }, [audio, client]);
+  }, [audio, client, askAlone]);
   const pendingRef = useRef(pending);
   useEffect(() => {
     pendingRef.current = pending;

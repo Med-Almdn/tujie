@@ -310,7 +310,7 @@ function AskField(props: MiddleProps) {
       <input
         ref={input}
         value={text}
-        placeholder={t(props.language, "askOrExplain")}
+        placeholder={props.notice ? t(props.language, props.notice) : t(props.language, "askOrExplain")}
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "Enter") go();

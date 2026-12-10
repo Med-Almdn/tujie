@@ -10,7 +10,7 @@ from tujie_agent.pipeline.errors import SpecInvalidError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.plugins import VisualType
 from tujie_agent.pipeline.prompts import PromptLibrary
-from tujie_agent.pipeline.source_view import source_view, spec_view
+from tujie_agent.pipeline.source_view import NO_SELECTION, source_view, spec_view
 from tujie_agent.pipeline.spec_json import complete_elements, parse_partial, parse_spec
 from tujie_agent.ports.models import Message
 from tujie_agent.registry import Registry
@@ -75,6 +75,8 @@ class FillStep:
             "question": ctx.followup.question if ctx.followup else ctx.request.question,
             "source": source_view(ctx.source, self._max_chars),
         }
+        if ctx.source.origin == "question":
+            payload["note"] = NO_SELECTION
         if ctx.page_context:
             payload["page_context"] = ctx.page_context
         instruction = followup_instruction(ctx)

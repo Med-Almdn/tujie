@@ -33,6 +33,7 @@ from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import TuJieError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.prompts import PromptLibrary
+from tujie_agent.pipeline.source_view import NO_SELECTION
 from tujie_agent.pipeline.spec_json import extract_object
 from tujie_agent.pipeline.steps.narrate import body_order
 from tujie_agent.pipeline.words import is_cjk, join_words
@@ -159,6 +160,8 @@ class ScriptStep:
         }
         if question:
             payload["question"] = question
+        if ctx.source is not None and ctx.source.origin == "question":
+            payload["note"] = NO_SELECTION
         messages = [
             Message(role="system", content=self._prompts.text("script.v3.md")),
             Message(role="user", content=json.dumps(payload, ensure_ascii=False)),

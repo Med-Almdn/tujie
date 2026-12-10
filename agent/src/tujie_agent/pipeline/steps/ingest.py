@@ -87,6 +87,11 @@ class IngestStep:
             )
             origin = "ocr"
             ctx.ocr_lines = [line for raw in raws for line in raw.lines]
+        elif (request.question or "").strip():
+            # Asked with nothing selected (a spoken question): the question is all there is.
+            question = (request.question or "").strip()[: self._max_chars]
+            raws = [RawRegion(kind="text", box=rect, text=question)]
+            origin = "question"
         else:
             raise OcrEmptyError("no clipboard text and no image")
 

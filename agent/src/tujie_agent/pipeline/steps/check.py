@@ -94,6 +94,10 @@ class CheckStep:
         result = self._checker.check(ctx.spec, ctx.source, ctx.ocr_lines)
         ctx.grounding = result.grounding
         ctx.problems = result.problems
+        if ctx.source.origin == "question" and result.only_ungrounded:
+            # Nothing was selected: the answer comes from the model's knowledge, not a page,
+            # so there is nothing on screen for its elements to quote.
+            ctx.problems = []
         failed = len(result.failed)
         if failed:
             ctx.notes.append(f"{failed} of {len(result.grounding)} anchors not found")

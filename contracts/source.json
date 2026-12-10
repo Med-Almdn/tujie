@@ -7,7 +7,7 @@
   "required": ["source_id", "origin", "text", "regions", "screen_rect", "document_id"],
   "properties": {
     "source_id": { "type": "string", "description": "sha256 of the normalised text." },
-    "origin": { "type": "string", "enum": ["clipboard", "ocr"] },
+    "origin": { "type": "string", "enum": ["clipboard", "ocr", "question"] },
     "text": { "type": "string" },
     "regions": { "type": "array", "items": { "$ref": "#/$defs/Region" } },
     "screen_rect": { "$ref": "common.json#/$defs/Box" },
