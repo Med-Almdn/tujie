@@ -116,6 +116,13 @@ class PaddleLayoutDetector:
                 )
             return self._model
 
+    def warm_up(self) -> None:
+        """Loads the model and runs it once (the first run is several seconds slower)."""
+        np = importlib.import_module("numpy")
+        model = self._get()
+        with self._lock:
+            model.predict(np.full((96, 96, 3), 255, dtype=np.uint8), batch_size=1)
+
     def detect(self, image_png: bytes) -> list[LayoutBlock]:
         image = _decode(image_png)
         model = self._get()

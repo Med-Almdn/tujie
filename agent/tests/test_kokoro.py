@@ -1,0 +1,69 @@
+"""The offline Kokoro voice: files, WAV output and what it is given to say."""
+
+from __future__ import annotations
+
+import io
+import wave
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from tujie_agent.adapters.voice.kokoro import KokoroTts, kokoro_available, speakable, to_wav
+from tujie_agent.pipeline.errors import ModelUnavailableError
+
+
+def test_the_model_is_found_only_with_all_its_files(tmp_path: Path) -> None:
+    assert not kokoro_available(tmp_path)
+    for name in ("model.int8.onnx", "voices.bin", "tokens.txt"):
+        (tmp_path / name).write_bytes(b"x")
+    assert not kokoro_available(tmp_path)
+    (tmp_path / "espeak-ng-data").mkdir()
+    assert kokoro_available(tmp_path)
+
+
+def test_samples_become_a_16_bit_mono_wav() -> None:
+    data = to_wav(np.array([0.0, 0.5, -2.0], dtype=np.float32), 24_000)
+    with wave.open(io.BytesIO(data)) as file:
+        assert (file.getnchannels(), file.getsampwidth(), file.getframerate()) == (1, 2, 24_000)
+        frames = np.frombuffer(file.readframes(3), dtype="<i2")
+    assert frames.tolist() == [0, 16383, -32767]
+
+
+def test_symbols_are_said_as_words() -> None:
+    assert speakable("温度 → 气压  ≈ 3×") == "温度 , 气压 about 3 times"
+    assert speakable("50%") == "50 percent"
+
+
+class _Audio:
+    def __init__(self, samples: list[float]) -> None:
+        self.samples = samples
+        self.sample_rate = 1000
+
+
+class _Engine:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, int]] = []
+
+    def generate(self, text: str, sid: int, speed: float) -> _Audio:
+        self.calls.append((text, sid))
+        return _Audio([0.1] * 2000 if text else [])
+
+
+async def test_each_language_has_its_voice_and_the_clip_its_length() -> None:
+    tts = KokoroTts("unused", voices={"zh": 47, "en": 3})
+    engine = _Engine()
+    tts._tts = engine  # the model, already loaded
+    clip = await tts.synthesize("Lift beats weight.", "en")
+    await tts.synthesize("升力大于重力。", "zh")
+    assert [sid for _, sid in engine.calls] == [3, 47]
+    assert clip.mime_type == "audio/wav"
+    assert clip.duration_ms == 2000
+    assert clip.words  # estimated timings, so the glass can follow the voice
+
+
+async def test_no_audio_is_an_unavailable_voice_so_the_backup_speaks() -> None:
+    tts = KokoroTts("unused")
+    tts._tts = _Engine()
+    with pytest.raises(ModelUnavailableError):
+        await tts.synthesize("", "en")

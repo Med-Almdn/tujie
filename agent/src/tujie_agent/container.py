@@ -35,11 +35,13 @@ from tujie_agent.adapters.voice import (
     FallbackAsr,
     FallbackTts,
     GatewayTts,
+    KokoroTts,
     QwenAsr,
     QwenTts,
     SenseVoiceAsr,
     TranscriptionAsr,
     WindowsTts,
+    kokoro_available,
     sensevoice_available,
     windows_voices_available,
 )
@@ -117,7 +119,21 @@ def real_adapters(settings: Settings) -> Adapters:
     """Real adapters for whatever is installed and has a key. Missing ones are logged, not fatal:
     the agent still explains clipboard text without OCR, and draws without voice."""
     adapters = Adapters()
-    if settings.ocr.engine == "windows":
+    if settings.ocr.engine == "hybrid":
+        if windows_ocr_available():
+            adapters.ocr = WindowsOcrEngine()
+        elif ocr_available():
+            adapters.ocr = PaddleOcrEngine(settings.ocr.lang)
+        if ocr_available() and settings.ocr.layout:
+            layout = PaddleLayoutDetector(settings.ocr.layout_model)
+            # Load and run it once now: the first run takes ~10 s, later ones ~2 s.
+            threading.Thread(target=layout.warm_up, name="layout-load", daemon=True).start()
+            adapters.layout = layout
+        elif not ocr_available():
+            log.warning("PaddleOCR is not installed (uv sync --extra ocr): no layout model")
+        if adapters.ocr is None:
+            log.warning("no OCR engine: clipboard text only")
+    elif settings.ocr.engine == "windows":
         if windows_ocr_available():
             adapters.ocr = WindowsOcrEngine()
         else:
@@ -134,10 +150,23 @@ def real_adapters(settings: Settings) -> Adapters:
     tts_url, tts_key = _provider_url_and_key(settings, voice.tts_provider or voice.provider)
     local = (
         WindowsTts(voice.windows_voices, voice.windows_rate)
-        if voice.tts_engine in ("windows", "gateway", "qwen") and windows_voices_available()
+        if voice.tts_engine in ("windows", "gateway", "qwen", "kokoro")
+        and windows_voices_available()
         else None
     )
     cloud: TtsEngine | None = None
+    if voice.tts_engine == "kokoro" and kokoro_available(voice.kokoro_dir):
+        kokoro = KokoroTts(
+            voice.kokoro_dir,
+            voices={str(lang): sid for lang, sid in voice.kokoro_voices.items()},
+            speed=voice.kokoro_speed,
+            num_threads=voice.kokoro_threads,
+        )
+        # Load the model now, off the request path.
+        threading.Thread(target=kokoro.warm_up, name="kokoro-load", daemon=True).start()
+        cloud = kokoro  # "primary": the Windows voice backs it up below
+    elif voice.tts_engine == "kokoro":
+        log.warning("no Kokoro in %s: run scripts/download_kokoro.py", voice.kokoro_dir)
     if voice.tts_engine == "qwen" and tts_key and tts_url:
         cloud = QwenTts(
             base_url=tts_url,
@@ -156,8 +185,8 @@ def real_adapters(settings: Settings) -> Adapters:
         )
     if cloud is not None:
         adapters.tts = FallbackTts(cloud, local) if local else cloud
-    elif voice.tts_engine in ("windows", "gateway", "qwen"):
-        if voice.tts_engine != "windows":
+    elif voice.tts_engine in ("windows", "gateway", "qwen", "kokoro"):
+        if voice.tts_engine in ("gateway", "qwen"):
             log.warning("no key for the %s voice: the Windows voice speaks", voice.tts_engine)
         adapters.tts = local
         if local is None:

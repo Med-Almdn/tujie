@@ -55,7 +55,10 @@ ocr:
   #   No layout model: tables and code are recognised from the lines' text and positions.
   # paddle: PaddleOCR + PP-DocLayout, 8-15 s a selection on CPU; finds formulas and figures.
   #   Needs `uv sync --extra ocr`. none: clipboard text only.
-  engine: windows
+  # hybrid: Windows OCR for the text (~0.1 s) + PP-DocLayout for formulas / tables / code /
+  #   figures (~2 s, loaded when the agent starts). With a vision model set in Settings, formulas
+  #   and the page around the selection are also read by it.
+  engine: hybrid
   lang: ch # paddle only: Chinese + English
   layout: true # paddle only: PP-DocLayout splits the crop into text / formula / table / code / figure
   layout_model: PP-DocLayout-L
@@ -65,9 +68,14 @@ voice:
   #   with word timings for the glass. bailian: CosyVoice (needs DASHSCOPE_API_KEY). none: silent.
   # qwen: qwen3-tts-flash directly at DashScope, streamed (DASHSCOPE_API_KEY): a 4 s sentence in
   #   1.5-3 s. gateway: the same voice through OpenDev, 5-7 s and throttled (measured 2026-12-08).
-  # Voices chosen by the user: Cherry for Chinese, Katerina for English. The Windows voice
-  # speaks a clip the cloud voice fails.
-  tts_engine: qwen
+  # kokoro: Kokoro multi-lingual on this laptop (natural, offline, free; zh + en). Download it
+  #   once with: uv run --no-sync python scripts/download_kokoro.py
+  # Cloud voices chosen earlier: Cherry for Chinese, Katerina for English (tts_engine: qwen).
+  # The Windows voice speaks a clip the main voice fails, and everything while Kokoro is missing.
+  tts_engine: kokoro
+  kokoro_dir: ~/.tujie/models/kokoro
+  kokoro_voices: { zh: 47, en: 3 } # zf_xiaoxiao, af_heart
+  kokoro_speed: 1.0
   tts_provider: bailian
   gateway_tts_model: qwen3-tts-flash
   gateway_voices: { zh: Cherry, en: Katerina }

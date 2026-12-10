@@ -72,17 +72,21 @@ class Limits(_Strict):
 
 
 class OcrSettings(_Strict):
-    engine: Literal["windows", "paddle", "none"] = "windows"
-    """windows: built-in Windows OCR (fast, no layout model). paddle: PaddleOCR + PP-DocLayout
-    (`uv sync --extra ocr`; slower on CPU, finds formulas and figures). none: clipboard only."""
+    engine: Literal["hybrid", "windows", "paddle", "none"] = "windows"
+    """hybrid: Windows OCR for the text (fast) + PP-DocLayout for the layout (formulas, tables,
+    code, figures; ~2 s on CPU, loaded at start). windows: built-in Windows OCR only (no layout
+    model). paddle: PaddleOCR + PP-DocLayout (`uv sync --extra ocr`; slowest, works anywhere).
+    none: clipboard only. With a vision model (Settings → own API key), formulas and the page
+    around the selection are also read by it."""
     lang: str = "ch"
     layout: bool = True
     layout_model: str = "PP-DocLayout-L"
 
 
 class VoiceSettings(_Strict):
-    tts_engine: Literal["qwen", "gateway", "windows", "bailian", "none"] = "windows"
-    """gateway: `gateway_tts_model` over the provider's `/audio/speech` (natural voices; word
+    tts_engine: Literal["kokoro", "qwen", "gateway", "windows", "bailian", "none"] = "windows"
+    """kokoro: Kokoro on this computer (natural, offline, free; the Windows voices back it up).
+    gateway: `gateway_tts_model` over the provider's `/audio/speech` (natural voices; word
     timings estimated), the Windows voices when it fails. windows: the voices installed in
     Windows, free and local, with word timings. bailian: CosyVoice (needs the provider's key)."""
     gateway_tts_model: str = "qwen3-tts-flash"
@@ -106,6 +110,12 @@ class VoiceSettings(_Strict):
     """Where scripts/download_sensevoice.py put SenseVoice-Small (`asr_api: local`)."""
     asr_threads: int = 4
     """CPU threads for local speech in."""
+    kokoro_dir: str = "~/.tujie/models/kokoro"
+    """Where scripts/download_kokoro.py put Kokoro (`tts_engine: kokoro`)."""
+    kokoro_voices: dict[Literal["zh", "en"], int] = {"zh": 47, "en": 3}
+    """Kokoro speaker ids: 47 = zf_xiaoxiao, 3 = af_heart (see the model's voice list)."""
+    kokoro_speed: float = 1.0
+    kokoro_threads: int = 2
     tts_model: str = "cosyvoice-v2"
     voices: dict[Literal["zh", "en"], str] = {"zh": "longxiaochun_v2", "en": "longxiaochun_v2"}
     sample_rate: int = 22050

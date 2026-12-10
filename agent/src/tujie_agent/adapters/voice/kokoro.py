@@ -1,0 +1,146 @@
+"""Speech out on this computer: Kokoro (multi-lingual v1.0) through sherpa-onnx, on the CPU.
+
+A natural voice with no key and no network: Chinese and English (and the two mixed in one
+sentence). The model loads on first use (or at warm-up) and stays loaded; each narration
+sentence is made in a worker thread and returned as a WAV clip. Kokoro reports no word timings,
+so they are estimated from the clip's length, as for the other natural voices.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import io
+import threading
+import wave
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from tujie_agent.adapters.voice.speech import estimate_words
+from tujie_agent.contracts import Language
+from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
+from tujie_agent.ports.voice import SpeechClip
+
+MODEL_FILES = ("model.int8.onnx", "model.onnx")
+NEEDED = ("voices.bin", "tokens.txt", "espeak-ng-data")
+LEXICONS = ("lexicon-us-en.txt", "lexicon-zh.txt")
+RULE_FSTS = ("date-zh.fst", "phone-zh.fst", "number-zh.fst")
+
+# Speaker ids in kokoro-multi-lang-v1_0 (voices in alphabetical order).
+DEFAULT_VOICES: dict[str, int] = {"zh": 47, "en": 3}  # zf_xiaoxiao, af_heart
+
+
+def _model_file(folder: Path) -> Path | None:
+    for name in MODEL_FILES:
+        if (folder / name).is_file():
+            return folder / name
+    return None
+
+
+def kokoro_available(model_dir: str | Path) -> bool:
+    """Whether the model's files are there (see scripts/download_kokoro.py)."""
+    folder = Path(model_dir).expanduser()
+    return _model_file(folder) is not None and all((folder / n).exists() for n in NEEDED)
+
+
+def to_wav(samples: np.ndarray, sample_rate: int) -> bytes:
+    """Float samples in [-1, 1] → a 16-bit mono WAV file."""
+    pcm = (np.clip(samples, -1.0, 1.0) * 32767).astype("<i2")
+    out = io.BytesIO()
+    with wave.open(out, "wb") as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(sample_rate)
+        file.writeframes(pcm.tobytes())
+    return out.getvalue()
+
+
+def speakable(text: str) -> str:
+    """Kokoro reads a few symbols badly: say them as words, and drop the rest."""
+    for symbol, word in (("→", ", "), ("≈", " about "), ("×", " times "), ("%", " percent")):
+        text = text.replace(symbol, word)
+    return " ".join(text.split())
+
+
+class KokoroTts:
+    def __init__(
+        self,
+        model_dir: str | Path,
+        *,
+        voices: dict[str, int] | None = None,
+        speed: float = 1.0,
+        num_threads: int = 2,
+        timeout_s: float = 20.0,
+    ) -> None:
+        self._dir = Path(model_dir).expanduser()
+        self._voices = {**DEFAULT_VOICES, **(voices or {})}
+        self._speed = speed
+        self._threads = num_threads
+        self._timeout = timeout_s
+        self._tts: Any = None
+        self._lock = threading.Lock()
+
+    def _load(self) -> Any:
+        with self._lock:
+            if self._tts is None:
+                import sherpa_onnx  # type: ignore[import-untyped]
+
+                model = _model_file(self._dir)
+                if model is None:
+                    raise ModelUnavailableError(f"no Kokoro model in {self._dir}")
+                folder = self._dir
+                lexicons = [str(folder / n) for n in LEXICONS if (folder / n).is_file()]
+                fsts = [str(folder / n) for n in RULE_FSTS if (folder / n).is_file()]
+                config = sherpa_onnx.OfflineTtsConfig(
+                    model=sherpa_onnx.OfflineTtsModelConfig(
+                        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
+                            model=str(model),
+                            voices=str(folder / "voices.bin"),
+                            tokens=str(folder / "tokens.txt"),
+                            data_dir=str(folder / "espeak-ng-data"),
+                            dict_dir=str(folder / "dict") if (folder / "dict").is_dir() else "",
+                            lexicon=",".join(lexicons),
+                        ),
+                        num_threads=self._threads,
+                        provider="cpu",
+                    ),
+                    rule_fsts=",".join(fsts),
+                    max_num_sentences=1,
+                )
+                if not config.validate():
+                    raise ModelUnavailableError(f"the Kokoro files in {folder} are incomplete")
+                self._tts = sherpa_onnx.OfflineTts(config)
+            return self._tts
+
+    def warm_up(self) -> None:
+        """Loads the model now (a second or two), so the first sentence is not slower."""
+        self._load()
+
+    def _speak(self, text: str, language: Language) -> SpeechClip:
+        tts = self._load()
+        sid = self._voices.get(language, self._voices["en"])
+        audio = tts.generate(speakable(text), sid=sid, speed=self._speed)
+        samples = np.asarray(audio.samples, dtype=np.float32)
+        if samples.size == 0:
+            raise ModelUnavailableError("Kokoro made no audio")
+        rate = int(audio.sample_rate)
+        duration = round(samples.size * 1000 / rate)
+        return SpeechClip(
+            audio=to_wav(samples, rate),
+            mime_type="audio/wav",
+            duration_ms=duration,
+            words=estimate_words(text, duration),
+        )
+
+    async def synthesize(self, text: str, language: Language) -> SpeechClip:
+        try:
+            return await asyncio.wait_for(
+                asyncio.to_thread(self._speak, text, language), timeout=self._timeout
+            )
+        except TimeoutError as error:
+            raise ModelTimeoutError("Kokoro timed out") from error
+        except (ModelUnavailableError, ModelTimeoutError):
+            raise
+        except Exception as error:
+            raise ModelUnavailableError(f"Kokoro: {error}") from error
