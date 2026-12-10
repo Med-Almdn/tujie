@@ -1,0 +1,201 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "text_card",
+  "language": "en",
+  "title": "Pick UDP when speed beats reliability",
+  "summary": "Choose UDP when you need low delay and can tolerate some lost data, such as streaming. TCP is the better pick when every piece of data must arrive.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Pick UDP for speed",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "UDP is faster and used for streaming"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "No connection setup",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "UDP is connectionless"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Delivery not guaranteed",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "does not guarantee delivery"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "TCP when data must arrive",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "TCP is slower but reliable"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "UDP",
+    "zh": "用户数据报协议"
+   },
+   {
+    "en": "TCP",
+    "zh": "传输控制协议"
+   },
+   {
+    "en": "connectionless",
+    "zh": "无连接"
+   },
+   {
+    "en": "streaming",
+    "zh": "流媒体"
+   }
+  ],
+  "body": {
+   "points": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "UDP is faster and used for streaming",
+   "read_language": "en",
+   "say": "You'd pick UDP when speed matters more than perfect delivery, like streaming video or audio.",
+   "note": "speed over reliability",
+   "words": [],
+   "board": {
+    "heading": "When UDP?",
+    "lines": [
+     "need speed → UDP",
+     "streaming = typical use"
+    ],
+    "marks": [
+     {
+      "text": "need speed",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "compare",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": "TCP",
+     "right": "UDP",
+     "rows": [
+      [
+       "slower",
+       "faster"
+      ],
+      [
+       "reliable",
+       "streaming"
+      ]
+     ],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "UDP is connectionless",
+   "read_language": "en",
+   "say": "so it just sends data without first setting up a link, which keeps it quick.",
+   "note": "connectionless means less overhead",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "no connection → less overhead",
+     "just send data"
+    ],
+    "marks": [
+     {
+      "text": "less overhead",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "does not guarantee delivery",
+   "read_language": "en",
+   "say": "The trade-off is that UDP doesn't guarantee delivery, so some data may be lost. That's fine for streaming, where a small glitch beats a long wait.",
+   "note": "accept some loss",
+   "words": [],
+   "board": {
+    "heading": "The catch?",
+    "lines": [
+     "packets may be lost",
+     "OK for streams"
+    ],
+    "marks": [
+     {
+      "text": "may be lost",
+      "color": "orange"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "TCP is slower but reliable",
+   "read_language": "en",
+   "say": "If every byte must arrive, choose TCP instead. It's slower, but it guarantees delivery.",
+   "note": "need reliability → TCP",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "must arrive → TCP",
+     "slower but reliable"
+    ],
+    "marks": [
+     {
+      "text": "TCP",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 21483,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 24177,
+  "total_cost_cny": 0.2997
+ },
+ "seconds": 24.2
+}

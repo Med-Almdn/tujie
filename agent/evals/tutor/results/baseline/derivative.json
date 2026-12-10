@@ -1,0 +1,220 @@
+{
+ "input": {
+  "question": "What is a derivative, intuitively?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "text_card",
+  "language": "en",
+  "title": "A derivative is an instantaneous rate of change",
+  "summary": "A derivative tells you how fast something is changing at one exact moment. Geometrically, it is the slope of the curve at that point.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Rate of change right now",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e2",
+    "label": "Slope of the curve",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Shrinking the interval",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Car example",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "derivative",
+    "zh": "导数"
+   },
+   {
+    "en": "tangent line",
+    "zh": "切线"
+   },
+   {
+    "en": "rate of change",
+    "zh": "变化率"
+   },
+   {
+    "en": "limit",
+    "zh": "极限"
+   }
+  ],
+  "body": {
+   "points": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "",
+   "read_language": null,
+   "say": "A derivative is how fast something changes at one exact moment—right now.",
+   "note": "instantaneous rate of change",
+   "words": [],
+   "board": {
+    "heading": "What is a derivative?",
+    "lines": [
+     "change right now → derivative"
+    ],
+    "marks": [
+     {
+      "text": "derivative",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "Geometrically, this is the slope of the curve at that point.",
+   "note": "slope of the curve",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "curve → slope here"
+    ],
+    "marks": [
+     {
+      "text": "slope",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "cross",
+     "items": [],
+     "center": null,
+     "up": "rise",
+     "down": "run",
+     "left": "slope",
+     "right": "Δy / Δx",
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "To find it, we shrink the time or distance interval to almost zero.",
+   "note": "shrink interval",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "interval ↓ → precision ↑"
+    ],
+    "marks": [
+     {
+      "text": "interval",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "large interval",
+      "smaller interval",
+      "tiny interval"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "For example, a car’s speed at a single instant is its derivative of position.",
+   "note": "car speed = derivative",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "position → speed now"
+    ],
+    "marks": [
+     {
+      "text": "speed now",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "split",
+     "items": [
+      "position",
+      "velocity (derivative)"
+     ],
+     "center": "Car",
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 11963,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 30486,
+  "total_cost_cny": 0.507501
+ },
+ "seconds": 30.5
+}

@@ -1,0 +1,236 @@
+{
+ "input": {
+  "selected_text": "The kinetic energy of an object is E = 1/2 m v^2, where m is the mass and v is the velocity. Doubling the velocity quadruples the energy.",
+  "question": "Why does speed matter so much more than mass?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "formula",
+  "language": "en",
+  "title": "Speed is squared, mass is not",
+  "summary": "Kinetic energy grows with the square of velocity but only in direct proportion to mass. Doubling speed quadruples the energy, while doubling mass only doubles it.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Speed is squared",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "Doubling the velocity quadruples the energy"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Mass",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "where m is the mass"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Velocity",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "v is the velocity"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "Kinetic energy",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "E = 1/2 m v^2"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "kinetic energy",
+    "zh": "动能"
+   },
+   {
+    "en": "velocity",
+    "zh": "速度"
+   },
+   {
+    "en": "mass",
+    "zh": "质量"
+   }
+  ],
+  "body": {
+   "latex": "E = \\frac{1}{2} m v^2",
+   "expression": "0.5 * m * v^2",
+   "result_element_id": "e4",
+   "variables": [
+    {
+     "symbol": "m",
+     "element_id": "e2",
+     "min": 1,
+     "max": 100,
+     "default": 10,
+     "unit": "kg"
+    },
+    {
+     "symbol": "v",
+     "element_id": "e3",
+     "min": 0,
+     "max": 50,
+     "default": 10,
+     "unit": "m/s"
+    }
+   ],
+   "plot": {
+    "x": "v"
+   }
+  }
+ },
+ "script": [
+  {
+   "element_id": "e4",
+   "read": "E = 1/2 m v^2",
+   "read_language": "en",
+   "say": "Try the sliders: speed bends the curve upward, while mass only tilts it in a straight line.",
+   "note": "energy from m and v",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "E = ½ m v²"
+    ],
+    "marks": [],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "E = \\tfrac{1}{2} m v^2",
+     "parts": [
+      {
+       "symbol": "E",
+       "meaning": "energy"
+      },
+      {
+       "symbol": "m",
+       "meaning": "mass"
+      },
+      {
+       "symbol": "v",
+       "meaning": "velocity"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "where m is the mass",
+   "read_language": "en",
+   "say": "Mass appears only once in the formula, so energy grows in direct proportion to it. Twice the mass means twice the energy.",
+   "note": "linear: one factor",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "E ∝ m",
+     "double m → double E"
+    ],
+    "marks": [
+     {
+      "text": "E ∝ m",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "v is the velocity",
+   "read_language": "en",
+   "say": "Velocity is multiplied by itself, so each increase in speed counts twice. That is why small speed gains add up fast.",
+   "note": "v counts twice",
+   "words": [],
+   "board": {
+    "heading": "Squared effect",
+    "lines": [
+     "E ∝ v²",
+     "3× speed → 9× energy"
+    ],
+    "marks": [
+     {
+      "text": "E ∝ v²",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e1",
+   "read": "Doubling the velocity quadruples the energy",
+   "read_language": "en",
+   "say": "Speed matters more because it is squared: double the speed and the energy quadruples, while double the mass only doubles it.",
+   "note": "v is squared, m is not",
+   "words": [],
+   "board": {
+    "heading": "Why does speed win?",
+    "lines": [
+     "v doubles → E × 4",
+     "m doubles → E × 2"
+    ],
+    "marks": [
+     {
+      "text": "E × 4",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "bars",
+     "items": [
+      "2× mass",
+      "2× speed"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [
+      2.0,
+      4.0
+     ],
+     "unit": "×",
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 23481,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 30173,
+  "total_cost_cny": 0.305618
+ },
+ "seconds": 30.2
+}

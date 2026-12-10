@@ -1,0 +1,137 @@
+"""The tutor profile: a planned lesson of boards, each written block by block and spoken."""
+
+from __future__ import annotations
+
+import json
+
+from tests.conftest import _offline, offline_container, role_model
+from tests.test_early_voice import _Voice
+from tests.test_live_pipeline import _replies, _request, _run
+from tujie_agent.config import AGENT_DIR, load_settings
+from tujie_agent.container import Adapters
+from tujie_agent.contracts import (
+    AudioEvent,
+    BoardOutline,
+    DoneEvent,
+    ErrorEvent,
+    LessonBoardEvent,
+    LessonPlanEvent,
+)
+from tujie_agent.pipeline.steps.lesson import blocks_from, outline_from, stand_in
+
+PLAN = json.dumps(
+    {
+        "title": "Why speed matters so much",
+        "goal": "You'll see why 2x speed means 4x energy.",
+        "boards": [
+            {"id": "b1", "title": "A feel for it", "purpose": "intuition", "plan": "Two cars."},
+            {"id": "b2", "title": "Work it out", "purpose": "worked_example", "plan": "Numbers."},
+        ],
+    }
+)
+
+
+def _board(word: str) -> str:
+    return json.dumps(
+        {
+            "blocks": [
+                {
+                    "id": "e1",
+                    "kind": "note",
+                    "heading": f"{word} one",
+                    "lines": [f"{word}: 2x speed -> 4x energy"],
+                    "marks": [
+                        {"text": "4x energy", "color": "yellow"},
+                        {"text": "absent", "color": "blue"},
+                    ],
+                    "sketch": {
+                        "kind": "bars",
+                        "items": ["10", "20"],
+                        "values": [50, 200],
+                        "extra": 1,
+                    },
+                    "say": ["Let's take this slowly.", f"{word} first."],
+                },
+                {
+                    "id": "e2",
+                    "kind": "steps",
+                    "lines": ["v = 20", "v² = 400"],
+                    "say": [f"{word} then."],
+                },
+                {"id": "e3", "kind": "weird", "lines": [], "say": ["no lines, dropped"]},
+            ]
+        }
+    )
+
+
+def test_the_plan_keeps_named_boards_numbers_them_and_mends_purposes() -> None:
+    boards = outline_from(
+        {
+            "boards": [
+                {"title": "A", "purpose": "nonsense"},
+                {"title": ""},
+                {"title": "B", "purpose": "summary"},
+            ]
+        }
+    )
+    assert [(b.id, b.title, b.purpose) for b in boards] == [
+        ("b1", "A", "example"),
+        ("b2", "B", "summary"),
+    ]
+
+
+def test_blocks_get_lesson_wide_ids_and_only_complete_ones_are_taken_while_writing() -> None:
+    data = json.loads(_board("x"))
+    final = blocks_from(data, 2, final=True)
+    assert [b.id for b, _ in final] == ["e201", "e202"]  # the block without lines is dropped
+    first, says = final[0]
+    assert says == ["Let's take this slowly.", "x first."]
+    assert [m.text for m in first.marks] == ["4x energy"]  # a mark not in the lines is dropped
+    assert first.sketch is not None and first.sketch.kind == "bars"  # unknown keys are ignored
+    assert final[1][0].kind == "steps"
+    growing = blocks_from(data, 2, final=False)
+    assert [b.id for b, _ in growing] == ["e201", "e202"]  # e3 follows e2, so e2 is complete
+    data["blocks"] = data["blocks"][:1]
+    assert blocks_from(data, 2, final=False) == []  # the only block may still be growing
+
+
+def test_a_board_that_failed_stands_in_with_its_plan() -> None:
+    board = stand_in(BoardOutline(id="b3", title="Recap", purpose="summary", plan="Sum up."), 3)
+    assert board.blocks[0].id == "e301" and board.blocks[0].lines == ["Sum up."]
+    assert board.beats[0].say == "Recap"
+
+
+async def test_a_lesson_is_planned_written_board_by_board_and_spoken_in_order() -> None:
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    replies = _replies(settings, filler=[PLAN, _board("A"), _board("B")])
+    container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+
+    recorder, ctx = await _run(container, _request())
+
+    plan = next(e for e in recorder.events if isinstance(e, LessonPlanEvent))
+    assert plan.title == "Why speed matters so much" and [b.id for b in plan.boards] == ["b1", "b2"]
+    boards = [e for e in recorder.events if isinstance(e, LessonBoardEvent)]
+    final = {e.index: e.board for e in boards if e.complete}
+    assert sorted(final) == [0, 1]
+    assert [b.id for b in final[0].blocks] == ["e101", "e102"]
+    assert [b.id for b in final[1].blocks] == ["e201", "e202"]
+    assert final[0].beats[0].say == "Let's take this slowly."
+    assert len(clients[role_model(settings, "filler")].calls) == 3  # the plan, then one per board
+
+    clips = [e for e in recorder.events if isinstance(e, AudioEvent) and not e.streaming]
+    assert [c.board_id for c in clips] == ["b1", "b2"]  # one clip per board, in order
+    assert [s.element_id for s in clips[0].sections] == ["e101", "e102"]
+    assert isinstance(recorder.events[-1], DoneEvent)
+    assert recorder.events[-1].total_cost_cny > 0
+    assert any("lesson: 2 boards" in note for note in ctx.notes)
+
+
+async def test_a_lesson_that_cannot_be_planned_fails_honestly_instead_of_restating() -> None:
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    replies = _replies(settings, filler=["not json", "still not json"])
+    container, _ = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+
+    recorder, _ = await _run(container, _request())
+
+    assert any(isinstance(e, ErrorEvent) for e in recorder.events)
+    assert not any(isinstance(e, LessonBoardEvent) for e in recorder.events)

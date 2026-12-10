@@ -20,6 +20,7 @@ from tujie_agent.pipeline.steps.check import CheckStep, SpecChecker
 from tujie_agent.pipeline.steps.fill import FillStep
 from tujie_agent.pipeline.steps.fixture_spec import FixtureSpecStep
 from tujie_agent.pipeline.steps.ingest import IngestStep
+from tujie_agent.pipeline.steps.lesson import LessonStep
 from tujie_agent.pipeline.steps.look import LookStep
 from tujie_agent.pipeline.steps.narrate import NarrateStep
 from tujie_agent.pipeline.steps.publish import PublishStep
@@ -129,6 +130,17 @@ def build_step_registry() -> Registry[str, StepFactory]:
     )
     registry.register(
         "fixture_spec", lambda d: FixtureSpecStep(d.fixture_spec_path, d.fixtures_dir)
+    )
+    registry.register(
+        "lesson",  # the tutor profile: a planned lesson of boards, voiced board by board
+        lambda d: LessonStep(
+            d.need(d.gateway, "a gateway"),
+            d.need(d.prompts, "prompts"),
+            d.source_chars,
+            d.tts,
+            d.audio,
+            d.tts_cny_per_10k_chars,
+        ),
     )
     registry.register("check", lambda d: CheckStep(d.checker))
     registry.register(

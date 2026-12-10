@@ -19,11 +19,25 @@ export interface BoardBlockScene {
   shown: boolean;
   /** The block being explained now. */
   active: boolean;
+  /** Lesson blocks: numbered steps, a boxed key idea or warning, a boxed example. */
+  kind?: "note" | "steps" | "callout" | "example";
+}
+
+/** In a lesson: which board of how many, for the dots and the slide between boards. */
+export interface BoardDeck {
+  /** The board's id: when it changes, the old board slides out and the new one in. */
+  boardId: string;
+  index: number;
+  count: number;
+  lessonTitle: string;
+  /** The board is still being written. */
+  writing: boolean;
 }
 
 export interface BoardScene {
   title: string;
   blocks: BoardBlockScene[];
+  deck?: BoardDeck;
 }
 
 // ---- the board on the screen --------------------------------------------------------------

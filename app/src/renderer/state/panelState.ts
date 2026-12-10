@@ -1,8 +1,10 @@
 // Reducer pattern: the panel's whole state is a pure function of the events it received.
 // That makes UI behaviour replayable from recorded event logs (see tests/reducer.test.ts).
 import type {
+  BoardOutline,
   GroundingResult,
   Language,
+  LessonBoard,
   ScriptSegment,
   Source,
   Spec,
@@ -24,6 +26,20 @@ export interface NarrationClip {
   marks: WordMark[];
   /** For one clip that explains several elements: when each one's part starts. */
   sections: { elementId: string; ms: number }[];
+  /** In a lesson: the board this clip speaks. */
+  boardId?: string | null;
+}
+
+/** An answer taught as a lesson: its outline at once, then each board as it is written. */
+export interface LessonState {
+  id: string;
+  title: string;
+  goal: string;
+  outline: BoardOutline[];
+  /** By outline position; null until the board's first blocks arrive. */
+  boards: (LessonBoard | null)[];
+  /** Whether each board is fully written. */
+  complete: boolean[];
 }
 
 export interface PanelState {
@@ -38,6 +54,7 @@ export interface PanelState {
   narration: NarrationClip[];
   /** What to read aloud, say and write on the glass for each element, in narration order. */
   script: ScriptSegment[];
+  lesson: LessonState | null;
   trace: TraceEvent[];
   totalMs: number | null;
   totalCostCny: number | null;
@@ -65,6 +82,7 @@ export const initialPanelState: PanelState = {
   grounding: [],
   narration: [],
   script: [],
+  lesson: null,
   trace: [],
   totalMs: null,
   totalCostCny: null,
@@ -115,6 +133,34 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
       };
     case "script":
       return { ...state, script: action.segments };
+    case "lesson_plan":
+      return {
+        ...state,
+        status: "drawing",
+        requestId: action.request_id,
+        language: action.language,
+        source: action.source ?? state.source,
+        lesson: {
+          id: action.lesson_id,
+          title: action.title,
+          goal: action.goal,
+          outline: action.boards,
+          boards: action.boards.map(() => null),
+          complete: action.boards.map(() => false),
+        },
+      };
+    case "lesson_board": {
+      const lesson = state.lesson;
+      if (!lesson || lesson.id !== action.lesson_id || action.index >= lesson.outline.length) return state;
+      return {
+        ...state,
+        lesson: {
+          ...lesson,
+          boards: lesson.boards.map((b, i) => (i === action.index ? action.board : b)),
+          complete: lesson.complete.map((c, i) => (i === action.index ? (action.complete ?? false) : c)),
+        },
+      };
+    }
     case "audio": {
       const clip: NarrationClip = {
         elementId: action.element_id,
@@ -123,6 +169,7 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
         part: action.part ?? null,
         marks: action.marks ?? [],
         sections: (action.sections ?? []).map((x) => ({ elementId: x.element_id, ms: x.ms })),
+        boardId: action.board_id ?? null,
       };
       // A clip played while it was being made comes again once finished, with its exact length
       // and element starts: it replaces the first event's guesses (and is not played twice).

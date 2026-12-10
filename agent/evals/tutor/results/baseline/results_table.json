@@ -1,0 +1,253 @@
+{
+ "input": {
+  "selected_text": "Model\tAccuracy\tParams\nBERT\t91.2\t110M\nGPT-2\t89.7\t117M\nRoBERTa\t92.8\t125M",
+  "question": "What should I conclude from this table?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "table",
+  "language": "en",
+  "title": "RoBERTa is most accurate, but also largest",
+  "summary": "RoBERTa scores highest at 92.8 with 125M parameters, while GPT-2 scores lowest at 89.7 despite having more parameters than BERT. More parameters do not guarantee better accuracy.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "RoBERTa wins on accuracy",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "row": 3,
+     "col": 1,
+     "value": "92.8"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "GPT-2 scores lowest",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "row": 2,
+     "col": 1,
+     "value": "89.7"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "BERT is the smallest",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "row": 1,
+     "col": 2,
+     "value": "110M"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "Size doesn't guarantee accuracy",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "Accuracy",
+    "zh": "准确率"
+   },
+   {
+    "en": "Parameters",
+    "zh": "参数量"
+   }
+  ],
+  "body": {
+   "region": "r1",
+   "header_rows": 1,
+   "focus": [
+    {
+     "element_id": "e1",
+     "cells": [
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    {
+     "element_id": "e2",
+     "cells": [
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    {
+     "element_id": "e3",
+     "cells": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "insights": [
+    "e4"
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "92.8",
+   "read_language": "en",
+   "say": "The direct answer: RoBERTa is the most accurate model here, at 92.8.",
+   "note": "RoBERTa tops accuracy",
+   "words": [],
+   "board": {
+    "heading": "Which model is best?",
+    "lines": [
+     "RoBERTa = 92.8",
+     "highest accuracy"
+    ],
+    "marks": [
+     {
+      "text": "92.8",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "bars",
+     "items": [
+      "BERT",
+      "GPT-2",
+      "RoBERTa"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [
+      91.2,
+      89.7,
+      92.8
+     ],
+     "unit": "%",
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "89.7",
+   "read_language": "en",
+   "say": "GPT-2 comes last at 89.7, even though it has more parameters than BERT.",
+   "note": "GPT-2 is last",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "GPT-2 = 89.7",
+     "lowest of the three"
+    ],
+    "marks": [
+     {
+      "text": "89.7",
+      "color": "orange"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "110M",
+   "read_language": "en",
+   "say": "BERT is the smallest model at 110 million parameters, yet it beats GPT-2.",
+   "note": "small but beats GPT-2",
+   "words": [],
+   "board": {
+    "heading": "Is bigger better?",
+    "lines": [
+     "BERT 110M → 91.2",
+     "GPT-2 117M → 89.7"
+    ],
+    "marks": [
+     {
+      "text": "110M",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "compare",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": "BERT",
+     "right": "GPT-2",
+     "rows": [
+      [
+       "110M",
+       "117M"
+      ],
+      [
+       "91.2",
+       "89.7"
+      ]
+     ],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "So the lesson is that parameter count alone doesn't decide accuracy; the model's design and training matter too. With only three models, treat this as a hint, not proof.",
+   "note": "params ≠ accuracy",
+   "words": [],
+   "board": {
+    "heading": "Conclusion",
+    "lines": [
+     "more params ≠ better",
+     "only 3 models"
+    ],
+    "marks": [
+     {
+      "text": "params ≠ better",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 20165,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 23910,
+  "total_cost_cny": 0.283781
+ },
+ "seconds": 23.9
+}

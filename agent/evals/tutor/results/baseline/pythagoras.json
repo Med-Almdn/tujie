@@ -1,0 +1,261 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "formula",
+  "language": "en",
+  "title": "Squares on the legs add up to the hypotenuse square",
+  "summary": "In a right triangle, the square of the longest side equals the sum of the squares of the other two. It is true because the same big square can be cut up in two ways, and the leftover areas must match.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Hypotenuse squared",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e2",
+    "label": "Leg a",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Leg b",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Why it is true",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e5",
+    "label": "Result",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "hypotenuse",
+    "zh": "斜边"
+   },
+   {
+    "en": "right triangle",
+    "zh": "直角三角形"
+   },
+   {
+    "en": "leg",
+    "zh": "直角边"
+   }
+  ],
+  "body": {
+   "latex": "c^2 = a^2 + b^2",
+   "expression": "sqrt(a^2 + b^2)",
+   "result_element_id": "e1",
+   "variables": [
+    {
+     "symbol": "a",
+     "element_id": "e2",
+     "min": 1,
+     "max": 20,
+     "default": 3,
+     "step": 1
+    },
+    {
+     "symbol": "b",
+     "element_id": "e3",
+     "min": 1,
+     "max": 20,
+     "default": 4,
+     "step": 1
+    }
+   ],
+   "plot": {
+    "x": "a"
+   }
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "",
+   "read_language": null,
+   "say": "The theorem says that in a right triangle, the longest side squared equals the sum of the other two sides squared.",
+   "note": "c² = a² + b²",
+   "words": [],
+   "board": {
+    "heading": "What does it say?",
+    "lines": [
+     "right triangle only",
+     "c² = a² + b²"
+    ],
+    "marks": [
+     {
+      "text": "c² = a² + b²",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "c^2 = a^2 + b^2",
+     "parts": [
+      {
+       "symbol": "c",
+       "meaning": "hypotenuse"
+      },
+      {
+       "symbol": "a",
+       "meaning": "leg"
+      },
+      {
+       "symbol": "b",
+       "meaning": "leg"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "One short side of the right angle is a. Making it longer makes the hypotenuse longer too.",
+   "note": "first leg",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "a = one leg",
+     "a ↑ → c ↑"
+    ],
+    "marks": [
+     {
+      "text": "a ↑ → c ↑",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "The other short side is b. Together a and b decide how long the hypotenuse must be.",
+   "note": "second leg",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "b = other leg",
+     "a, b → c"
+    ],
+    "marks": [
+     {
+      "text": "b = other leg",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "Here is why: put four copies of the triangle inside a square of side a plus b. The leftover area can be counted two ways.",
+   "note": "one square, two ways",
+   "words": [],
+   "board": {
+    "heading": "Why true?",
+    "lines": [
+     "big square side a + b",
+     "4 triangles + leftover"
+    ],
+    "marks": [
+     {
+      "text": "leftover",
+      "color": "orange"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "4 triangles",
+      "tilted square c²",
+      "same area"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "",
+   "read_language": null,
+   "say": "Arranged one way, the leftover is c squared. Arranged another way, it is a squared plus b squared. Same space, so they are equal.",
+   "note": "c² = a² + b²",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "leftover = c²",
+     "leftover = a² + b²",
+     "so c² = a² + b²"
+    ],
+    "marks": [
+     {
+      "text": "so c² = a² + b²",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 27998,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 37109,
+  "total_cost_cny": 0.312854
+ },
+ "seconds": 37.1
+}

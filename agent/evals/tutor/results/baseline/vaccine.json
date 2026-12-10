@@ -1,0 +1,284 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "Vaccines rehearse the real infection safely",
+  "summary": "A vaccine shows the immune system a harmless piece or weakened form of a germ. The body practises its response and keeps memory cells, so a real infection is fought off faster.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Vaccine shows a harmless preview",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "How does a vaccine train the immune system?"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Antigen is detected",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Immune response activates",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Memory cells remain",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e5",
+    "label": "Real infection met faster",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "antigen",
+    "zh": "抗原"
+   },
+   {
+    "en": "antibody",
+    "zh": "抗体"
+   },
+   {
+    "en": "memory cell",
+    "zh": "记忆细胞"
+   },
+   {
+    "en": "vaccine",
+    "zh": "疫苗"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    },
+    {
+     "source": "e4",
+     "target": "e5"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "How does a vaccine train the immune system?",
+   "read_language": "en",
+   "say": "A vaccine trains your body by giving it a safe preview of a germ, so it can practise before the real thing arrives.",
+   "note": "safe practice run",
+   "words": [],
+   "board": {
+    "heading": "How does a vaccine train immunity?",
+    "lines": [
+     "vaccine = safe germ preview",
+     "no disease, full practice"
+    ],
+    "marks": [
+     {
+      "text": "safe germ preview",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "vaccine",
+      "preview",
+      "practice"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "First, immune cells spot the antigen, a harmless piece or weakened form of the germ, and sound the alarm.",
+   "note": "antigen spotted, alarm raised",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "antigen = germ's ID tag",
+     "immune cells spot it"
+    ],
+    "marks": [
+     {
+      "text": "antigen",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "Next, B cells make antibodies and T cells get ready to attack, just as they would in a real infection.",
+   "note": "antibodies and T cells respond",
+   "words": [],
+   "board": {
+    "heading": "What does the body do?",
+    "lines": [
+     "B cells → antibodies",
+     "T cells → attack infected cells"
+    ],
+    "marks": [
+     {
+      "text": "antibodies",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "After the practice, long-lived memory cells stay behind and remember exactly what that germ looks like.",
+   "note": "memory cells store the lesson",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "response fades",
+     "memory cells stay"
+    ],
+    "marks": [
+     {
+      "text": "memory cells",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "cycle",
+     "items": [
+      "detect",
+      "respond",
+      "remember"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "",
+   "read_language": null,
+   "say": "So when the real germ arrives, memory cells react quickly and strongly, often stopping illness before it starts.",
+   "note": "faster, stronger defence",
+   "words": [],
+   "board": {
+    "heading": "Why it matters",
+    "lines": [
+     "real germ → fast response",
+     "less or no illness"
+    ],
+    "marks": [
+     {
+      "text": "fast response",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "compare",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": "Unvaccinated",
+     "right": "Vaccinated",
+     "rows": [
+      [
+       "slow start",
+       "quick start"
+      ],
+      [
+       "more severe",
+       "milder or none"
+      ]
+     ],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 28109,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 46331,
+  "total_cost_cny": 0.321624
+ },
+ "seconds": 46.4
+}

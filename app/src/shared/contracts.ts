@@ -22,6 +22,12 @@ export type {
   BoardBlock,
   BoardMark,
   BoardSketch,
+  LessonPlanEvent,
+  LessonBoardEvent,
+  LessonBoard,
+  LessonBlock,
+  BoardOutline,
+  Beat,
 } from "@generated/events";
 export type {
   ExplainRequest,

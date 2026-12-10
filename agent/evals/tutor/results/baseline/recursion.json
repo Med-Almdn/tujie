@@ -1,0 +1,252 @@
+{
+ "input": {
+  "question": "What is recursion in programming?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "Recursion: a function that calls itself",
+  "summary": "Recursion solves a problem by having a function call itself on a smaller version of the problem, until a simple base case stops it.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Function calls itself",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "What is recursion in programming?"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Base case",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Recursive case",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Calls stack up, then unwind",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e5",
+    "label": "Missing base case is a risk",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "recursion",
+    "zh": "递归"
+   },
+   {
+    "en": "base case",
+    "zh": "基准情形"
+   },
+   {
+    "en": "call stack",
+    "zh": "调用栈"
+   },
+   {
+    "en": "stack overflow",
+    "zh": "栈溢出"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    },
+    {
+     "source": "e4",
+     "target": "e5"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "What is recursion in programming?",
+   "read_language": "en",
+   "say": "Recursion means a function solves a problem by calling itself on a smaller piece of that same problem.",
+   "note": "a function calling itself",
+   "words": [],
+   "board": {
+    "heading": "What is recursion?",
+    "lines": [
+     "function → calls itself",
+     "smaller problem each time"
+    ],
+    "marks": [
+     {
+      "text": "calls itself",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "big problem",
+      "smaller problem",
+      "smallest"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "First, every recursion needs a base case: a simple input answered directly, which tells it when to stop.",
+   "note": "the stopping condition",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "base case = stop here",
+     "e.g. factorial(0) = 1"
+    ],
+    "marks": [
+     {
+      "text": "base case",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "Otherwise, the function reduces the problem a little and calls itself with that smaller input.",
+   "note": "shrink, then call again",
+   "words": [],
+   "board": {
+    "heading": "Otherwise?",
+    "lines": [
+     "n → n − 1",
+     "factorial(n) = n × factorial(n−1)"
+    ],
+    "marks": [
+     {
+      "text": "n − 1",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "Each call waits for the next one. Once the base case returns, the answers flow back up and combine.",
+   "note": "stack builds, then unwinds",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "calls pile up on the stack",
+     "results return back up"
+    ],
+    "marks": [],
+    "sketch": {
+     "kind": "code",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": "def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)",
+     "language": "python",
+     "focus": [
+      2,
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "",
+   "read_language": null,
+   "say": "Without a reachable base case, it never stops, and you get a stack overflow error.",
+   "note": "no base case = infinite recursion",
+   "words": [],
+   "board": {
+    "heading": "Watch out",
+    "lines": [
+     "no base case → stack overflow"
+    ],
+    "marks": [
+     {
+      "text": "stack overflow",
+      "color": "pink"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 25408,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 28871,
+  "total_cost_cny": 0.312055
+ },
+ "seconds": 28.9
+}

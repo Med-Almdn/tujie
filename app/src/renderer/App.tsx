@@ -12,7 +12,15 @@ import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
 import { demoEvents } from "./state/demo";
 import { DEMO_CLIP, recordedEvents } from "@shared/demoRun";
-import { glassSceneAt, revealAt, revealKey, sceneKey, type Playhead, type Reveal } from "./state/conductor";
+import {
+  glassSceneAt,
+  lessonBoardAt,
+  revealAt,
+  revealKey,
+  sceneKey,
+  type Playhead,
+  type Reveal,
+} from "./state/conductor";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
@@ -235,26 +243,39 @@ export function App() {
   // Set when the user opens the board again after closing it: it is then shown whole, not
   // conducted (the voice was stopped, so the playhead would leave it half drawn).
   const wholeRef = useRef(false);
+  // A lesson's board on screen: it follows the voice, unless the user went to a board the voice
+  // has not reached (then that board is pinned, shown whole, and the voice waits).
+  const [boardIndex, setBoardIndex] = useState(0);
+  const pinnedRef = useRef<number | null>(null);
   useEffect(() => {
     lastHeadRef.current = null;
     endedAtRef.current = null;
     wholeRef.current = false;
+    pinnedRef.current = null;
+    setBoardIndex(0);
   }, [state.requestId]);
   useEffect(() => {
     let lastKey = "";
     let lastReveal = "all";
+    let lastIndex = -1;
     const timer = setInterval(() => {
       const s = stateRef.current;
       const queue = audioRef.current;
+      const live = queue?.now() ?? null;
+      const index = pinnedRef.current ?? lessonBoardAt(s, live ?? lastHeadRef.current) ?? 0;
+      if (index !== lastIndex) {
+        lastIndex = index;
+        setBoardIndex(index);
+      }
       let scene: GlassScene | null;
       // The diagram in the panel follows the same playhead; it is whole whenever the glass is not
       // being conducted (no voice, wiped, or the narration has ended).
       let shown: Reveal | null = null;
       const voiced = voiceOn && !(s.status === "done" && s.narration.length === 0);
       if (boardHidden) scene = null;
-      else if (!voiced || wholeRef.current) scene = glassSceneAt(s, null);
+      else if (!voiced || wholeRef.current || pinnedRef.current !== null) scene = glassSceneAt(s, null, index);
       else {
-        const now = queue?.now() ?? null;
+        const now = live;
         if (now) {
           lastHeadRef.current = now;
           endedAtRef.current = null;
@@ -269,12 +290,12 @@ export function App() {
           endedAtRef.current ??= Date.now();
           // Notes beside the selection fade soon after the voice ends; a board stays to be read
           // until Esc, the close button or a new selection.
-          const hasBoard = s.script.some((segment) => segment.board);
+          const hasBoard = s.lesson !== null || s.script.some((segment) => segment.board);
           const stillShown = hasBoard || Date.now() - endedAtRef.current < GLASS_LINGER_MS;
-          scene = stillShown ? glassSceneAt(s, null) : null;
+          scene = stillShown ? glassSceneAt(s, null, index) : null;
         } else {
           const head = lastHeadRef.current ?? { clip: -1, ms: 0 };
-          scene = glassSceneAt(s, head);
+          scene = glassSceneAt(s, head, index);
           shown = revealAt(s, head);
         }
       }
@@ -365,7 +386,28 @@ export function App() {
 
   // The interface's language is the user's choice (Settings), else the system's.
   const uiLanguage: UiLanguage = settings?.language ?? systemLanguage();
-  const hasBoard = state.script.some((segment) => segment.board) || state.spec !== null;
+  const hasBoard = state.script.some((segment) => segment.board) || state.spec !== null || state.lesson !== null;
+  // ← / →: to a board the voice has said (or is saying), the voice goes there too and carries on;
+  // to one it has not reached, that board is shown whole and the voice waits.
+  const goToBoard = useCallback(
+    (index: number) => {
+      const lesson = state.lesson;
+      if (!lesson || index < 0 || index >= lesson.outline.length) return;
+      const boardId = lesson.outline[index]!.id;
+      const clip = state.narration.findIndex((c) => c.boardId === boardId);
+      wholeRef.current = false;
+      if (clip >= 0 && voiceOn && audio().jump(clip)) {
+        pinnedRef.current = null;
+        lastHeadRef.current = { clip, ms: 0 };
+      } else {
+        pinnedRef.current = index;
+        if (audio().isBusy()) audio().pause();
+      }
+      setBoardHidden(false);
+      setBoardIndex(index);
+    },
+    [state.lesson, state.narration, voiceOn, audio],
+  );
   // Drawing happens on the board: when the board goes away, so does the pen.
   useEffect(() => {
     if (drawing && (boardHidden || !hasBoard)) window.tujie.setDrawing(false, "");
@@ -395,6 +437,7 @@ export function App() {
       onMicToggle={() => void toggleMic()}
       boardShown={!boardHidden}
       canToggleBoard={hasBoard && pending === null}
+      lessonNav={state.lesson ? { index: boardIndex, count: state.lesson.outline.length, onGo: goToBoard } : undefined}
       onToggleBoard={() => {
         if (!boardHidden) audio().clear();
         else wholeRef.current = true;

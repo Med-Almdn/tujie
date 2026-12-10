@@ -1,0 +1,202 @@
+{
+ "attention": {
+  "depth": 4,
+  "example": 1,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 4,
+  "pace": 5,
+  "weakest": "The explanation remains entirely abstract and needs a concrete analogy (like a database search) or a numerical example to make queries, keys, and values tangible."
+ },
+ "bubble_sort": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Highlighting the specific pairs being compared in the visual arrays would make the swapping action much easier to follow."
+ },
+ "kinetic_energy": {
+  "depth": 1,
+  "example": 2,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 1,
+  "voice_human": 2,
+  "pace": 4,
+  "weakest": "The explanation merely restates the math from the selected text without providing any physical intuition, and confusingly refers to non-existent 'sliders'."
+ },
+ "ml_history": {
+  "depth": 2,
+  "example": 1,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 3,
+  "voice_human": 4,
+  "pace": 5,
+  "weakest": "The explanation merely adds a brief definition to each milestone without providing any examples or explaining how these breakthroughs actually work or build upon each other."
+ },
+ "neural_network": {
+  "depth": 1,
+  "example": 1,
+  "visual_value": 2,
+  "visual_correct": 4,
+  "beyond_screen": 1,
+  "voice_human": 3,
+  "pace": 4,
+  "weakest": "The explanation merely restates the selected text without adding any analogies, concrete examples, or deeper understanding of how the concepts actually work."
+ },
+ "results_table": {
+  "depth": 4,
+  "example": 3,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the conclusion is correct, briefly explaining what 'parameters' are would help a beginner fully grasp why people might assume bigger is better."
+ },
+ "softmax_code": {
+  "depth": 3,
+  "example": 1,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The explanation remains entirely abstract; walking through a concrete array of scores (like `[1000, 1001]`) would make the overflow problem and the math tangible."
+ },
+ "tcp_handshake": {
+  "depth": 2,
+  "example": 2,
+  "visual_value": 2,
+  "visual_correct": 3,
+  "beyond_screen": 2,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The answer merely restates the selected text without explaining why three steps are needed or using a standard sequence diagram to show the flow."
+ },
+ "tcp_vs_udp": {
+  "depth": 2,
+  "example": 2,
+  "visual_value": 1,
+  "visual_correct": 3,
+  "beyond_screen": 2,
+  "voice_human": 3,
+  "pace": 4,
+  "weakest": "The answer mostly restates the selected text instead of providing a concrete scenario, like a live video call, to explain exactly why dropping a packet is better than waiting for it."
+ },
+ "sky_blue": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely on an abstract formula and text tables rather than a spatial diagram showing light rays hitting the atmosphere and scattering toward an observer."
+ },
+ "derivative": {
+  "depth": 2,
+  "example": 2,
+  "visual_value": 1,
+  "visual_correct": 3,
+  "beyond_screen": 2,
+  "voice_human": 3,
+  "pace": 2,
+  "weakest": "To explain a derivative intuitively, the visuals must show an actual graph of a curve with a secant line shrinking into a tangent line, rather than just relying on abstract text boxes."
+ },
+ "compound_interest": {
+  "depth": 3,
+  "example": 3,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 4,
+  "pace": 3,
+  "weakest": "Instead of jumping straight to the complex formula, walk through a step-by-step example of the first two years to show exactly how interest builds on interest."
+ },
+ "recursion": {
+  "depth": 4,
+  "example": 3,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 4,
+  "pace": 3,
+  "weakest": "Walking through a concrete example like fact(3) step-by-step, showing the call stack building up and unwinding, would make the abstract concepts much clearer."
+ },
+ "winter_cold": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The explanation relies entirely on text and tables; a spatial concept like Earth's tilt and the angle of sunlight desperately needs a visual diagram."
+ },
+ "photosynthesis": {
+  "depth": 4,
+  "example": 3,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 5,
+  "pace": 4,
+  "weakest": "The visuals are mostly isolated text blocks and equations; a unified diagram showing the flow of energy from light to carriers to the Calvin cycle would make the two-stage connection much clearer."
+ },
+ "big_o": {
+  "depth": 3,
+  "example": 2,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 3,
+  "pace": 2,
+  "weakest": "The explanation is too abstract and fast; it needs a concrete example of an algorithm (like searching a list) and a graph showing the growth curves to make the concept tangible."
+ },
+ "conditional_probability": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visual uses a simple bar chart to show the final probabilities, but a Venn diagram would be much more effective to visually explain the core concept of narrowing the sample space."
+ },
+ "rome": {
+  "depth": 4,
+  "example": 4,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the narration mentions that the weaknesses fed each other, it could explicitly explain this cycle, such as how lost territory directly caused the revenue drops that forced reliance on foreign mercenaries."
+ },
+ "pythagoras": {
+  "depth": 3,
+  "example": 1,
+  "visual_value": 1,
+  "visual_correct": 4,
+  "beyond_screen": 3,
+  "voice_human": 3,
+  "pace": 2,
+  "weakest": "The explanation attempts a geometric proof but provides no diagrams of the triangles or squares, making the 'why' impossible to follow."
+ },
+ "vaccine": {
+  "depth": 4,
+  "example": 2,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Add a concrete example of a specific disease or vaccine (like the flu or measles) to ground the abstract concepts of antigens and memory cells."
+ }
+}

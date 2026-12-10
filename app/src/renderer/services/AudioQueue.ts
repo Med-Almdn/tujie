@@ -52,6 +52,8 @@ export class HtmlAudioPlayer implements Player {
 
 export class AudioQueue {
   private readonly pending: Clip[] = [];
+  /** Every clip enqueued since the last clear, in order: a lesson can go back to one. */
+  private readonly history: Clip[] = [];
   private current: Clip | null = null;
   /** Clips enqueued since the last clear: the current clip's index is counted from here. */
   private enqueued = 0;
@@ -66,6 +68,7 @@ export class AudioQueue {
   enqueue(clip: Clip): void {
     if (this.muted) return;
     this.pending.push(clip);
+    this.history.push(clip);
     this.enqueued += 1;
     if (!this.current && !this.paused) this.next();
   }
@@ -73,6 +76,7 @@ export class AudioQueue {
   /** Stops playback and forgets queued clips (new explanation, or the panel was hidden). */
   clear(): void {
     this.pending.length = 0;
+    this.history.length = 0;
     this.enqueued = 0;
     this.paused = false;
     this.player.stop();
@@ -99,6 +103,19 @@ export class AudioQueue {
     else this.next();
   }
 
+  /** Plays clip `index` (counted like `now().clip`) from its start, then the ones after it. */
+  jump(index: number): boolean {
+    const clip = this.history[index];
+    if (!clip) return false;
+    this.pending.splice(0, this.pending.length, ...this.history.slice(index + 1));
+    this.paused = false;
+    this.player.stop();
+    this.current = clip;
+    this.onSpeaking(clip.elementId);
+    this.player.play(clip.url, () => this.next());
+    return true;
+  }
+
   isPaused(): boolean {
     return this.paused;
   }
@@ -112,7 +129,7 @@ export class AudioQueue {
    * how far into it; null when nothing is playing. */
   now(): Playhead | null {
     if (!this.current) return null;
-    return { clip: this.enqueued - this.pending.length - 1, ms: this.player.position() };
+    return { clip: this.history.indexOf(this.current), ms: this.player.position() };
   }
 
   private next(): void {

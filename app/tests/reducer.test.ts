@@ -72,7 +72,7 @@ describe("panel reducer", () => {
       duration_ms: 900,
     });
     expect(spoken.narration).toEqual([
-      { elementId: "e1", url: "/a.mp3", durationMs: 900, part: null, marks: [], sections: [] },
+      { elementId: "e1", url: "/a.mp3", durationMs: 900, part: null, marks: [], sections: [], boardId: null },
     ]);
     const read = reducePanel(spoken, {
       event: "audio",

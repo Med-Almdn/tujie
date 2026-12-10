@@ -1,0 +1,209 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": {
+  "version": 1,
+  "type": "timeline",
+  "language": "en",
+  "title": "Four milestones in deep learning history",
+  "summary": "Neural network research moved from the perceptron in 1958 to the Transformer in 2017, with backpropagation and AlexNet as key turning points.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Perceptron introduced",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "The perceptron was introduced in 1958"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Backpropagation popularized",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "Backpropagation was popularized in 1986"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "AlexNet wins ImageNet",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "AlexNet won ImageNet in 2012"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "Transformer appears",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "The Transformer architecture appeared in 2017"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "Perceptron",
+    "zh": "感知机"
+   },
+   {
+    "en": "Backpropagation",
+    "zh": "反向传播"
+   },
+   {
+    "en": "Transformer",
+    "zh": "Transformer 架构"
+   }
+  ],
+  "body": {
+   "events": [
+    {
+     "element_id": "e1",
+     "date_text": "1958"
+    },
+    {
+     "element_id": "e2",
+     "date_text": "1986"
+    },
+    {
+     "element_id": "e3",
+     "date_text": "2012"
+    },
+    {
+     "element_id": "e4",
+     "date_text": "2017"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "The perceptron was introduced in 1958",
+   "read_language": "en",
+   "say": "It all starts in 1958 with the perceptron, the first simple model of a learning neuron.",
+   "note": "the starting point",
+   "words": [],
+   "board": {
+    "heading": "Where did it begin?",
+    "lines": [
+     "1958 → perceptron",
+     "first learning neuron"
+    ],
+    "marks": [
+     {
+      "text": "perceptron",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "timeline",
+     "items": [
+      "Perceptron",
+      "Backprop",
+      "AlexNet",
+      "Transformer"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [
+      "1958",
+      "1986",
+      "2012",
+      "2017"
+     ],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "Backpropagation was popularized in 1986",
+   "read_language": "en",
+   "say": "In 1986 backpropagation became popular, giving a practical way to train networks with many layers.",
+   "note": "training deeper networks",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "1986 → backpropagation",
+     "errors flow backward"
+    ],
+    "marks": [
+     {
+      "text": "backpropagation",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "AlexNet won ImageNet in 2012",
+   "read_language": "en",
+   "say": "Then in 2012, AlexNet won the ImageNet competition, showing deep networks could beat older methods at image recognition.",
+   "note": "deep learning proves itself",
+   "words": [],
+   "board": {
+    "heading": "The breakthrough?",
+    "lines": [
+     "2012 → AlexNet wins",
+     "ImageNet victory"
+    ],
+    "marks": [
+     {
+      "text": "AlexNet wins",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "The Transformer architecture appeared in 2017",
+   "read_language": "en",
+   "say": "Finally, the Transformer arrived in 2017, a new architecture that went on to shape modern language models.",
+   "note": "modern architecture arrives",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "2017 → Transformer",
+     "new architecture"
+    ],
+    "marks": [
+     {
+      "text": "Transformer",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 22392,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 25372,
+  "total_cost_cny": 0.304884
+ },
+ "seconds": 25.4
+}

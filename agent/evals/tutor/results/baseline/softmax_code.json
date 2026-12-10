@@ -1,0 +1,280 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": {
+  "version": 1,
+  "type": "code_trace",
+  "language": "en",
+  "title": "Softmax: stable probabilities from scores",
+  "summary": "The function subtracts the maximum before exponentiating to avoid overflow, then divides by the sum so the outputs add up to 1.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Define the function",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "from_line": 1,
+     "to_line": 1,
+     "quote": "def softmax(x):"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Shift by the max",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "from_line": 2,
+     "to_line": 2,
+     "quote": "shifted = x - x.max()"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Exponentiate",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "from_line": 3,
+     "to_line": 3,
+     "quote": "e = np.exp(shifted)"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "Normalize to sum 1",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "region": "r1",
+     "from_line": 4,
+     "to_line": 4,
+     "quote": "return e / e.sum()"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "softmax",
+    "zh": "软最大函数"
+   },
+   {
+    "en": "numerical stability",
+    "zh": "数值稳定性"
+   },
+   {
+    "en": "normalization",
+    "zh": "归一化"
+   },
+   {
+    "en": "overflow",
+    "zh": "溢出"
+   }
+  ],
+  "body": {
+   "region": "r1",
+   "steps": [
+    {
+     "element_id": "e1",
+     "from_line": 1,
+     "to_line": 1,
+     "state": {
+      "x": "[1, 2, 3]"
+     }
+    },
+    {
+     "element_id": "e2",
+     "from_line": 2,
+     "to_line": 2,
+     "state": {
+      "shifted": "[-2, -1, 0]"
+     }
+    },
+    {
+     "element_id": "e3",
+     "from_line": 3,
+     "to_line": 3,
+     "state": {
+      "e": "[0.14, 0.37, 1.0]"
+     }
+    },
+    {
+     "element_id": "e4",
+     "from_line": 4,
+     "to_line": 4,
+     "state": {
+      "result": "[0.09, 0.24, 0.67]"
+     }
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "def softmax(x):",
+   "read_language": "en",
+   "say": "Softmax takes a vector of raw scores and turns them into probabilities.",
+   "note": "scores in, probabilities out",
+   "words": [],
+   "board": {
+    "heading": "What does softmax do?",
+    "lines": [
+     "scores x → probabilities"
+    ],
+    "marks": [
+     {
+      "text": "probabilities",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "scores",
+      "softmax",
+      "probabilities"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "shifted = x - x.max()",
+   "read_language": "en",
+   "say": "First we subtract the largest score, so the biggest value becomes zero. This keeps the exponentials from blowing up.",
+   "note": "subtract max for stability",
+   "words": [],
+   "board": {
+    "heading": "Why subtract the max?",
+    "lines": [
+     "max → 0, others ≤ 0",
+     "avoids overflow"
+    ],
+    "marks": [
+     {
+      "text": "avoids overflow",
+      "color": "orange"
+     }
+    ],
+    "sketch": {
+     "kind": "code",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": "shifted = x - x.max()",
+     "language": "python",
+     "focus": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "e = np.exp(shifted)",
+   "read_language": "en",
+   "say": "Now we apply the exponential, which makes every value positive and keeps larger scores larger.",
+   "note": "all values become positive",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "eˣ > 0 always",
+     "order is preserved"
+    ],
+    "marks": [
+     {
+      "text": "eˣ > 0",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "return e / e.sum()",
+   "read_language": "en",
+   "say": "Finally we divide each value by the total, so everything adds up to one and reads as a probability.",
+   "note": "divide by total",
+   "words": [],
+   "board": {
+    "heading": "Why divide by the sum?",
+    "lines": [
+     "each e ÷ total",
+     "outputs sum to 1"
+    ],
+    "marks": [
+     {
+      "text": "sum to 1",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "\\mathrm{softmax}(x)_i = \\frac{e^{x_i - \\max x}}{\\sum_j e^{x_j - \\max x}}",
+     "parts": [
+      {
+       "symbol": "x_i",
+       "meaning": "score"
+      },
+      {
+       "symbol": "\\max x",
+       "meaning": "largest score"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 18514,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 21089,
+  "total_cost_cny": 0.295942
+ },
+ "seconds": 21.1
+}

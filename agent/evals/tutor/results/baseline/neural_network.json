@@ -1,0 +1,259 @@
+{
+ "input": {
+  "selected_text": "A neural network is made of layers of neurons. Each neuron applies weights and an activation function. Training adjusts the weights using gradient descent to minimise a loss function."
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "How a neural network learns",
+  "summary": "A network is built from layers of neurons that weight their inputs and apply an activation function. Training tunes those weights with gradient descent to shrink the loss.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Layers of neurons",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "A neural network is made of layers of neurons"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Weights and activation",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "Each neuron applies weights and an activation function"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Loss measures error",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "minimise a loss function"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "Gradient descent updates weights",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "Training adjusts the weights using gradient descent"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "neuron",
+    "zh": "神经元"
+   },
+   {
+    "en": "weight",
+    "zh": "权重"
+   },
+   {
+    "en": "activation function",
+    "zh": "激活函数"
+   },
+   {
+    "en": "gradient descent",
+    "zh": "梯度下降"
+   },
+   {
+    "en": "loss function",
+    "zh": "损失函数"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    }
+   ],
+   "loops": [
+    {
+     "source": "e4",
+     "target": "e2"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "A neural network is made of layers of neurons",
+   "read_language": "en",
+   "say": "A neural network is simply layers of small units called neurons stacked together. Everything else builds on this structure.",
+   "note": "network = layers of neurons",
+   "words": [],
+   "board": {
+    "heading": "What is a neural network?",
+    "lines": [
+     "network = layers",
+     "layer = many neurons"
+    ],
+    "marks": [
+     {
+      "text": "layers",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "split",
+     "items": [
+      "Layer 1",
+      "Layer 2",
+      "Layer 3"
+     ],
+     "center": "Network",
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "Each neuron applies weights and an activation function",
+   "read_language": "en",
+   "say": "Each neuron scales its inputs by weights, then passes the result through an activation function. The weights are what the network can learn.",
+   "note": "weights, then activation",
+   "words": [],
+   "board": {
+    "heading": "What does a neuron do?",
+    "lines": [
+     "inputs × weights",
+     "→ activation function",
+     "→ output"
+    ],
+    "marks": [
+     {
+      "text": "weights",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "inputs",
+      "weights",
+      "activation",
+      "output"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "minimise a loss function",
+   "read_language": "en",
+   "say": "To learn, the network needs a score for how wrong it is. That score is the loss function, and the goal is to make it small.",
+   "note": "loss = how wrong",
+   "words": [],
+   "board": {
+    "heading": "How do we know it's wrong?",
+    "lines": [
+     "loss ↑ = worse",
+     "goal: loss ↓"
+    ],
+    "marks": [
+     {
+      "text": "loss ↓",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "Training adjusts the weights using gradient descent",
+   "read_language": "en",
+   "say": "Training nudges the weights step by step in the direction that lowers the loss. This method is called gradient descent.",
+   "note": "adjust weights to cut loss",
+   "words": [],
+   "board": {
+    "heading": "How does it improve?",
+    "lines": [
+     "adjust weights",
+     "loss goes down",
+     "repeat"
+    ],
+    "marks": [],
+    "sketch": {
+     "kind": "cycle",
+     "items": [
+      "predict",
+      "measure loss",
+      "adjust weights"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 24722,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 29087,
+  "total_cost_cny": 0.31752
+ },
+ "seconds": 29.1
+}

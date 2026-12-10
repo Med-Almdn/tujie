@@ -1,0 +1,305 @@
+{
+ "input": {
+  "selected_text": "Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest remaining element moves to the end."
+ },
+ "spec": {
+  "version": 1,
+  "type": "stepper",
+  "language": "en",
+  "title": "Bubble sort: one pass at a time",
+  "summary": "Bubble sort compares neighbouring items and swaps any that are out of order. Each pass pushes the largest remaining item to the end.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Compare adjacent pair",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "repeatedly compares adjacent elements"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Swap if out of order",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "swaps them if they are in the wrong order"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Keep moving right",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Largest moves to the end",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "the largest remaining element moves to the end"
+    }
+   },
+   {
+    "id": "e5",
+    "label": "Repeat on the rest",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "After each pass"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "bubble sort",
+    "zh": "冒泡排序"
+   },
+   {
+    "en": "adjacent elements",
+    "zh": "相邻元素"
+   },
+   {
+    "en": "swap",
+    "zh": "交换"
+   },
+   {
+    "en": "pass",
+    "zh": "一趟"
+   }
+  ],
+  "body": {
+   "initial_state": {
+    "list": "5 3 4 1",
+    "sorted tail": "none"
+   },
+   "steps": [
+    {
+     "element_id": "e1",
+     "state": {
+      "list": "5 3 4 1",
+      "sorted tail": "none"
+     },
+     "highlight": []
+    },
+    {
+     "element_id": "e2",
+     "state": {
+      "list": "3 5 4 1",
+      "sorted tail": "none"
+     },
+     "highlight": [
+      "list"
+     ]
+    },
+    {
+     "element_id": "e3",
+     "state": {
+      "list": "3 4 1 5",
+      "sorted tail": "none"
+     },
+     "highlight": [
+      "list"
+     ]
+    },
+    {
+     "element_id": "e4",
+     "state": {
+      "list": "3 4 1 5",
+      "sorted tail": "5"
+     },
+     "highlight": [
+      "sorted tail"
+     ]
+    },
+    {
+     "element_id": "e5",
+     "state": {
+      "list": "1 3 4 5",
+      "sorted tail": "all"
+     },
+     "highlight": [
+      "list",
+      "sorted tail"
+     ]
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "repeatedly compares adjacent elements",
+   "read_language": "en",
+   "say": "Start at the left and look at two neighbours. Here we compare 5 and 3.",
+   "note": "look at neighbouring pairs",
+   "words": [],
+   "board": {
+    "heading": "How does it start?",
+    "lines": [
+     "compare 5 and 3",
+     "list: 5 3 4 1"
+    ],
+    "marks": [
+     {
+      "text": "compare 5 and 3",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "5",
+      "3",
+      "4",
+      "1"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "swaps them if they are in the wrong order",
+   "read_language": "en",
+   "say": "Five is bigger than three, so they are in the wrong order and we swap them.",
+   "note": "wrong order means swap",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "5 > 3 → swap",
+     "list: 3 5 4 1"
+    ],
+    "marks": [
+     {
+      "text": "swap",
+      "color": "orange"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "For example, we repeat along the list: five beats four, so swap again, then five beats one, swap once more.",
+   "note": "repeat to the end of the list",
+   "words": [],
+   "board": {
+    "heading": "Keep going",
+    "lines": [
+     "3 4 5 1 → 3 4 1 5"
+    ],
+    "marks": [],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "3 5 4 1",
+      "3 4 5 1",
+      "3 4 1 5"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "the largest remaining element moves to the end",
+   "read_language": "en",
+   "say": "After one full pass, the biggest item, five, has bubbled to its final place at the end.",
+   "note": "one pass fixes one element",
+   "words": [],
+   "board": {
+    "heading": "What did the pass achieve?",
+    "lines": [
+     "largest → last spot",
+     "5 is now in place"
+    ],
+    "marks": [
+     {
+      "text": "largest → last spot",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "After each pass",
+   "read_language": "en",
+   "say": "So we run another pass on the remaining items, and keep going until everything is in order.",
+   "note": "repeat passes until sorted",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "pass 2: 3 1 4 | 5",
+     "pass 3: 1 3 | 4 5"
+    ],
+    "marks": [],
+    "sketch": {
+     "kind": "cycle",
+     "items": [
+      "compare",
+      "swap",
+      "next pass"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 23654,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 25967,
+  "total_cost_cny": 0.322186
+ },
+ "seconds": 26.0
+}

@@ -1,0 +1,295 @@
+{
+ "input": {
+  "question": "Why did the Western Roman Empire fall?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "concept_map",
+  "language": "en",
+  "title": "Many pressures, not one blow",
+  "summary": "The Western Empire fell from several reinforcing causes: political instability, economic strain, military overreliance on outsiders, and mounting invasions. By 476 these left it unable to defend or govern itself.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Fall of the West (476)",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e2",
+    "label": "Political instability",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Economic strain",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Reliance on foreign troops",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e5",
+    "label": "Barbarian invasions",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e6",
+    "label": "Odoacer deposes Romulus",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "Western Roman Empire",
+    "zh": "西罗马帝国"
+   },
+   {
+    "en": "federates",
+    "zh": "同盟军"
+   },
+   {
+    "en": "debasement",
+    "zh": "货币贬值"
+   }
+  ],
+  "body": {
+   "nodes": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ],
+   "center": "e1",
+   "edges": [
+    {
+     "source": "e2",
+     "target": "e1"
+    },
+    {
+     "source": "e3",
+     "target": "e1"
+    },
+    {
+     "source": "e4",
+     "target": "e5"
+    },
+    {
+     "source": "e5",
+     "target": "e6"
+    },
+    {
+     "source": "e2",
+     "target": "e4"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    },
+    {
+     "source": "e6",
+     "target": "e1"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "",
+   "read_language": null,
+   "say": "The Western Empire did not fall to one cause. Several weaknesses fed each other until the state could no longer hold together.",
+   "note": "Many causes, one collapse",
+   "words": [],
+   "board": {
+    "heading": "Why did Rome fall?",
+    "lines": [
+     "no single cause",
+     "pressures reinforced each other"
+    ],
+    "marks": [
+     {
+      "text": "no single cause",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "split",
+     "items": [
+      "politics",
+      "economy",
+      "military",
+      "invasions"
+     ],
+     "center": "Fall 476",
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "Emperors were constantly overthrown, often by their own generals, so policy and defense lacked continuity.",
+   "note": "Constant coups weakened rule",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "coups, civil wars",
+     "weak, short reigns"
+    ],
+    "marks": [
+     {
+      "text": "coups",
+      "color": "orange"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "Heavy taxes, inflation, and lost provinces shrank revenue just as defense costs grew.",
+   "note": "Costs up, income down",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "taxes ↑, coinage debased",
+     "revenue ↓ costs ↑"
+    ],
+    "marks": [
+     {
+      "text": "revenue ↓",
+      "color": "pink"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "Rome increasingly hired Germanic soldiers and allies, whose loyalty was often to their commanders rather than to Rome.",
+   "note": "Army loyalty shifted",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "Roman army → federates",
+     "loyalty to leaders"
+    ],
+    "marks": [
+     {
+      "text": "federates",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "",
+   "read_language": null,
+   "say": "Goths, Vandals, Huns and others pressed on the frontiers. The Goths sacked Rome in 410 and Vandals took North Africa, a key tax base.",
+   "note": "Invasions broke the frontier",
+   "words": [],
+   "board": {
+    "heading": "The final blows",
+    "lines": [
+     "410 Rome sacked",
+     "439 Carthage lost"
+    ],
+    "marks": [],
+    "sketch": {
+     "kind": "timeline",
+     "items": [
+      "Sack of Rome",
+      "Vandals take Carthage",
+      "Odoacer deposes emperor"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [
+      "410",
+      "439",
+      "476"
+     ],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e6",
+   "read": "",
+   "read_language": null,
+   "say": "In 476 the Germanic general Odoacer removed the last emperor, Romulus Augustulus. The East, meanwhile, survived for another thousand years.",
+   "note": "476 is the symbolic end",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "476: last emperor removed",
+     "East lives on to 1453"
+    ],
+    "marks": [
+     {
+      "text": "476",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 38364,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 39287,
+  "total_cost_cny": 0.329054
+ },
+ "seconds": 39.3
+}

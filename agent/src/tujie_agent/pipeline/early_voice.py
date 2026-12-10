@@ -63,7 +63,14 @@ class EarlyVoice:
         tts: StreamingTts,
         audio: AudioRepo,
         language: Language,
+        *,
+        board_id: str | None = None,
+        shorten: bool = True,
     ) -> None:
+        # A lesson board's clip names its board, and says its lines whole (they are written
+        # to be spoken); the one-board answer shortens each line as before.
+        self._board_id = board_id
+        self._shorten = shorten
         self._request_id = request_id
         self._bus = bus
         self._tts = tts
@@ -80,7 +87,8 @@ class EarlyVoice:
 
     def say(self, element_id: str, text: object) -> None:
         """Queues an element's spoken line (once per element)."""
-        line = short_say(str(text or "").strip())[:MAX_SEGMENT_CHARS] if text else ""
+        raw = str(text or "").strip()
+        line = (short_say(raw)[:MAX_SEGMENT_CHARS] if self._shorten else raw) if raw else ""
         if element_id in self._said or not line:
             return
         self._said.add(element_id)
@@ -114,6 +122,7 @@ class EarlyVoice:
                 part="say",
                 sections=[ClipSection(element_id=e, ms=ms) for e, ms in sections],
                 streaming=True,
+                board_id=self._board_id,
             )
         )
 

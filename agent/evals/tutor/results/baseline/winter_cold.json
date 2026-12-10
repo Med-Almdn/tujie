@@ -1,0 +1,228 @@
+{
+ "input": {
+  "question": "为什么冬天比夏天冷？"
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "zh",
+  "title": "冬冷夏热:地轴倾斜是关键",
+  "summary": "地球自转轴倾斜约23.5度,使冬天阳光斜射、白天短,单位地面得到的热量少,所以更冷;与离太阳远近无关。",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "地轴倾斜",
+    "term_en": "axial tilt",
+    "kind": "source",
+    "anchor": {
+     "quote": "为什么冬天比夏天冷"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "阳光斜射",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "白昼变短",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "气温走低",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "axial tilt",
+    "zh": "地轴倾斜"
+   },
+   {
+    "en": "solar altitude angle",
+    "zh": "太阳高度角"
+   },
+   {
+    "en": "daylight duration",
+    "zh": "昼长"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "为什么冬天比夏天冷",
+   "read_language": "zh",
+   "say": "答案先说:冬天冷不是因为离太阳远,而是因为地轴倾斜了大约二十三点五度。",
+   "note": "根本原因:地轴倾斜",
+   "words": [],
+   "board": {
+    "heading": "为什么冬天更冷?",
+    "lines": [
+     "地轴倾斜 23.5°",
+     "不是离太阳远"
+    ],
+    "marks": [
+     {
+      "text": "地轴倾斜 23.5°",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "split",
+     "items": [
+      "太阳高度",
+      "昼长"
+     ],
+     "center": "地轴倾斜",
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "举个例子:冬天你所在的半球偏离太阳,阳光斜着照下来,同样的光要铺在更大的面积上。",
+   "note": "斜射 → 单位面积热量少",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "太阳高度角 ↓",
+     "光铺得更开 → 热量 ↓"
+    ],
+    "marks": [
+     {
+      "text": "热量 ↓",
+      "color": "pink"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "同时白天变短,接收阳光的时间少,夜里散失的热量却更多。",
+   "note": "吸热时间少,散热时间长",
+   "words": [],
+   "board": {
+    "heading": "时间也不利",
+    "lines": [
+     "昼短夜长",
+     "吸热 < 散热"
+    ],
+    "marks": [
+     {
+      "text": "吸热 < 散热",
+      "color": "orange"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "所以冬天得到的热量少,气温就低;夏天正好相反。顺带一提,地球其实一月离太阳最近。",
+   "note": "热量收支决定冷暖",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "斜射 + 昼短 → 冬冷",
+     "直射 + 昼长 → 夏热"
+    ],
+    "marks": [
+     {
+      "text": "冬冷",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "compare",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": "冬天",
+     "right": "夏天",
+     "rows": [
+      [
+       "斜射",
+       "直射"
+      ],
+      [
+       "昼短",
+       "昼长"
+      ],
+      [
+       "热量少",
+       "热量多"
+      ]
+     ],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 26318,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 32192,
+  "total_cost_cny": 0.300629
+ },
+ "seconds": 32.2
+}

@@ -1,0 +1,194 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "The TCP Three-Way Handshake",
+  "summary": "A TCP connection opens in three messages: the client sends SYN, the server answers SYN-ACK, and the client confirms with ACK.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Client sends SYN",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "the client sends a SYN segment"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Server replies SYN-ACK",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "the server replies with SYN-ACK"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Client answers ACK",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "the client answers with an ACK"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "SYN",
+    "zh": "同步报文"
+   },
+   {
+    "en": "SYN-ACK",
+    "zh": "同步确认报文"
+   },
+   {
+    "en": "ACK",
+    "zh": "确认报文"
+   },
+   {
+    "en": "Handshake",
+    "zh": "握手"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "the client sends a SYN segment",
+   "read_language": "en",
+   "say": "It starts with the client asking to connect by sending a SYN segment.",
+   "note": "Client requests a connection",
+   "words": [],
+   "board": {
+    "heading": "How does a connection open?",
+    "lines": [
+     "Client → Server: SYN",
+     "\"Can we talk?\""
+    ],
+    "marks": [
+     {
+      "text": "SYN",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "Client",
+      "SYN",
+      "Server"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "the server replies with SYN-ACK",
+   "read_language": "en",
+   "say": "The server answers with SYN-ACK, meaning it got the request and agrees to connect.",
+   "note": "Server acknowledges and agrees",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "Server → Client: SYN-ACK",
+     "\"Got it, I'm ready\""
+    ],
+    "marks": [
+     {
+      "text": "SYN-ACK",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "the client answers with an ACK",
+   "read_language": "en",
+   "say": "Finally, the client sends an ACK to confirm. Both sides now know the other is ready, so the connection is open.",
+   "note": "Client confirms; connection open",
+   "words": [],
+   "board": {
+    "heading": "Done!",
+    "lines": [
+     "Client → Server: ACK",
+     "connection established"
+    ],
+    "marks": [
+     {
+      "text": "ACK",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "SYN",
+      "SYN-ACK",
+      "ACK"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 13236,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 15835,
+  "total_cost_cny": 0.286394
+ },
+ "seconds": 15.8
+}

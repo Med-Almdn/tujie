@@ -1,0 +1,215 @@
+{
+ "input": {
+  "question": "What does Big-O notation mean?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "text_card",
+  "language": "en",
+  "title": "Big-O describes how cost grows with input size",
+  "summary": "Big-O notation is a way to describe an upper bound on how an algorithm's running time or memory grows as the input gets larger. It ignores constants and small terms to focus on the overall growth trend.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Growth rate upper bound",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e2",
+    "label": "Drop constants and small terms",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Common growth classes",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Why it matters",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "Big-O notation",
+    "zh": "大O记号"
+   },
+   {
+    "en": "Time complexity",
+    "zh": "时间复杂度"
+   },
+   {
+    "en": "Upper bound",
+    "zh": "上界"
+   }
+  ],
+  "body": {
+   "points": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "",
+   "read_language": null,
+   "say": "Big-O notation tells you how fast an algorithm's cost grows as the input gets bigger, in the worst-case sense of an upper bound.",
+   "note": "cost growth as input grows",
+   "words": [],
+   "board": {
+    "heading": "What is Big-O?",
+    "lines": [
+     "cost vs input size n",
+     "upper bound on growth"
+    ],
+    "marks": [
+     {
+      "text": "upper bound",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "T(n) = O(f(n))",
+     "parts": [
+      {
+       "symbol": "T(n)",
+       "meaning": "cost"
+      },
+      {
+       "symbol": "n",
+       "meaning": "input size"
+      },
+      {
+       "symbol": "f(n)",
+       "meaning": "growth bound"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "It keeps only the dominant term, so three n squared plus five n plus ten is simply order n squared.",
+   "note": "keep the dominant term",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "3n² + 5n + 10",
+     "→ O(n²)"
+    ],
+    "marks": [
+     {
+      "text": "O(n²)",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "Common classes run from constant and logarithmic, through linear, up to quadratic and exponential, which get slow very quickly.",
+   "note": "slow to fast-growing classes",
+   "words": [],
+   "board": {
+    "heading": "Ranking",
+    "lines": [
+     "O(1) < O(log n) < O(n)",
+     "< O(n²) < O(2ⁿ)"
+    ],
+    "marks": [
+     {
+      "text": "O(2ⁿ)",
+      "color": "pink"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)",
+      "O(2ⁿ)"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "This lets you compare algorithms independent of hardware, and predict which one will still work when your data gets huge.",
+   "note": "compare algorithms at scale",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "hardware-independent",
+     "predicts scaling"
+    ],
+    "marks": [
+     {
+      "text": "scaling",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 24038,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 28656,
+  "total_cost_cny": 0.300672
+ },
+ "seconds": 28.7
+}

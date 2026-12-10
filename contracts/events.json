@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StreamEvent",
-  "description": "Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart.",
+  "description": "Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart. A lesson (the tutor profile) is sent as lesson_plan, then lesson_board events (each board again as it grows), with audio events naming their board.",
   "oneOf": [
     {
       "$ref": "#/$defs/RoutedEvent"
@@ -26,6 +26,12 @@
     },
     {
       "$ref": "#/$defs/ErrorEvent"
+    },
+    {
+      "$ref": "#/$defs/LessonPlanEvent"
+    },
+    {
+      "$ref": "#/$defs/LessonBoardEvent"
     }
   ],
   "$defs": {
@@ -574,6 +580,11 @@
           "type": "boolean",
           "default": false,
           "description": "The clip is still being made: it plays as it arrives, and duration_ms and sections are estimates. When it is finished, an audio event with the same url and streaming false gives the exact values."
+        },
+        "board_id": {
+          "type": "string",
+          "pattern": "^b[0-9]+$",
+          "description": "In a lesson: the board this clip speaks (one clip per board)."
         }
       }
     },
@@ -691,6 +702,246 @@
             "null"
           ],
           "default": null
+        }
+      }
+    },
+    "BoardPurpose": {
+      "title": "BoardPurpose",
+      "type": "string",
+      "enum": [
+        "intuition",
+        "definition",
+        "example",
+        "worked_example",
+        "analogy",
+        "visual",
+        "mistake",
+        "summary",
+        "check"
+      ],
+      "description": "What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding."
+    },
+    "LessonBlockKind": {
+      "title": "LessonBlockKind",
+      "type": "string",
+      "enum": [
+        "note",
+        "steps",
+        "callout",
+        "example"
+      ],
+      "description": "note = heading + lines (+ sketch); steps = numbered steps, worked one by one; callout = a boxed key idea or warning; example = a boxed concrete case."
+    },
+    "LessonBlock": {
+      "title": "LessonBlock",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "lines"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/ElementId",
+          "description": "Unique in the lesson (e1, e2, ... across all boards), so audio sections can point at it."
+        },
+        "kind": {
+          "$ref": "#/$defs/LessonBlockKind"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Handwritten lines; for steps, one step per line."
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoardMark"
+          },
+          "default": []
+        },
+        "sketch": {
+          "$ref": "#/$defs/BoardSketch"
+        }
+      }
+    },
+    "Beat": {
+      "title": "Beat",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_id",
+        "say"
+      ],
+      "properties": {
+        "block_id": {
+          "$ref": "common.json#/$defs/ElementId",
+          "description": "The block written while this is said; several beats in a row may share one block."
+        },
+        "say": {
+          "type": "string",
+          "description": "What the tutor says, in natural spoken sentences."
+        }
+      }
+    },
+    "LessonBoard": {
+      "title": "LessonBoard",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "purpose",
+        "blocks",
+        "beats"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^b[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "purpose": {
+          "$ref": "#/$defs/BoardPurpose"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LessonBlock"
+          },
+          "minItems": 1
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "BoardOutline": {
+      "title": "BoardOutline",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "purpose"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^b[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "purpose": {
+          "$ref": "#/$defs/BoardPurpose"
+        },
+        "plan": {
+          "type": "string",
+          "description": "For the board writer: what this board must get across and with what (the example, the picture)."
+        }
+      }
+    },
+    "LessonPlanEvent": {
+      "title": "LessonPlanEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "lesson_id",
+        "title",
+        "goal",
+        "language",
+        "boards"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "lesson_plan"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "lesson_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string",
+          "description": "What the learner will understand by the end, in one sentence."
+        },
+        "language": {
+          "$ref": "common.json#/$defs/Language"
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoardOutline"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "source.json"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What was selected (or asked): the glass places the board and notes around it."
+        }
+      }
+    },
+    "LessonBoardEvent": {
+      "title": "LessonBoardEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "request_id",
+        "lesson_id",
+        "index",
+        "board"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "lesson_board"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "lesson_id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "board": {
+          "$ref": "#/$defs/LessonBoard"
+        },
+        "complete": {
+          "type": "boolean",
+          "default": false,
+          "description": "False while the board is still being written (sent again with each new block); true for its final form."
         }
       }
     }

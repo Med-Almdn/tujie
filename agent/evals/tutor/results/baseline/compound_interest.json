@@ -1,0 +1,279 @@
+{
+ "input": {
+  "question": "How does compound interest work?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "formula",
+  "language": "en",
+  "title": "Interest earns interest, so growth accelerates",
+  "summary": "Compound interest means each period's interest is added to the balance, so the next period earns interest on a larger amount. The final amount grows exponentially with time.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Final amount",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e2",
+    "label": "Principal",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Rate per period",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Time and compounding",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "compound interest",
+    "zh": "复利"
+   },
+   {
+    "en": "principal",
+    "zh": "本金"
+   },
+   {
+    "en": "interest rate",
+    "zh": "利率"
+   },
+   {
+    "en": "exponential growth",
+    "zh": "指数增长"
+   }
+  ],
+  "body": {
+   "latex": "A = P\\left(1+\\frac{r}{n}\\right)^{nt}",
+   "expression": "P*(1+r/n)^(n*t)",
+   "result_element_id": "e1",
+   "variables": [
+    {
+     "symbol": "P",
+     "element_id": "e2",
+     "min": 100,
+     "max": 10000,
+     "default": 1000,
+     "step": 100
+    },
+    {
+     "symbol": "r",
+     "element_id": "e3",
+     "min": 0.01,
+     "max": 0.15,
+     "default": 0.05,
+     "step": 0.01
+    },
+    {
+     "symbol": "n",
+     "element_id": "e3",
+     "min": 1,
+     "max": 12,
+     "default": 1,
+     "step": 1
+    },
+    {
+     "symbol": "t",
+     "element_id": "e4",
+     "min": 1,
+     "max": 40,
+     "default": 10,
+     "step": 1,
+     "unit": "years"
+    }
+   ],
+   "plot": {
+    "x": "t"
+   }
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "",
+   "read_language": null,
+   "say": "Compound interest means you earn interest on your interest too, so money grows faster and faster. This formula gives the final amount.",
+   "note": "interest on interest",
+   "words": [],
+   "board": {
+    "heading": "How does compound interest work?",
+    "lines": [
+     "A = P(1 + r/n)^(nt)",
+     "interest on interest"
+    ],
+    "marks": [
+     {
+      "text": "interest on interest",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "A = P\\left(1+\\frac{r}{n}\\right)^{nt}",
+     "parts": [
+      {
+       "symbol": "A",
+       "meaning": "final amount"
+      },
+      {
+       "symbol": "P",
+       "meaning": "principal"
+      },
+      {
+       "symbol": "r",
+       "meaning": "annual rate"
+      },
+      {
+       "symbol": "n",
+       "meaning": "periods per year"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "You start with the principal, the money you put in. Everything else grows from this base.",
+   "note": "starting money",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "P = starting money",
+     "bigger P → bigger growth"
+    ],
+    "marks": [
+     {
+      "text": "P = starting money",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "Each period, the balance is multiplied by one plus the rate per period. That interest is added to the balance right away.",
+   "note": "balance × (1 + r/n)",
+   "words": [],
+   "board": {
+    "heading": "What happens each period?",
+    "lines": [
+     "interest added to balance",
+     "next interest is larger"
+    ],
+    "marks": [
+     {
+      "text": "interest added to balance",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "balance",
+      "earn interest",
+      "new balance"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "Time sits in the exponent, so growth speeds up the longer you wait. For example, 1000 at 5 percent becomes about 1629 after ten years, versus 1500 with simple interest.",
+   "note": "time is the exponent",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "10 yrs at 5%: 1000 → 1629",
+     "simple interest: 1500"
+    ],
+    "marks": [
+     {
+      "text": "1629",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "bars",
+     "items": [
+      "Simple",
+      "Compound"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [
+      1500.0,
+      1629.0
+     ],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 27960,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 27854,
+  "total_cost_cny": 0.323935
+ },
+ "seconds": 27.9
+}

@@ -100,11 +100,50 @@ style.textContent = `
   .code .cl.on { color: #fff; background: rgba(214, 181, 60, 0.28); }
   .code .n { display: inline-block; width: 1.6em; color: rgba(243,243,243,0.3); user-select: none; }
   .code .lang { float: right; font-size: 0.8em; color: rgba(243,243,243,0.4); }
+  /* A lesson: which board of how many, and the slide from one board to the next. */
+  .deck-head { display: flex; align-items: center; gap: 14px; margin-bottom: calc(6px * var(--scale, 1));
+               font: 600 calc(14px * var(--scale, 1)) "Segoe UI", "Microsoft YaHei", sans-serif;
+               color: rgba(243, 243, 243, 0.55); letter-spacing: 0.3px; }
+  .deck-head .lesson { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .deck-dots { display: flex; gap: 6px; margin-left: auto; }
+  .deck-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(243, 243, 243, 0.22); }
+  .deck-dots i.on { width: 22px; border-radius: 4px; background: linear-gradient(90deg, #16C8F5, #7048EF); }
+  .deck-dots i.done { background: rgba(243, 243, 243, 0.5); }
+  .board.slide-in-next { animation: slide-in-next 420ms cubic-bezier(.2,.8,.2,1) both; }
+  .board.slide-in-prev { animation: slide-in-prev 420ms cubic-bezier(.2,.8,.2,1) both; }
+  .board.slide-out-next { animation: slide-out-next 380ms ease-in both; }
+  .board.slide-out-prev { animation: slide-out-prev 380ms ease-in both; }
+  @keyframes slide-in-next { from { opacity: 0; transform: translateX(8%); } to { opacity: 1; transform: none; } }
+  @keyframes slide-in-prev { from { opacity: 0; transform: translateX(-8%); } to { opacity: 1; transform: none; } }
+  @keyframes slide-out-next { to { opacity: 0; transform: translateX(-8%); } }
+  @keyframes slide-out-prev { to { opacity: 0; transform: translateX(8%); } }
+  .writing-hint { margin-top: 0.6em; font: italic 0.7em "Segoe UI", "Microsoft YaHei", sans-serif;
+                  color: rgba(243, 243, 243, 0.45); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  /* Lesson blocks: numbered steps, a key idea or warning, a concrete example. */
+  .block.steps { counter-reset: step; }
+  .block.steps .line { position: relative; padding-left: 1.7em; counter-increment: step; }
+  .block.steps .line::before { content: counter(step); position: absolute; left: 0; top: 0.28em;
+       width: 1.2em; height: 1.2em; border-radius: 50%; display: grid; place-items: center;
+       font: 700 0.6em "Segoe UI", sans-serif; color: #0b0f1a; background: #FFD86B; }
+  .block.callout, .block.example { border-radius: 14px; padding: 0.5em 0.8em 0.6em; }
+  .block.callout { background: rgba(214, 181, 60, 0.10); border: 1.5px solid rgba(255, 216, 107, 0.55);
+                   box-shadow: inset 5px 0 0 rgba(255, 216, 107, 0.85); }
+  .block.example { background: rgba(22, 200, 245, 0.07); border: 1.5px dashed rgba(127, 211, 255, 0.55); }
+  .block.example::before, .block.callout::before { display: block; margin-bottom: 0.25em;
+       font: 700 0.5em "Segoe UI", "Microsoft YaHei", sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
+  .block.example::before { content: attr(data-tag); color: #7FD3FF; }
+  .block.callout::before { content: attr(data-tag); color: #FFD86B; }
 `;
 document.head.append(style);
 
 interface Built {
   key: string;
+  /** A lesson board's id (the deck), to append blocks as they arrive or slide to another board. */
+  boardId?: string;
+  index?: number;
+  grid?: HTMLDivElement;
+  ids?: string[];
   root: HTMLDivElement;
   blocks: Map<string, HTMLDivElement>;
   written: Set<string>;
@@ -251,8 +290,16 @@ function codeEl(sketch: BoardSketch): HTMLDivElement {
   return div;
 }
 
+const TAGS = {
+  example: { latin: "Example", cjk: "例子" },
+  callout: { latin: "Key idea", cjk: "要点" },
+} as const;
+
 function blockEl(block: BoardBlockScene, seed: number): HTMLDivElement {
-  const div = el("div", "block");
+  const div = el("div", block.kind && block.kind !== "note" ? `block ${block.kind}` : "block");
+  if (block.kind === "example" || block.kind === "callout") {
+    div.dataset.tag = TAGS[block.kind][face(block.lines.join("") + (block.heading ?? ""))];
+  }
   if (block.heading) div.append(el("div", "heading", block.heading));
   for (const line of block.lines) div.append(lineEl(line, block.marks));
   const sketch = block.sketch ? sketchEl(block.sketch, seed) : null;
@@ -306,7 +353,30 @@ function fit(root: HTMLDivElement): void {
   }
 }
 
-function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement): Built {
+/** A lesson board's columns: fixed by the board's width, so blocks can be added as they come. */
+function deckColumns(width: number): number {
+  return width >= 1100 ? 2 : 1;
+}
+
+function deckHead(board: BoardScene): HTMLDivElement | null {
+  const deck = board.deck;
+  if (!deck) return null;
+  const head = el("div", "deck-head");
+  head.append(el("span", "lesson", deck.lessonTitle));
+  if (deck.count > 1) {
+    const dots = el("span", "deck-dots");
+    for (let i = 0; i < deck.count; i++) dots.append(el("i", i === deck.index ? "on" : i < deck.index ? "done" : ""));
+    head.append(dots);
+  }
+  return head;
+}
+
+function writingHint(board: BoardScene): HTMLDivElement | null {
+  if (!board.deck?.writing || board.blocks.length > 0) return null;
+  return el("div", "writing-hint", isCjkNote(board.title) ? "正在写这块黑板…" : "Writing this board…");
+}
+
+function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement, previous: Built | null): Built {
   const root = el("div", "board");
   Object.assign(root.style, {
     left: `${rect.x}px`,
@@ -314,9 +384,12 @@ function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement): Built 
     width: `${rect.width}px`,
     height: `${rect.height}px`,
   });
+  const head = deckHead(board);
+  if (head) root.append(head);
   if (board.title) root.append(el("div", "board-title", board.title));
   const grid = el("div", "board-grid");
-  grid.style.gridTemplateColumns = `repeat(${boardColumns(rect.width, board.blocks.length)}, minmax(0, 1fr))`;
+  const columns = board.deck ? deckColumns(rect.width) : boardColumns(rect.width, board.blocks.length);
+  grid.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
   const blocks = new Map<string, HTMLDivElement>();
   board.blocks.forEach((block, index) => {
     const div = blockEl(block, index + 1);
@@ -324,13 +397,61 @@ function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement): Built 
     grid.append(div);
   });
   root.append(grid);
-  layer.replaceChildren(root);
+  const hint = writingHint(board);
+  if (hint) root.append(hint);
+  // Another board of the same lesson: the old one slides away and this one comes in.
+  const old = previous?.root;
+  const deck = board.deck;
+  if (deck && previous?.boardId && previous.boardId !== deck.boardId && old?.isConnected) {
+    const way = (previous.index ?? 0) < deck.index ? "next" : "prev";
+    old.classList.add(`slide-out-${way}`);
+    root.classList.add(`slide-in-${way}`);
+    layer.append(root);
+    setTimeout(() => old.remove(), 400);
+  } else {
+    layer.replaceChildren(root);
+  }
   fit(root);
-  return { key: boardKey(board, rect), root, blocks, written: new Set() };
+  return {
+    key: boardKey(board, rect),
+    boardId: deck?.boardId,
+    index: deck?.index,
+    grid,
+    ids: board.blocks.map((b) => b.id),
+    root,
+    blocks,
+    written: new Set(),
+  };
+}
+
+/** The same lesson board with more blocks written: they are added, the rest stays as drawn. */
+function grow(current: Built, board: BoardScene, rect: OverlayRect): boolean {
+  const ids = current.ids ?? [];
+  const same =
+    board.deck?.boardId !== undefined &&
+    current.boardId === board.deck.boardId &&
+    current.grid !== undefined &&
+    board.blocks.length >= ids.length &&
+    ids.every((id, i) => board.blocks[i]?.id === id) &&
+    current.root.style.width === `${rect.width}px` &&
+    current.root.style.height === `${rect.height}px`;
+  if (!same) return false;
+  board.blocks.slice(ids.length).forEach((block, i) => {
+    const div = blockEl(block, ids.length + i + 1);
+    current.blocks.set(block.id, div);
+    current.grid!.append(div);
+  });
+  current.ids = board.blocks.map((b) => b.id);
+  const hint = current.root.querySelector(".writing-hint");
+  if (hint && board.blocks.length > 0) hint.remove();
+  current.key = boardKey(board, rect);
+  fit(current.root);
+  return true;
 }
 
 function boardKey(board: BoardScene, rect: OverlayRect): string {
-  return [board.title, ...board.blocks.map((b) => b.id), rect.x, rect.y, rect.width, rect.height].join("|");
+  const deck = board.deck ? `${board.deck.boardId}/${board.deck.count}` : "";
+  return [deck, board.title, ...board.blocks.map((b) => b.id), rect.x, rect.y, rect.width, rect.height].join("|");
 }
 
 /** Draws (or updates) the board; returns false when there is none, so the glass draws its notes. */
@@ -345,7 +466,9 @@ export function drawBoard(
     return false;
   }
   const rect = boardRect(viewport, avoid);
-  if (!built || built.key !== boardKey(board, rect)) built = build(board, rect, layer);
+  if (!built || built.key !== boardKey(board, rect)) {
+    if (!built || !grow(built, board, rect)) built = build(board, rect, layer, built);
+  }
   let start = 0; // blocks shown together (no voice, or a replay) start a moment apart
   for (const block of board.blocks) {
     const div = built.blocks.get(block.id);

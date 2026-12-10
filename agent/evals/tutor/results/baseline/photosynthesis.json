@@ -1,0 +1,262 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "Light becomes sugar in two stages",
+  "summary": "Chlorophyll captures light energy, which splits water and makes energy carriers. Those carriers then power the conversion of carbon dioxide into sugar.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Chlorophyll absorbs light",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "turn light into sugar"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Water is split",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Energy carriers made",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "CO₂ is fixed",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e5",
+    "label": "Sugar is built",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "chlorophyll",
+    "zh": "叶绿素"
+   },
+   {
+    "en": "Calvin cycle",
+    "zh": "卡尔文循环"
+   },
+   {
+    "en": "ATP",
+    "zh": "三磷酸腺苷"
+   },
+   {
+    "en": "glucose",
+    "zh": "葡萄糖"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    },
+    {
+     "source": "e4",
+     "target": "e5"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "turn light into sugar",
+   "read_language": "en",
+   "say": "Everything starts when chlorophyll in the leaf catches light energy.",
+   "note": "light energy captured",
+   "words": [],
+   "board": {
+    "heading": "How does light become sugar?",
+    "lines": [
+     "light → chlorophyll",
+     "energy captured"
+    ],
+    "marks": [
+     {
+      "text": "chlorophyll",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "That energy splits water molecules, releasing oxygen as a by-product and freeing electrons and hydrogen.",
+   "note": "water → O₂ + electrons",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "H₂O → O₂ + H⁺ + e⁻",
+     "oxygen released"
+    ],
+    "marks": [
+     {
+      "text": "O₂",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "split",
+     "items": [
+      "oxygen",
+      "hydrogen",
+      "electrons"
+     ],
+     "center": "Water",
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "The captured energy is stored in short-lived carriers, ATP and NADPH, like charged batteries.",
+   "note": "ATP and NADPH store energy",
+   "words": [],
+   "board": {
+    "heading": "Where does energy go?",
+    "lines": [
+     "light energy → ATP + NADPH",
+     "charged batteries"
+    ],
+    "marks": [
+     {
+      "text": "ATP + NADPH",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "In the Calvin cycle, the plant grabs carbon dioxide from air and attaches it to a carbon molecule.",
+   "note": "CO₂ enters the Calvin cycle",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "CO₂ from air",
+     "Calvin cycle uses carriers"
+    ],
+    "marks": [
+     {
+      "text": "Calvin cycle",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "",
+   "read_language": null,
+   "say": "Using the carriers' energy, carbon is built into glucose, so light energy ends up stored in sugar.",
+   "note": "energy stored in glucose",
+   "words": [],
+   "board": {
+    "heading": "The result",
+    "lines": [
+     "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"
+    ],
+    "marks": [
+     {
+      "text": "C₆H₁₂O₆",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "6\\mathrm{CO_2} + 6\\mathrm{H_2O} \\rightarrow \\mathrm{C_6H_{12}O_6} + 6\\mathrm{O_2}",
+     "parts": [
+      {
+       "symbol": "\\mathrm{C_6H_{12}O_6}",
+       "meaning": "glucose"
+      },
+      {
+       "symbol": "\\mathrm{O_2}",
+       "meaning": "oxygen"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 22393,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 26762,
+  "total_cost_cny": 0.314474
+ },
+ "seconds": 26.8
+}

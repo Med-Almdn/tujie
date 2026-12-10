@@ -1,0 +1,27 @@
+# The tutor eval set: the same 20 cases are run on every version of TuJie and scored with
+# rubric.md, so "better" is measured. `fixture` cases are a screen selection (the text of
+# contracts/fixtures/sources/<fixture>.json), optionally with a question; `question` cases are
+# asked with nothing selected.
+cases:
+  # Screen selections (the 9 existing samples).
+  - {id: attention, fixture: attention_paragraph}
+  - {id: bubble_sort, fixture: bubble_sort}
+  - {id: kinetic_energy, fixture: kinetic_energy, question: "Why does speed matter so much more than mass?"}
+  - {id: ml_history, fixture: ml_history}
+  - {id: neural_network, fixture: neural_network}
+  - {id: results_table, fixture: results_table, question: "What should I conclude from this table?"}
+  - {id: softmax_code, fixture: softmax_code}
+  - {id: tcp_handshake, fixture: tcp_handshake}
+  - {id: tcp_vs_udp, fixture: tcp_vs_udp, question: "When would I pick UDP?"}
+  # Plain questions, nothing selected.
+  - {id: sky_blue, question: "Why is the sky blue?"}
+  - {id: derivative, question: "What is a derivative, intuitively?"}
+  - {id: compound_interest, question: "How does compound interest work?"}
+  - {id: recursion, question: "What is recursion in programming?"}
+  - {id: winter_cold, question: "为什么冬天比夏天冷？"}
+  - {id: photosynthesis, question: "How does photosynthesis turn light into sugar?"}
+  - {id: big_o, question: "What does Big-O notation mean?"}
+  - {id: conditional_probability, question: "什么是条件概率？能举个例子吗？"}
+  - {id: rome, question: "Why did the Western Roman Empire fall?"}
+  - {id: pythagoras, question: "What is the Pythagorean theorem and why is it true?"}
+  - {id: vaccine, question: "How does a vaccine train the immune system?"}

@@ -1,0 +1,244 @@
+{
+ "input": {
+  "selected_text": "Attention weights are computed by taking the dot product of the query with each key, scaling the result by the square root of the key dimension, and applying a softmax function. The weights are then used to compute a weighted sum of the values."
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "How attention weights are computed",
+  "summary": "Attention scores each key against the query, scales and normalizes them into weights, then uses those weights to blend the values.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Query-key dot product",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "dot product of the query with each key"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "Scale by square root",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "scaling the result by the square root of the key dimension"
+    }
+   },
+   {
+    "id": "e3",
+    "label": "Apply softmax",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "applying a softmax function"
+    }
+   },
+   {
+    "id": "e4",
+    "label": "Weighted sum of values",
+    "term_en": null,
+    "kind": "source",
+    "anchor": {
+     "quote": "compute a weighted sum of the values"
+    }
+   }
+  ],
+  "glossary": [
+   {
+    "en": "attention weights",
+    "zh": "注意力权重"
+   },
+   {
+    "en": "query",
+    "zh": "查询"
+   },
+   {
+    "en": "key",
+    "zh": "键"
+   },
+   {
+    "en": "softmax",
+    "zh": "softmax函数"
+   },
+   {
+    "en": "dot product",
+    "zh": "点积"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "dot product of the query with each key",
+   "read_language": "en",
+   "say": "First, compare the query with every key using a dot product. A bigger result means the key matches the query better.",
+   "note": "dot product measures match",
+   "words": [],
+   "board": {
+    "heading": "How does attention score matches?",
+    "lines": [
+     "query · key → score",
+     "one score per key"
+    ],
+    "marks": [
+     {
+      "text": "query · key",
+      "color": "blue"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "s_i = q \\cdot k_i",
+     "parts": [
+      {
+       "symbol": "q",
+       "meaning": "query"
+      },
+      {
+       "symbol": "k_i",
+       "meaning": "key i"
+      },
+      {
+       "symbol": "s_i",
+       "meaning": "raw score"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "scaling the result by the square root of the key dimension",
+   "read_language": "en",
+   "say": "Next, divide the scores by the square root of the key dimension. This keeps the numbers from growing too large.",
+   "note": "scaling keeps scores stable",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "score ÷ √d",
+     "big d → big scores"
+    ],
+    "marks": [
+     {
+      "text": "÷ √d",
+      "color": "orange"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "applying a softmax function",
+   "read_language": "en",
+   "say": "Then softmax turns the scaled scores into positive weights that add up to one. Now they act like percentages of attention.",
+   "note": "softmax gives weights summing to 1",
+   "words": [],
+   "board": {
+    "heading": "Why softmax?",
+    "lines": [
+     "scores → weights",
+     "all weights sum to 1"
+    ],
+    "marks": [
+     {
+      "text": "sum to 1",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "compute a weighted sum of the values",
+   "read_language": "en",
+   "say": "Finally, the weights mix the values together. Keys that matched the query well contribute the most to the output.",
+   "note": "output blends values by weight",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "Σ weight × value",
+     "high weight → more influence"
+    ],
+    "marks": [
+     {
+      "text": "Σ weight × value",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "chain",
+     "items": [
+      "dot product",
+      "scale",
+      "softmax",
+      "weighted sum"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 23798,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 39712,
+  "total_cost_cny": 0.311926
+ },
+ "seconds": 40.0
+}

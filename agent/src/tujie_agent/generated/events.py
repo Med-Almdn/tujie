@@ -278,6 +278,10 @@ class AudioEvent(BaseModel):
     """
     The clip is still being made: it plays as it arrives, and duration_ms and sections are estimates. When it is finished, an audio event with the same url and streaming false gives the exact values.
     """
+    board_id: str | None = Field(None, pattern="^b[0-9]+$")
+    """
+    In a lesson: the board this clip speaks (one clip per board).
+    """
 
 
 class TraceEvent(BaseModel):
@@ -314,6 +318,108 @@ class ErrorEvent(BaseModel):
     code: str
     message: str
     fallback: str | None = None
+
+
+class LessonBlock(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
+    """
+    Unique in the lesson (e1, e2, ... across all boards), so audio sections can point at it.
+    """
+    kind: Literal["note", "steps", "callout", "example"] = Field(
+        ..., title="LessonBlockKind"
+    )
+    """
+    note = heading + lines (+ sketch); steps = numbered steps, worked one by one; callout = a boxed key idea or warning; example = a boxed concrete case.
+    """
+    heading: str | None = None
+    lines: list[str]
+    """
+    Handwritten lines; for steps, one step per line.
+    """
+    marks: list[BoardMark] | None = Field([], validate_default=True)
+    sketch: BoardSketch | None = None
+
+
+class Beat(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    block_id: str = Field(..., pattern="^e[0-9]+$", title="ElementId")
+    """
+    The block written while this is said; several beats in a row may share one block.
+    """
+    say: str
+    """
+    What the tutor says, in natural spoken sentences.
+    """
+
+
+class LessonBoard(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: str = Field(..., pattern="^b[0-9]+$")
+    title: str
+    purpose: Literal[
+        "intuition",
+        "definition",
+        "example",
+        "worked_example",
+        "analogy",
+        "visual",
+        "mistake",
+        "summary",
+        "check",
+    ] = Field(..., title="BoardPurpose")
+    """
+    What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding.
+    """
+    blocks: list[LessonBlock] = Field(..., min_length=1)
+    beats: list[Beat] = Field(..., min_length=1)
+
+
+class BoardOutline(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: str = Field(..., pattern="^b[0-9]+$")
+    title: str
+    purpose: Literal[
+        "intuition",
+        "definition",
+        "example",
+        "worked_example",
+        "analogy",
+        "visual",
+        "mistake",
+        "summary",
+        "check",
+    ] = Field(..., title="BoardPurpose")
+    """
+    What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding.
+    """
+    plan: str | None = None
+    """
+    For the board writer: what this board must get across and with what (the example, the picture).
+    """
+
+
+class LessonBoardEvent(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    event: Literal["lesson_board"]
+    request_id: str
+    lesson_id: str
+    index: int = Field(..., ge=0)
+    board: LessonBoard
+    complete: bool | None = False
+    """
+    False while the board is still being written (sent again with each new block); true for its final form.
+    """
 
 
 class ScriptEvent(BaseModel):
@@ -362,6 +468,26 @@ class SpecFinalEvent(BaseModel):
     """
 
 
+class LessonPlanEvent(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    event: Literal["lesson_plan"]
+    request_id: str
+    lesson_id: str
+    title: str
+    goal: str
+    """
+    What the learner will understand by the end, in one sentence.
+    """
+    language: Literal["zh", "en"] = Field(..., title="Language")
+    boards: list[BoardOutline] = Field(..., min_length=1)
+    source: source_1.Source | None = None
+    """
+    What was selected (or asked): the glass places the board and notes around it.
+    """
+
+
 class StreamEvent(
     RootModel[
         RoutedEvent
@@ -372,6 +498,8 @@ class StreamEvent(
         | TraceEvent
         | DoneEvent
         | ErrorEvent
+        | LessonPlanEvent
+        | LessonBoardEvent
     ]
 ):
     root: (
@@ -383,7 +511,9 @@ class StreamEvent(
         | TraceEvent
         | DoneEvent
         | ErrorEvent
+        | LessonPlanEvent
+        | LessonBoardEvent
     ) = Field(..., title="StreamEvent")
     """
-    Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart.
+    Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart. A lesson (the tutor profile) is sent as lesson_plan, then lesson_board events (each board again as it grows), with audio events naming their board.
     """

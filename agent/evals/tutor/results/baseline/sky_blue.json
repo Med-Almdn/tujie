@@ -1,0 +1,282 @@
+{
+ "input": {
+  "question": "Why is the sky blue?"
+ },
+ "spec": {
+  "version": 1,
+  "type": "flow",
+  "language": "en",
+  "title": "Air scatters blue light most",
+  "summary": "Sunlight is a mix of colors. Air molecules scatter short blue wavelengths far more than long red ones, so blue light reaches your eyes from every direction of the sky.",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "Sunlight holds all colors",
+    "term_en": "",
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e2",
+    "label": "Light enters the atmosphere",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "Blue scatters most",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "Blue reaches eyes from everywhere",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e5",
+    "label": "Sunsets turn red",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "Rayleigh scattering",
+    "zh": "瑞利散射"
+   },
+   {
+    "en": "wavelength",
+    "zh": "波长"
+   },
+   {
+    "en": "atmosphere",
+    "zh": "大气层"
+   }
+  ],
+  "body": {
+   "steps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "edges": [
+    {
+     "source": "e1",
+     "target": "e2"
+    },
+    {
+     "source": "e2",
+     "target": "e3"
+    },
+    {
+     "source": "e3",
+     "target": "e4"
+    },
+    {
+     "source": "e4",
+     "target": "e5"
+    }
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "",
+   "read_language": null,
+   "say": "Sunlight looks white, but it is really a mix of every color, each with its own wavelength.",
+   "note": "white light = all colors",
+   "words": [],
+   "board": {
+    "heading": "Why is the sky blue?",
+    "lines": [
+     "sunlight = all colors",
+     "blue: short wavelength"
+    ],
+    "marks": [
+     {
+      "text": "all colors",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "split",
+     "items": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "center": "Sunlight",
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "As that light travels down through the air, it runs into countless tiny gas molecules.",
+   "note": "light meets air molecules",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "light → air molecules"
+    ],
+    "marks": [
+     {
+      "text": "air molecules",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "Short wavelengths bounce off molecules much more strongly than long ones. Blue scatters roughly ten times more than red.",
+   "note": "scattering ∝ 1/wavelength⁴",
+   "words": [],
+   "board": {
+    "heading": "Who scatters most?",
+    "lines": [
+     "short wavelength → more scatter",
+     "blue ≫ red"
+    ],
+    "marks": [
+     {
+      "text": "blue ≫ red",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "I \\propto \\frac{1}{\\lambda^4}",
+     "parts": [
+      {
+       "symbol": "I",
+       "meaning": "scattering"
+      },
+      {
+       "symbol": "\\lambda",
+       "meaning": "wavelength"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "So scattered blue light arrives at your eyes from all parts of the sky, and the whole sky looks blue.",
+   "note": "scattered blue fills the sky",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "blue scattered everywhere",
+     "sky looks blue"
+    ],
+    "marks": [
+     {
+      "text": "sky looks blue",
+      "color": "green"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e5",
+   "read": "",
+   "read_language": null,
+   "say": "At sunset, light crosses much more air, so the blue is scattered away and mostly red and orange remain.",
+   "note": "long path removes blue",
+   "words": [],
+   "board": {
+    "heading": "Why red sunsets?",
+    "lines": [
+     "longer path → blue lost",
+     "red, orange remain"
+    ],
+    "marks": [
+     {
+      "text": "blue lost",
+      "color": "orange"
+     }
+    ],
+    "sketch": {
+     "kind": "compare",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": "Noon",
+     "right": "Sunset",
+     "rows": [
+      [
+       "short path",
+       "long path"
+      ],
+      [
+       "blue sky",
+       "red sky"
+      ]
+     ],
+     "formula": null,
+     "parts": [],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  }
+ ],
+ "audio_ms": 24413,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 26753,
+  "total_cost_cny": 0.316786
+ },
+ "seconds": 26.8
+}

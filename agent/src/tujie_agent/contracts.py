@@ -17,14 +17,20 @@ from tujie_agent.generated.api import (
 )
 from tujie_agent.generated.events import (
     AudioEvent,
+    Beat,
     BoardBlock,
     BoardMark,
+    BoardOutline,
     BoardSketch,
     ClipSection,
     DoneEvent,
     ErrorEvent,
     GroundedWord,
     GroundingResult,
+    LessonBlock,
+    LessonBoard,
+    LessonBoardEvent,
+    LessonPlanEvent,
     RoutedEvent,
     ScriptEvent,
     ScriptSegment,
@@ -82,6 +88,8 @@ StreamEvent = (
     | TraceEvent
     | DoneEvent
     | ErrorEvent
+    | LessonPlanEvent
+    | LessonBoardEvent
 )
 Anchor = QuoteAnchor | CellAnchor | LinesAnchor
 
@@ -89,8 +97,10 @@ __all__ = [
     "PROTOCOL_VERSION",
     "Anchor",
     "AudioEvent",
+    "Beat",
     "BoardBlock",
     "BoardMark",
+    "BoardOutline",
     "BoardSketch",
     "Cell",
     "CellAnchor",
@@ -113,6 +123,10 @@ __all__ = [
     "GroundingResult",
     "HealthResponse",
     "Language",
+    "LessonBlock",
+    "LessonBoard",
+    "LessonBoardEvent",
+    "LessonPlanEvent",
     "LinesAnchor",
     "QuoteAnchor",
     "Region",

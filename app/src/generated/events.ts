@@ -1,10 +1,19 @@
 /* Generated from contracts/ by scripts/codegen-ts.mjs. Do not edit. */
 
 /**
- * Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart.
+ * Events sent from the agent to the app over WS /stream/{request_id}. The `event` field tells them apart. A lesson (the tutor profile) is sent as lesson_plan, then lesson_board events (each board again as it grows), with audio events naming their board.
  */
 export type StreamEvent =
-  RoutedEvent | SpecPartialEvent | SpecFinalEvent | ScriptEvent | AudioEvent | TraceEvent | DoneEvent | ErrorEvent;
+  | RoutedEvent
+  | SpecPartialEvent
+  | SpecFinalEvent
+  | ScriptEvent
+  | AudioEvent
+  | TraceEvent
+  | DoneEvent
+  | ErrorEvent
+  | LessonPlanEvent
+  | LessonBoardEvent;
 export type VisualTypeName =
   "flow" | "formula" | "stepper" | "concept_map" | "timeline" | "comparison" | "table" | "code_trace" | "text_card";
 export type Language = "zh" | "en";
@@ -21,6 +30,23 @@ export type Box = [number, number, number, number];
  * Language of `read` (the source's), which may differ from the explanation's.
  */
 export type Language1 = "zh" | "en";
+/**
+ * What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding.
+ */
+export type BoardPurpose =
+  "intuition" | "definition" | "example" | "worked_example" | "analogy" | "visual" | "mistake" | "summary" | "check";
+/**
+ * Unique in the lesson (e1, e2, ... across all boards), so audio sections can point at it.
+ */
+export type ElementId1 = string;
+/**
+ * note = heading + lines (+ sketch); steps = numbered steps, worked one by one; callout = a boxed key idea or warning; example = a boxed concrete case.
+ */
+export type LessonBlockKind = "note" | "steps" | "callout" | "example";
+/**
+ * The block written while this is said; several beats in a row may share one block.
+ */
+export type ElementId2 = string;
 
 export interface RoutedEvent {
   event: "routed";
@@ -333,6 +359,10 @@ export interface AudioEvent {
    * The clip is still being made: it plays as it arrives, and duration_ms and sections are estimates. When it is finished, an audio event with the same url and streaming false gives the exact values.
    */
   streaming?: boolean;
+  /**
+   * In a lesson: the board this clip speaks (one clip per board).
+   */
+  board_id?: string;
 }
 /**
  * When one spoken word starts in an audio clip, and where it is in the clip's text.
@@ -388,4 +418,74 @@ export interface ErrorEvent {
   code: string;
   message: string;
   fallback?: string | null;
+}
+export interface LessonPlanEvent {
+  event: "lesson_plan";
+  request_id: string;
+  lesson_id: string;
+  title: string;
+  /**
+   * What the learner will understand by the end, in one sentence.
+   */
+  goal: string;
+  language: Language;
+  /**
+   * @minItems 1
+   */
+  boards: [BoardOutline, ...BoardOutline[]];
+  /**
+   * What was selected (or asked): the glass places the board and notes around it.
+   */
+  source?: Source | null;
+}
+export interface BoardOutline {
+  id: string;
+  title: string;
+  purpose: BoardPurpose;
+  /**
+   * For the board writer: what this board must get across and with what (the example, the picture).
+   */
+  plan?: string;
+}
+export interface LessonBoardEvent {
+  event: "lesson_board";
+  request_id: string;
+  lesson_id: string;
+  index: number;
+  board: LessonBoard;
+  /**
+   * False while the board is still being written (sent again with each new block); true for its final form.
+   */
+  complete?: boolean;
+}
+export interface LessonBoard {
+  id: string;
+  title: string;
+  purpose: BoardPurpose;
+  /**
+   * @minItems 1
+   */
+  blocks: [LessonBlock, ...LessonBlock[]];
+  /**
+   * @minItems 1
+   */
+  beats: [Beat, ...Beat[]];
+}
+export interface LessonBlock {
+  id: ElementId1;
+  kind: LessonBlockKind;
+  heading?: string;
+  /**
+   * Handwritten lines; for steps, one step per line.
+   */
+  lines: string[];
+  marks?: BoardMark[];
+  sketch?: BoardSketch;
+}
+export interface Beat {
+  block_id: ElementId2;
+  /**
+   * What the tutor says, in natural spoken sentences.
+   */
+  say: string;
 }

@@ -1,0 +1,215 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": {
+  "version": 1,
+  "type": "text_card",
+  "language": "zh",
+  "title": "条件概率:已知B发生时A的概率",
+  "summary": "条件概率是在已知事件B已经发生的前提下,事件A发生的概率,记作P(A|B),等于两者同时发生的概率除以B发生的概率。",
+  "elements": [
+   {
+    "id": "e1",
+    "label": "条件概率的定义",
+    "term_en": "conditional probability",
+    "kind": "source",
+    "anchor": {
+     "quote": "什么是条件概率"
+    }
+   },
+   {
+    "id": "e2",
+    "label": "计算公式",
+    "term_en": "formula",
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e3",
+    "label": "例子:抽扑克牌",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   },
+   {
+    "id": "e4",
+    "label": "为什么重要",
+    "term_en": null,
+    "kind": "added",
+    "anchor": null
+   }
+  ],
+  "glossary": [
+   {
+    "en": "conditional probability",
+    "zh": "条件概率"
+   },
+   {
+    "en": "joint probability",
+    "zh": "联合概率"
+   },
+   {
+    "en": "event",
+    "zh": "事件"
+   }
+  ],
+  "body": {
+   "points": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ]
+  }
+ },
+ "script": [
+  {
+   "element_id": "e1",
+   "read": "什么是条件概率",
+   "read_language": "zh",
+   "say": "条件概率就是:已经知道B发生了,在这个前提下A发生的可能性有多大。",
+   "note": "已知B,求A的概率",
+   "words": [],
+   "board": {
+    "heading": "什么是条件概率?",
+    "lines": [
+     "已知 B 发生",
+     "求 A 发生的概率",
+     "记作 P(A|B)"
+    ],
+    "marks": [
+     {
+      "text": "已知 B 发生",
+      "color": "blue"
+     }
+    ],
+    "sketch": null
+   }
+  },
+  {
+   "element_id": "e2",
+   "read": "",
+   "read_language": null,
+   "say": "公式很直观:A和B同时发生的概率,除以B发生的概率。相当于把范围缩小到B里面再看A。",
+   "note": "缩小范围到B再看A",
+   "words": [],
+   "board": {
+    "heading": "怎么算?",
+    "lines": [
+     "范围缩小到 B",
+     "B 里面 A 占多少"
+    ],
+    "marks": [
+     {
+      "text": "缩小到 B",
+      "color": "yellow"
+     }
+    ],
+    "sketch": {
+     "kind": "formula",
+     "items": [],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": "P(A|B)=\\frac{P(A\\cap B)}{P(B)}",
+     "parts": [
+      {
+       "symbol": "P(A∩B)",
+       "meaning": "同时发生"
+      },
+      {
+       "symbol": "P(B)",
+       "meaning": "B发生"
+      }
+     ],
+     "values": [],
+     "unit": null,
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e3",
+   "read": "",
+   "read_language": null,
+   "say": "举个例子:一副52张牌,已知抽到的是红色牌,问它是红桃的概率。红色有26张,其中红桃13张,所以是二分之一。",
+   "note": "红色牌中红桃占一半",
+   "words": [],
+   "board": {
+    "heading": "例:已知红色,求红桃",
+    "lines": [
+     "红色牌 26 张",
+     "红桃 13 张",
+     "13 ÷ 26 = 1/2"
+    ],
+    "marks": [
+     {
+      "text": "1/2",
+      "color": "green"
+     }
+    ],
+    "sketch": {
+     "kind": "bars",
+     "items": [
+      "不知颜色",
+      "已知红色"
+     ],
+     "center": null,
+     "up": null,
+     "down": null,
+     "left": null,
+     "right": null,
+     "rows": [],
+     "formula": null,
+     "parts": [],
+     "values": [
+      25.0,
+      50.0
+     ],
+     "unit": "%",
+     "dates": [],
+     "code": null,
+     "language": null,
+     "focus": []
+    }
+   }
+  },
+  {
+   "element_id": "e4",
+   "read": "",
+   "read_language": null,
+   "say": "注意,信息变了,概率就变了:没有任何信息时抽到红桃是四分之一,知道是红色后变成二分之一。",
+   "note": "新信息会改变概率",
+   "words": [],
+   "board": {
+    "heading": null,
+    "lines": [
+     "信息 ↑ → 概率更新",
+     "1/4 → 1/2"
+    ],
+    "marks": [
+     {
+      "text": "概率更新",
+      "color": "yellow"
+     }
+    ],
+    "sketch": null
+   }
+  }
+ ],
+ "audio_ms": 33195,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 36034,
+  "total_cost_cny": 0.30253
+ },
+ "seconds": 36.0
+}

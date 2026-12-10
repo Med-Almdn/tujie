@@ -16,7 +16,15 @@ export interface Playhead {
   ms: number;
 }
 
-type SceneState = Pick<PanelState, "source" | "script" | "grounding" | "narration"> & Partial<Pick<PanelState, "spec">>;
+type SceneState = Pick<PanelState, "source" | "script" | "grounding" | "narration"> &
+  Partial<Pick<PanelState, "spec" | "lesson">>;
+
+/** In a lesson: the board the voice is on at `head` (its clip names it); null if unknown. */
+export function lessonBoardAt(state: Pick<PanelState, "narration" | "lesson">, head: Playhead | null): number | null {
+  const boardId = head ? state.narration[head.clip]?.boardId : null;
+  const index = boardId && state.lesson ? state.lesson.outline.findIndex((b) => b.id === boardId) : -1;
+  return index >= 0 ? index : null;
+}
 
 /** One element's turn in the narration: a clip, or one section of a clip that explains several. */
 interface Turn {
@@ -41,8 +49,8 @@ export function turnsAt(narration: NarrationClip[], head: Playhead): Turn[] {
 }
 
 /** The glass at `head`. Without a playhead (no voice) everything is shown at once. */
-export function glassSceneAt(state: SceneState, head: Playhead | null): GlassScene | null {
-  const full = glassSceneFor(state);
+export function glassSceneAt(state: SceneState, head: Playhead | null, boardIndex = 0): GlassScene | null {
+  const full = glassSceneFor(state, boardIndex);
   if (!full || head === null) return full;
   const turns = turnsAt(state.narration, head);
   if (turns.length === 0) {
@@ -103,6 +111,7 @@ export function sceneKey(scene: GlassScene | null): string {
     scene.marks.length,
     current.join(";"),
     (scene.board?.blocks ?? []).map((b) => `${b.shown ? "+" : "-"}${b.active ? "*" : ""}`).join(""),
+    scene.board?.deck ? `${scene.board.deck.boardId}${scene.board.deck.writing ? "…" : ""}` : "",
   ].join("|");
 }
 
