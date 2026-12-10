@@ -79,7 +79,11 @@ class RouteStep:
         enabled: frozenset[str],
         glossary: GlossaryRepo,
         max_chars: int,
+        *,
+        ask_model: bool = True,
     ) -> None:
+        self._ask_model = ask_model
+        self.name = "route" if ask_model else "pick"
         self._gateway = gateway
         self._prompts = prompts
         self._visuals = visuals
@@ -119,8 +123,21 @@ class RouteStep:
                 main_region=region_id,
                 reason=f"follow-up: {followup.kind}",
             )
-        else:
+        elif self._ask_model:
             ctx.route = await self._ask_router(ctx, source, language, region_id, kind)
+        else:
+            # No router call (3-6 s saved): the filler picks the type itself.
+            choices = tuple(
+                t for t in sorted(self._enabled) if t in VISUAL_TYPES and self._allowed(t, kind)
+            )
+            ctx.route = Route(
+                visual_type=self._default(kind),
+                language=language,
+                main_region=region_id,
+                reason="the filler picks the type",
+                auto=True,
+                choices=choices,
+            )
 
         await bus.publish(
             RoutedEvent(

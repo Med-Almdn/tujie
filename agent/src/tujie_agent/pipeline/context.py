@@ -25,6 +25,10 @@ class Route:
     main_region: str | None = None
     needs_vision: bool = False
     reason: str = ""
+    # No router call: `visual_type` is only a guess from the region kind, and the filler picks
+    # the type itself from `choices` in the same call (the `fast` profile).
+    auto: bool = False
+    choices: tuple[str, ...] = ()
 
 
 @dataclass

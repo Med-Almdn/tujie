@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from typing import Any
 
-from tujie_agent.contracts import SpecPartialEvent
+from tujie_agent.contracts import SpecPartialEvent, VisualTypeName
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import SpecInvalidError
@@ -11,7 +12,12 @@ from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.plugins import VisualType
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.pipeline.source_view import NO_SELECTION, source_view, spec_view
-from tujie_agent.pipeline.spec_json import complete_elements, parse_partial, parse_spec
+from tujie_agent.pipeline.spec_json import (
+    complete_elements,
+    extract_object,
+    parse_partial,
+    parse_spec,
+)
 from tujie_agent.ports.models import Message
 from tujie_agent.registry import Registry
 
@@ -61,14 +67,26 @@ class FillStep:
 
     def messages(self, ctx: RequestContext) -> list[Message]:
         assert ctx.source is not None and ctx.route is not None
-        visual = self._visuals.get(ctx.route.visual_type)
-        system = (
-            self._prompts.text("system.v2.md") + "\n\n" + self._prompts.text(visual.prompt_file)
-        )
-        for n, (source, spec) in enumerate(self._prompts.examples(visual.name), start=1):
-            system += f"\n\n## Worked example {n}\n\nSource:\n{source}\n\nSpec:\n{spec}"
+        route = ctx.route
+        if route.auto:
+            # One call picks the type and fills it: every allowed type's rules, no worked examples.
+            system = (
+                self._prompts.text("system.v2.md")
+                + "\n\n"
+                + self._prompts.text("choose_type.v1.md")
+            )
+            for name in route.choices:
+                rules = self._prompts.text(self._visuals.get(name).prompt_file)
+                system += f"\n\n### Type `{name}`\n\n{rules}"
+        else:
+            visual = self._visuals.get(route.visual_type)
+            system = (
+                self._prompts.text("system.v2.md") + "\n\n" + self._prompts.text(visual.prompt_file)
+            )
+            for n, (source, spec) in enumerate(self._prompts.examples(visual.name), start=1):
+                system += f"\n\n## Worked example {n}\n\nSource:\n{source}\n\nSpec:\n{spec}"
         payload: dict[str, Any] = {
-            "visual_type": ctx.route.visual_type,
+            "visual_type": list(route.choices) if route.auto else route.visual_type,
             "language": ctx.route.language,
             "level": ctx.route.level,
             "main_region": ctx.route.main_region,
@@ -97,6 +115,12 @@ class FillStep:
         buffer: list[str] = []
         shown = 0
 
+        def picked(value: object) -> VisualTypeName:
+            """The type the filler chose, when it may; else the routed one."""
+            if route.auto and isinstance(value, str) and value in route.choices:
+                return value  # type: ignore[return-value]  # choices are VisualTypeNames
+            return route.visual_type
+
         async def on_text(chunk: str) -> None:
             nonlocal shown
             buffer.append(chunk)
@@ -106,7 +130,7 @@ class FillStep:
             count = complete_elements(partial)
             if count > shown:
                 shown = count
-                partial.update(type=route.visual_type, language=route.language)
+                partial.update(type=picked(partial.get("type")), language=route.language)
                 await bus.publish(
                     SpecPartialEvent(event="spec_partial", request_id=ctx.request_id, spec=partial)
                 )
@@ -114,4 +138,11 @@ class FillStep:
         completion = await self._gateway.stream("filler", self.messages(ctx), on_text=on_text)
         ctx.record(completion)
         ctx.draft_text = completion.text
+        if route.auto:
+            try:
+                chosen = picked(extract_object(completion.text).get("type"))
+            except (ValueError, json.JSONDecodeError):
+                chosen = route.visual_type
+            ctx.notes.append(f"filler chose {chosen}")
+            route = ctx.route = replace(route, visual_type=chosen, auto=False)
         ctx.spec, ctx.problems = parse_spec(completion.text, route.visual_type, route.language)

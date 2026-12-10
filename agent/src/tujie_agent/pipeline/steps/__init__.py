@@ -101,6 +101,18 @@ def build_step_registry() -> Registry[str, StepFactory]:
             d.source_chars,
         ),
     )
+    registry.register(
+        "pick",  # like `route`, without the router call: the filler picks the type itself
+        lambda d: RouteStep(
+            d.need(d.gateway, "a gateway"),
+            d.need(d.prompts, "prompts"),
+            d.visuals,
+            d.enabled_visuals,
+            d.need(d.glossary, "a glossary repo"),
+            d.source_chars,
+            ask_model=False,
+        ),
+    )
     registry.register("cache", lambda d: CacheLookupStep(d.need(d.cache, "a cache repo")))
     registry.register("fill", lambda d: d.fill())
     registry.register(
