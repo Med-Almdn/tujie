@@ -116,6 +116,16 @@ def build_step_registry() -> Registry[str, StepFactory]:
     registry.register("cache", lambda d: CacheLookupStep(d.need(d.cache, "a cache repo")))
     registry.register("fill", lambda d: d.fill())
     registry.register(
+        "fill_all",  # fill + the narration script in the same call (the `one` profile)
+        lambda d: FillStep(
+            d.need(d.gateway, "a gateway"),
+            d.need(d.prompts, "prompts"),
+            d.visuals,
+            d.source_chars,
+            with_script=True,
+        ),
+    )
+    registry.register(
         "fixture_spec", lambda d: FixtureSpecStep(d.fixture_spec_path, d.fixtures_dir)
     )
     registry.register("check", lambda d: CheckStep(d.checker))

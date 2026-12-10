@@ -125,3 +125,25 @@ def test_an_explanation_that_starts_by_rereading_the_source_loses_the_repeat() -
         "So the light is captured first."
     )
     assert drop_repeat("叶绿素吸收光能。", "叶绿素吸收光能") == ""
+
+
+async def test_one_call_writes_the_spec_and_its_script_and_the_narrator_is_not_asked(
+    live_settings: Settings,
+) -> None:
+    settings = live_settings.model_copy(
+        update={"pipeline": live_settings.pipeline.with_profile("one")}
+    )
+    spec = json.loads(ATTENTION_SPEC)
+    spec["segments"] = [
+        {"element_id": e, "say": f"one call says {e}", "note": f"note {e}"}
+        for e in ("e1", "e2", "e3", "e4")
+    ]
+    replies = _replies(settings, router=[], filler=[json.dumps(spec)])
+    container, clients = offline_container(settings, replies)
+    recorder, ctx = await _run(container, _request())
+
+    script = next(e for e in recorder.events if isinstance(e, ScriptEvent))
+    assert [s.say for s in script.segments][:2] == ["one call says e1", "one call says e2"]
+    assert ctx.spec is not None and ctx.spec.type == "flow"
+    assert "script written with the spec" in ctx.notes
+    assert not clients[role_model(settings, "narrator")].calls  # no second call

@@ -102,6 +102,7 @@ def parse_spec(
         data = extract_object(text)
     except (ValueError, json.JSONDecodeError) as error:
         return None, [f"invalid JSON: {error}"]
+    data.pop("segments", None)  # spoken lines written with the spec (one-call profile)
     data.update(version=1, type=visual_type, language=language)
     data.setdefault("glossary", [])
     try:

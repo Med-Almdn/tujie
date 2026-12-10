@@ -58,6 +58,9 @@ class RequestContext:
     grounding: list[GroundingResult] = field(default_factory=list)
     script: list[ScriptSegment] = field(default_factory=list)
     """The narration script (read, say, note per element), written after publish."""
+    script_draft: list[object] = field(default_factory=list)
+    """Spoken lines the filler wrote with the spec (the `one` profile): `script` uses them
+    instead of a second model call when they cover every element."""
     problems: list[str] = field(default_factory=list)
     """What `check` found wrong with the spec; `repair` tries to fix it, `publish` refuses it."""
     repaired: bool = False

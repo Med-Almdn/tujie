@@ -147,6 +147,16 @@ class ScriptStep:
     ) -> dict[str, tuple[str, str, object]]:
         """(say, note, raw board block) by element id from the narrator model; {} if there is
         none or it fails."""
+        if ctx.script_draft:
+            # Written with the spec in the same call (the `one` profile): no second call when the
+            # lines cover every element (a repaired spec may have new elements).
+            drafted = parse_script(
+                json.dumps({"segments": ctx.script_draft}), {e.id for e in order}
+            )
+            if len(drafted) == len(order):
+                ctx.notes.append("script written with the spec")
+                return drafted
+            ctx.notes.append(f"drafted script covers {len(drafted)} of {len(order)}; asking again")
         if self._gateway is None or self._prompts is None:
             return {}
         question = ctx.followup.question if ctx.followup else ctx.request.question

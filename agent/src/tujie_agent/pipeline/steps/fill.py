@@ -59,7 +59,13 @@ class FillStep:
         prompts: PromptLibrary,
         visuals: Registry[str, VisualType],
         max_chars: int,
+        *,
+        with_script: bool = False,
     ) -> None:
+        # with_script (the `one` profile): the same call also writes the spoken lines and board
+        # notes, so `script` needs no second model call.
+        self._with_script = with_script
+        self.name = "fill_all" if with_script else "fill"
         self._gateway = gateway
         self._prompts = prompts
         self._visuals = visuals
@@ -85,6 +91,10 @@ class FillStep:
             )
             for n, (source, spec) in enumerate(self._prompts.examples(visual.name), start=1):
                 system += f"\n\n## Worked example {n}\n\nSource:\n{source}\n\nSpec:\n{spec}"
+        if self._with_script:
+            # The narration rules of script.v3.md, from its "## Rules" on.
+            rules = self._prompts.text("script.v3.md").split("## Rules", 1)[-1]
+            system += "\n\n" + self._prompts.text("script_inline.v1.md") + "\n\n## Rules" + rules
         payload: dict[str, Any] = {
             "visual_type": list(route.choices) if route.auto else route.visual_type,
             "language": ctx.route.language,
@@ -130,6 +140,7 @@ class FillStep:
             count = complete_elements(partial)
             if count > shown:
                 shown = count
+                partial.pop("segments", None)  # spoken lines (with_script) are not the spec
                 partial.update(type=picked(partial.get("type")), language=route.language)
                 await bus.publish(
                     SpecPartialEvent(event="spec_partial", request_id=ctx.request_id, spec=partial)
@@ -138,6 +149,12 @@ class FillStep:
         completion = await self._gateway.stream("filler", self.messages(ctx), on_text=on_text)
         ctx.record(completion)
         ctx.draft_text = completion.text
+        if self._with_script:
+            try:
+                segments = extract_object(completion.text).get("segments")
+            except (ValueError, json.JSONDecodeError):
+                segments = None
+            ctx.script_draft = list(segments) if isinstance(segments, list) else []
         if route.auto:
             try:
                 chosen = picked(extract_object(completion.text).get("type"))
