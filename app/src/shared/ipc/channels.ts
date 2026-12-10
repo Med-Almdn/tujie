@@ -1,6 +1,6 @@
 // Every IPC channel between the Electron main process and the renderers is declared here, once.
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
-import type { Source, Spec, StreamEvent } from "../contracts";
+import type { ScriptSegment, Source, Spec, StreamEvent } from "../contracts";
 import type { GlassScene, GlassSceneDraw } from "../glass";
 
 /** [x1, y1, x2, y2] */
@@ -53,6 +53,14 @@ export interface ModelCheckResult {
   ok: boolean;
   ms: number;
   message: string;
+}
+
+/** What the panel sends when an explanation finishes. */
+export interface HistorySave {
+  spec: Spec;
+  source: Source | null;
+  script: ScriptSegment[];
+  question: string | null;
 }
 
 /** One saved explanation in the history folder. */
@@ -147,6 +155,7 @@ export const Channels = {
   historyChooseDir: "history:choose-dir", // home → main (invoke: folder picker)
   historyDelete: "history:delete", // home → main (invoke)
   historyChanged: "history:changed", // main → home
+  historySave: "history:save", // panel → main (a finished explanation)
   homeSection: "home:section", // main → home (which section to show)
   homeClose: "home:close", // home → main
   homeMinimize: "home:minimize", // home → main
@@ -170,6 +179,8 @@ export interface PanelBridge {
   hide(): void;
   /** Opens Settings and History. */
   openHome(section?: HomeSection): void;
+  /** Saves a finished explanation to the history folder (when History is on). */
+  saveHistory(entry: HistorySave): void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */

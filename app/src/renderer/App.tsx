@@ -167,6 +167,20 @@ export function App() {
     };
   }, [audio]);
 
+  // History: each finished explanation (not the demos) is saved once, as Markdown.
+  const savedRef = useRef<string | null>(null);
+  useEffect(() => {
+    const id = state.requestId;
+    if (state.status !== "done" || !state.spec || !id || id.startsWith("demo-") || savedRef.current === id) return;
+    savedRef.current = id;
+    window.tujie.saveHistory({
+      spec: state.spec,
+      source: state.source,
+      script: state.script,
+      question: state.question ?? state.source?.question ?? null,
+    });
+  }, [state.status, state.spec, state.requestId, state.source, state.script, state.question]);
+
   // Narration: play each new clip once, in order.
   useEffect(() => {
     const fresh = state.narration.slice(playedRef.current);

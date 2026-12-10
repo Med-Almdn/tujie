@@ -11,12 +11,14 @@ import {
   Channels,
   type AgentInfo,
   type HighlightRequest,
+  type HistorySave,
   type HomeSection,
   type ModelCheck,
   type Settings,
 } from "@shared/ipc/channels";
 import { AgentRuntime } from "./agentRuntime";
-import { defaultHistoryDir, deleteHistory, listHistory, readHistory } from "./history";
+import { dayFolder, fileNameFor, historyMarkdown } from "@shared/historyMarkdown";
+import { defaultHistoryDir, deleteHistory, listHistory, readHistory, writeHistory } from "./history";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
@@ -112,6 +114,24 @@ void app.whenReady().then(() => {
   ipcMain.handle(Channels.historyDelete, (event, file: string) =>
     fromHome(event) && typeof file === "string" ? deleteHistory(historyDir(), file) : false,
   );
+  ipcMain.on(Channels.historySave, (event, entry: HistorySave) => {
+    if (!fromPanel(event) || !settings.get().historyEnabled) return;
+    if (!entry?.spec || typeof entry.spec.title !== "string" || !Array.isArray(entry.spec.elements)) return;
+    try {
+      const date = new Date();
+      const markdown = historyMarkdown({
+        spec: entry.spec,
+        source: entry.source ?? null,
+        script: Array.isArray(entry.script) ? entry.script : [],
+        question: typeof entry.question === "string" ? entry.question : null,
+        date,
+      });
+      writeHistory(historyDir(), dayFolder(date), fileNameFor(entry.spec.title, date), markdown);
+      if (home && !home.isDestroyed()) home.webContents.send(Channels.historyChanged);
+    } catch (error) {
+      console.warn("[history] not saved:", error);
+    }
+  });
   ipcMain.on(Channels.historyFolder, (event) => {
     if (fromHome(event)) void shell.openPath(historyDir());
   });

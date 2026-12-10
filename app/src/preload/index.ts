@@ -33,6 +33,7 @@ const panel: PanelBridge = {
   clearGlass: () => ipcRenderer.send(Channels.glassClear),
   hide: () => ipcRenderer.send(Channels.panelHide),
   openHome: (section) => ipcRenderer.send(Channels.homeOpen, section ?? "settings"),
+  saveHistory: (entry) => ipcRenderer.send(Channels.historySave, entry),
   resize: (height) => ipcRenderer.send(Channels.panelResize, height),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),

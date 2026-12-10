@@ -29,7 +29,8 @@ export function parseFrontMatter(text: string): Record<string, string> {
       out[line.slice(0, at).trim()] = line
         .slice(at + 1)
         .trim()
-        .replace(/^"(.*)"$/, "$1");
+        .replace(/^"(.*)"$/, "$1")
+        .replace(/\\(["\\])/g, "$1");
   }
   return out;
 }
