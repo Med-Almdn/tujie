@@ -220,6 +220,8 @@ void app.whenReady().then(() => {
       },
       showPanel,
       hidePanel: () => {
+        // Tell the panel too (as Esc does), or it would draw the board again as the answer goes on.
+        panel.webContents.send(Channels.glassCleared);
         highlighter.clear();
         closeDemoPage();
         panel.hide();

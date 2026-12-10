@@ -398,6 +398,8 @@ export function App() {
       onHide={() => {
         setPending(null);
         audio().clear();
+        // Like Esc: the board stays away even if more of the answer arrives after closing.
+        setBoardHidden(true);
         window.tujie.hide();
       }}
     />
