@@ -214,4 +214,33 @@ def clean_trace(raw: dict[str, Any]) -> BoardSketch | None:
     return BoardSketch.model_validate(data)
 
 
-CLEANERS = {"plot": clean_plot, "figure": clean_figure, "trace": clean_trace}
+MAX_PAIRS = 4
+ANALOGY_TEXT = 40
+
+
+def _short(value: object) -> str:
+    return " ".join(str(value or "").split())[:ANALOGY_TEXT]
+
+
+def clean_analogy(raw: dict[str, Any]) -> BoardSketch | None:
+    """The idea beside the familiar thing, part matched to part: at least two parts, or the
+    comparison has nothing to show."""
+    idea, like = _short(raw.get("idea")), _short(raw.get("like"))
+    pairs = [
+        {"idea": _short(p.get("idea")), "like": _short(p.get("like"))}
+        for p in _dicts(raw.get("pairs"), MAX_PAIRS)
+    ]
+    pairs = [p for p in pairs if p["idea"] and p["like"]]
+    if not idea or not like or len(pairs) < 2:
+        return None
+    return BoardSketch.model_validate(
+        {"kind": "analogy", "idea": idea, "like": like, "pairs": pairs}
+    )
+
+
+CLEANERS = {
+    "plot": clean_plot,
+    "figure": clean_figure,
+    "trace": clean_trace,
+    "analogy": clean_analogy,
+}

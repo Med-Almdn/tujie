@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseExpr, sampleExpr } from "@shared/expr";
-import { figureShape, niceRange, plotShape } from "@shared/figures";
+import { cropShape, figureShape, niceRange, plotShape } from "@shared/figures";
 import { sketchShape } from "@shared/board";
 
 describe("expressions", () => {
@@ -107,5 +107,31 @@ describe("figure", () => {
         segments: [{ from: "O", to: "V", style: "arrow" }],
       }),
     ).not.toBeNull();
+  });
+});
+
+describe("cropShape", () => {
+  const crop = {
+    kind: "screen_crop" as const,
+    image: "data:image/png;base64,AAAA",
+    image_size: [720, 200],
+    pointers: [
+      { quote: "b", label: "lower", box: [100, 150, 200, 170] },
+      { quote: "a", label: "upper", box: [100, 20, 200, 40] },
+    ],
+  };
+
+  it("scales the piece of screen down and labels each ring from a column on its right", () => {
+    const shape = cropShape(crop as never, 1)!;
+    expect(shape.image).toMatchObject({ width: 360, height: 100 });
+    expect(shape.labels.map((l) => l.text)).toEqual(["upper", "lower"]); // top to bottom
+    for (const label of shape.labels) expect(label.x).toBeGreaterThan(360);
+    expect(shape.labels[1]!.y - shape.labels[0]!.y).toBeGreaterThanOrEqual(34);
+    expect(shape.tones!.filter((t) => t === "c1")).toHaveLength(8); // two rings of four sides
+  });
+
+  it("draws nothing without an image or a found pointer", () => {
+    expect(cropShape({ ...crop, image: null } as never, 1)).toBeNull();
+    expect(cropShape({ ...crop, pointers: [{ quote: "x", label: "y" }] } as never, 1)).toBeNull();
   });
 });

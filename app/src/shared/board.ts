@@ -5,7 +5,7 @@
 // No DOM here, so all of it is unit-tested; the glass window draws it.
 import type { BoardSketch } from "./contracts";
 import type { OverlayRect } from "./ipc/channels";
-import { figureShape, plotShape } from "./figures";
+import { cropShape, figureShape, plotShape } from "./figures";
 
 export type BoardColor = "yellow" | "green" | "orange" | "blue" | "pink";
 
@@ -125,6 +125,8 @@ export interface SketchShape {
   /** Marked points (small filled dots). */
   dots?: Point[];
   labels: SketchLabel[];
+  /** A picture under everything else (screen_crop: the piece of the user's screen). */
+  image?: { href: string; x: number; y: number; width: number; height: number };
 }
 
 export interface Point {
@@ -170,6 +172,7 @@ export function sketchShape(sketch: BoardSketch, seed = 1): SketchShape | null {
   if (sketch.kind === "timeline") return timelineShape(sketch.items ?? [], sketch.dates ?? [], seed);
   if (sketch.kind === "plot") return plotShape(sketch, seed);
   if (sketch.kind === "figure") return figureShape(sketch, seed);
+  if (sketch.kind === "screen_crop") return cropShape(sketch, seed);
   return null;
 }
 

@@ -323,7 +323,7 @@
     },
     "BoardSketch": {
       "title": "BoardSketch",
-      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step.",
+      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step. screen_crop = a piece of the user's own selection, cut out by the agent, with arrows from labels to the words they explain; analogy = \"think of it like...\": the idea beside a familiar thing, part matched to part.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -345,7 +345,9 @@
             "code",
             "plot",
             "figure",
-            "trace"
+            "trace",
+            "screen_crop",
+            "analogy"
           ]
         },
         "items": {
@@ -639,6 +641,89 @@
                 "type": "boolean",
                 "default": false,
                 "description": "Drawn as a small square."
+              }
+            }
+          }
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "screen_crop: the cut-out piece of the selection, a data:image/png;base64 URL. Set by the agent, never by a model."
+        },
+        "image_size": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "screen_crop: [width, height] of the image in pixels."
+        },
+        "pointers": {
+          "type": "array",
+          "default": [],
+          "description": "screen_crop: what to point at. The model gives the quote (words exactly as on screen) and the label; the agent finds the words and sets the box (pixels of the image).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quote",
+              "label"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "box": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        },
+        "idea": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "analogy: the idea being explained, in a few words."
+        },
+        "like": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "analogy: the familiar thing it is like."
+        },
+        "pairs": {
+          "type": "array",
+          "default": [],
+          "description": "analogy: each part of the idea matched to its part in the familiar thing.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "idea",
+              "like"
+            ],
+            "properties": {
+              "idea": {
+                "type": "string"
+              },
+              "like": {
+                "type": "string"
               }
             }
           }

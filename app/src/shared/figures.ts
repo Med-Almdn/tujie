@@ -348,3 +348,45 @@ function unit(from: Point, to: Point): Point {
   const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
   return { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
 }
+
+const CROP_WIDTH = 360; // the piece of the screen, drawn at most this wide
+const CROP_LABELS = 210; // the column of labels to its right
+const LABEL_GAP = 34;
+
+/** A piece of the user's screen with a hand-drawn ring around each quoted part and an arrow to it
+ * from its label, in a column on the right. Labels keep the pointers' top-to-bottom order. */
+export function cropShape(sketch: BoardSketch, seed: number): SketchShape | null {
+  const [w, h] = sketch.image_size ?? [];
+  const pointers = (sketch.pointers ?? []).filter((p) => p.box?.length === 4);
+  if (!sketch.image || !w || !h || pointers.length === 0) return null;
+  const s = Math.min(1, CROP_WIDTH / w);
+  const iw = w * s;
+  const ih = h * s;
+  const height = Math.max(ih, pointers.length * LABEL_GAP + 8);
+  const top = (height - ih) / 2;
+  const pen = new Pen();
+  const rings = pointers
+    .map((p) => {
+      const [x1, y1, x2, y2] = p.box!.map((v) => v * s) as [number, number, number, number];
+      return { label: p.label, x1: x1 - 3, y1: top + y1 - 3, x2: x2 + 3, y2: top + y2 + 3 };
+    })
+    .sort((a, b) => a.y1 + a.y2 - (b.y1 + b.y2));
+  // Each label as level with its ring as it can be, never closer than LABEL_GAP to the one above.
+  const ys: number[] = [];
+  rings.forEach((r, i) => ys.push(Math.max((r.y1 + r.y2) / 2, i ? ys[i - 1]! + LABEL_GAP : 14)));
+  const over = ys.length ? ys[ys.length - 1]! - (height - 12) : 0;
+  if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] = Math.max(14 + i * LABEL_GAP, ys[i]! - over);
+  rings.forEach((r, i) => {
+    const corners: Point[] = [
+      { x: r.x1, y: r.y1 },
+      { x: r.x2, y: r.y1 },
+      { x: r.x2, y: r.y2 },
+      { x: r.x1, y: r.y2 },
+    ];
+    corners.forEach((c, k) => pen.stroke(handLine(c, corners[(k + 1) % 4]!, seed + i * 7 + k), "c1"));
+    const y = ys[i]!;
+    pen.segment({ x: iw + 18, y }, { x: r.x2 + 4, y: (r.y1 + r.y2) / 2 }, "arrow", seed + i * 13);
+    pen.labels.push({ x: iw + 24, y: y + 6, text: r.label, align: "start" });
+  });
+  return { ...pen.shape(iw + CROP_LABELS, height), image: { href: sketch.image, x: 0, y: top, width: iw, height: ih } };
+}

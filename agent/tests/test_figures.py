@@ -179,3 +179,106 @@ def test_flat_polygons_and_zero_length_segments_are_dropped() -> None:
     )
     assert sketch is not None
     assert sketch.polygons == [] and [s.to for s in sketch.segments] == ["C"]
+
+
+def test_an_analogy_needs_both_sides_and_two_matched_parts() -> None:
+    from tujie_agent.pipeline.figures import clean_analogy
+
+    good = clean_analogy(
+        {
+            "idea": "a vaccine",
+            "like": "a wanted poster",
+            "pairs": [
+                {"idea": "antigen", "like": "the face on the poster"},
+                {"idea": "memory cells", "like": "guards who studied it"},
+                {"idea": "", "like": "dropped"},
+            ],
+        }
+    )
+    assert good is not None and good.kind == "analogy" and len(good.pairs) == 2
+    assert (
+        clean_analogy(
+            {"idea": "a vaccine", "like": "a poster", "pairs": [good.pairs[0].model_dump()]}
+        )
+        is None
+    )
+    assert (
+        clean_analogy(
+            {"idea": "", "like": "a poster", "pairs": [p.model_dump() for p in good.pairs]}
+        )
+        is None
+    )
+
+
+def _lines() -> list:  # type: ignore[type-arg]
+    from tujie_agent.ports.ocr import OcrLine, OcrWord
+
+    # a selection at screen (1000, 500); two lines, words with boxes in screen pixels
+    return [
+        OcrLine(
+            text="loss = mean(error)",
+            box=(1010, 510, 1200, 530),
+            words=(
+                OcrWord("loss", (1010, 510, 1050, 530)),
+                OcrWord("=", (1055, 510, 1065, 530)),
+                OcrWord("mean(error)", (1070, 510, 1200, 530)),
+            ),
+        ),
+        OcrLine(text="step = lr * grad", box=(1010, 540, 1180, 560), words=()),
+    ]
+
+
+def test_a_screen_crop_points_at_the_quoted_words_inside_its_cut_out() -> None:
+    from tujie_agent.pipeline.screen_crop import ScreenCropper
+
+    cuts: list[tuple[int, int, int, int]] = []
+
+    def crop(image: bytes, box: tuple[int, int, int, int]) -> bytes:
+        cuts.append(box)
+        return b"png"
+
+    screen = ScreenCropper(
+        b"img", (1000, 500, 1600, 900), _lines(), "loss = mean(error)\nstep = lr * grad", crop
+    )
+    raw = {
+        "kind": "screen_crop",
+        "pointers": [
+            {"quote": "mean(error)", "label": "average mistake"},
+            {"quote": "not on screen", "label": "dropped"},
+        ],
+    }
+    sketch = screen.sketch(raw)
+    assert sketch is not None and sketch.kind == "screen_crop"
+    assert sketch.image == "data:image/png;base64,cG5n"
+    assert [p.label for p in sketch.pointers] == ["average mistake"]
+    left, top, right, bottom = cuts[0]  # in image pixels, inside the selection
+    assert left >= 0 and top >= 0 and right <= 600 and bottom <= 400
+    x1, y1, x2, y2 = sketch.pointers[0].box or []
+    w, h = sketch.image_size
+    assert 0 <= x1 < x2 <= w and 0 <= y1 < y2 <= h and (w, h) == (right - left, bottom - top)
+    assert screen.sketch(raw) is sketch and len(cuts) == 1  # cut once, however often rebuilt
+
+
+def test_a_screen_crop_with_nothing_found_is_no_sketch() -> None:
+    from tujie_agent.pipeline.screen_crop import ScreenCropper
+
+    screen = ScreenCropper(
+        b"img", (1000, 500, 1600, 900), _lines(), "loss = mean(error)", lambda i, b: b"x"
+    )
+    assert (
+        screen.sketch({"kind": "screen_crop", "pointers": [{"quote": "absent", "label": "x"}]})
+        is None
+    )
+    from tujie_agent.pipeline.steps.lesson import block_from
+
+    made = block_from(
+        {
+            "id": "e1",
+            "kind": "note",
+            "lines": ["see"],
+            "sketch": {"kind": "screen_crop", "pointers": []},
+        },
+        1,
+        1,
+    )
+    assert made is not None and made[0].sketch is None  # no selection image: no crop

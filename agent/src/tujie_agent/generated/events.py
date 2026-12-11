@@ -187,9 +187,26 @@ class Angle(BaseModel):
     """
 
 
+class Pointer(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    quote: str
+    label: str
+    box: list[int] | None = Field(None, max_length=4, min_length=4)
+
+
+class Pair(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    idea: str
+    like: str
+
+
 class BoardSketch(BaseModel):
     """
-    A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step.
+    A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step. screen_crop = a piece of the user's own selection, cut out by the agent, with arrows from labels to the words they explain; analogy = "think of it like...": the idea beside a familiar thing, part matched to part.
     """
 
     model_config = ConfigDict(
@@ -209,6 +226,8 @@ class BoardSketch(BaseModel):
         "plot",
         "figure",
         "trace",
+        "screen_crop",
+        "analogy",
     ]
     items: list[str] | None = []
     """
@@ -303,6 +322,30 @@ class BoardSketch(BaseModel):
     angles: list[Angle] | None = Field([], validate_default=True)
     """
     figure: the angle at a named point between two others.
+    """
+    image: str | None = None
+    """
+    screen_crop: the cut-out piece of the selection, a data:image/png;base64 URL. Set by the agent, never by a model.
+    """
+    image_size: list[int] | None = Field(None, max_length=2, min_length=2)
+    """
+    screen_crop: [width, height] of the image in pixels.
+    """
+    pointers: list[Pointer] | None = Field([], validate_default=True)
+    """
+    screen_crop: what to point at. The model gives the quote (words exactly as on screen) and the label; the agent finds the words and sets the box (pixels of the image).
+    """
+    idea: str | None = None
+    """
+    analogy: the idea being explained, in a few words.
+    """
+    like: str | None = None
+    """
+    analogy: the familiar thing it is like.
+    """
+    pairs: list[Pair] | None = Field([], validate_default=True)
+    """
+    analogy: each part of the idea matched to its part in the familiar thing.
     """
 
 

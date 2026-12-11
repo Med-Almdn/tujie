@@ -17,6 +17,8 @@ sections (which block is being said from when) can point at any block of any boa
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import itertools
 import json
 import uuid
@@ -41,9 +43,11 @@ from tujie_agent.pipeline.errors import SpecInvalidError, TuJieError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.figures import CLEANERS
 from tujie_agent.pipeline.prompts import PromptLibrary
+from tujie_agent.pipeline.screen_crop import ScreenCropper
 from tujie_agent.pipeline.source_view import NO_SELECTION, source_view
 from tujie_agent.pipeline.spec_json import extract_object, parse_partial
 from tujie_agent.ports.models import Message, Role
+from tujie_agent.ports.ocr import LayoutDetector
 from tujie_agent.ports.storage import AudioRepo
 from tujie_agent.ports.voice import StreamingTts, TtsEngine
 
@@ -118,9 +122,11 @@ def _texts(value: object) -> list[str]:
     return [str(v).strip() for v in value if isinstance(v, str | int | float) and str(v).strip()]
 
 
-def _sketch(raw: object) -> BoardSketch | None:
+def _sketch(raw: object, screen: ScreenCropper | None = None) -> BoardSketch | None:
     if not isinstance(raw, dict):
         return None
+    if raw.get("kind") == "screen_crop":  # cut from the selection image; nothing to cut from: none
+        return screen.sketch(raw) if screen is not None else None
     if (clean := CLEANERS.get(str(raw.get("kind")))) is not None:
         return clean(raw)  # plots, figures, traces: checked point by point
     known = {k: v for k, v in raw.items() if k in BoardSketch.model_fields}
@@ -133,7 +139,9 @@ def _sketch(raw: object) -> BoardSketch | None:
 BLOCK_KEYS = ("say", "lines", "marks", "heading")
 
 
-def block_from(raw: dict[str, Any], board: int, n: int) -> tuple[LessonBlock, list[str]] | None:
+def block_from(
+    raw: dict[str, Any], board: int, n: int, screen: ScreenCropper | None = None
+) -> tuple[LessonBlock, list[str]] | None:
     """One block of a board, with what is said while it is written; None if it has no lines."""
     inner = raw.get("sketch")
     if isinstance(inner, dict):
@@ -159,13 +167,13 @@ def block_from(raw: dict[str, Any], board: int, n: int) -> tuple[LessonBlock, li
         heading=heading,
         lines=lines,
         marks=marks,
-        sketch=_sketch(raw.get("sketch")),
+        sketch=_sketch(raw.get("sketch"), screen),
     )
     return block, _texts(raw.get("say"))
 
 
 def blocks_from(
-    data: dict[str, Any] | None, board: int, *, final: bool
+    data: dict[str, Any] | None, board: int, *, final: bool, screen: ScreenCropper | None = None
 ) -> list[tuple[LessonBlock, list[str]]]:
     """The blocks complete so far: all of them at the end, else those followed by another one
     (the last block may still be growing)."""
@@ -174,7 +182,7 @@ def blocks_from(
         raws = [a for a, b in itertools.pairwise(raws) if "id" in b]
     out: list[tuple[LessonBlock, list[str]]] = []
     for raw in raws[:MAX_BLOCKS]:
-        made = block_from(raw, board, len(out) + 1)
+        made = block_from(raw, board, len(out) + 1, screen)
         if made is not None:
             out.append(made)
     return out
@@ -215,9 +223,15 @@ class BoardWriter:
     queues each new block's words for the voice. The queue ends (None) when the board does."""
 
     def __init__(
-        self, ctx: RequestContext, bus: EventBus, plan: LessonPlanEvent, index: int
+        self,
+        ctx: RequestContext,
+        bus: EventBus,
+        plan: LessonPlanEvent,
+        index: int,
+        screen: ScreenCropper | None = None,
     ) -> None:
         self._ctx = ctx
+        self._screen = screen
         self._bus = bus
         self.plan = plan
         self.index = index
@@ -245,7 +259,7 @@ class BoardWriter:
 
     async def grow(self, data: dict[str, Any] | None) -> None:
         """The board as far as it has been written (`data` is its partial JSON)."""
-        blocks = blocks_from(data, self.index + 1, final=False)
+        blocks = blocks_from(data, self.index + 1, final=False, screen=self._screen)
         if len(blocks) <= len(self._blocks):
             return
         for block, says in blocks[len(self._blocks) :]:
@@ -255,7 +269,7 @@ class BoardWriter:
 
     async def finish(self, data: dict[str, Any] | None) -> LessonBoard:
         """The board written in full (or a stand-in if nothing usable came)."""
-        blocks = blocks_from(data, self.index + 1, final=True)
+        blocks = blocks_from(data, self.index + 1, final=True, screen=self._screen)
         if len(blocks) < len(self._blocks):  # never take back what was shown
             blocks = self._blocks
         if blocks:
@@ -287,13 +301,29 @@ class LessonStep:
         tts: TtsEngine | None,
         audio: AudioRepo | None,
         tts_cny_per_10k_chars: float = 0.0,
+        layout: LayoutDetector | None = None,
     ) -> None:
+        self._layout = layout
         self._gateway = gateway
         self._prompts = prompts
         self._max_chars = max_chars
         self._tts = tts
         self._audio = audio
         self._tts_price = tts_cny_per_10k_chars
+
+    def _screen(self, ctx: RequestContext) -> ScreenCropper | None:
+        """What a `screen_crop` is cut from: the selection image and its OCR lines."""
+        image = ctx.request.crop_png_base64
+        if self._layout is None or not image or not ctx.ocr_lines or ctx.source is None:
+            return None
+        try:
+            png = base64.b64decode(image, validate=True)
+        except (binascii.Error, ValueError):
+            return None
+        x1, y1, x2, y2 = ctx.request.screen_rect
+        return ScreenCropper(
+            png, (x1, y1, x2, y2), ctx.ocr_lines, ctx.source.text, self._layout.crop
+        )
 
     def _learner(self, ctx: RequestContext) -> dict[str, Any]:
         assert ctx.source is not None
@@ -311,6 +341,9 @@ class LessonStep:
             r.kind == "formula" and not r.latex for r in ctx.source.regions
         ):
             payload["formula_note"] = FORMULA_OCR
+        payload["can_point_at_screen"] = bool(
+            self._layout and ctx.request.crop_png_base64 and ctx.ocr_lines
+        )
         return payload
 
     def plan_messages(self, ctx: RequestContext) -> list[Message]:
@@ -472,6 +505,7 @@ class LessonStep:
         if ctx.source is None:
             raise SpecInvalidError("lesson ran before ingest")
 
+        screen = self._screen(ctx)
         buffer: list[str] = []
         writers: list[BoardWriter] = []
         tasks: list[asyncio.Task[Any]] = []
@@ -486,7 +520,10 @@ class LessonStep:
             """The lesson is known as far as `plan`: show it, write and voice its new boards."""
             await bus.publish(plan)
             ctx.published = True  # from here a failure leaves the lesson as far as it got
-            fresh = [BoardWriter(ctx, bus, plan, i) for i in range(len(writers), len(plan.boards))]
+            fresh = [
+                BoardWriter(ctx, bus, plan, i, screen)
+                for i in range(len(writers), len(plan.boards))
+            ]
             if not writers:
                 tasks.append(asyncio.create_task(self._speak(ctx, bus, writers, outlined, opening)))
             else:

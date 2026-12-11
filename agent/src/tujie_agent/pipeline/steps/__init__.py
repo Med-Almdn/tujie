@@ -140,6 +140,7 @@ def build_step_registry() -> Registry[str, StepFactory]:
             d.tts,
             d.audio,
             d.tts_cny_per_10k_chars,
+            d.layout,
         ),
     )
     registry.register("check", lambda d: CheckStep(d.checker))

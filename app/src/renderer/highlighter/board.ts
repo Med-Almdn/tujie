@@ -72,8 +72,15 @@ style.textContent = `
   .sketch path.c3 { stroke: #FF9BB8; stroke-width: 2.8; }
   .sketch path.area { stroke: none; }
   .sketch circle { fill: ${palette.white}; }
-  .write .sketch path.area, .write .sketch path.dashed, .write .sketch circle { animation: fade 400ms ease-out var(--delay) both; }
+  .write .sketch image.shot, .write .sketch path.area, .write .sketch path.dashed, .write .sketch circle { animation: fade 400ms ease-out var(--delay) both; }
   .trace { display: flex; gap: 0.7em; align-items: flex-start; }
+  svg.sketch.screen_crop { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)); }
+  .analogy { margin-top: 0.45em; font-size: 0.78em; }
+  .analogy .lead { color: #FFD86B; margin-bottom: 0.25em; }
+  .analogy .pairs { display: grid; grid-template-columns: auto auto 1fr; column-gap: 0.6em; row-gap: 0.15em; }
+  .analogy .title { opacity: 0.75; font-size: 0.86em; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+  .analogy .is { opacity: 0.6; text-align: center; align-self: center; line-height: 1; }
+  .analogy .like { color: #9FE3FF; }
   .trace .code { margin-top: 0.45em; }
   .trace table.steps tr:first-child td { color: #FFD86B; }
   .write .sketch text { animation: fade 300ms ease-out var(--delay) both; }
@@ -223,12 +230,20 @@ function sketchEl(sketch: BoardSketch, seed: number): Element | null {
   if (sketch.kind === "compare") return compareEl(sketch);
   if (sketch.kind === "code") return codeEl(sketch);
   if (sketch.kind === "trace") return traceEl(sketch);
+  if (sketch.kind === "analogy") return analogyEl(sketch);
   const shape = sketchShape(sketch, seed);
   if (!shape) return null;
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("class", `sketch ${sketch.kind}`);
   svg.setAttribute("viewBox", `0 0 ${shape.width} ${shape.height}`);
   svg.style.width = `calc(${shape.width}px * var(--scale, 1))`;
+  if (shape.image) {
+    const image = document.createElementNS(SVG, "image");
+    image.setAttribute("href", shape.image.href);
+    for (const key of ["x", "y", "width", "height"] as const) image.setAttribute(key, shape.image[key].toFixed(1));
+    image.setAttribute("class", "shot");
+    svg.append(image);
+  }
   for (const fill of shape.fills ?? []) {
     const path = document.createElementNS(SVG, "path");
     path.setAttribute("d", fill.d);
@@ -316,6 +331,22 @@ function compareEl(sketch: BoardSketch): HTMLDivElement {
   return div;
 }
 
+const LIKE = { latin: "Think of it like", cjk: "可以把它想成" } as const;
+
+/** "Think of it like…": the idea and the familiar thing as two titles, each part of the one
+ * beside its match in the other. */
+function analogyEl(sketch: BoardSketch): HTMLDivElement {
+  const pairs = sketch.pairs ?? [];
+  const words = (sketch.idea ?? "") + (sketch.like ?? "") + pairs.map((p) => p.idea + p.like).join("");
+  const div = el("div", `analogy ${face(words)}`);
+  div.append(el("div", "lead", `${LIKE[face(words)]} ${sketch.like ?? ""}`));
+  const grid = el("div", "pairs");
+  grid.append(el("div", "title", sketch.idea ?? ""), el("div", "is"), el("div", "title like", sketch.like ?? ""));
+  for (const pair of pairs) grid.append(el("div", "", pair.idea), el("div", "is", "↔"), el("div", "like", pair.like));
+  div.append(grid);
+  return div;
+}
+
 function codeEl(sketch: BoardSketch): HTMLDivElement {
   const div = el("div", "code");
   if (sketch.language) div.append(el("span", "lang", sketch.language));
@@ -368,7 +399,9 @@ function blockEl(block: BoardBlockScene, seed: number): HTMLDivElement {
 function write(block: HTMLDivElement, start: number): number {
   block.classList.add("write");
   let at = start;
-  for (const node of block.querySelectorAll<HTMLElement>(".heading, .line, .chain, table, .formula, .compare, .code")) {
+  for (const node of block.querySelectorAll<HTMLElement>(
+    ".heading, .line, .chain, table, .formula, .compare, .analogy, .code",
+  )) {
     const text = node.textContent ?? "";
     const boxed = node.tagName === "TABLE" || !node.matches(".heading, .line, .chain");
     const ms = boxed ? 800 : writeMs(text);
@@ -382,7 +415,7 @@ function write(block: HTMLDivElement, start: number): number {
   }
   const svg = block.querySelector("svg.sketch");
   if (svg) {
-    for (const path of svg.querySelectorAll<SVGPathElement>("path.area, path.dashed, circle")) {
+    for (const path of svg.querySelectorAll<SVGElement>("image.shot, path.area, path.dashed, circle")) {
       path.style.setProperty("--delay", `${at}ms`); // faded in, not drawn: a dash pattern stays
     }
     for (const path of svg.querySelectorAll<SVGPathElement>("path:not(.area):not(.dashed)")) {
