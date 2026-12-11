@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 
@@ -40,28 +41,15 @@ class ReadFormulaStep:
         source = ctx.source
         if source is None or not ctx.crops:
             return
+        # Every formula at once: each is one vision call of ~4 s, and the lesson waits for them.
+        regions = [r for r in source.regions if r.id in ctx.crops]
+        readings = await asyncio.gather(*(self._read(ctx, ctx.crops[r.id]) for r in regions))
         changed = False
-        for region in source.regions:
-            crop = ctx.crops.get(region.id)
-            if crop is None:
-                continue
-            messages = [
-                Message(role="system", content=self._prompts.text("formula_reader.v1.md")),
-                Message(
-                    role="user",
-                    content="Read this formula.",
-                    image_base64=base64.b64encode(crop).decode(),
-                ),
-            ]
-            try:
-                completion = await self._gateway.complete("vision", messages, json_output=False)
-            except (ModelTimeoutError, ModelUnavailableError) as error:
+        for region, latex in zip(regions, readings, strict=True):
+            if latex is None:
                 # Keep the OCR reading; the formula is still explained, just less exactly.
-                ctx.notes.append(f"{region.id}: vision unavailable ({error.code}), kept OCR text")
-                continue
-            ctx.record(completion)
-            latex = clean_latex(completion.text)
-            if latex:
+                ctx.notes.append(f"{region.id}: vision unavailable, kept OCR text")
+            elif latex:
                 region.latex = latex
                 region.text = latex
                 changed = True
@@ -71,3 +59,20 @@ class ReadFormulaStep:
             source.source_id = hashlib.sha256(normalize(source.text).encode()).hexdigest()
         if not source.text.strip():
             raise OcrEmptyError("no text found in the selection")
+
+    async def _read(self, ctx: RequestContext, crop: bytes) -> str | None:
+        """The crop as LaTeX; None when no vision model answered."""
+        messages = [
+            Message(role="system", content=self._prompts.text("formula_reader.v1.md")),
+            Message(
+                role="user",
+                content="Read this formula.",
+                image_base64=base64.b64encode(crop).decode(),
+            ),
+        ]
+        try:
+            completion = await self._gateway.complete("vision", messages, json_output=False)
+        except (ModelTimeoutError, ModelUnavailableError):
+            return None
+        ctx.record(completion)
+        return clean_latex(completion.text)

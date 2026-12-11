@@ -74,7 +74,8 @@ ocr:
   engine: hybrid
   lang: ch # paddle only: Chinese + English
   layout: true # paddle only: PP-DocLayout splits the crop into text / formula / table / code / figure
-  layout_model: PP-DocLayout-L
+  # S: ~1.6 s a selection, found the same formulas and tables as L (~7.8 s) on our test pages.
+  layout_model: PP-DocLayout-S
 
 voice:
   # Speech out. windows: the voices installed in Windows (free, local, ~0.1-0.3 s a sentence)
@@ -165,9 +166,13 @@ model_sets:
     filler:
       - { provider: opendev, model: claude-sonnet-5-5 }
       - { provider: opendev, model: qwen-max }
-    vision: # the whole screen + the prompt: gpt-5.4-mini 4 s, gemini-3.5-flash 6 s, qwen3-vl-plus 11-12 s
-      - { provider: opendev, model: gpt-5.4-mini }
+    # The whole screen + the prompt: gpt-5.4-mini 4 s, gemini-3.5-flash 6 s, qwen3-vl-plus 11-12 s.
+    # One formula crop (2026-12-11, 3 crops): claude-sonnet-5-5 4.0-5.0 s, all exact;
+    # gemini-3.5-flash 3.9-6.0 s, all exact; gpt-5.4 3.7-4.0 s, dropped a sum's lower bound;
+    # qwen3-vl-plus 3.8-4.7 s, misread a letter. gpt-5.4-mini answered HTTP 503 every time.
+    vision:
       - { provider: opendev, model: gemini-3.5-flash }
+      - { provider: opendev, model: qwen3-vl-plus }
     narrator:
       - { provider: opendev, model: qwen-flash }
       - { provider: opendev, model: qwen-plus }

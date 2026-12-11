@@ -164,6 +164,8 @@ class IngestStep:
                 kind = _classify_lines(block_lines)
             if kind == "text" and looks_like_table(block_lines):
                 kind = "table"  # a table drawn without borders
+            elif kind == "text" and block_lines and _classify_lines(block_lines) == "code":
+                kind = "code"  # the layout models have no code class: indentation tells
             raws.append(
                 RawRegion(
                     kind=kind,
