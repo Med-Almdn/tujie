@@ -1,0 +1,349 @@
+{
+ "input": {
+  "question": "What is recursion in programming?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 140033,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "What recursion means in programming",
+  "goal": "You'll understand recursion as a function solving a problem by calling a smaller version of itself, and why it must have a stopping point.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The core idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A tiny code example",
+    "purpose": "worked_example",
+    "plan": "Show factorial with real code: factorial(4) = 4 × factorial(3), down to factorial(1) = 1. Trace the calls and returns so the learner sees both the going down and the building back up: 1, then 2, then 6, then 24."
+   },
+   {
+    "id": "b3",
+    "title": "Why people use recursion",
+    "purpose": "definition",
+    "plan": "Explain that recursion is useful when a problem naturally breaks into smaller copies of itself, like folders inside folders or tree nodes with child nodes. Contrast briefly with a loop: loops repeat steps; recursion repeats structure."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Use one concrete mistake: calling the function again without making the input smaller, like f(n) calling f(n). Mention the result: infinite recursion or stack overflow. Also note that a correct recursive function must always move toward the base case."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with a short recap: recursion is a function calling itself on a smaller version of the same problem until a base case gives a direct answer. Keep it to one memorable sentence."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Recursion: a function solving a problem by calling itself on a smaller version, until it reaches a base case."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the essence of recursion. A function solves a problem by breaking it down into a smaller version of the same problem, and keeps doing this until it reaches a simple case that can be solved directly. This approach is powerful for problems that naturally divide into similar subproblems."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Common Mistake",
+     "lines": [
+      "f(n) calls f(n)",
+      "without changing n"
+     ],
+     "marks": [
+      {
+       "text": "f(n) calls f(n)",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "f(5)",
+       "f(5)",
+       "f(5)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Always move toward the base case!"
+     ],
+     "marks": [
+      {
+       "text": "Always move toward the base case!",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "A common mistake in recursion is when a function calls itself without making the input smaller. For example, if f(n) calls f(n) again, it leads to an infinite loop of the same call. This can cause infinite recursion or a stack overflow."
+    },
+    {
+     "block_id": "e402",
+     "say": "To avoid this, a correct recursive function must always make progress towards the base case. It should change the input in a way that brings it closer to the stopping point where the function can return a direct answer."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why people use recursion",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "When to use recursion",
+     "lines": [
+      "Problem breaks into smaller copies of itself.",
+      "Like folders in folders, or tree nodes with child nodes."
+     ],
+     "marks": [
+      {
+       "text": "Problem breaks into smaller copies of itself.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Smaller problem",
+       "Even smaller problem"
+      ],
+      "center": "Problem",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Recursion is a powerful tool when the problem you're solving naturally splits into smaller versions of the same problem. Think of it like a folder that contains more folders, or a tree where each node has child nodes. Each smaller part looks just like the bigger one, only smaller."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A tiny code example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Factorial function in Python",
+     "lines": [
+      "def factorial(n):",
+      "if n == 1:",
+      "return 1",
+      "else:",
+      "return n * factorial(n-1)"
+     ],
+     "marks": [
+      {
+       "text": "n * factorial(n-1)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "trace",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "step",
+        "n",
+        "result"
+       ],
+       [
+        "1",
+        "4",
+        ""
+       ],
+       [
+        "2",
+        "3",
+        ""
+       ],
+       [
+        "3",
+        "2",
+        ""
+       ],
+       [
+        "4",
+        "1",
+        "1"
+       ],
+       [
+        "5",
+        "2",
+        "2"
+       ],
+       [
+        "6",
+        "3",
+        "6"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def factorial(n):\n    if n == 1:\n        return 1\n    else:\n        return n * factorial(n-1)\nfactorial(4)",
+      "language": "python",
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Trace of the function calls and returns",
+     "lines": [
+      "factorial(4) → 4 × factorial(3)",
+      "factorial(3) → 3 × factorial(2)",
+      "factorial(2) → 2 × factorial(1)",
+      "factorial(1) = 1 (base case)"
+     ],
+     "marks": [
+      {
+       "text": "factorial(1) = 1 (base case)",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Building up the result",
+     "lines": [
+      "factorial(1) = 1",
+      "factorial(2) = 2 × 1 = 2",
+      "factorial(3) = 3 × 2 = 6",
+      "factorial(4) = 4 × 6 = 24"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. Here's a simple recursive function that calculates the factorial of a number, which is 4 times 3 times 2 times 1 for factorial 4. As you can see, the function calls itself with a smaller value each time, until it reaches the base case of 1. Let's trace this function step by step to understand how it works."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, we start with factorial 4, which leads to 4 times factorial 3. Then, factorial 3 leads to 3 times factorial 2, and so on, until we hit the base case of factorial 1, which simply returns 1. This is the stopping point that prevents the function from calling itself indefinitely."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now, as the function calls unwind, we start building up the result. The base case gives us 1, then factorial 2 becomes 2 times 1, which is 2, and so on, until we get the final result of 24 for factorial 4. This shows both the going down and the building back up of the recursive process."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 100003,
+  "total_cost_cny": 0.200169
+ },
+ "seconds": 100.0
+}

@@ -1,0 +1,233 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 213600,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "When to choose UDP",
+  "goal": "You'll see that UDP is the right pick when low delay matters more than perfect delivery and your app can handle missing or out-of-order data.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The tradeoff UDP makes",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Good fits for UDP",
+    "purpose": "example",
+    "plan": "Give 4 concrete cases: voice/video calls, online games, live streaming, DNS query. For each, state why low latency or one-shot request matters more than perfect delivery, and note that newer data often replaces older data."
+   },
+   {
+    "id": "b3",
+    "title": "When UDP is the wrong choice",
+    "purpose": "mistake",
+    "plan": "Contrast with file download, web page transfer, login/payment data. Explain that if every byte must arrive correctly and in order, TCP is usually the better default; warn against thinking 'UDP is always better because it's faster.'"
+   },
+   {
+    "id": "b4",
+    "title": "The decision rule",
+    "purpose": "summary",
+    "plan": "End with a simple rule of thumb in one sentence: use UDP when delay hurts more than occasional loss, and use TCP when completeness and order matter more. Include a tiny compare sketch with 'loss-tolerant + time-sensitive' versus 'must be exact'."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "The decision rule",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Use UDP when delay is more critical than occasional loss.",
+      "Use TCP when completeness and order are essential."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "loss-tolerant + time-sensitive",
+      "right": "must be exact",
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "To sum it up, here's a simple rule of thumb to decide between UDP and TCP. If your application can handle some data loss but needs to minimize delays, like in live streaming or online gaming, go with UDP. But if every piece of data must arrive correctly and in the right order, such as for file transfers or web pages, stick with TCP. The sketch on the side shows this tradeoff: on the left, where we can tolerate some loss but need low latency, and on the right, where accuracy and order are non-negotiable."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "When UDP is the wrong choice",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "When to avoid UDP",
+     "lines": [
+      "File downloads",
+      "Web page transfers",
+      "Login/payment data"
+     ],
+     "marks": [
+      {
+       "text": "Login/payment data",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Don't assume UDP is always better just because it's faster."
+     ],
+     "marks": [
+      {
+       "text": "Don't assume UDP is always better",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's look at the situations where using UDP is not a good idea. For file downloads, web page transfers, and especially login or payment data, every single byte needs to be delivered correctly and in order. In these cases, TCP is usually the better choice."
+    },
+    {
+     "block_id": "e302",
+     "say": "It's important to understand that while UDP is faster, it's not always the best choice. Assuming UDP is superior simply because of its speed can lead to problems, especially when data integrity and order are critical."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Good fits for UDP",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Voice/Video Calls: Real-time communication.",
+      "Latency is critical, some packet loss is acceptable."
+     ],
+     "marks": [
+      {
+       "text": "Latency is critical",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Online Games: Fast response to player actions.",
+      "Out-of-order packets are handled by game logic."
+     ],
+     "marks": [
+      {
+       "text": "Fast response to player actions",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Live Streaming: Continuous data flow.",
+      "New frames replace older ones, reducing impact of loss."
+     ],
+     "marks": [
+      {
+       "text": "Continuous data flow",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "DNS Query: Quick, one-shot request-response.",
+      "Single packet loss is usually recoverable."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's look at some concrete cases where UDP is a good fit. First, consider voice or video calls. In these scenarios, latency is critical because any delay can disrupt the flow of conversation, making it feel unnatural. A small amount of packet loss, which might cause a brief audio glitch or a pixelated image, is often acceptable and less noticeable than the delay caused by retransmitting lost packets. Newer data, like the next spoken word or the next frame, often replaces the old, so the occasional loss is not a major issue."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, online games. Here, fast response to player actions is key for an engaging experience. Players need their inputs, such as moving a character or firing a weapon, to be processed quickly. Out-of-order packets, which might happen due to network conditions, can be managed by the game’s internal logic, which can discard outdated information and prioritize the most recent state. This makes UDP a suitable choice, as it allows for lower latency and quicker updates, even if some packets are lost or arrive out of order."
+    },
+    {
+     "block_id": "e203",
+     "say": "For live streaming, the continuous flow of data is crucial. Whether it's a sports event or a concert, viewers expect a smooth, uninterrupted stream. While packet loss can cause a momentary drop in quality, the nature of video content means that newer frames will quickly replace the older ones, effectively minimizing the impact of any loss. The ability of UDP to provide a steady, low-latency stream makes it ideal for this use case, even though it doesn't guarantee the delivery of every single packet."
+    },
+    {
+     "block_id": "e204",
+     "say": "Finally, let's talk about DNS queries. These are quick, one-shot request-response interactions. When you type a website address into your browser, a DNS query is sent to translate the domain name into an IP address. The response is expected to be fast, and since the query is typically small, the chance of packet loss is minimal. Even if a packet is lost, the client can simply resend the request, making the occasional loss manageable. The speed and efficiency of UDP make it a great choice for these types of transactions, where a quick, one-time exchange is all that's needed."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 139830,
+  "total_cost_cny": 0.160392
+ },
+ "seconds": 139.9
+}

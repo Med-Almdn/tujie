@@ -1,0 +1,541 @@
+{
+ "input": {
+  "question": "What is a derivative, intuitively?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 167346,
+ "first_sound": 1.8,
+ "lesson": {
+  "title": "What a derivative is, intuitively",
+  "goal": "You'll see that a derivative is the instantaneous rate of change: how fast something is changing right now.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A speedometer idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "From rate to slope",
+    "purpose": "visual",
+    "plan": "Show a curve of position versus time, using a simple increasing curve like x^2. Draw two nearby points and the secant line, then show the tangent at one point. Explain that average rate is the secant slope, and the derivative is the tangent slope at that point."
+   },
+   {
+    "id": "b3",
+    "title": "A tiny worked example",
+    "purpose": "worked_example",
+    "plan": "Use f(x) = x^2 at x = 3. Compute average slopes from 3 to 4, 3 to 3.5, and 3 to 3.1: 7, 6.5, 6.1. Show they approach 6, so the derivative at 3 is 6. Keep the focus on the pattern, not formal limit notation."
+   },
+   {
+    "id": "b4",
+    "title": "What people often mix up",
+    "purpose": "mistake",
+    "plan": "Contrast function value and derivative with one point on a hill: height versus steepness. Use x^2 at x = 3: value is 9, derivative is 6. Clear up that a derivative is not 'the y-value' and not 'change over a big interval'."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize with two anchor images from earlier: speedometer and tangent slope. End with one sentence: the derivative tells how fast a quantity is changing right now."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "What people often mix up",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Function value vs. derivative",
+     "lines": [
+      "f(x) = x² at x = 3",
+      "Value: f(3) = 9",
+      "Derivative: f'(3) = 6"
+     ],
+     "marks": [
+      {
+       "text": "f(3) = 9",
+       "color": "yellow"
+      },
+      {
+       "text": "f'(3) = 6",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 3.0,
+        "y": 9.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 9.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "label": "height 9",
+        "style": "dashed"
+       },
+       {
+        "from": "B",
+        "to": "A",
+        "label": "steepness 6",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "B",
+         "C",
+         "D"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": "θ",
+        "right": false
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's clarify a common confusion. Imagine you're on a hill described by the function f(x) = x squared. At x equals 3, the height, or the value of the function, is 9. But the steepness, which is the derivative, is 6. The height tells us where we are, while the steepness tells us how quickly the ground is rising as we move forward."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "A speedometer measures",
+      "how fast you're going",
+      "right now."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "P",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 2.0,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "tangent",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "The tangent slope",
+      "gives the rate",
+      "at that point."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "f(x) = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       4.0
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "R",
+        "x": 3.0,
+        "y": 9.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 3.01,
+        "y": 9.0601,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "R",
+        "to": "S",
+        "label": "secant",
+        "style": "dashed"
+       },
+       {
+        "from": "R",
+        "to": "S",
+        "label": "tangent",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "The derivative tells",
+      "how fast a quantity is changing",
+      "right now."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's tie it all together with two images from earlier."
+    },
+    {
+     "block_id": "e501",
+     "say": "First, the speedometer. It shows your speed at this very moment, not over a long stretch of road."
+    },
+    {
+     "block_id": "e502",
+     "say": "And then, the tangent to a curve. The slope of the tangent line gives us the exact rate of change at that single point, not an average over a distance."
+    },
+    {
+     "block_id": "e503",
+     "say": "So, in one sentence: the derivative tells how fast a quantity is changing right now. That's the key idea to take away from today's lesson."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "From rate to slope",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Position vs. Time",
+     "lines": [
+      "f(x) = x^2",
+      "P: (1, 1)",
+      "Q: (2, 4)"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "f(x) = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.0
+      ],
+      "y_range": null,
+      "x_label": "time (s)",
+      "y_label": "position (m)",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 2.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "secant",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Average rate = slope of secant",
+      "Instantaneous rate = slope of tangent"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "f(x) = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.0
+      ],
+      "y_range": null,
+      "x_label": "time (s)",
+      "y_label": "position (m)",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 2.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "secant",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's visualize a simple function, f of x equals x squared, which represents position versus time. Here are two points on the curve, P at 1, 1 and Q at 2, 4. The dashed line between them is called the secant."
+    },
+    {
+     "block_id": "e202",
+     "say": "The average rate of change between these two points is given by the slope of the secant line. Now, if we want to know the instantaneous rate of change at point P, we look at the slope of the tangent line at that point. This tangent slope is what we call the derivative."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A tiny worked example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "f(x) = x² at x = 3",
+     "lines": [
+      "Average slope from 3 to 4: 7",
+      "Average slope from 3 to 3.5: 6.5",
+      "Average slope from 3 to 3.1: 6.1"
+     ],
+     "marks": [
+      {
+       "text": "Average slope from 3 to 3.1: 6.1",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Finding the derivative at x = 3",
+     "lines": [
+      "x = 3 to 4: (16 - 9) / (4 - 3) = 7",
+      "x = 3 to 3.5: (12.25 - 9) / (3.5 - 3) = 6.5",
+      "x = 3 to 3.1: (9.61 - 9) / (3.1 - 3) = 6.1",
+      "Approaches 6 as the interval gets smaller"
+     ],
+     "marks": [
+      {
+       "text": "Approaches 6 as the interval gets smaller",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now, let's look at a tiny worked example using the function f of x equals x squared, at x equals 3. We'll compute the average slopes for a few intervals. First, the average slope from 3 to 4 is 7. Next, the average slope from 3 to 3.5 is 6.5. And finally, the average slope from 3 to 3.1 is 6.1. Notice how as the points get closer, the average slope is approaching 6."
+    },
+    {
+     "block_id": "e302",
+     "say": "Let's walk through these calculations. From x equals 3 to 4, we have 16 minus 9 over 4 minus 3, which gives us 7. From x equals 3 to 3.5, it's 12.25 minus 9 over 3.5 minus 3, giving us 6.5. And from x equals 3 to 3.1, it's 9.61 minus 9 over 3.1 minus 3, which results in 6.1. As you can see, as the interval between the points gets smaller, the average slope approaches 6. This means the derivative of f of x at x equals 3 is 6."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 116238,
+  "total_cost_cny": 0.204831
+ },
+ "seconds": 116.3
+}

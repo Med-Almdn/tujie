@@ -166,6 +166,9 @@ model_sets:
       - { provider: opendev, model: qwen-plus }
     filler:
       - { provider: opendev, model: claude-sonnet-5-5 }
+      # Before qwen-max: on 2026-12-11 the gateway refused (HTTP 502) every new Claude request
+      # longer than ~3.5k chars, and qwen-max boards had wrong arithmetic (eval 4.64 -> 3.66).
+      - { provider: opendev, model: gpt-5.4 }
       - { provider: opendev, model: qwen-max }
     # The whole screen + the prompt: gpt-5.4-mini 4 s, gemini-3.5-flash 6 s, qwen3-vl-plus 11-12 s.
     # One formula crop (2026-12-11, 3 crops): claude-sonnet-5-5 4.0-5.0 s, all exact;

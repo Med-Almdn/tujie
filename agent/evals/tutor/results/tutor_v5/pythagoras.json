@@ -1,0 +1,333 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 169635,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "Why a right triangle has a² + b² = c²",
+  "goal": "You'll understand what the Pythagorean theorem says and see a simple reason it must be true.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the theorem is really saying",
+    "purpose": "definition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why it’s true: rearrange the same area",
+    "purpose": "visual",
+    "plan": "Draw a large square of side a + b containing four identical right triangles and a tilted inner square with side c. Show the large square's area two ways: as (a + b)² and as 4 × ½ab + c², then simplify to a² + b² = c²."
+   },
+   {
+    "id": "b3",
+    "title": "Work the algebra from the picture",
+    "purpose": "worked_example",
+    "plan": "Starting from the area picture already introduced, write the steps: large square = (a + b)²; four triangles total = 2ab; leftover middle square = c²; so (a + b)² = 2ab + c²; expand to a² + 2ab + b² = 2ab + c²; cancel 2ab; get a² + b² = c². Keep it purely tied to the diagram."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two classic mistakes: it works only for right triangles, and c must be the side opposite the 90° angle. Use a quick contrast: for sides 2 and 3 in a right triangle, c = √13, not 5; and in a non-right triangle the relation does not hold."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Summarize the meaning and reason in one compact statement: in any right triangle, the area of the square on the longest side equals the sum of the areas of the squares on the other two sides. End with that exact takeaway."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "In any right triangle, the area of the square on the longest side equals the sum of the areas of the squares on the other two sides."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "This is the essence of the Pythagorean theorem. It's a fundamental truth about right triangles and the relationship between their sides. Remember this as your key takeaway from our lesson today: in any right triangle, the area of the square on the longest side equals the sum of the areas of the squares on the other two sides."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work the algebra from the picture",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": "Algebra from the picture",
+     "lines": [
+      "large square = (a + b)²",
+      "4 triangles total = 2ab",
+      "middle square = c²",
+      "(a + b)² = 2ab + c²",
+      "a² + 2ab + b² = 2ab + c²",
+      "a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's now work through the algebra, starting with what we've seen in the diagram. The area of the large square is (a + b) squared. The four triangles together have an area of 2 times a times b. And the leftover middle square, which has a side length of c, gives us c squared. Putting it all together, (a + b) squared equals 2ab plus c squared. Expanding (a + b) squared, we get a squared plus 2ab plus b squared, which equals 2ab plus c squared. Finally, when we cancel out the 2ab on both sides, we are left with a squared plus b squared equals c squared, exactly as the Pythagorean theorem states."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why it’s true: rearrange the same area",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Rearrange the same area",
+     "lines": [
+      "Large square: (a + b)²",
+      "4 triangles: 4 × ½ab",
+      "Inner square: c²"
+     ],
+     "marks": [
+      {
+       "text": "(a + b)²",
+       "color": "yellow"
+      },
+      {
+       "text": "c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 4.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 4.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 4.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 2.0,
+        "y": 4.0,
+        "label": null
+       },
+       {
+        "name": "H",
+        "x": 0.0,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "E",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "F",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "H",
+        "label": null,
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "color": null
+       },
+       {
+        "points": [
+         "E",
+         "F",
+         "G",
+         "H"
+        ],
+        "color": null
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's a large square with side a plus b. It contains four identical right triangles and an inner square with side c. We can calculate the area of the large square in two ways. First, as the square of its side, which is (a + b) squared. Second, by adding the areas of the four triangles and the inner square. Each triangle has an area of half ab, so all four together make 2ab. The inner square has an area of c squared. So, the total area is also 2ab plus c squared. Since both expressions represent the same area, we set them equal to each other: (a + b) squared equals 2ab plus c squared."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Mistake 1: Only for right triangles",
+     "lines": [
+      "Pythagorean theorem → right triangles only",
+      "Non-right triangles: a² + b² ≠ c²"
+     ],
+     "marks": [
+      {
+       "text": "right triangles only",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Example with sides 2 and 3",
+     "lines": [
+      "Right triangle: 2, 3, √13 (not 5)",
+      "c = √(2² + 3²) = √13"
+     ],
+     "marks": [
+      {
+       "text": "√13 (not 5)",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Mistake 2: c must be the hypotenuse",
+     "lines": [
+      "c: always the side opposite 90°",
+      "Not any side, even if it's longest"
+     ],
+     "marks": [
+      {
+       "text": "opposite 90°",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's address some common misunderstandings. The first one is that the Pythagorean theorem applies exclusively to right triangles. For any other type of triangle, the relationship a squared plus b squared equals c squared does not hold."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's an example. If you have a right triangle with sides 2 and 3, the hypotenuse, which is the side opposite the 90 degree angle, is the square root of 13, not 5. That’s because c equals the square root of 2 squared plus 3 squared, which gives us the square root of 13. It's important to calculate it correctly and not assume it's 5 just because 2 plus 3 is 5."
+    },
+    {
+     "block_id": "e403",
+     "say": "The second mistake is assuming that c can be any side, even if it's the longest. In fact, c must always be the side opposite the 90 degree angle. This is crucial for the theorem to work as intended."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 126639,
+  "total_cost_cny": 0.216388
+ },
+ "seconds": 126.7
+}

@@ -1,0 +1,558 @@
+{
+ "input": {
+  "selected_text": "A neural network is made of layers of neurons. Each neuron applies weights and an activation function. Training adjusts the weights using gradient descent to minimise a loss function."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 197511,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "How a neural network actually learns",
+  "goal": "You'll see how layers, weights, activations, loss, and gradient descent fit together to make a neural network improve from mistakes.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From inputs to a guess",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What training is trying to reduce",
+    "purpose": "definition",
+    "plan": "Define the loss function as the measure of how wrong the network's output is. Use a simple classification example: true answer is cat, network says cat 0.2 and dog 0.8, so the loss is high; if it says cat 0.9, loss is low. Emphasize that training is not directly chasing the right weights; it is chasing lower loss."
+   },
+   {
+    "id": "b3",
+    "title": "How gradient descent changes weights",
+    "purpose": "worked_example",
+    "plan": "Use one weight and a tiny numeric example. Prediction = weight × input, with input 2; target 10. Start with weight 3, so prediction 6 and error is too low. Show that increasing the weight raises the prediction toward 10, while decreasing it makes it worse. Then state that gradient descent uses the slope of loss to decide which direction to move each weight, a little at a time."
+   },
+   {
+    "id": "b4",
+    "title": "Where learners get confused",
+    "purpose": "mistake",
+    "plan": "Clear up the classic confusion that the network does not try random weights until one works. Contrast random guessing with guided downhill movement on a hill sketch: loss high at the top, lower downhill. Mention that the activation function matters because it lets changing one weight have useful, non-linear effects through the layers."
+   },
+   {
+    "id": "b5",
+    "title": "Putting the whole loop together",
+    "purpose": "summary",
+    "plan": "Summarize the training loop as a 4-step cycle: forward pass makes a guess, loss measures wrongness, gradients tell how each weight affected the loss, update nudges weights. Use a simple cycle sketch with those four labels. End with the one-sentence takeaway that a neural network learns by turning mistakes into small weight changes."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "Putting the whole loop together",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Training loop in 4 steps",
+     "lines": [
+      "Forward pass: makes a guess",
+      "Loss: measures wrongness",
+      "Gradients: how each weight affects loss",
+      "Update: nudges weights"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "Forward pass",
+       "Loss",
+       "Gradients",
+       "Update"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "A neural network learns by turning mistakes into small weight changes."
+     ],
+     "marks": [
+      {
+       "text": "turning mistakes into small weight changes",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's put the whole training process into a simple cycle. First, the forward pass makes a guess based on the current weights. Then, the loss function measures how wrong that guess is. Next, we calculate gradients to see how each weight contributed to the loss. Finally, the update step uses these gradients to nudge the weights a little bit, improving the network. This cycle repeats over and over, gradually refining the model."
+    },
+    {
+     "block_id": "e502",
+     "say": "And here's the key takeaway: A neural network learns by turning its mistakes into small, calculated adjustments to its weights. It's this continuous, iterative process that allows the network to improve over time, making better predictions with each cycle."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where learners get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "A common misunderstanding",
+     "lines": [
+      "Neural networks don't try random weights.",
+      "They follow a guided path to lower loss."
+     ],
+     "marks": [
+      {
+       "text": "Neural networks don't try random weights.",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 2.0,
+        "y": 2.5,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 6.0,
+        "y": 1.5,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 8.0,
+        "y": 1.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "E",
+        "label": null,
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Why activation functions matter",
+     "lines": [
+      "Activation functions add non-linearity.",
+      "Small changes in weight can have big effects."
+     ],
+     "marks": [
+      {
+       "text": "Small changes in weight can have big effects.",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up a classic confusion. People often think neural networks just try random weights until one works. That's not how it happens. Instead, the network follows a guided path, moving from higher loss to lower loss, like going downhill on this slope."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's why activation functions are important. They introduce non-linear behavior, which means small changes in weights can have significant effects through the layers. This allows the network to learn complex patterns and make more accurate predictions."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What training is trying to reduce",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Loss function: how wrong is the guess?",
+     "lines": [
+      "Measures the error in output.",
+      "Lower loss = better guess."
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Example: classifying a cat",
+     "lines": [
+      "True: Cat",
+      "Guess: Cat 0.2, Dog 0.8 → High loss",
+      "Guess: Cat 0.9, Dog 0.1 → Low loss"
+     ],
+     "marks": [
+      {
+       "text": "High loss",
+       "color": "orange"
+      },
+      {
+       "text": "Low loss",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Training chases lower loss, not right weights directly."
+     ],
+     "marks": [
+      {
+       "text": "lower loss",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "The loss function measures how wrong the network's output is. The goal of training is to make this value as low as possible, which means the network's guess is getting closer to the true answer."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let's take a simple classification example. If the true answer is a cat, but the network guesses that it's a cat with only 0.2 probability and a dog with 0.8, the loss will be high, indicating a bad guess. However, if the network says it's a cat with 0.9 probability, the loss will be much lower, showing a better guess."
+    },
+    {
+     "block_id": "e203",
+     "say": "It's important to understand that during training, the network isn't trying to find the exact right weights immediately. Instead, it's focused on reducing the loss. By minimizing the loss, the network gradually adjusts its weights to make better predictions over time."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How gradient descent changes weights",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Tiny example: weight × input",
+     "lines": [
+      "Input = 2",
+      "Target = 10",
+      "Weight = 3 → Prediction = 6"
+     ],
+     "marks": [
+      {
+       "text": "Prediction = 6",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": [
+       0.0,
+       5.0
+      ],
+      "y_range": null,
+      "x_label": "Weight",
+      "y_label": "Prediction",
+      "points": [
+       {
+        "name": "A",
+        "x": 3.0,
+        "y": 6.0,
+        "label": "Weight 3, Prediction 6"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Adjusting the weight",
+     "lines": [
+      "Increase weight → Prediction increases",
+      "Decrease weight → Prediction decreases",
+      "Right direction: increase weight",
+      "Wrong direction: decrease weight"
+     ],
+     "marks": [
+      {
+       "text": "Right direction: increase weight",
+       "color": "green"
+      },
+      {
+       "text": "Wrong direction: decrease weight",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "2*x",
+        "label": "Prediction = 2*weight"
+       }
+      ],
+      "x_range": [
+       0.0,
+       5.0
+      ],
+      "y_range": null,
+      "x_label": "Weight",
+      "y_label": "Prediction",
+      "points": [
+       {
+        "name": "B",
+        "x": 3.0,
+        "y": 6.0,
+        "label": ""
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 8.0,
+        "label": ""
+       },
+       {
+        "name": "D",
+        "x": 2.0,
+        "y": 4.0,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "label": "Increase weight",
+        "style": "arrow"
+       },
+       {
+        "from": "B",
+        "to": "D",
+        "label": "Decrease weight",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Gradient descent in action",
+     "lines": [
+      "Slope of loss guides adjustments",
+      "Move weights a little at a time"
+     ],
+     "marks": [
+      {
+       "text": "Slope of loss guides adjustments",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "E",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 3.0,
+        "y": -1.0,
+        "label": null
+       },
+       {
+        "name": "H",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "F",
+        "label": "Increase weight",
+        "style": "line"
+       },
+       {
+        "from": "E",
+        "to": "G",
+        "label": "Decrease weight",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's use a simple example to see how this works. We have an input of 2, and we want our prediction to be 10, which is our target. If we start with a weight of 3, the prediction is 6, which is too low."
+    },
+    {
+     "block_id": "e302",
+     "say": "If we increase the weight, the prediction also increases, moving closer to our target. On the other hand, if we decrease the weight, the prediction gets further away from the target. So, the right direction to move the weight is to increase it, not decrease it."
+    },
+    {
+     "block_id": "e303",
+     "say": "Gradient descent uses the slope of the loss function to decide which direction to adjust each weight. It makes small, guided changes to the weights, moving them in the direction that reduces the loss, bit by bit."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 138276,
+  "total_cost_cny": 0.208419
+ },
+ "seconds": 138.3
+}

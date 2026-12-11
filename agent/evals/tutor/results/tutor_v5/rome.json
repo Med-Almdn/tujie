@@ -1,0 +1,352 @@
+{
+ "input": {
+  "question": "Why did the Western Roman Empire fall?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 199027,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "Why the Western Roman Empire fell",
+  "goal": "You'll see that the Western Empire did not collapse from one single blow, but from several long pressures that made it too weak to recover.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Not one cause, but a weakening system",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "The main pressures, one by one",
+    "purpose": "definition",
+    "plan": "Lay out four causes clearly: political instability, economic problems, military weakness, and external invasions/migrations. Briefly define each and show how each made the next worse, using a cause-and-effect chain rather than a list."
+   },
+   {
+    "id": "b3",
+    "title": "A short timeline of the fall",
+    "purpose": "visual",
+    "plan": "Use a timeline with a few anchor events: 376 Goths enter empire, 378 Adrianople, 410 sack of Rome, 455 Vandals sack Rome, 476 deposition of Romulus Augustulus. Emphasize that 476 is the symbolic end, not the only moment the empire 'fell'."
+   },
+   {
+    "id": "b4",
+    "title": "Why the East survived longer",
+    "purpose": "analogy",
+    "plan": "Contrast West and East side by side: East had richer cities, stronger tax base, and more defensible position; West had fewer resources and longer vulnerable frontiers. This helps answer why 'Rome' did not fully disappear in 476, because the Eastern Roman Empire continued."
+   },
+   {
+    "id": "b5",
+    "title": "What to remember",
+    "purpose": "summary",
+    "plan": "End with one sentence: the Western Roman Empire fell because repeated internal crises made it too weak to handle external shocks. Mention that historians debate details, but most reject a single-cause explanation."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "What to remember",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "The Western Roman Empire fell due to a combination of factors.",
+      "Repeated internal crises weakened it over time, making it vulnerable to external pressures."
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Historians debate the details, but most agree: no single-cause explanation.",
+      "It was a complex process with multiple contributing factors."
+     ],
+     "marks": [
+      {
+       "text": "no single-cause explanation",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To sum up, the Western Roman Empire didn't collapse from a single event, but rather from a series of internal and external pressures that built up over time. Repeated internal crises, such as political instability and economic troubles, made the empire too weak to handle the external shocks like invasions and migrations."
+    },
+    {
+     "block_id": "e502",
+     "say": "While historians do debate the specifics, they generally reject the idea of a single-cause explanation. The fall of the Western Roman Empire was a complex process involving many interrelated factors. This is what we should remember when thinking about this period in history."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A short timeline of the fall",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "476: A symbolic date, not the only fall."
+     ],
+     "marks": [
+      {
+       "text": "476: A symbolic date, not the only fall.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "It's important to note that 476 is often seen as the end, but it wasn't the only moment the empire 'fell'. The decline was a gradual process, with many significant events leading up to this symbolic date."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "The main pressures, one by one",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Four Main Pressures",
+     "lines": [
+      "Political Instability",
+      "Economic Problems",
+      "Military Weakness",
+      "External Invasions"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Leadership disputes → Economic strain",
+      "Less tax revenue → Weaker army",
+      "Poor defense → More invasions"
+     ],
+     "marks": [
+      {
+       "text": "Leadership disputes → Economic strain",
+       "color": "orange"
+      },
+      {
+       "text": "Poor defense → More invasions",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's break down the main pressures that contributed to the fall. First, political instability, economic problems, military weakness, and external invasions or migrations. Each of these factors played a significant role in weakening the Western Roman Empire."
+    },
+    {
+     "block_id": "e202",
+     "say": "To make it clearer, here are some specific examples. Leadership disputes led to economic strain, as constant power struggles disrupted trade and agriculture. With less tax revenue, the military was underfunded and weakened, leading to poor defense. This, in turn, allowed for more invasions, further destabilizing the empire. These connections show how each pressure built on the others, making recovery increasingly difficult."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why the East survived longer",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "West vs. East: Resources and Defenses",
+     "lines": [
+      "Richer cities, stronger taxes",
+      "More defensible position"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Western Empire",
+      "right": "Eastern Empire",
+      "rows": [
+       [
+        "Fewer resources",
+        "Richer cities"
+       ],
+       [
+        "Longer frontiers",
+        "Stronger tax base"
+       ],
+       [
+        "Vulnerable borders",
+        "More defensible"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "East had Constantinople",
+      "A strategic location",
+      "Fortified city"
+     ],
+     "marks": [
+      {
+       "text": "East had Constantinople",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "C",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "A",
+        "x": 2.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "C",
+        "label": "Constantinople",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Rome didn't fully disappear in 476",
+      "Eastern Roman Empire continued"
+     ],
+     "marks": [
+      {
+       "text": "Eastern Roman Empire continued",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's compare the Western and Eastern Roman Empires side by side to see why the East survived longer. On the left, we have the Western Empire, which had fewer resources and a longer, more vulnerable frontier. On the right, the Eastern Empire, with its richer cities, a stronger tax base, and a more defensible position. These differences were crucial for the survival of the East."
+    },
+    {
+     "block_id": "e402",
+     "say": "First, the Eastern Empire had the advantage of Constantinople, a strategically located and heavily fortified city. This made it much harder for invaders to penetrate and conquer, unlike the more exposed western territories. The strong walls and advantageous position of Constantinople were key in protecting the East."
+    },
+    {
+     "block_id": "e403",
+     "say": "So that's why 'Rome' did not fully disappear in 476. The Eastern Roman Empire, also known as the Byzantine Empire, continued to thrive and maintain Roman culture, law, and traditions. This continuity is a testament to the strength and resilience of the Eastern Empire, even as the West faced its final collapse."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 138621,
+  "total_cost_cny": 0.200803
+ },
+ "seconds": 138.7
+}

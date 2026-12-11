@@ -1,0 +1,188 @@
+{
+ "input": {
+  "selected_text": "Model\tAccuracy\tParams\nBERT\t91.2\t110M\nGPT-2\t89.7\t117M\nRoBERTa\t92.8\t125M",
+  "question": "What should I conclude from this table?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 95450,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "Reading the model table",
+  "goal": "You'll see what this table does and does not let you conclude: who scores highest here, and why that alone doesn't prove a model is simply 'better'.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the table really says",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Put the differences in perspective",
+    "purpose": "example",
+    "plan": "Compare the actual gaps: RoBERTa vs BERT is 92.8 - 91.2 = 1.6 points, while params rise from 110M to 125M, about 15M more. Also show GPT-2 has 7M more params than BERT but lower accuracy, so bigger alone does not explain performance."
+   },
+   {
+    "id": "b3",
+    "title": "Where people overread tables",
+    "purpose": "mistake",
+    "plan": "Warn that the table does not show the dataset, task, training setup, speed, memory use, or statistical significance. State clearly: you can say 'RoBERTa performs best in this table,' but not 'RoBERTa is always the best model'."
+   },
+   {
+    "id": "b4",
+    "title": "One-sentence conclusion",
+    "purpose": "summary",
+    "plan": "End with a concise takeaway: among these three, RoBERTa gets the highest accuracy, BERT is the smallest, and the table suggests a performance-size trade-off rather than a universal winner."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "One-sentence conclusion",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Final Takeaway",
+     "lines": [
+      "RoBERTa: highest accuracy",
+      "BERT: smallest model",
+      "Performance vs size trade-off"
+     ],
+     "marks": [
+      {
+       "text": "Performance vs size trade-off",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "To sum up, among the three models, RoBERTa achieves the highest accuracy, BERT is the most compact, and the table hints at a trade-off between performance and model size, rather than pointing to an all-around best model."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Where people overread tables",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "What the table does not show",
+     "lines": [
+      "- Dataset used",
+      "- Task details",
+      "- Training setup",
+      "- Speed and memory use",
+      "- Statistical significance"
+     ],
+     "marks": [
+      {
+       "text": "Statistical significance",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "RoBERTa performs best here, but not always.",
+      "Don't overgeneralize from one table."
+     ],
+     "marks": [
+      {
+       "text": "Don't overgeneralize from one table.",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now, it's important to recognize what this table doesn't tell us. The dataset that was used, the specific task these models were tested on, how they were trained, and their performance in terms of speed and memory use are all missing. And importantly, we don't know if the differences in accuracy are statistically significant."
+    },
+    {
+     "block_id": "e302",
+     "say": "So, while RoBERTa has the highest accuracy in this table, we can't conclude that it is always the best model. It's a mistake to overgeneralize based on just this data. Always be cautious about making broad claims from a single source of information."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Put the differences in perspective",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "RoBERTa vs BERT",
+     "lines": [
+      "Accuracy: 92.8 - 91.2 = 1.6 points",
+      "Params: 110M to 125M, +15M"
+     ],
+     "marks": [
+      {
+       "text": "1.6 points",
+       "color": "green"
+      },
+      {
+       "text": "+15M",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "GPT-2 vs BERT",
+     "lines": [
+      "Accuracy: 89.7 < 91.2",
+      "Params: 110M to 117M, +7M"
+     ],
+     "marks": [
+      {
+       "text": "89.7 < 91.2",
+       "color": "pink"
+      },
+      {
+       "text": "+7M",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's look at the gap between RoBERTa and BERT. The accuracy difference is 1.6 points, while the number of parameters increases by about 15 million."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, comparing GPT-2 with BERT, we see that even though GPT-2 has 7 million more parameters, its accuracy is lower. This shows that having more parameters alone does not guarantee better performance."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 77466,
+  "total_cost_cny": 0.169315
+ },
+ "seconds": 77.5
+}

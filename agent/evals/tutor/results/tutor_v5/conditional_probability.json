@@ -1,0 +1,397 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 240103,
+ "first_sound": 2.5,
+ "lesson": {
+  "title": "什么是条件概率",
+  "goal": "你会明白“已知一个条件后，概率为什么要换底盘来重算”，并能用一个具体例子算出来。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住核心意思",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "用刚才的例子算一次",
+    "purpose": "worked_example",
+    "plan": "延续班级例子，设事件A=是女生，事件B=戴眼镜。一步步算 P(A|B)=6/10=0.6，并顺手对比原来的 P(A) 可以不同，比如全班女生有18人，则 P(A)=18/30=0.6；为避免巧合，改成全班女生15人，更能看出 P(A)=15/30=0.5 与条件概率不同。"
+   },
+   {
+    "id": "b3",
+    "title": "为什么公式是这样",
+    "purpose": "definition",
+    "plan": "给出标准公式 P(A|B)=P(A且B)/P(B)。解释分子是“同时满足A和B的人”，分母是“已经知道B成立后剩下的人”。用同一班级数据：A且B=6/30，B=10/30，所以相除得到 6/10。配一个 compare 或 formula 草图帮助看到“全体比例 ÷ 条件所占比例 = 条件内比例”。"
+   },
+   {
+    "id": "b4",
+    "title": "最容易混淆的地方",
+    "purpose": "mistake",
+    "plan": "指出常见错误：把 P(A|B) 和 P(B|A) 当成一样。用具体数字区分：全班15个女生，其中6个戴眼镜，所以 P(戴眼镜|女生)=6/15=0.4，而 P(女生|戴眼镜)=6/10=0.6，不相等。强调“竖线后面谁，谁就是新的范围”。"
+   },
+   {
+    "id": "b5",
+    "title": "最后收住",
+    "purpose": "summary",
+    "plan": "用一句话总结：条件概率就是‘已知B发生后，在B这个新范围里A发生的概率’。再给一个极短口头检查题，比如‘已知抽到的是红球，它是大球的概率怎么算？’提醒先只看红球。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "最后收住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "条件概率：已知B发生后，A发生的概率。"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "先看B的范围，再找其中A的比例。"
+     ],
+     "marks": [
+      {
+       "text": "先看B的范围，再找其中A的比例。",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "检查一下",
+     "lines": [
+      "已知抽到的是红球，它是大球的概率？"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "条件概率的核心意思就是，在已经知道事件B发生了的情况下，事件A发生的概率。"
+    },
+    {
+     "block_id": "e502",
+     "say": "计算时记住这个关键步骤：首先确定B所限定的新范围，然后在那个范围内找出A所占的比例。"
+    },
+    {
+     "block_id": "e503",
+     "say": "来一个小测试加深理解：假设你抽到了一个红球，那么它是大球的概率怎么算呢？记得只考虑那些红球。思考一下吧！"
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "最容易混淆的地方",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "常见错误",
+     "lines": [
+      "P(A|B) ≠ P(B|A)",
+      "竖线后面谁，谁就是新的范围"
+     ],
+     "marks": [
+      {
+       "text": "竖线后面谁，谁就是新的范围",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "用具体数字区分",
+     "lines": [
+      "全班15个女生，6个戴眼镜",
+      "P(戴眼镜|女生) = 6/15 = 0.4",
+      "P(女生|戴眼镜) = 6/10 = 0.6"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "P(A|B) 与 P(B|A) 不同",
+      "注意竖线后的条件"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "现在我们来看一个最容易混淆的地方。很多人会误以为 P(A|B) 和 P(B|A) 是一样的，但其实它们是不同的概率。记住这个关键点：竖线后面的条件决定了计算的新范围。"
+    },
+    {
+     "block_id": "e402",
+     "say": "假设我们有一个班级，其中有15个女生，其中6个戴眼镜。那么，戴眼镜的女生的概率 P(戴眼镜|女生) 就是6除以15，等于0.4。而如果已知一个人戴眼镜，她是女生的概率 P(女生|戴眼镜) 则是6除以10，因为戴眼镜的一共有10个人，所以结果是0.6。可以看到，这两个概率是不相等的。"
+    },
+    {
+     "block_id": "e403",
+     "say": "因此，P(A|B) 与 P(B|A) 是两个不同的概率。一定要特别注意竖线后面的条件，它决定了我们的新范围。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "为什么公式是这样",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "条件概率的公式",
+     "lines": [
+      "P(A|B) = P(A且B) / P(B)"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A|B) = \\frac{P(A \\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "A \\cap B",
+        "meaning": "同时满足A和B"
+       },
+       {
+        "symbol": "B",
+        "meaning": "事件B发生的概率"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": null,
+     "lines": [
+      "A且B = 6/30",
+      "B = 10/30",
+      "P(A|B) = (6/30) / (10/30)",
+      "P(A|B) = 6/10 = 0.6"
+     ],
+     "marks": [
+      {
+       "text": "P(A|B) = 6/10 = 0.6",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "比较：全体 vs 条件内",
+     "lines": [
+      "全体比例 ÷ 条件所占比例 = 条件内比例"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "全体",
+      "right": "条件内",
+      "rows": [
+       [
+        "P(A且B)/总人数",
+        "P(A|B)"
+       ],
+       [
+        "6/30",
+        "6/10"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "条件概率有一个标准的计算公式，即P(A|B)等于P(A且B)除以P(B)。这里，P(A且B)指的是同时满足A和B的人数的比例，而P(B)则是事件B发生时的概率。"
+    },
+    {
+     "block_id": "e302",
+     "say": "现在我们用具体的班级数据来算一下。如果A且B，也就是既是女生又戴眼镜的学生占了6人，总共30名学生中，那么P(A且B)就是6除以30。已知戴眼镜的学生共有10人，所以P(B)为10除以30。因此，根据我们的公式，P(A|B)就等于(6/30)除以(10/30)，简化后得到6/10，也就是0.6。"
+    },
+    {
+     "block_id": "e303",
+     "say": "通过这个例子，我们可以看到，当我们从全体学生中只看戴眼镜的学生这一部分时，条件概率实际上是在新范围内重新计算概率。这就像把‘全体比例’除以‘条件所占比例’从而得到‘条件内的比例’一样。在这个特定的例子中，它帮助我们更直观地理解了为什么条件概率需要这样计算。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "用刚才的例子算一次",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "班级例子",
+     "lines": [
+      "事件A=是女生",
+      "事件B=戴眼镜"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "计算 P(A|B)",
+     "lines": [
+      "全班30人",
+      "戴眼镜10人, 其中6个女生",
+      "P(B) = 10/30",
+      "P(A且B) = 6/30",
+      "P(A|B) = P(A且B)/P(B) = 6/10 = 0.6"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "对比 P(A)",
+     "lines": [
+      "若全班18个女生",
+      "P(A) = 18/30 = 0.6",
+      "若全班15个女生",
+      "P(A) = 15/30 = 0.5"
+     ],
+     "marks": [
+      {
+       "text": "P(A) = 15/30 = 0.5",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "P(A|B)",
+      "right": "P(A)",
+      "rows": [
+       [
+        "0.6",
+        "0.6 或 0.5"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "现在我们用一个具体的班级例子来计算条件概率。假设事件A表示‘是女生’，事件B表示‘戴眼镜’。"
+    },
+    {
+     "block_id": "e202",
+     "say": "我们知道这个班总共有30个人。其中有10个人戴眼镜，而这10个人中有6个是女生。首先，我们算出事件B的概率，也就是戴眼镜的人占全班的比例，即10除以30。然后，我们要找出同时满足A和B的人数，这里是6个人，那么这部分人占全班的比例就是6除以30。最后，根据公式P(A|B)=P(A且B)/P(B)，我们将这两个比例相除，得到的结果是6除以10，等于0.6。这就表示，在已知戴眼镜的情况下，这个人是女生的概率为0.6。"
+    },
+    {
+     "block_id": "e203",
+     "say": "为了更清楚地看到条件概率与原始概率的区别，我们可以比较一下不同情况下P(A)的值。如果班上女生有18人，那么P(A)等于18除以30，也是0.6。但如果我们调整为班上只有15个女生，这时P(A)就变成了15除以30，等于0.5。这说明即使在某些情况下P(A)可能恰好等于P(A|B)，它们本质上还是不同的概念，因为P(A|B)是在已知B发生的条件下重新计算的新范围内的概率。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 187099,
+  "total_cost_cny": 0.203064
+ },
+ "seconds": 187.1
+}

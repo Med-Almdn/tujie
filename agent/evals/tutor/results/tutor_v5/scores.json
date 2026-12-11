@@ -1,0 +1,202 @@
+{
+ "attention": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the arithmetic is clear, the visuals could show vectors aligning to visually explain why the dot product measures similarity."
+ },
+ "bubble_sort": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The vertical array comparison in board 3 is slightly unconventional, though still easy to understand."
+ },
+ "kinetic_energy": {
+  "depth": 2,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 3,
+  "voice_human": 3,
+  "pace": 4,
+  "weakest": "The explanation relies purely on the mathematical formula to explain 'why' speed matters more, without offering any physical intuition, and repetitively restates the 'doubling quadruples' fact the learner already knew."
+ },
+ "ml_history": {
+  "depth": 4,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 2,
+  "pace": 4,
+  "weakest": "The geometric triangle drawn to represent the ImageNet dataset makes absolutely no sense and will confuse the learner."
+ },
+ "neural_network": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visual for 'Gradient descent in action' uses disconnected lines instead of a clear loss curve (like a parabola) to illustrate the slope."
+ },
+ "results_table": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals are entirely text-based; plotting the three models on a simple graph of Parameters vs. Accuracy would have made the trade-off instantly visual."
+ },
+ "softmax_code": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The visuals are mostly just text and equations; adding a number line or graph to visually show the scores shifting would make the concept much more intuitive."
+ },
+ "tcp_handshake": {
+  "depth": 4,
+  "example": 3,
+  "visual_value": 2,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 2,
+  "pace": 4,
+  "weakest": "The final board and narration literally just say 'One-sentence takeaway' instead of actually providing the summary, and the timeline visuals misuse the 'dates' field for text."
+ },
+ "tcp_vs_udp": {
+  "depth": 4,
+  "example": 5,
+  "visual_value": 1,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 3,
+  "pace": 2,
+  "weakest": "The visuals are entirely text-based, making the three-and-a-half minutes of essay-like narration feel like a static lecture rather than a dynamic whiteboard explanation."
+ },
+ "sky_blue": {
+  "depth": 4,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 3,
+  "weakest": "The explanation starts abruptly with a mathematical formula for scattering before establishing the basic premise that white sunlight is made of different colors interacting with the atmosphere."
+ },
+ "derivative": {
+  "depth": 4,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 1,
+  "beyond_screen": 4,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The visuals are highly misleading and mismatched with the audio, such as labeling the x-axis as 'steepness 6' in Board 3 and referring to a non-existent speedometer image in Board 4."
+ },
+ "compound_interest": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals are entirely text-based; adding a graph comparing simple and compound growth or a diagram of the snowball effect would make the concept much clearer."
+ },
+ "recursion": {
+  "depth": 4,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 2,
+  "pace": 2,
+  "weakest": "The explanation jumps abruptly into a code example ('Now let's put numbers on it') before actually defining what recursion is, which is confusing for a beginner."
+ },
+ "winter_cold": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 1,
+  "visual_correct": 1,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visual diagrams use abstract, incorrectly drawn geometric shapes that completely fail to illustrate the flashlight analogy or the sunlight passing through the atmosphere."
+ },
+ "photosynthesis": {
+  "depth": 4,
+  "example": 1,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 4,
+  "voice_human": 3,
+  "pace": 4,
+  "weakest": "The explanation relies entirely on abstract chemical terms without providing any analogies or concrete examples to make the process tangible."
+ },
+ "big_o": {
+  "depth": 4,
+  "example": 4,
+  "visual_value": 4,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 3,
+  "pace": 4,
+  "weakest": "The example comparing 100n and n² uses n=100, which makes them exactly equal (10000 vs 10000), contradicting the spoken claim that n² is 'much larger'."
+ },
+ "conditional_probability": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 4,
+  "weakest": "The visuals rely entirely on text and equations; adding a Venn diagram or a grid of students would make the 'shrinking sample space' concept instantly clear."
+ },
+ "rome": {
+  "depth": 3,
+  "example": 1,
+  "visual_value": 1,
+  "visual_correct": 1,
+  "beyond_screen": 3,
+  "voice_human": 3,
+  "pace": 4,
+  "weakest": "The app hallucinates a random geometry triangle to represent Constantinople, promises a timeline but only shows one date, and fails to provide any concrete historical examples."
+ },
+ "pythagoras": {
+  "depth": 4,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The diagram for the proof lacks labels for a, b, and c, and shows a special case where a equals b, making the geometric explanation hard to follow."
+ },
+ "vaccine": {
+  "depth": 2,
+  "example": 3,
+  "visual_value": 1,
+  "visual_correct": 1,
+  "beyond_screen": 3,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The visual for the flu example is a nonsensical geometric diagram, and the explanation skips the actual 'training' process of how the vaccine causes the body to create memory cells in the first place."
+ }
+}

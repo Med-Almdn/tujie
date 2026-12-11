@@ -1,0 +1,442 @@
+{
+ "input": {
+  "question": "为什么冬天比夏天冷？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 142604,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "为什么冬天比夏天冷",
+  "goal": "你会明白：冬天更冷，主要不是因为离太阳更远，而是因为太阳照得更斜、白天更短，所以同样的阳光分到更大面积、加热时间也更少。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住真正原因",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "为什么会有‘照得更斜’",
+    "purpose": "definition",
+    "plan": "解释地轴倾斜是根本原因。画太阳在中间、地球公转轨道上的夏季与冬季两个位置，标出地轴始终朝同一方向倾斜；强调是某个半球在冬季时背离太阳，所以正午太阳更低。"
+   },
+   {
+    "id": "b3",
+    "title": "用一个具体画面对比",
+    "purpose": "example",
+    "plan": "用“中午的手电筒照桌面”类比：直着照是一个小亮斑，斜着照变成长椭圆，亮度变暗。再补一句：阳光斜穿过更厚的大气，也会被更多散射和吸收，因此地面得到的能量更少。"
+   },
+   {
+    "id": "b4",
+    "title": "最常见的误解",
+    "purpose": "mistake",
+    "plan": "专门澄清‘冬天因为离太阳远’。指出地球轨道虽有轻微椭圆，但北半球冬季时地球反而更接近太阳附近；如果距离是主因，南北半球就该同季节冷热一致，但现实正相反。"
+   },
+   {
+    "id": "b5",
+    "title": "一句话记住",
+    "purpose": "summary",
+    "plan": "用两行总结：地轴倾斜 → 冬季太阳更低、白天更短 → 单位面积受热更少且加热时间更短。最后用一句话收束，不再引入新信息。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "一句话记住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "总结",
+     "lines": [
+      "地轴倾斜 → 冬季太阳更低、白天更短",
+      "单位面积受热更少且加热时间更短"
+     ],
+     "marks": [
+      {
+       "text": "地轴倾斜",
+       "color": "blue"
+      },
+      {
+       "text": "单位面积受热更少",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "记住：冬天冷是因为太阳照得斜、白天短。"
+     ],
+     "marks": [
+      {
+       "text": "太阳照得斜",
+       "color": "yellow"
+      },
+      {
+       "text": "白天短",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "现在我们来总结一下：地轴的倾斜导致了冬季时太阳的位置更低，同时白昼的时间也变得更短。"
+    },
+    {
+     "block_id": "e501",
+     "say": "因此，同样的阳光照射在更大的面积上，每单位面积接收到的能量减少，并且由于日照时间缩短，地面得到加热的时间也变少了。"
+    },
+    {
+     "block_id": "e502",
+     "say": "一句话记住关键点：冬天比夏天冷主要是因为太阳照得更斜，以及白天时间更短。"
+    },
+    {
+     "block_id": "e502",
+     "say": "这就是为什么冬天会感觉更加寒冷的原因。"
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "最常见的误解",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "最常见的误解",
+     "lines": [
+      "冬天冷是因为离太阳远？"
+     ],
+     "marks": [
+      {
+       "text": "冬天冷是因为离太阳远？",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "实际上，地球轨道是椭圆的。",
+      "北半球冬季时，地球反而更接近太阳。"
+     ],
+     "marks": [
+      {
+       "text": "北半球冬季时，地球反而更接近太阳。",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "如果距离是主因，南北半球应同季节冷热一致。",
+      "但现实情况正相反。"
+     ],
+     "marks": [
+      {
+       "text": "但现实情况正相反。",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "现在我们来澄清一个最常见的误解：很多人认为冬天更冷是因为地球离太阳更远。"
+    },
+    {
+     "block_id": "e402",
+     "say": "实际上，地球绕太阳的轨道是一个轻微的椭圆形。有趣的是，在北半球的冬季，地球实际上是更接近太阳的。"
+    },
+    {
+     "block_id": "e403",
+     "say": "如果距离是温度变化的主要原因，那么南北半球应该在同一时间经历相同的季节。但实际上，当北半球处于冬季时，南半球却正在享受夏季。这进一步证明了距离并不是主要原因。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "为什么会有‘照得更斜’",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "地轴倾斜的原因",
+     "lines": [
+      "地球绕太阳公转，地轴倾斜。",
+      "倾斜角度约23.5度，方向不变。"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "首先，我们要明白一个基本事实：地球绕着太阳公转时，地轴是倾斜的，这个倾斜的角度大约是23.5度。"
+    },
+    {
+     "block_id": "e201",
+     "say": "重要的是，地轴倾斜的方向在整个一年中保持不变，这对我们理解季节变化至关重要。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "用一个具体画面对比",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "类比：手电筒照桌面",
+     "lines": [
+      "直着照：小亮斑",
+      "斜着照：长椭圆，亮度变暗"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 2.0,
+        "y": -1.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": -1.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 4.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 6.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 8.0,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "F",
+        "label": "直射",
+        "style": "arrow"
+       },
+       {
+        "from": "E",
+        "to": "G",
+        "label": "斜射",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "color": "yellow"
+       },
+       {
+        "points": [
+         "B",
+         "C",
+         "G",
+         "F"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "阳光穿过大气层更厚的部分",
+      "→ 更多散射和吸收",
+      "地面得到的能量更少"
+     ],
+     "marks": [
+      {
+       "text": "更多散射和吸收",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "H",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "I",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "J",
+        "x": 3.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "K",
+        "x": 0.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "L",
+        "x": 1.5,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "M",
+        "x": 1.5,
+        "y": 1.5,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "L",
+        "to": "M",
+        "label": "太阳光线",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "H",
+         "I",
+         "J",
+         "K"
+        ],
+        "color": null
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "让我们通过一个具体的画面来理解。想象中午用手电筒照桌面，如果光线是垂直照射的，桌面上会出现一个小而明亮的光斑。但如果手电筒倾斜照射，光斑会拉长成一个椭圆形，并且亮度明显减弱。"
+    },
+    {
+     "block_id": "e302",
+     "say": "此外，当阳光斜穿大气层时，它要经过的大气层厚度更大，因此会被更多的散射和吸收。这就意味着到达地面的阳光能量更少了。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 108496,
+  "total_cost_cny": 0.212136
+ },
+ "seconds": 108.5
+}

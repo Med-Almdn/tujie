@@ -1,0 +1,276 @@
+{
+ "input": {
+  "question": "How does compound interest work?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 128014,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "How compound interest builds money",
+  "goal": "You'll see why compound interest means you earn interest on past interest, so growth speeds up over time.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Interest starts earning interest",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Let's work through 3 years",
+    "purpose": "worked_example",
+    "plan": "Use $100 at 10% per year. Show year-by-year balances: 100 → 110 → 121 → 133.10, with each year's interest computed from the new balance. Make the multiplication pattern visible: ×1.10 each year."
+   },
+   {
+    "id": "b3",
+    "title": "Why the formula looks like this",
+    "purpose": "definition",
+    "plan": "Introduce A = P(1 + r)^n using the same example. Explain each part concretely: P is starting money, r is the rate per period, and n is how many times interest is added. Connect the exponent to repeating the same multiplier, like 100 × 1.10 × 1.10 × 1.10."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Contrast compound interest with simple interest using the same numbers: $100 at 10% for 3 years gives $130 simple, but $133.10 compound. Highlight the mistake: thinking you always earn interest only on the original $100."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Sum up with the snowball idea and one practical note: more frequent compounding and more time both increase the final amount. End with a single sentence: compound interest grows because each round builds on a bigger base."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The snowball effect",
+     "lines": [
+      "Interest builds on a growing base",
+      "More compounding, more time → more growth"
+     ],
+     "marks": [
+      {
+       "text": "Interest builds on a growing base",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Compound interest grows because each round builds on a bigger base."
+     ],
+     "marks": [
+      {
+       "text": "each round builds on a bigger base",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Think of compound interest like a snowball rolling downhill. As it rolls, it picks up more snow, and the bigger it gets, the faster it grows. This is because each round of interest is calculated on a larger amount, not just the original sum."
+    },
+    {
+     "block_id": "e502",
+     "say": "So, to sum it up in one sentence: compound interest grows because each round builds on a bigger base. That's the key to understanding why your money can grow so much over time with compound interest."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Let's work through 3 years",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Year 1",
+     "lines": [
+      "$100 × 1.10 = $110",
+      "Interest: $10"
+     ],
+     "marks": [
+      {
+       "text": "$100 × 1.10 = $110",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Year 2",
+     "lines": [
+      "$110 × 1.10 = $121",
+      "Interest: $11"
+     ],
+     "marks": [
+      {
+       "text": "$110 × 1.10 = $121",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Year 3",
+     "lines": [
+      "$121 × 1.10 = $133.10",
+      "Interest: $12.10"
+     ],
+     "marks": [
+      {
+       "text": "$121 × 1.10 = $133.10",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's start with the first year. We have $100, and at 10% interest, it grows to $110. The interest earned is $10."
+    },
+    {
+     "block_id": "e202",
+     "say": "In the second year, we don't just earn 10% on the original $100. Now, we're earning 10% on the new balance of $110, which gives us $121. The interest this time is $11."
+    },
+    {
+     "block_id": "e203",
+     "say": "By the third year, the balance has grown to $121, and again, we apply the 10% interest to this new amount, resulting in $133.10. This time, the interest is $12.10. Notice how the interest itself increases each year because it's calculated on a larger base."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Simple vs. Compound Interest",
+     "lines": [
+      "$100 at 10% for 3 years",
+      "Simple: $100 + $30 = $130",
+      "Compound: $100 → $133.10"
+     ],
+     "marks": [
+      {
+       "text": "$100 + $30 = $130",
+       "color": "orange"
+      },
+      {
+       "text": "$100 → $133.10",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's compare simple interest with compound interest using the same numbers. If you have $100 at a 10% interest rate over 3 years, with simple interest, you add $10 each year, totaling $30, which gives you $130. But, with compound interest, your final amount is $133.10, because you earn interest on the interest from previous years."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why the formula looks like this",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The formula for compound interest",
+     "lines": [
+      "A = P(1 + r)^n",
+      "P: starting money (principal)",
+      "r: rate per period",
+      "n: number of periods"
+     ],
+     "marks": [
+      {
+       "text": "A = P(1 + r)^n",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P(1 + r)^n",
+      "parts": [
+       {
+        "symbol": "P",
+        "meaning": "starting money"
+       },
+       {
+        "symbol": "r",
+        "meaning": "rate per period"
+       },
+       {
+        "symbol": "n",
+        "meaning": "number of periods"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now, let's see the formula that captures this growth. A is the amount you end up with, P is the principal or the starting money, r is the interest rate per period, and n is how many times the interest is added. The blue part here, A equals P times 1 plus r to the power of n, is the key."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 91813,
+  "total_cost_cny": 0.181638
+ },
+ "seconds": 91.8
+}

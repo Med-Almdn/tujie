@@ -1,0 +1,355 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 153299,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "How light becomes sugar in photosynthesis",
+  "goal": "You'll see how plants use light to make energy-rich sugar from carbon dioxide and water.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Two jobs, not one",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Step 1: catching light",
+    "purpose": "definition",
+    "plan": "Explain the light reactions in the thylakoid membrane: chlorophyll absorbs light, water is split, oxygen is released, and the energy is stored as ATP and NADPH. Use a simple chain sketch: light + water -> oxygen + ATP + NADPH. Stress that oxygen is a by-product, not the main goal."
+   },
+   {
+    "id": "b3",
+    "title": "Step 2: building sugar from CO2",
+    "purpose": "worked_example",
+    "plan": "Show the Calvin cycle as the second stage in the stroma: CO2 is attached to a carbon skeleton, then ATP and NADPH are used to reduce it into a higher-energy carbon compound, and repeated cycles make glucose. Use the concrete summary equation 6 CO2 + 6 H2O + light -> C6H12O6 + 6 O2, but explain that glucose is built gradually, not in one magical step."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Clear two classic confusions side by side: 'plants get mass from soil' versus 'most sugar carbon comes from CO2', and 'oxygen in sugar comes from CO2 so released O2 must also come from CO2' versus 'released O2 comes from split water'. Use a compare sketch with those two rows."
+   },
+   {
+    "id": "b5",
+    "title": "The whole picture",
+    "purpose": "summary",
+    "plan": "Wrap up with one visual chain from sunlight to chlorophyll to ATP/NADPH to Calvin cycle to glucose, and end with the one-sentence takeaway: light provides energy, CO2 provides carbon, and photosynthesis stores that energy in sugar bonds."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The whole picture",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Light provides energy",
+      "CO2 provides carbon",
+      "Energy stored in sugar bonds"
+     ],
+     "marks": [
+      {
+       "text": "Light provides energy",
+       "color": "yellow"
+      },
+      {
+       "text": "CO2 provides carbon",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So, light provides the energy, carbon dioxide provides the carbon, and through photosynthesis, this energy is stored in the chemical bonds of sugar. This is how plants turn light into a form of energy they can use and store."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Step 1: catching light",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Light Reactions in Thylakoid Membrane",
+     "lines": [
+      "Chlorophyll absorbs light",
+      "Water is split into H+ and O2",
+      "Energy stored as ATP and NADPH"
+     ],
+     "marks": [
+      {
+       "text": "Chlorophyll absorbs light",
+       "color": "yellow"
+      },
+      {
+       "text": "Energy stored as ATP and NADPH",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light + water",
+       "O2 + ATP + NADPH"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Oxygen is a by-product, not the main goal"
+     ],
+     "marks": [
+      {
+       "text": "Oxygen is a by-product, not the main goal",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's look at the light reactions that happen in the thylakoid membrane of the chloroplast. Here, chlorophyll, which is a pigment, absorbs light. This energy from light is used to split water into hydrogen ions and oxygen. The key output here is the storage of this light energy into two molecules: ATP and NADPH, which will be used later in the process."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, it's important to note that while oxygen is released during this step, it's actually a by-product. The primary goal of these light reactions is to convert the energy from light into a form that can be used for making sugar, which we'll see in the next stage."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Step 2: building sugar from CO2",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The Calvin Cycle",
+     "lines": [
+      "CO2 + carbon skeleton -> higher-energy compound",
+      "ATP and NADPH reduce the compound",
+      "Repeated cycles produce glucose"
+     ],
+     "marks": [
+      {
+       "text": "CO2 + carbon skeleton -> higher-energy compound",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "CO2",
+       "Carbon Skeleton",
+       "Higher-Energy Compound"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Summary Equation",
+     "lines": [
+      "6 CO2 + 6 H2O + light -> C6H12O6 + 6 O2"
+     ],
+     "marks": [
+      {
+       "text": "C6H12O6 + 6 O2",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "6 CO_2 + 6 H_2O + \\text{light} \\rightarrow C_6H_{12}O_6 + 6 O_2",
+      "parts": [
+       {
+        "symbol": "CO_2",
+        "meaning": "carbon dioxide"
+       },
+       {
+        "symbol": "H_2O",
+        "meaning": "water"
+       },
+       {
+        "symbol": "C_6H_{12}O_6",
+        "meaning": "glucose"
+       },
+       {
+        "symbol": "O_2",
+        "meaning": "oxygen"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "In the stroma, the second stage of photosynthesis, called the Calvin cycle, begins with CO2 being attached to a carbon skeleton. This forms a higher-energy carbon compound, which is then reduced using ATP and NADPH. Through repeated cycles, this process eventually builds up to form glucose."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's the summary equation for the entire process: 6 molecules of CO2 plus 6 molecules of water, in the presence of light, produce one molecule of glucose and 6 molecules of oxygen. However, it's important to note that glucose is not formed in a single step but through a series of gradual steps in the Calvin cycle."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Common Misunderstandings",
+     "lines": [
+      "Plants get mass from soil.",
+      "Most sugar carbon comes from CO2."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Misconception",
+      "right": "Reality",
+      "rows": [
+       [
+        "Plants get mass from soil",
+        "Most sugar carbon comes from CO2"
+       ],
+       [
+        "Oxygen in sugar comes from CO2, so released O2 must also come from CO2",
+        "Released O2 comes from split water"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up two common misunderstandings about where the mass and oxygen in plants come from. First, it's often thought that plants get their mass from the soil, but in reality, most of the carbon that makes up the sugars comes from the carbon dioxide in the air. Second, there's a belief that since the oxygen in the sugar comes from CO2, the oxygen that is released during photosynthesis must also come from CO2. However, the oxygen we see being released actually comes from the splitting of water molecules. Let's look at these side by side to make it clearer."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 103935,
+  "total_cost_cny": 0.190952
+ },
+ "seconds": 104.0
+}

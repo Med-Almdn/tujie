@@ -1,0 +1,314 @@
+{
+ "input": {
+  "question": "What does Big-O notation mean?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 194424,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "What Big-O really tells you",
+  "goal": "You'll understand Big-O as a way to describe how an algorithm's work grows as the input gets bigger.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Growth, not exact time",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Common Big-O shapes",
+    "purpose": "definition",
+    "plan": "Define n as input size, then show the common classes side by side: O(1), O(log n), O(n), O(n log n), O(n²). Use simple everyday algorithm examples: array access, binary search, single loop, efficient sorting, nested loops."
+   },
+   {
+    "id": "b3",
+    "title": "Let's compare two algorithms",
+    "purpose": "worked_example",
+    "plan": "Use searching in a sorted list of 16 items: linear search may check up to 16 items, binary search checks about 4. Then expand to 1024 items: about 1024 vs about 10 checks. The point is to make O(n) versus O(log n) feel concrete."
+   },
+   {
+    "id": "b4",
+    "title": "What Big-O leaves out",
+    "purpose": "mistake",
+    "plan": "Clear up the classic confusion that Big-O is not exact runtime and not always the whole story. Use 100n versus n² as the concrete comparison: for small n, 100n can be bigger, but for large n, n² grows faster. Mention that constants and lower-order terms are ignored on purpose."
+   },
+   {
+    "id": "b5",
+    "title": "The takeaway",
+    "purpose": "summary",
+    "plan": "End with one compact summary: Big-O compares growth as input grows, helping us judge which algorithms scale better. Briefly restate O(n) as one-pass growth and O(log n) as repeatedly cutting the problem down."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Big-O in a nutshell",
+     "lines": [
+      "Compares growth, not exact time.",
+      "Helps judge scalability of algorithms."
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "O(n): one-pass growth",
+      "O(log n): repeatedly cutting down"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To wrap up, Big-O notation is all about comparing how the work an algorithm does grows as the input size gets bigger. It's not about the exact time it takes to run, but rather, it helps us understand which algorithms scale better with larger inputs."
+    },
+    {
+     "block_id": "e502",
+     "say": "Let's briefly restate two common classes: O(n) means the work grows linearly, like going through a list once. On the other hand, O(log n) means the work grows by repeatedly cutting the problem in half, making it much more efficient for large inputs."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's compare two algorithms",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Linear Search vs Binary Search",
+     "lines": [
+      "16 items: linear - 16 checks",
+      "16 items: binary - 4 checks"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "linear (16)",
+       "binary (4)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       16.0,
+       4.0
+      ],
+      "unit": "checks",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Scaling Up",
+     "lines": [
+      "1024 items: linear - 1024 checks",
+      "1024 items: binary - 10 checks"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "linear (1024)",
+       "binary (10)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1024.0,
+       10.0
+      ],
+      "unit": "checks",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's compare two algorithms on a sorted list of 16 items. Linear search may check up to 16 items in the worst case, while binary search only needs about 4 checks."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, let's scale it up to a sorted list of 1024 items. Linear search might need to check all 1024 items, but binary search would still only need around 10 checks. This shows how O(n) and O(log n) behave as the input size grows."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Common Big-O shapes",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Growth rates of common algorithms",
+     "lines": [
+      "n: input size",
+      "O(1): constant time, e.g. array access",
+      "O(log n): logarithmic, e.g. binary search"
+     ],
+     "marks": [
+      {
+       "text": "n: input size",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "O(n): linear, e.g. single loop",
+      "O(n log n): efficient sorting, e.g. quicksort",
+      "O(n²): quadratic, e.g. nested loops"
+     ],
+     "marks": [
+      {
+       "text": "O(n): linear, e.g. single loop",
+       "color": "green"
+      },
+      {
+       "text": "O(n²): quadratic, e.g. nested loops",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's define n as the size of the input. Now, we'll look at some common Big-O classes and their everyday algorithm examples. O(1) means constant time, like when you access an element in an array. The time it takes doesn't grow with the input size. Then, there's O(log n), which is logarithmic growth. A classic example of this is a binary search, where with each step, you cut the problem size in half."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, we have O(n), which represents linear growth. An example of this would be a simple for loop that goes through each element in a list. As the list gets longer, the time to process it grows linearly. Then, we have O(n log n), which is typical for efficient sorting algorithms like quicksort. Finally, O(n²) is quadratic growth, often seen in nested loops. This can become quite slow as the input size increases, so it's highlighted in orange to remind us to be cautious with such algorithms."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What Big-O leaves out",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Big-O and exact runtime",
+     "lines": [
+      "Big-O is not about exact time.",
+      "It's a comparison of growth rates."
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Compare 100n and n²",
+     "lines": [
+      "For small n, 100n > n²",
+      "Example: n = 10, 1000 vs 100",
+      "For large n, n² > 100n",
+      "Example: n = 100, 10000 vs 10000"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Why ignore constants?",
+     "lines": [
+      "Focus on the fastest-growing term",
+      "Simplifies analysis, highlights key behavior"
+     ],
+     "marks": [
+      {
+       "text": "Simplifies analysis, highlights key behavior",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's address a common confusion. Big-O notation isn't telling us the exact time an algorithm will take to run. Instead, it's a way to compare how the running time grows as the input size gets bigger."
+    },
+    {
+     "block_id": "e402",
+     "say": "Let's look at a specific example. Consider two algorithms: one that takes 100n steps and another that takes n squared steps. For small values of n, say n equals 10, 100n, which is 1000, is actually greater than n squared, which is only 100. But for larger values, like n equals 100, n squared, which is 10000, becomes much larger than 100n, which is also 10000 in this case. So, for large inputs, n squared grows faster and will eventually be much bigger."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here's the trick: we intentionally ignore constants and lower-order terms when using Big-O. This simplifies the analysis and helps us focus on the most significant part of the growth, highlighting the key behavior of the algorithm as the input size increases. It allows us to see which algorithm will scale better with larger inputs."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 141289,
+  "total_cost_cny": 0.195516
+ },
+ "seconds": 141.3
+}

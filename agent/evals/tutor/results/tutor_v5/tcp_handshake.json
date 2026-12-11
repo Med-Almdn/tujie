@@ -1,0 +1,318 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 137755,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "Why TCP needs three handshakes",
+  "goal": "You'll see why opening a TCP connection takes SYN, then SYN-ACK, then ACK instead of just two messages.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the three messages are really checking",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What SYN, SYN-ACK, and ACK each mean",
+    "purpose": "definition",
+    "plan": "Define each segment by job, not by name alone. Show a simple chain: SYN = 'I want to start, my sequence starts here'; SYN-ACK = 'I heard you, and here is my start'; ACK = 'I heard your start too', emphasizing that TCP is synchronizing sequence numbers in both directions."
+   },
+   {
+    "id": "b3",
+    "title": "A tiny timeline of what each side knows",
+    "purpose": "visual",
+    "plan": "Draw client on left and server on right with three arrows downward in time: SYN, SYN-ACK, ACK. Next to each arrow, note knowledge gained: after SYN the server knows client→server works; after SYN-ACK the client knows both that server heard it and server→client works; after ACK the server knows the client received its reply, so both can safely enter ESTABLISHED."
+   },
+   {
+    "id": "b4",
+    "title": "The classic confusion",
+    "purpose": "mistake",
+    "plan": "Address the misunderstanding 'three-way handshake is just politeness.' Contrast with old or delayed packets: if a stale SYN appears, the server should not fully commit until it gets the final ACK. Keep it concrete: a delayed first message reaches the server long after the client stopped caring; without the third step, the server could open a useless connection."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize in one clean sentence: TCP uses three messages so each side knows the other can send and receive, and both sequence numbers are synchronized before data starts."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "What SYN, SYN-ACK, and ACK each mean",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "SYN, SYN-ACK, and ACK meanings",
+     "lines": [
+      "SYN: I want to start, my sequence starts here",
+      "SYN-ACK: I heard you, and here is my start",
+      "ACK: I heard your start too"
+     ],
+     "marks": [
+      {
+       "text": "SYN: I want to start, my sequence starts here",
+       "color": "blue"
+      },
+      {
+       "text": "SYN-ACK: I heard you, and here is my start",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "SYN",
+       "SYN-ACK",
+       "ACK"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's define what each of these segments really means, not just by their names. First, the SYN segment is like saying 'I want to start, and this is where my sequence begins.' Then, the SYN-ACK is the server responding with 'I heard you, and here is where my sequence starts.' Finally, the ACK from the client confirms 'I heard your start too.' This chain shows that TCP is all about synchronizing sequence numbers in both directions, ensuring both sides are ready to communicate."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "The classic confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Classic misunderstanding",
+     "lines": [
+      "Three-way handshake is just politeness."
+     ],
+     "marks": [
+      {
+       "text": "just politeness",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Old or delayed packets can cause issues.",
+      "Server should not fully commit until final ACK."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "SYN sent",
+       "SYN-ACK received",
+       "Delayed SYN arrives"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "t0",
+       "t1",
+       "t3"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Without the third step, the server could open a useless connection."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "A common misunderstanding is that the three-way handshake in TCP is merely a formality, like saying 'hello' and 'goodbye'. This isn't the case; there's a practical reason for it."
+    },
+    {
+     "block_id": "e402",
+     "say": "Consider what happens with old or delayed packets. If a stale SYN packet from an earlier attempt to connect reaches the server long after the client has stopped caring, the server shouldn't fully commit to the connection. The third step, the ACK, ensures that the server only commits when it knows the client is still active and ready to communicate."
+    },
+    {
+     "block_id": "e403",
+     "say": "Without this final ACK, the server might open a connection, but it would be to a client that no longer wants or needs it. This is why the third message, the ACK, is crucial. It prevents the server from wasting resources on a connection that the client doesn't actually want to use."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A tiny timeline of what each side knows",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Timeline of TCP Handshake",
+     "lines": [
+      "Client (left) to Server (right)",
+      "SYN, SYN-ACK, ACK"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "SYN",
+       "SYN-ACK",
+       "ACK"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "Client→Server",
+       "Server→Client",
+       "Client→Server"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "After SYN: Client→Server works",
+      "After SYN-ACK: Server→Client works, client knows its SYN was heard",
+      "After ACK: Server knows client received SYN-ACK"
+     ],
+     "marks": [
+      {
+       "text": "After SYN: Client→Server works",
+       "color": "green"
+      },
+      {
+       "text": "After SYN-ACK: Server→Client works, client knows its SYN was heard",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's visualize the three-way handshake as a timeline. On the left is the client, and on the right is the server. The arrows show the direction and sequence of the messages: SYN, then SYN-ACK, and finally ACK."
+    },
+    {
+     "block_id": "e302",
+     "say": "After the SYN, the server knows that the client can send data to it. With the SYN-ACK, the client learns that the server has received its SYN, and it also confirms that the server can send data back. Finally, with the ACK, the server is assured that the client has received its SYN-ACK, so both sides are now ready to enter the ESTABLISHED state."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "One-sentence takeaway"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "One-sentence takeaway"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 103443,
+  "total_cost_cny": 0.187675
+ },
+ "seconds": 103.5
+}

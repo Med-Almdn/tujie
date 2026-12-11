@@ -1,0 +1,373 @@
+{
+ "input": {
+  "question": "Why is the sky blue?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 125500,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "Why the sky looks blue",
+  "goal": "You'll understand how sunlight and air molecules make blue light scatter across the sky.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The basic picture",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why blue scatters more",
+    "purpose": "definition",
+    "plan": "Explain Rayleigh scattering at a simple level: air molecules are much smaller than the wavelength of visible light, and the scattering strength goes roughly like 1 divided by wavelength to the fourth power. Use a compare sketch with blue around 450 nm and red around 650 nm, and say that this makes blue scatter several times more strongly than red."
+   },
+   {
+    "id": "b3",
+    "title": "A concrete picture in the sky",
+    "purpose": "analogy",
+    "plan": "Use the idea of a flashlight in fog or dust: you see light from the side only because particles redirect it toward you. Then connect back: the atmosphere is much thinner and the particles are tiny molecules, but the same redirection idea explains why any patch of sky can send blue light to your eye."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two classic confusions: the sky is not blue because it reflects the ocean, and the Sun is not blue because most sunlight still comes straight through. Also note that violet scatters even more than blue, but our eyes are less sensitive to violet and some violet is absorbed high in the atmosphere."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with one sentence: white sunlight enters the atmosphere, tiny molecules scatter short wavelengths much more strongly, and that makes the sky appear blue."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The one-sentence takeaway",
+     "lines": [
+      "White sunlight enters the atmosphere, tiny molecules scatter short wavelengths much more strongly, and that makes the sky appear blue."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To sum it all up, when white sunlight, which contains all colors, enters Earth's atmosphere, the tiny air molecules there scatter the shorter, blue wavelengths much more than the longer, red ones. This is why, when you look at the sky, it appears blue to your eyes."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why blue scatters more",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Rayleigh scattering",
+     "lines": [
+      "Air molecules << visible light wavelengths",
+      "Scattering ∝ 1 / λ⁴"
+     ],
+     "marks": [
+      {
+       "text": "Scattering ∝ 1 / λ⁴",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Blue (450 nm)",
+      "right": "Red (650 nm)",
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Blue scatters several times more than red"
+     ],
+     "marks": [
+      {
+       "text": "Blue scatters several times more than red",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the key to why blue scatters more. Air molecules are much, much smaller than the wavelength of visible light. The scattering strength is roughly proportional to one divided by the wavelength to the fourth power. This means that shorter wavelengths, like blue, scatter much more strongly than longer wavelengths, like red."
+    },
+    {
+     "block_id": "e202",
+     "say": "So, because of this relationship, blue light, with a wavelength around 450 nanometers, scatters several times more than red light, which has a wavelength around 650 nanometers. This is why we see the sky as blue, not red."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "The sky is not blue because it reflects the ocean."
+     ],
+     "marks": [
+      {
+       "text": "The sky is not blue because it reflects the ocean.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "The Sun appears white/yellow",
+      "Most sunlight comes straight through"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "First, let's clear up a common misunderstanding. The sky isn't blue because it reflects the ocean. The scattering of light by air molecules is what makes the sky appear blue, and this happens even in places far from any water."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now notice that the Sun itself looks white or yellow, not blue. This is because most of the sunlight we see directly from the Sun passes through the atmosphere without much scattering, so it retains its original color, which is mostly white with a hint of yellow."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A concrete picture in the sky",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Flashlight in fog or dust",
+     "lines": [
+      "Particles redirect light toward you",
+      "You see light from the side"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "L",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "P",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "O",
+        "x": 2.0,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "L",
+        "to": "P",
+        "label": "Light",
+        "style": "line"
+       },
+       {
+        "from": "P",
+        "to": "O",
+        "label": "Scattered",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "P",
+        "from": "L",
+        "to": "O",
+        "label": null,
+        "right": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Sky as a thin fog",
+     "lines": [
+      "Atmosphere: much thinner, tiny molecules",
+      "Same idea: blue light redirected to you"
+     ],
+     "marks": [
+      {
+       "text": "blue light redirected to you",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "A",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 2.0,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "A",
+        "label": "Sunlight",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "E",
+        "label": "Blue scattered",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "A",
+        "from": "S",
+        "to": "E",
+        "label": null,
+        "right": false
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's think about a flashlight in fog or dust. You can see the beam of light from the side because tiny particles in the air scatter some of the light, sending it off in all directions, including toward your eyes."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, the atmosphere is like a very thin fog, but the principle is the same. The tiny air molecules scatter sunlight, and since blue light is scattered more strongly, any patch of sky can send blue light to your eye, making the sky appear blue."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 89331,
+  "total_cost_cny": 0.18159
+ },
+ "seconds": 89.3
+}

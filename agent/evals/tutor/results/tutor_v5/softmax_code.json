@@ -1,0 +1,344 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 190187,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "Why softmax subtracts the max",
+  "goal": "You'll see how this code turns scores into probabilities, and why subtracting the largest score makes it numerically safe without changing the answer.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Same probabilities, safer numbers",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the answer stays the same",
+    "purpose": "definition",
+    "plan": "Show the softmax formula and then the shifted version softmax(x - c). Use a formula sketch with exp(x_i - c) over the summed exp terms, and point out that every term contains the same factor exp(-c), which cancels in numerator and denominator. Use c = max(x) as the specific choice."
+   },
+   {
+    "id": "b3",
+    "title": "Trace it on real numbers",
+    "purpose": "worked_example",
+    "plan": "Work through x = [2, 1, 0]. First show exp values roughly [7.39, 2.72, 1] and normalized probabilities about [0.67, 0.24, 0.09]. Then shift by max to get [0, -1, -2], exp becomes [1, 0.37, 0.14], and after dividing by the new sum the probabilities are the same. Emphasize same result, safer intermediate numbers."
+   },
+   {
+    "id": "b4",
+    "title": "What people often miss",
+    "purpose": "mistake",
+    "plan": "Contrast softmax with simply dividing scores by their sum. Use scores [2, 1, 0]: plain normalization gives [0.67, 0.33, 0], but softmax gives nonzero probability to every class and emphasizes larger scores through exp. Also note subtracting the max does not make the largest class probability equal to 1; it only makes its exponent 1."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Summarize in one clean statement: softmax converts relative scores into probabilities, and subtracting the maximum is a numerical stability trick that preserves those probabilities because only score differences matter."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "softmax: scores → probabilities",
+      "Subtract max: numerical stability",
+      "Only differences in scores matter"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "In summary, softmax converts relative scores into probabilities, and subtracting the maximum score is a numerical stability trick that preserves those probabilities. This works because only the differences in scores matter for the final outcome."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why the answer stays the same",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Softmax formula",
+     "lines": [
+      "softmax(x) = exp(x) / Σexp(x)"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{softmax}(x_i) = \\frac{\\exp(x_i)}{\\sum_j \\exp(x_j)}",
+      "parts": [
+       {
+        "symbol": "x_i",
+        "meaning": "score"
+       },
+       {
+        "symbol": "exp",
+        "meaning": "exponential"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Shifted version",
+     "lines": [
+      "softmax(x - c) = exp(x - c) / Σexp(x - c)"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{softmax}(x_i - c) = \\frac{\\exp(x_i - c)}{\\sum_j \\exp(x_j - c)}",
+      "parts": [
+       {
+        "symbol": "c",
+        "meaning": "constant (max score)"
+       },
+       {
+        "symbol": "exp",
+        "meaning": "exponential"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Why it stays the same",
+     "lines": [
+      "exp(-c) in every term",
+      "Cancels out in numerator and denominator"
+     ],
+     "marks": [
+      {
+       "text": "exp(-c) in every term",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{softmax}(x_i - c) = \\frac{\\exp(x_i - c)}{\\sum_j \\exp(x_j - c)} = \\frac{\\exp(x_i) \\cdot \\exp(-c)}{\\sum_j \\exp(x_j) \\cdot \\exp(-c)} = \\frac{\\exp(x_i)}{\\sum_j \\exp(x_j)}",
+      "parts": [
+       {
+        "symbol": "exp(-c)",
+        "meaning": "common factor"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's look at the softmax formula. It takes each score and exponentiates it, then divides by the sum of all the exponentiated scores."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, let's consider the shifted version, where we subtract a constant, c, from each score. This is the same as shifting all the scores down by the same amount."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the trick: in both the numerator and the denominator, every term contains the same factor, exp(-c). This common factor cancels out, leaving us with the original softmax formula. This means that the probabilities remain unchanged, even though the intermediate numbers are different."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What people often miss",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Plain normalization vs. softmax",
+     "lines": [
+      "[2, 1, 0] → [0.67, 0.33, 0]",
+      "[2, 1, 0] → [0.67, 0.24, 0.09]"
+     ],
+     "marks": [
+      {
+       "text": "[0.67, 0.33, 0]",
+       "color": "orange"
+      },
+      {
+       "text": "[0.67, 0.24, 0.09]",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Subtracting max doesn't make largest class 1",
+      "It only makes its exponent 1"
+     ],
+     "marks": [
+      {
+       "text": "Subtracting max doesn't make largest class 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's contrast the softmax function with a simpler approach: plain normalization, where we just divide each score by their sum. If we have scores 2, 1, and 0, plain normalization would give us probabilities 0.67, 0.33, and 0. However, using softmax, we get 0.67, 0.24, and 0.09. Notice that softmax ensures every class has a non-zero probability and it emphasizes larger scores through the exponential function."
+    },
+    {
+     "block_id": "e402",
+     "say": "A common misconception is that subtracting the maximum score from all scores will make the probability of the largest class equal to 1. This is not true. Subtracting the maximum score only makes the exponent of the largest class 1, but the final probability is still determined by the relative sizes of the other exponents after normalization."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Trace it on real numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": "x = [2, 1, 0]",
+     "lines": [
+      "exp(2) ≈ 7.39",
+      "exp(1) ≈ 2.72",
+      "exp(0) = 1",
+      "sum = 11.11",
+      "probabilities:",
+      "7.39 / 11.11 ≈ 0.67",
+      "2.72 / 11.11 ≈ 0.24",
+      "1 / 11.11 ≈ 0.09"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Shift by max, x - 2",
+     "lines": [
+      "exp(0) = 1",
+      "exp(-1) ≈ 0.37",
+      "exp(-2) ≈ 0.14",
+      "sum = 1.51",
+      "probabilities:",
+      "1 / 1.51 ≈ 0.67",
+      "0.37 / 1.51 ≈ 0.24",
+      "0.14 / 1.51 ≈ 0.09"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's start with the scores x equals 2, 1, and 0. First, we compute the exponential of each score. For 2, it's approximately 7.39, for 1, it's about 2.72, and for 0, it's exactly 1. The sum of these values is 11.11. Now, to get the probabilities, we divide each of these exp values by their sum. So, 7.39 divided by 11.11 gives us roughly 0.67, 2.72 divided by 11.11 is about 0.24, and 1 divided by 11.11 is around 0.09. These are the normalized probabilities without shifting."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, let's shift all the scores by subtracting the maximum, which is 2 in this case. This gives us new scores of 0, -1, and -2. We then take the exponential of these shifted scores: exp of 0 is 1, exp of -1 is approximately 0.37, and exp of -2 is about 0.14. The sum of these values is now 1.51. When we normalize these, 1 divided by 1.51 is around 0.67, 0.37 divided by 1.51 is about 0.24, and 0.14 divided by 1.51 is approximately 0.09. Notice that the probabilities are the same, but the intermediate numbers are much smaller and thus safer from numerical overflow."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 126778,
+  "total_cost_cny": 0.19101
+ },
+ "seconds": 126.8
+}

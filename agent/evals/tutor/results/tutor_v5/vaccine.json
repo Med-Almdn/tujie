@@ -1,0 +1,272 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 150099,
+ "first_sound": 2.5,
+ "lesson": {
+  "title": "How vaccines train your immune system",
+  "goal": "You'll see how a vaccine gives your immune system a safe practice round, so it can react much faster to the real germ.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A safe practice round",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What the immune system is practicing",
+    "purpose": "definition",
+    "plan": "Explain that the vaccine contains an antigen: a harmless piece, weakened germ, inactivated germ, or instructions to make one protein. Show the sequence antigen → B and T cells activated → antibodies and memory cells made. Emphasize that the body learns the shape of the target, not the full disease."
+   },
+   {
+    "id": "b3",
+    "title": "A concrete example: flu or measles",
+    "purpose": "example",
+    "plan": "Use one familiar example such as the flu vaccine. Describe exposure after vaccination: the real virus enters, memory cells recognize matching surface proteins quickly, antibodies rise fast, and the virus is controlled sooner. Keep it qualitative, not overly technical."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up the classic confusion that a vaccine gives you the disease. Explain that mild side effects like soreness or fever are signs of immune activation, not the full illness, and distinguish live-attenuated vaccines from non-live vaccines in one simple sentence."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "End with a single-sentence summary: a vaccine safely shows your immune system what to recognize, so memory cells can launch a faster, stronger defense against the real germ."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "A vaccine safely shows your immune system what to recognize, so memory cells can launch a faster, stronger defense against the real germ."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To sum it up, a vaccine gives your immune system a safe preview of the enemy, allowing it to prepare and respond more effectively when faced with the actual threat."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "A common confusion",
+     "lines": [
+      "Vaccines do not give you the disease.",
+      "Mild side effects are normal."
+     ],
+     "marks": [
+      {
+       "text": "Vaccines do not give you the disease.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Live-attenuated: weakened germ",
+      "Non-live: pieces or inactivated"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up a common misunderstanding. Vaccines do not give you the actual disease. The mild side effects, like soreness at the injection site or a slight fever, are signs that your immune system is being activated and learning to fight the antigen. They're not the full illness."
+    },
+    {
+     "block_id": "e402",
+     "say": "It's also important to know the difference between live-attenuated vaccines, which use a weakened form of the germ, and non-live vaccines, which use just pieces of the germ or an inactivated version. Both types aim to train your immune system without causing the full-blown disease."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A concrete example: flu or measles",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Let's take the flu as an example.",
+     "lines": [
+      "Virus enters the body.",
+      "Memory cells recognize it.",
+      "Antibodies rise quickly."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "virus",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "memory cell",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "What happens next?",
+     "lines": [
+      "Virus is controlled faster.",
+      "Symptoms are milder or none."
+     ],
+     "marks": [
+      {
+       "text": "Virus is controlled faster.",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put this into a concrete example with the flu. Imagine you've been vaccinated against the flu and then you're exposed to the real virus. The flu virus enters your body. But because of the vaccine, your immune system has memory cells that can quickly recognize the specific surface proteins of the flu virus. As soon as these memory cells identify the threat, they rapidly produce antibodies to neutralize the virus, preventing it from causing severe illness."
+    },
+    {
+     "block_id": "e302",
+     "say": "What happens next is that the virus is controlled much faster than if you had not been vaccinated. This means that even if you do get sick, your symptoms are likely to be milder or you may not show any symptoms at all. The quick response by your immune system, thanks to the vaccine, helps to prevent the virus from spreading and causing more serious complications."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What the immune system is practicing",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "What's in a vaccine?",
+     "lines": [
+      "antigen: harmless piece, weakened or inactivated germ, or instructions for one protein"
+     ],
+     "marks": [
+      {
+       "text": "antigen",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "Key point",
+     "lines": [
+      "The body learns the shape, not the full disease."
+     ],
+     "marks": [
+      {
+       "text": "shape",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's look at what a vaccine actually contains. It has something called an antigen, which could be a harmless piece of the germ, a weakened or inactivated version of the germ, or even just the instructions to make one specific protein from the germ. This is not the full disease, but it's enough for your immune system to recognize."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's the key point: the body learns to recognize the shape of the antigen, not the full disease. This means that when you're exposed to the real germ later, your immune system already knows exactly what to target, and it can react much faster and more effectively."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 107768,
+  "total_cost_cny": 0.163748
+ },
+ "seconds": 107.8
+}

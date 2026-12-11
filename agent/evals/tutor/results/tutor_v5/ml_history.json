@@ -1,0 +1,450 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 218033,
+ "first_sound": 1.8,
+ "lesson": {
+  "title": "The milestones behind modern AI",
+  "goal": "You'll see how these four dates mark big shifts in what neural networks could learn and why each step mattered.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Four dates, four jumps",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "1958 to 1986: from one layer to deep learning",
+    "purpose": "definition",
+    "plan": "Explain that a perceptron is a single-layer classifier that can separate simple patterns but not problems like XOR. Then show backpropagation as the method that sends error backward through many layers so internal weights can learn useful features, emphasizing that the architecture idea existed earlier but training became practical in 1986."
+   },
+   {
+    "id": "b3",
+    "title": "2012: why AlexNet was a shock",
+    "purpose": "example",
+    "plan": "Use ImageNet as the concrete setting: millions of labeled images, 1000 classes. Explain that AlexNet, a deep convolutional network trained with GPUs, ReLU, and lots of data, dramatically beat previous image-classification systems, showing deep learning could win on real large-scale vision tasks."
+   },
+   {
+    "id": "b4",
+    "title": "2017: what Transformers changed",
+    "purpose": "analogy",
+    "plan": "Contrast recurrence with attention using a sentence example such as linking 'it' to an earlier word far away. Explain that attention lets each token look directly at relevant tokens, which parallelizes training and handles long-range relationships better; this is why Transformers spread from language to many other domains."
+   },
+   {
+    "id": "b5",
+    "title": "Why these four dates matter together",
+    "purpose": "summary",
+    "plan": "Tie the timeline together as four bottlenecks removed: simple model, hard training, limited real-world performance, then sequence bottlenecks. End with one sentence: modern AI came from better learning rules, scale, and architectures building on each other, not from one sudden leap."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "1958 to 1986: from one layer to deep learning",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Perceptron: Single-Layer Classifier",
+     "lines": [
+      "Separates simple patterns",
+      "Cannot solve XOR problem"
+     ],
+     "marks": [
+      {
+       "text": "Cannot solve XOR problem",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Backpropagation: Error Backward Through Layers",
+     "lines": [
+      "Error calculated at output",
+      "Sent backward through layers",
+      "Adjusts internal weights",
+      "Learns useful features"
+     ],
+     "marks": [
+      {
+       "text": "Learns useful features",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Architecture existed earlier, but training became practical in 1986"
+     ],
+     "marks": [
+      {
+       "text": "training became practical in 1986",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's look at the perceptron. It's a single-layer classifier, which means it can separate data that forms simple patterns, but it has a limitation: it cannot solve the XOR problem, where you need to classify points in a way that a straight line can't divide them."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, backpropagation is a method that addresses this issue. It calculates the error at the output and sends it backward through many layers. This process adjusts the internal weights, allowing the network to learn useful features."
+    },
+    {
+     "block_id": "e202",
+     "say": "This means that with backpropagation, we can train deeper networks, which can handle more complex problems, like the XOR problem."
+    },
+    {
+     "block_id": "e203",
+     "say": "It's important to note that the idea of deep architectures existed before 1986, but it was the introduction of backpropagation that made training these deep networks practical. This was a crucial step in the development of modern AI."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "2012: why AlexNet was a shock",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "ImageNet: The Challenge",
+     "lines": [
+      "Millions of labeled images",
+      "1000 different classes"
+     ],
+     "marks": [
+      {
+       "text": "Millions of labeled images",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "AlexNet: Deep Convolutional Network",
+      "Trained with GPUs, ReLU, and lots of data",
+      "Dramatically outperformed previous systems"
+     ],
+     "marks": [
+      {
+       "text": "Dramatically outperformed previous systems",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Previous Systems",
+       "AlexNet"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50.0,
+       90.0
+      ],
+      "unit": "% Accuracy",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Deep learning's breakthrough moment"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "First, let's set the scene. ImageNet was a massive challenge with millions of labeled images across 1000 different classes. This is the concrete setting where AlexNet made its mark."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, AlexNet was a deep convolutional network, trained using GPUs, the ReLU activation function, and a large amount of data. It dramatically outperformed all previous image-classification systems, showing that deep learning could achieve significant success on real, large-scale vision tasks."
+    },
+    {
+     "block_id": "e303",
+     "say": "This was a breakthrough moment for deep learning, proving it could handle complex, real-world problems. It was a shock because it showed that deep neural networks were not just theoretical; they could deliver practical, superior results."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Why these four dates matter together",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Four bottlenecks removed",
+     "lines": [
+      "Simple model → Deep learning",
+      "Hard training → Backpropagation",
+      "Limited performance → AlexNet",
+      "Sequence issues → Transformers"
+     ],
+     "marks": [
+      {
+       "text": "Simple model → Deep learning",
+       "color": "orange"
+      },
+      {
+       "text": "Hard training → Backpropagation",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Modern AI: better rules, scale, and architectures, not a single leap."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now, let's tie these four dates together. Each one addresses a key bottleneck in the development of AI."
+    },
+    {
+     "block_id": "e501",
+     "say": "First, the perceptron was a simple model, and deep learning allowed for much more complex patterns to be learned."
+    },
+    {
+     "block_id": "e501",
+     "say": "Next, backpropagation solved the problem of hard training by making it possible to adjust weights across many layers efficiently."
+    },
+    {
+     "block_id": "e501",
+     "say": "Then, AlexNet showed that with the right architecture, data, and hardware, we could achieve remarkable real-world performance, especially in image classification."
+    },
+    {
+     "block_id": "e501",
+     "say": "Finally, the Transformer addressed sequence issues by using attention, which improved handling long-range dependencies in data."
+    },
+    {
+     "block_id": "e502",
+     "say": "So that's why these four dates matter together. Modern AI came from a series of improvements in learning rules, the ability to scale up, and new architectures, each building on the previous advancements, rather than from one sudden leap."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "2017: what Transformers changed",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Recurrence vs. Attention",
+     "lines": [
+      "Recurrence: step-by-step memory",
+      "Attention: direct token connections"
+     ],
+     "marks": [
+      {
+       "text": "step-by-step memory",
+       "color": "orange"
+      },
+      {
+       "text": "direct token connections",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Sentence: The cat sat on the mat. It was fluffy.",
+      "Linking 'it' to 'cat' far away"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "The",
+       "cat",
+       "sat",
+       "on",
+       "the",
+       "mat",
+       ".",
+       "It",
+       "was",
+       "fluffy"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Transformers handle long-range dependencies better"
+     ],
+     "marks": [
+      {
+       "text": "handle long-range dependencies better",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "First, let's contrast recurrence and attention. In a recurrent model, the network processes information in a step-by-step manner, carrying a memory from one token to the next. This can be limiting when dealing with long sequences. On the other hand, attention allows each token to directly connect to any other relevant token, which is much more efficient."
+    },
+    {
+     "block_id": "e402",
+     "say": "Consider this sentence: 'The cat sat on the mat. It was fluffy.' In a recurrent model, linking 'it' to 'cat' requires passing information through many steps, which can be difficult. With attention, 'it' can directly look back at 'cat,' making it easier to understand the relationship between these words, even if they are far apart."
+    },
+    {
+     "block_id": "e403",
+     "say": "This ability to handle long-range dependencies is why Transformers have become so powerful. They can parallelize training, making the process faster and more efficient, and they can capture complex relationships in data, which is why they have spread from language to many other domains like vision and audio."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 144994,
+  "total_cost_cny": 0.191647
+ },
+ "seconds": 145.0
+}

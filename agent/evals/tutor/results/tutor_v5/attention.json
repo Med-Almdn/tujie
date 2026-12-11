@@ -1,0 +1,721 @@
+{
+ "input": {
+  "selected_text": "Attention weights are computed by taking the dot product of the query with each key, scaling the result by the square root of the key dimension, and applying a softmax function. The weights are then used to compute a weighted sum of the values."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 216316,
+ "first_sound": 2.6,
+ "lesson": {
+  "title": "How attention turns similarity into a weighted lookup",
+  "goal": "You'll see how queries, keys, and values work together so attention can pick the most relevant information and mix it into one result.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The basic idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "From match scores to weights",
+    "purpose": "definition",
+    "plan": "Explain the pipeline in order: dot product gives a similarity score, divide by √d_k keeps scores from getting too large when vectors are long, and softmax turns scores into positive weights that sum to 1. Show the formula sketch for softmax attention with q, k, v labeled."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work one through",
+    "purpose": "worked_example",
+    "plan": "Use a tiny numeric example with one query and three keys: dot products 4, 1, 0, with d_k = 4 so scaling gives 2, 0.5, 0. Then apply approximate softmax to get about 0.74, 0.16, 0.10. Use three simple values like 10, 4, 0 so the weighted sum is about 8.0, showing the output is mostly the top match but still a mixture."
+   },
+   {
+    "id": "b4",
+    "title": "Why scaling and softmax matter",
+    "purpose": "mistake",
+    "plan": "Address two common confusions: attention does not pick one value unless weights become extreme, and scaling is not arbitrary because larger key dimension makes raw dot products grow. Use a quick compare: without scaling, scores like 20, 18, 17 make softmax overly peaky; with scaling they become more balanced."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize the whole mechanism in one line: compare query to keys, normalize into weights, then blend values by those weights. Briefly restate why this is useful: it lets a model focus on the most relevant context."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "From match scores to weights",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Step 1: how well do they match?",
+     "lines": [
+      "score = q · k",
+      "big score → similar",
+      "small score → unrelated"
+     ],
+     "marks": [
+      {
+       "text": "q · k",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "query q",
+       "dot with each key",
+       "one score per key"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Step 2: keep scores tame",
+     "lines": [
+      "divide by √d_k",
+      "long vectors → bigger dot products",
+      "scaling keeps scores moderate"
+     ],
+     "marks": [
+      {
+       "text": "divide by √d_k",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Step 3: scores → weights",
+     "lines": [
+      "softmax: all weights > 0",
+      "weights add up to 1",
+      "biggest score → biggest weight"
+     ],
+     "marks": [
+      {
+       "text": "add up to 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "The whole recipe",
+     "lines": [
+      "weights = softmax(q·k / √d_k)",
+      "output = Σ weight × v"
+     ],
+     "marks": [
+      {
+       "text": "softmax(q·k / √d_k)",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{out} = \\sum_i \\text{softmax}\\!\\left(\\frac{q\\cdot k_i}{\\sqrt{d_k}}\\right) v_i",
+      "parts": [
+       {
+        "symbol": "q",
+        "meaning": "query"
+       },
+       {
+        "symbol": "k_i",
+        "meaning": "key i"
+       },
+       {
+        "symbol": "v_i",
+        "meaning": "value i"
+       },
+       {
+        "symbol": "d_k",
+        "meaning": "key size"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's turn that idea into actual numbers. First, we take the query and compare it with every key using a dot product."
+    },
+    {
+     "block_id": "e201",
+     "say": "A big dot product means the query and key point the same way, so they match well. Each key ends up with one score."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, we divide every score by the square root of d k, the key length."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's why. The longer the vectors, the more terms you add up, so raw scores grow larger. Dividing keeps them in a comfortable range."
+    },
+    {
+     "block_id": "e203",
+     "say": "Then softmax turns the scores into weights. Every weight is positive, and together they add up to one, like shares of a pie."
+    },
+    {
+     "block_id": "e203",
+     "say": "The highest score gets the biggest slice, but the others still get something."
+    },
+    {
+     "block_id": "e204",
+     "say": "Putting it together: compare q with each k, scale, softmax into weights, then use those weights to blend the values v."
+    },
+    {
+     "block_id": "e204",
+     "say": "Next, we'll put real numbers through this pipeline."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "The whole mechanism",
+     "lines": [
+      "compare q to keys → weights → blend values"
+     ],
+     "marks": [
+      {
+       "text": "compare q to keys",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "Our example, start to finish",
+     "lines": [
+      "scores: 4, 1, 0",
+      "÷ √4 = 2 → 2, 0.5, 0",
+      "softmax → 0.74, 0.16, 0.10",
+      "values 10, 4, 0 → output ≈ 8.0"
+     ],
+     "marks": [
+      {
+       "text": "output ≈ 8.0",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Why is this useful?",
+     "lines": [
+      "best match gets most weight",
+      "others still contribute a little",
+      "model focuses on relevant context"
+     ],
+     "marks": [
+      {
+       "text": "focuses on relevant context",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "key 1",
+       "key 2",
+       "key 3"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.74,
+       0.16,
+       0.1
+      ],
+      "unit": "weight",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Here's the whole mechanism in one line. Compare the query to every key, turn those scores into weights, then blend the values using those weights."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember our little example. The raw match scores were four, one and zero. We scaled them down to two, a half and zero, then softmax gave weights of about seventy-four, sixteen and ten percent."
+    },
+    {
+     "block_id": "e502",
+     "say": "Mixing the values ten, four and zero with those weights gives about eight. Mostly the best match, but still a blend."
+    },
+    {
+     "block_id": "e503",
+     "say": "Look at the bars. The most relevant key gets the biggest share, while the others still add a little."
+    },
+    {
+     "block_id": "e503",
+     "say": "That's the payoff: the model can focus on the most relevant context without ignoring everything else."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why scaling and softmax matter",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Two quick confusions",
+     "lines": [
+      "Attention ≠ picking one value",
+      "Weights are a blend, not a winner",
+      "Scaling is not arbitrary"
+     ],
+     "marks": [
+      {
+       "text": "a blend, not a winner",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "scores",
+       "softmax",
+       "weights",
+       "mixture"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": "Why divide by √d_k?",
+     "lines": [
+      "Longer vectors → bigger dot products",
+      "Big scores → softmax gets extreme",
+      "Dividing by √d_k keeps scores tame"
+     ],
+     "marks": [
+      {
+       "text": "Longer vectors → bigger dot products",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Same scores, with and without scaling",
+     "lines": [
+      "Raw scores: 20, 18, 17",
+      "Say d_k = 4 → divide by 2",
+      "Scaled: 10, 9, 8.5"
+     ],
+     "marks": [
+      {
+       "text": "Scaled: 10, 9, 8.5",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "Effect on the weights",
+     "lines": [
+      "Gap of 2 raw → sharper weights",
+      "Gap of 1 scaled → softer weights",
+      "Peaky softmax → almost one-hot"
+     ],
+     "marks": [
+      {
+       "text": "almost one-hot",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "No scaling",
+      "right": "With scaling",
+      "rows": [
+       [
+        "gaps large",
+        "gaps small"
+       ],
+       [
+        "peaky weights",
+        "balanced weights"
+       ],
+       [
+        "one value wins",
+        "several values count"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up two common mix-ups. First, attention does not pick a single value. Softmax gives every value some weight, so the output is a blend."
+    },
+    {
+     "block_id": "e401",
+     "say": "Only when one score towers over the others does the blend start to look like a single pick."
+    },
+    {
+     "block_id": "e402",
+     "say": "Second, the scaling is not decoration. A dot product adds up one term per dimension, so when the key dimension grows, the raw scores tend to grow too."
+    },
+    {
+     "block_id": "e402",
+     "say": "Dividing by the square root of the key dimension pulls them back to a sensible size before softmax."
+    },
+    {
+     "block_id": "e403",
+     "say": "Look at three scores: twenty, eighteen, seventeen. Divide them by two, which is the square root of four, and you get ten, nine and eight and a half."
+    },
+    {
+     "block_id": "e403",
+     "say": "The ranking stays the same. What changes is the gaps, and the gaps are what softmax reacts to."
+    },
+    {
+     "block_id": "e404",
+     "say": "Softmax works with differences between scores. With big raw gaps, the top score grabs nearly all the weight and the others fade away."
+    },
+    {
+     "block_id": "e404",
+     "say": "With scaled scores the gaps are smaller, so the weights stay more balanced. The model can still favor the best match, while keeping some information from the others."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's work one through",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Setup: one query, three keys",
+     "lines": [
+      "q·k scores: 4, 1, 0",
+      "d_k = 4 → √d_k = 2",
+      "values: v₁ = 10, v₂ = 4, v₃ = 0"
+     ],
+     "marks": [
+      {
+       "text": "q·k scores: 4, 1, 0",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "key",
+        "score q·k",
+        "value"
+       ],
+       [
+        "k₁",
+        "4",
+        "10"
+       ],
+       [
+        "k₂",
+        "1",
+        "4"
+       ],
+       [
+        "k₃",
+        "0",
+        "0"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Step 1: scale the scores",
+     "lines": [
+      "4 ÷ 2 = 2",
+      "1 ÷ 2 = 0.5",
+      "0 ÷ 2 = 0"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Step 2: softmax",
+     "lines": [
+      "e² ≈ 7.39, e^0.5 ≈ 1.65, e⁰ = 1",
+      "sum ≈ 10.04",
+      "weights ≈ 0.74, 0.16, 0.10",
+      "check: 0.74 + 0.16 + 0.10 = 1"
+     ],
+     "marks": [
+      {
+       "text": "weights ≈ 0.74, 0.16, 0.10",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "k₁",
+       "k₂",
+       "k₃"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.74,
+       0.16,
+       0.1
+      ],
+      "unit": "weight",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "steps",
+     "heading": "Step 3: blend the values",
+     "lines": [
+      "0.74 × 10 = 7.4",
+      "0.16 × 4 = 0.64",
+      "0.10 × 0 = 0",
+      "output ≈ 7.4 + 0.64 + 0 ≈ 8.0"
+     ],
+     "marks": [
+      {
+       "text": "output ≈ 7.4 + 0.64 + 0 ≈ 8.0",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Here's a tiny case we can compute by hand. We have one query and three keys."
+    },
+    {
+     "block_id": "e301",
+     "say": "The dot products of the query with each key are 4, 1, and 0. Each key carries a value: 10, 4, and 0. And the key dimension is 4, so the square root of d k is 2."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, we divide every score by the square root of d k, which is 2."
+    },
+    {
+     "block_id": "e302",
+     "say": "That gives us 2, 0.5, and 0. The ordering stays the same, only the gaps shrink."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now softmax. We raise e to each scaled score: about 7.39, 1.65, and 1. Their sum is about 10.04."
+    },
+    {
+     "block_id": "e303",
+     "say": "Dividing each by that sum gives weights of roughly 0.74, 0.16, and 0.10. They are all positive and add up to 1, just as they should."
+    },
+    {
+     "block_id": "e304",
+     "say": "Finally, we use the weights to mix the values. 0.74 times 10 is 7.4. 0.16 times 4 is 0.64. And the last one contributes nothing."
+    },
+    {
+     "block_id": "e304",
+     "say": "The total is about 8.0. Notice it's close to 10, the value of the best-matching key, but not equal to it. The output is mostly the top match, yet still a mixture."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 149069,
+  "total_cost_cny": 1.033192
+ },
+ "seconds": 149.3
+}

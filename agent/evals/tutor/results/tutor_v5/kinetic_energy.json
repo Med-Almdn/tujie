@@ -1,0 +1,434 @@
+{
+ "input": {
+  "selected_text": "The kinetic energy of an object is E = 1/2 m v^2, where m is the mass and v is the velocity. Doubling the velocity quadruples the energy.",
+  "question": "Why does speed matter so much more than mass?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 184285,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "Why speed matters more than mass in kinetic energy",
+  "goal": "You'll see why adding mass raises kinetic energy steadily, but adding speed makes it grow much faster because speed is squared.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Mass adds, speed explodes",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Where the difference comes from",
+    "purpose": "definition",
+    "plan": "Show the formula E = ½mv² with m and v labeled. Emphasize that m is to the first power, so its effect is linear, while v is squared, so its effect grows nonlinearly; use the phrases 'mass adds steadily' and 'speed multiplies itself'."
+   },
+   {
+    "id": "b3",
+    "title": "A car example with numbers",
+    "purpose": "worked_example",
+    "plan": "Use the same 1000 kg car in two comparisons. First compare 1000 kg at 10 m/s vs 2000 kg at 10 m/s: 50 kJ vs 100 kJ. Then compare 1000 kg at 10 m/s vs 20 m/s: 50 kJ vs 200 kJ. Make the point that doubling mass doubles energy, but doubling speed quadruples it."
+   },
+   {
+    "id": "b4",
+    "title": "Why stopping gets so much harder",
+    "purpose": "analogy",
+    "plan": "Use braking distance or crash severity as the concrete picture: the brakes must remove all the kinetic energy. Draw a simple chain 'more speed → much more energy to remove → longer stop / harder crash'. Connect back to the car numbers from the previous board."
+   },
+   {
+    "id": "b5",
+    "title": "A common mistake",
+    "purpose": "mistake",
+    "plan": "Address the misunderstanding 'mass is always more important because heavy things are dangerous.' Clarify that importance depends on how much each changes: small speed increases can outweigh similar percentage changes in mass because of the square on v."
+   },
+   {
+    "id": "b6",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "End with a brief recap: in kinetic energy, mass changes the total in direct proportion, but speed changes it by the square, so increasing speed has the bigger effect."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "In kinetic energy, mass adds steadily,",
+      "speed multiplies itself."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "To sum up, in kinetic energy, the mass of an object contributes to the total energy in a direct, linear way. However, the speed of the object, because it's squared in the formula, has a much more significant impact. Doubling the speed doesn't just double the energy; it quadruples it. So, when it comes to kinetic energy, increasing speed has a much larger effect than adding mass."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Where the difference comes from",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Kinetic Energy Formula",
+     "lines": [
+      "E = ½mv²",
+      "m: mass (kg)",
+      "v: velocity (m/s)"
+     ],
+     "marks": [
+      {
+       "text": "v²",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "E = \\tfrac{1}{2} m v^2",
+      "parts": [
+       {
+        "symbol": "m",
+        "meaning": "mass (kg)"
+       },
+       {
+        "symbol": "v",
+        "meaning": "velocity (m/s)"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Mass adds steadily.",
+      "Speed multiplies itself."
+     ],
+     "marks": [
+      {
+       "text": "Mass adds steadily.",
+       "color": "green"
+      },
+      {
+       "text": "Speed multiplies itself.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the formula for kinetic energy. E is the energy, m is the mass in kilograms, and v is the velocity in meters per second. Notice how the velocity, v, is squared. This means that as the speed increases, the energy doesn't just grow, it multiplies itself."
+    },
+    {
+     "block_id": "e202",
+     "say": "The effect of mass on energy is linear, meaning if you double the mass, you double the energy. However, because velocity is squared, its impact on energy is nonlinear. When you increase the speed, the energy grows much more quickly, as the speed multiplies itself. This is why a small change in speed can have a much larger effect on the kinetic energy than a similar change in mass."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why stopping gets so much harder",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Stopping a car",
+     "lines": [
+      "Brakes remove kinetic energy",
+      "More energy → harder to stop"
+     ],
+     "marks": [
+      {
+       "text": "More energy → harder to stop",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "more speed",
+       "much more energy to remove",
+       "longer stop / harder crash"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "1000 kg at 10 m/s: 50 kJ",
+      "1000 kg at 20 m/s: 200 kJ"
+     ],
+     "marks": [
+      {
+       "text": "1000 kg at 20 m/s: 200 kJ",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's put this in the context of stopping a car. The brakes have to remove all the kinetic energy, and as we've seen, more energy makes it much harder to stop."
+    },
+    {
+     "block_id": "e402",
+     "say": "From the previous example, a 1000 kg car at 10 m/s has 50 kJ of kinetic energy, but at 20 m/s, it jumps to 200 kJ. That means there's four times as much energy to remove, making the car take much longer to stop or resulting in a much more severe crash if it can't."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A car example with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Mass comparison",
+     "lines": [
+      "1000 kg, 10 m/s: 50 kJ",
+      "2000 kg, 10 m/s: 100 kJ"
+     ],
+     "marks": [
+      {
+       "text": "1000 kg, 10 m/s: 50 kJ",
+       "color": "yellow"
+      },
+      {
+       "text": "2000 kg, 10 m/s: 100 kJ",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Speed comparison",
+     "lines": [
+      "1000 kg, 10 m/s: 50 kJ",
+      "1000 kg, 20 m/s: 200 kJ"
+     ],
+     "marks": [
+      {
+       "text": "1000 kg, 10 m/s: 50 kJ",
+       "color": "yellow"
+      },
+      {
+       "text": "1000 kg, 20 m/s: 200 kJ",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Doubling mass: 2× energy",
+      "Doubling speed: 4× energy"
+     ],
+     "marks": [
+      {
+       "text": "Doubling mass: 2× energy",
+       "color": "blue"
+      },
+      {
+       "text": "Doubling speed: 4× energy",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's use a 1000 kg car moving at 10 meters per second. It has 50 kilojoules of kinetic energy. If we double the mass to 2000 kg, but keep the speed the same, the energy doubles to 100 kilojoules."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, if we keep the mass at 1000 kg but double the speed to 20 meters per second, the energy quadruples to 200 kilojoules. This shows that doubling the speed has a much larger impact on the kinetic energy than doubling the mass."
+    },
+    {
+     "block_id": "e303",
+     "say": "So, in summary, doubling the mass of an object doubles its kinetic energy, while doubling its speed quadruples the energy. This is why speed has a much more significant effect on kinetic energy than mass."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "A common mistake",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Common misunderstanding",
+     "lines": [
+      "'Mass is always more important'",
+      "'because heavy things are dangerous.'"
+     ],
+     "marks": [
+      {
+       "text": "'Mass is always more important'",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Importance depends on",
+      "how much each changes."
+     ],
+     "marks": [
+      {
+       "text": "how much each changes.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Small speed increases",
+      "can outweigh similar",
+      "percentage changes in mass."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "5% increase in mass",
+       "5% increase in speed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1.05,
+       1.1025
+      ],
+      "unit": "energy factor",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "It's a common thought that mass is the most critical factor in kinetic energy, simply because heavy objects can be very dangerous. But let's clarify this idea."
+    },
+    {
+     "block_id": "e502",
+     "say": "The key to understanding lies in how much each variable—mass and speed—changes the total energy. It's not just about being heavy or fast; it's about the impact of those changes."
+    },
+    {
+     "block_id": "e503",
+     "say": "A small increase in speed, say 5%, can have a much larger effect on the kinetic energy than the same percentage increase in mass. This is because the speed term is squared, so even a slight increase in speed leads to a significant rise in energy."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 129544,
+  "total_cost_cny": 0.202677
+ },
+ "seconds": 129.6
+}
