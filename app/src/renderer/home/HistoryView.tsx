@@ -5,6 +5,8 @@ import DOMPurify from "dompurify";
 import { marked } from "marked";
 import type { HistoryEntry, UiLanguage } from "@shared/ipc/channels";
 import { t } from "../i18n";
+import type { LessonRecord } from "@shared/lessonRecord";
+import { LessonStage } from "./LessonStage";
 import { Button, ui } from "./ui";
 
 const css = document.createElement("style");
@@ -56,6 +58,9 @@ export function HistoryView(props: { language: UiLanguage }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [markdown, setMarkdown] = useState<string | null>(null);
+  // A lesson opens on its boards; "Text" shows its Markdown like any other explanation.
+  const [lesson, setLesson] = useState<LessonRecord | null>(null);
+  const [asText, setAsText] = useState(false);
 
   const load = () => void bridge.listHistory().then(setEntries);
   useEffect(() => {
@@ -70,7 +75,12 @@ export function HistoryView(props: { language: UiLanguage }) {
   }, [entries, open]);
   useEffect(() => {
     setMarkdown(null);
-    if (open) void bridge.readHistory(open).then(setMarkdown);
+    setLesson(null);
+    setAsText(false);
+    if (!open) return;
+    void bridge.readHistory(open).then(setMarkdown);
+    if (entries?.find((e) => e.file === open)?.lesson) void bridge.readLesson(open).then(setLesson);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read once per opened file
   }, [bridge, open]);
 
   const shown = useMemo(() => {
@@ -220,13 +230,25 @@ export function HistoryView(props: { language: UiLanguage }) {
         {open && markdown ? (
           <div className="h-fade" key={open}>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 6 }}>
+              {lesson ? (
+                <Button onClick={() => setAsText((v) => !v)}>
+                  {asText ? (lang === "zh" ? "黑板" : "Boards") : lang === "zh" ? "文字" : "Text"}
+                </Button>
+              ) : null}
               <Button onClick={() => bridge.openHistoryFolder()}>{t(lang, "openFolder")}</Button>
               <Button danger onClick={() => void remove()}>
                 {t(lang, "delete")}
               </Button>
             </div>
-            {/* Sanitised by DOMPurify above. */}
-            <article className="md" dangerouslySetInnerHTML={{ __html: html }} />
+            {lesson && !asText ? (
+              <>
+                <h1 style={{ fontSize: 24, fontWeight: 600, margin: "0 0 6px", color: ui.ink }}>{lesson.title}</h1>
+                <LessonStage record={lesson} language={lang} />
+              </>
+            ) : (
+              /* Sanitised by DOMPurify above. */
+              <article className="md" dangerouslySetInnerHTML={{ __html: html }} />
+            )}
           </div>
         ) : (
           <div style={{ color: ui.faint, fontSize: 14, paddingTop: 40, textAlign: "center" }}>

@@ -13,6 +13,21 @@ export interface HistoryInput {
 const quote = (value: string) => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ")}"`;
 const cell = (value: string) => value.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 
+/** A board's sketch as Markdown: a table, a list, a code block or an image. */
+export function sketchMarkdown(s: BoardSketch): string[] {
+  if (s.kind === "analogy")
+    return [`**${s.idea ?? ""}** ≈ **${s.like ?? ""}**`, "", ...(s.pairs ?? []).map((p) => `- ${p.idea} ↔ ${p.like}`)];
+  if (s.kind === "screen_crop")
+    return [
+      ...(s.image ? [`![](${s.image})`, ""] : []),
+      ...(s.pointers ?? []).map((p) => `- \`${p.quote}\` — ${p.label}`),
+    ];
+  if (s.kind === "plot") return (s.curves ?? []).map((c) => `- y = ${c.expr}${c.label ? ` (${c.label})` : ""}`);
+  if (s.kind === "trace")
+    return [...(s.code ? ["```" + (s.language ?? ""), s.code, "```", ""] : []), ...sketch({ ...s, kind: "table" })];
+  return sketch(s);
+}
+
 function sketch(s: BoardSketch): string[] {
   if (s.kind === "table" && s.rows && s.rows.length > 0) {
     const [head, ...rest] = s.rows;
@@ -65,6 +80,8 @@ export function dayFolder(date: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
 }
+
+export const quoteYaml = (value: string) => quote(value);
 
 export function historyMarkdown({ spec, source, script, question, date }: HistoryInput): string {
   const zh = spec.language === "zh";

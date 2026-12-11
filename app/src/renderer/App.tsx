@@ -22,6 +22,7 @@ import {
   type Playhead,
   type Reveal,
 } from "./state/conductor";
+import { lessonRecord, lessonSaveKey } from "./state/lessonSave";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
 const features = appConfig.features;
@@ -246,6 +247,26 @@ export function App() {
       question: state.question ?? state.source?.question ?? null,
     });
   }, [state.status, state.spec, state.requestId, state.source, state.script, state.question]);
+
+  // A lesson is saved once all its boards are written, and again after each answer board. Its
+  // first question and date are taken when it starts: a later question is an answer's, not its own.
+  const lessonId = state.lesson?.id ?? null;
+  const lessonStartRef = useRef<{ id: string; date: Date; question: string | null } | null>(null);
+  useEffect(() => {
+    if (!lessonId || lessonStartRef.current?.id === lessonId) return;
+    const s = stateRef.current;
+    lessonStartRef.current = { id: lessonId, date: new Date(), question: s.question ?? s.source?.question ?? null };
+  }, [lessonId]);
+  const lessonSavedRef = useRef<string | null>(null);
+  const lessonKey = lessonSaveKey(state);
+  useEffect(() => {
+    const start = lessonStartRef.current;
+    if (!lessonKey || lessonSavedRef.current === lessonKey || !start) return;
+    const record = lessonRecord(stateRef.current, start);
+    if (!record || record.id !== start.id) return;
+    lessonSavedRef.current = lessonKey;
+    window.tujie.saveLesson(record);
+  }, [lessonKey]);
 
   // A lesson's voice goes board by board in the lesson's order, answers included.
   const hasLesson = state.lesson !== null;

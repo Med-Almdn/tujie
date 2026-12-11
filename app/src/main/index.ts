@@ -18,7 +18,16 @@ import {
 } from "@shared/ipc/channels";
 import { AgentRuntime } from "./agentRuntime";
 import { dayFolder, fileNameFor, historyMarkdown } from "@shared/historyMarkdown";
-import { defaultHistoryDir, deleteHistory, listHistory, readHistory, writeHistory } from "./history";
+import {
+  defaultHistoryDir,
+  deleteHistory,
+  listHistory,
+  readHistory,
+  readLesson,
+  writeHistory,
+  writeLesson,
+} from "./history";
+import { lessonMarkdown, parseLessonRecord } from "@shared/lessonRecord";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
@@ -147,6 +156,31 @@ void app.whenReady().then(() => {
       if (home && !home.isDestroyed()) home.webContents.send(Channels.historyChanged);
     } catch (error) {
       console.warn("[history] not saved:", error);
+    }
+  });
+  ipcMain.handle(Channels.lessonRead, (event, file: string) =>
+    fromHome(event) && typeof file === "string" ? readLesson(historyDir(), file) : null,
+  );
+  // Each lesson's file, by lesson id: saved again (an answer board was added) in the same file.
+  const lessonFiles = new Map<string, string>();
+  ipcMain.on(Channels.lessonSave, (event, value: unknown) => {
+    if (!fromPanel(event) || !settings.get().historyEnabled) return;
+    const record = parseLessonRecord(value);
+    if (!record) return;
+    try {
+      const date = new Date(record.date);
+      const file = writeLesson(
+        historyDir(),
+        dayFolder(date),
+        fileNameFor(record.title, date),
+        lessonMarkdown(record),
+        record,
+        lessonFiles.get(record.id),
+      );
+      lessonFiles.set(record.id, file);
+      if (home && !home.isDestroyed()) home.webContents.send(Channels.historyChanged);
+    } catch (error) {
+      console.warn("[history] lesson not saved:", error);
     }
   });
   ipcMain.on(Channels.historyFolder, (event) => {

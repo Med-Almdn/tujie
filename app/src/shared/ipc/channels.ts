@@ -2,6 +2,7 @@
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
 import type { ScriptSegment, Source, Spec, StreamEvent } from "../contracts";
 import type { GlassScene, GlassSceneDraw } from "../glass";
+import type { LessonRecord } from "../lessonRecord";
 
 /** [x1, y1, x2, y2] */
 export type Box = [number, number, number, number];
@@ -72,6 +73,8 @@ export interface HistoryEntry {
   date: string;
   question: string | null;
   excerpt: string;
+  /** A lesson: its boards can be shown again (see `readLesson`). */
+  lesson: boolean;
 }
 
 export interface SelectionCaptured {
@@ -156,6 +159,8 @@ export const Channels = {
   historyDelete: "history:delete", // home → main (invoke)
   historyChanged: "history:changed", // main → home
   historySave: "history:save", // panel → main (a finished explanation)
+  lessonSave: "history:save-lesson", // panel → main (a finished lesson, LessonRecord)
+  lessonRead: "history:read-lesson", // home → main (invoke: a saved lesson's boards)
   // drawing on the board
   drawSet: "draw:set", // panel → main ({ on, doneLabel })
   drawChanged: "draw:changed", // main → panel (boolean)
@@ -193,6 +198,8 @@ export interface PanelBridge {
   openHome(section?: HomeSection): void;
   /** Saves a finished explanation to the history folder (when History is on). */
   saveHistory(entry: HistorySave): void;
+  /** Saves a finished lesson (again, when an answer board was added) when History is on. */
+  saveLesson(record: LessonRecord): void;
   /** Turns drawing on the board on or off (the glass takes the mouse while on). */
   setDrawing(on: boolean, doneLabel: string): void;
   onDrawingChanged(callback: (on: boolean) => void): () => void;
@@ -222,6 +229,8 @@ export interface HomeBridge {
   checkModel(check: ModelCheck): Promise<ModelCheckResult>;
   listHistory(): Promise<HistoryEntry[]>;
   readHistory(file: string): Promise<string | null>;
+  /** A saved lesson's boards, for the Study page; null when the file has none. */
+  readLesson(file: string): Promise<LessonRecord | null>;
   deleteHistory(file: string): Promise<boolean>;
   openHistoryFolder(): void;
   chooseHistoryDir(): Promise<Settings>;

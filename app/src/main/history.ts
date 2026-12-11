@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { join, normalize, relative, sep } from "node:path";
 import { app } from "electron";
 import type { HistoryEntry } from "@shared/ipc/channels";
+import { LESSON_SUFFIX, parseLessonRecord, type LessonRecord } from "@shared/lessonRecord";
 
 export function defaultHistoryDir(): string {
   return join(app.getPath("documents"), "TuJie History");
@@ -62,6 +63,7 @@ export function listHistory(dir: string): HistoryEntry[] {
           date: meta.date || statSync(full).mtime.toISOString(),
           question: meta.question || null,
           excerpt: excerptOf(text),
+          lesson: existsSync(sidecar(full)),
         });
       } catch {
         // An unreadable file is skipped, not fatal.
@@ -80,7 +82,41 @@ export function deleteHistory(dir: string, file: string): boolean {
   const full = inside(dir, file);
   if (!full || !existsSync(full)) return false;
   rmSync(full);
+  rmSync(sidecar(full), { force: true });
   return true;
+}
+
+/** Where a lesson's boards are kept, beside its Markdown file. */
+function sidecar(markdownPath: string): string {
+  return markdownPath.replace(/\.md$/i, LESSON_SUFFIX);
+}
+
+export function readLesson(dir: string, file: string): LessonRecord | null {
+  const full = inside(dir, file);
+  if (!full || !existsSync(sidecar(full))) return null;
+  try {
+    return parseLessonRecord(JSON.parse(readFileSync(sidecar(full), "utf8")));
+  } catch {
+    return null;
+  }
+}
+
+/** Writes a lesson: its Markdown and its boards. `file` (from an earlier save of the same lesson)
+ * is written over; returns the Markdown's path relative to the folder. */
+export function writeLesson(
+  dir: string,
+  day: string,
+  name: string,
+  markdown: string,
+  record: LessonRecord,
+  file?: string,
+): string {
+  const again = file ? inside(dir, file) : null;
+  const saved = again && existsSync(again) ? file! : writeHistory(dir, day, name, markdown);
+  const full = inside(dir, saved)!;
+  if (saved === file) writeFileSync(full, markdown, "utf8");
+  writeFileSync(sidecar(full), JSON.stringify(record), "utf8");
+  return saved;
 }
 
 /** Writes one explanation; returns its path relative to the folder. */
