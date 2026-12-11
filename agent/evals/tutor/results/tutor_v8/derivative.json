@@ -1,0 +1,749 @@
+{
+ "input": {
+  "question": "What is a derivative, intuitively?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 224967,
+ "first_sound": 1.0,
+ "lesson": {
+  "title": "What a derivative really measures",
+  "goal": "You'll see that a derivative is the instant rate of change: how fast something is changing right now.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Think of speed at one moment",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "From average change to instant change",
+    "purpose": "visual",
+    "plan": "Draw a curve such as y = x^2 with two nearby points, like x = 1 and x = 2 first, showing a secant line for average change. Then move the second point very close to x = 1 so the secant turns into the tangent; explain that the derivative is the slope of that tangent at one point."
+   },
+   {
+    "id": "b3",
+    "title": "Work one out with numbers",
+    "purpose": "worked_example",
+    "plan": "Use f(x) = x^2 at x = 3. Compare nearby values: from 3 to 4, average change is (16 - 9)/(4 - 3) = 7; from 3 to 3.1, it's (9.61 - 9)/0.1 = 6.1; from 3 to 3.01, it's about 6.01. Show these getting closer to 6, so the derivative at x = 3 is 6."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Contrast function value and derivative value at the same point using f(x)=x^2 at x=3: the function value is 9, but the derivative is 6. Also note that derivative can be zero even when the function is not zero, like at the top or bottom of a curve."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with one clean sentence: a derivative is the slope of the curve, or rate of change, at a single point. Tie back to the speedometer idea and mention that positive means increasing, negative means decreasing, zero means flat."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Two different numbers",
+     "lines": [
+      "Same point: x = 3",
+      "f(3) = 9",
+      "f'(3) = 6",
+      "value ≠ rate of change"
+     ],
+     "marks": [
+      {
+       "text": "f(3) = 9",
+       "color": "blue"
+      },
+      {
+       "text": "f'(3) = 6",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": "Don't read f'(3) as height",
+     "lines": [
+      "f(3) tells where you are",
+      "f'(3) tells how changing",
+      "height of point vs slope there"
+     ],
+     "marks": [
+      {
+       "text": "height of point vs slope there",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Derivative can be zero",
+     "lines": [
+      "flat tangent → derivative 0",
+      "but function value may not be 0",
+      "top or bottom of curve"
+     ],
+     "marks": [
+      {
+       "text": "derivative 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "(x-2)^2+1",
+        "label": null
+       }
+      ],
+      "x_range": [
+       0.0,
+       4.0
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 2.0,
+        "y": 1.0,
+        "label": "top/bot"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "example",
+     "heading": "Concrete contrast",
+     "lines": [
+      "At a turning point:",
+      "height could be 1",
+      "derivative is 0",
+      "flat, but not on x-axis"
+     ],
+     "marks": [
+      {
+       "text": "derivative is 0",
+       "color": "yellow"
+      },
+      {
+       "text": "height could be 1",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now notice the easy mix-up: the function's value and the derivative are not the same kind of thing."
+    },
+    {
+     "block_id": "e401",
+     "say": "At x equals 3 for x squared, the height of the curve is 9, but the derivative there is 6, which tells you how steep the curve is at that point."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the trick: f of 3 answers where the point sits on the graph, while f prime of 3 answers how the graph is moving right there."
+    },
+    {
+     "block_id": "e402",
+     "say": "So one is a y-value, and the other is a rate or slope."
+    },
+    {
+     "block_id": "e403",
+     "say": "A second confusion is thinking zero derivative means zero function. Not true."
+    },
+    {
+     "block_id": "e403",
+     "say": "At the top or bottom of a curve, the tangent is flat, so the derivative is zero, but the point can still be above or below zero."
+    },
+    {
+     "block_id": "e404",
+     "say": "In this little example, the curve bottoms out at height 1. So the function value there is 1, not 0."
+    },
+    {
+     "block_id": "e404",
+     "say": "But because the curve is flat at that exact instant, the derivative is 0. That's the distinction to keep clear."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "From average change to instant change",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Average change first",
+     "lines": [
+      "Curve: y = x²",
+      "P at x = 1  →  (1,1)",
+      "Q at x = 2  →  (2,4)",
+      "secant slope = (4-1)/(2-1) = 3"
+     ],
+     "marks": [
+      {
+       "text": "secant slope = (4-1)/(2-1) = 3",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "y = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       2.4
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 2.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "secant",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Bring the points closer",
+     "lines": [
+      "Keep P = (1,1)",
+      "Move Q near x = 1",
+      "Q at x = 1.1  →  (1.1,1.21)",
+      "new slope ≈ (1.21-1)/(0.1) = 2.1"
+     ],
+     "marks": [
+      {
+       "text": "Move Q near x = 1",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "y = x²"
+       }
+      ],
+      "x_range": [
+       0.7,
+       1.5
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 1.1,
+        "y": 1.21,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "secant",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "The key idea",
+     "lines": [
+      "Q → P",
+      "secant → tangent",
+      "instant change = tangent slope",
+      "derivative at x = 1 = 2"
+     ],
+     "marks": [
+      {
+       "text": "instant change = tangent slope",
+       "color": "yellow"
+      },
+      {
+       "text": "derivative at x = 1 = 2",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "y = x²"
+       },
+       {
+        "expr": "2*x-1",
+        "label": "tangent"
+       }
+      ],
+      "x_range": [
+       0.3,
+       1.8
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": "P"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's picture change on a curve. On y equals x squared, if we go from x equals 1 to x equals 2, we can measure the average change across that whole interval."
+    },
+    {
+     "block_id": "e201",
+     "say": "The line through those two points is called a secant line. Its slope is 3, so over that stretch the function rises 3 units for each 1 unit across."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice what happens when the second point slides much closer to x equals 1. The secant line tilts and starts matching the curve more and more closely right at P."
+    },
+    {
+     "block_id": "e202",
+     "say": "Its slope is now about 2.1, not 3, because we are no longer averaging over a big chunk. We are zooming in on what the curve is doing near one exact spot."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here’s the trick: in the limit, as Q merges into P, the secant becomes the tangent. That tangent tells you the instantaneous rate of change at that one point."
+    },
+    {
+     "block_id": "e203",
+     "say": "So the derivative is the slope of the tangent line. For x squared at x equals 1, that slope is 2, which means the curve is increasing at a rate of 2 right there."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "One-sentence takeaway",
+     "lines": [
+      "Derivative = change right now",
+      "slope of curve at one point"
+     ],
+     "marks": [
+      {
+       "text": "Derivative = change right now",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Think speedometer",
+     "lines": [
+      "car position graph",
+      "derivative = current speed",
+      "not average over trip"
+     ],
+     "marks": [
+      {
+       "text": "derivative = current speed",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "position",
+       "slope now",
+       "speed now"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "What the sign means",
+     "lines": [
+      "positive → increasing",
+      "negative → decreasing",
+      "zero → flat for a moment"
+     ],
+     "marks": [
+      {
+       "text": "positive → increasing",
+       "color": "green"
+      },
+      {
+       "text": "zero → flat for a moment",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "A derivative is the slope,",
+      "or rate of change,",
+      "at a single point."
+     ],
+     "marks": [
+      {
+       "text": "at a single point.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole idea into one sentence. A derivative tells you how fast something is changing right now, which is the same as the slope of the curve at one point."
+    },
+    {
+     "block_id": "e502",
+     "say": "Think back to the speedometer picture. It does not tell you your average speed for the whole journey; it tells you your speed at this moment, and that is the intuition for a derivative."
+    },
+    {
+     "block_id": "e503",
+     "say": "The sign tells you the direction of change. Positive means the function is rising, negative means it is falling, and zero means the graph is flat at that instant."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the idea to keep is simple: a derivative is the slope, or rate of change, at a single point."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work one out with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "At x = 3 for f(x) = x²",
+     "lines": [
+      "f(3) = 9",
+      "look at nearby x-values",
+      "average change → instant change"
+     ],
+     "marks": [
+      {
+       "text": "average change → instant change",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "f(x)=x^2",
+      "parts": [
+       {
+        "symbol": "x",
+        "meaning": "input"
+       },
+       {
+        "symbol": "x^2",
+        "meaning": "output"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Try bigger, then smaller steps",
+     "lines": [
+      "3 → 4: (16 - 9)/(4 - 3) = 7",
+      "3 → 3.1: (9.61 - 9)/0.1 = 6.1",
+      "3 → 3.01: (9.0601 - 9)/0.01 = 6.01"
+     ],
+     "marks": [
+      {
+       "text": "3 → 4: (16 - 9)/(4 - 3) = 7",
+       "color": "blue"
+      },
+      {
+       "text": "3 → 3.01: (9.0601 - 9)/0.01 = 6.01",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "What these numbers show",
+     "lines": [
+      "7 → 6.1 → 6.01",
+      "closer and closer to 6",
+      "so f'(3) = 6"
+     ],
+     "marks": [
+      {
+       "text": "so f'(3) = 6",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. We want the derivative of x squared at x equals 3, so we start at the point where the function value is 9."
+    },
+    {
+     "block_id": "e301",
+     "say": "The idea is simple: check how much the output changes when x moves a little bit away from 3. As that little move gets smaller, the average change homes in on the instant change."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, from 3 to 4, the slope is 7. But that uses a fairly big interval, so it is only a rough average."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now shrink the step. From 3 to 3.1, we get 6.1, and from 3 to 3.01, we get 6.01. Notice how the answer is settling down."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here is the key point: the average rates are getting closer to 6 as the step gets tiny."
+    },
+    {
+     "block_id": "e303",
+     "say": "So the derivative at x equals 3 is 6. That means right at x equals 3, the curve is rising at a rate of about 6 units up for each 1 unit across."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 142942,
+  "total_cost_cny": 0.691339
+ },
+ "seconds": 143.0
+}

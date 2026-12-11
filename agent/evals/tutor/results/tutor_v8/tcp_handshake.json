@@ -1,0 +1,711 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 242779,
+ "first_sound": 1.0,
+ "lesson": {
+  "title": "Why TCP uses three messages to start",
+  "goal": "You'll understand what each step of SYN, SYN-ACK, and ACK proves, and why TCP needs all three to safely open a connection.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the three-way handshake is checking",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What each packet means",
+    "purpose": "definition",
+    "plan": "Explain SYN, SYN-ACK, and ACK as jobs, not names. Use a simple compare-style explanation: SYN asks to start and sends the client's starting sequence number; SYN-ACK both accepts and sends the server's starting sequence number; ACK confirms the server's number was received."
+   },
+   {
+    "id": "b3",
+    "title": "A tiny concrete example",
+    "purpose": "worked_example",
+    "plan": "Walk through a specific handshake with numbers: client sends SYN with seq 100, server replies SYN-ACK with seq 500 and ack 101, client sends ACK with ack 501. Show that each side is proving it received the other's start number."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Address the classic misunderstanding that the third packet is 'useless because the server already answered.' Explain that after sending SYN-ACK, the server still does not know whether that reply reached the client. Use the example of a lost SYN-ACK to show why the final ACK matters."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize in one sentence: TCP uses three messages so each side confirms both directions work and both sequence-number starting points are agreed before data begins."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Why three messages?",
+     "lines": [
+      "Both directions must be confirmed",
+      "Both start numbers must be agreed",
+      "before any real data starts"
+     ],
+     "marks": [
+      {
+       "text": "Both directions must be confirmed",
+       "color": "yellow"
+      },
+      {
+       "text": "Both start numbers must be agreed",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What the three steps achieve",
+     "lines": [
+      "SYN: client shows its start",
+      "SYN-ACK: server shows its start",
+      "ACK: client proves it received server's"
+     ],
+     "marks": [
+      {
+       "text": "ACK: client proves it received server's",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "client start",
+       "server start",
+       "final proof"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Takeaway",
+     "lines": [
+      "Three messages = safe agreement first",
+      "Then data can begin"
+     ],
+     "marks": [
+      {
+       "text": "Three messages = safe agreement first",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "TCP is careful here. It waits for three messages so the client and server both know the path works in both directions, not just one way."
+    },
+    {
+     "block_id": "e501",
+     "say": "And at the same time, they agree on the starting sequence number from each side before any real data is sent."
+    },
+    {
+     "block_id": "e502",
+     "say": "Notice the jobs, not just the names. First the client reveals its starting point, then the server reveals its own, and the last ACK is the proof that the server's starting point really arrived."
+    },
+    {
+     "block_id": "e502",
+     "say": "That final proof is what closes the loop safely."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the whole idea fits in one sentence: TCP uses three messages so each side confirms both directions work and both starting sequence numbers are agreed before data begins."
+    },
+    {
+     "block_id": "e503",
+     "say": "That is why the handshake has three steps, not two."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What each packet means",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Three jobs, not three labels",
+     "lines": [
+      "SYN: ask to start",
+      "send client's start number",
+      "SYN-ACK: yes + my start",
+      "ACK: got your number"
+     ],
+     "marks": [
+      {
+       "text": "ACK: got your number",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "What is a start number?",
+     "lines": [
+      "sequence numbers track bytes",
+      "each side picks its own start",
+      "later bytes count from there"
+     ],
+     "marks": [
+      {
+       "text": "each side picks its own start",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "pick start",
+       "count bytes",
+       "keep order"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "What each reply proves",
+     "lines": [
+      "SYN says: hear me?",
+      "SYN-ACK says: I heard you",
+      "ACK says: I heard you too"
+     ],
+     "marks": [
+      {
+       "text": "ACK says: I heard you too",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "client side",
+      "right": "server side",
+      "rows": [
+       [
+        "send start",
+        "send start"
+       ],
+       [
+        "ask to open",
+        "accept open"
+       ],
+       [
+        "confirm server",
+        "learn client heard"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's name what each message is doing. The important part is not the label itself, but the job it performs."
+    },
+    {
+     "block_id": "e201",
+     "say": "First, SYN means the client is asking to begin, and it includes the client's starting sequence number. Then SYN-ACK does two jobs at once: it accepts that request and sends the server's own starting number."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's the trick: that start number is the place where this side will begin counting bytes. TCP uses those numbers to keep data in order and to notice what has arrived."
+    },
+    {
+     "block_id": "e202",
+     "say": "So each side chooses its own starting point before real data begins."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the proof happening in each direction. The server's SYN-ACK proves it received the client's start number."
+    },
+    {
+     "block_id": "e203",
+     "say": "But the final ACK is different: it proves the client received the server's start number. Only then do both sides know both directions are working."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A tiny concrete example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Tiny handshake with numbers",
+     "lines": [
+      "Client start seq = 100",
+      "Server start seq = 500",
+      "Goal: each side proves receipt"
+     ],
+     "marks": [
+      {
+       "text": "Goal: each side proves receipt",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Client",
+      "right": "Server",
+      "rows": [
+       [
+        "start 100",
+        "start 500"
+       ],
+       [
+        "must hear 500",
+        "must hear 100"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Three packets",
+     "lines": [
+      "1. C→S: SYN, seq 100",
+      "2. S→C: SYN-ACK, seq 500, ack 101",
+      "3. C→S: ACK, ack 501"
+     ],
+     "marks": [
+      {
+       "text": "ack 101",
+       "color": "blue"
+      },
+      {
+       "text": "ack 501",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "What is being proved?",
+     "lines": [
+      "ack 101 → server heard 100",
+      "ack 501 → client heard 500",
+      "Both directions confirmed"
+     ],
+     "marks": [
+      {
+       "text": "Both directions confirmed",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "client sends 100",
+       "server confirms 101",
+       "client confirms 501"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "Three messages, two starting numbers,",
+      "both sides agree before data"
+     ],
+     "marks": [
+      {
+       "text": "both sides agree before data",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. We will use one tiny handshake so you can see exactly what each packet proves."
+    },
+    {
+     "block_id": "e301",
+     "say": "The client chooses starting sequence number one hundred. The server chooses five hundred. The whole point is that each side must show it received the other side's starting number."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, the client sends SYN with sequence one hundred. That announces, this is my starting number."
+    },
+    {
+     "block_id": "e302",
+     "say": "Next, the server replies with SYN-ACK. Its own sequence is five hundred, and ack one hundred one means it received the client's SYN at one hundred and is expecting the next number."
+    },
+    {
+     "block_id": "e302",
+     "say": "Finally, the client sends ACK with ack five hundred one. That tells the server, I received your starting number five hundred too."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now notice what the acknowledgments are doing. Ack one hundred one proves the server heard the client's start number one hundred."
+    },
+    {
+     "block_id": "e303",
+     "say": "Ack five hundred one proves the client heard the server's start number five hundred. So both directions have been checked before any real data starts."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here's the trick: there are two different starting numbers to agree on, one from each side."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the third message is not extra decoration. It is the client's proof that the server's number arrived safely."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Common wrong idea",
+     "lines": [
+      "\"Third packet is useless\"",
+      "\"Server already replied\"",
+      "Not enough for safety"
+     ],
+     "marks": [
+      {
+       "text": "\"Third packet is useless\"",
+       "color": "pink"
+      },
+      {
+       "text": "Not enough for safety",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "What the server still doesn't know",
+     "lines": [
+      "After SYN-ACK sent:",
+      "server knows: client → server works",
+      "server unsure: server → client works",
+      "final ACK removes that doubt"
+     ],
+     "marks": [
+      {
+       "text": "server unsure: server → client works",
+       "color": "orange"
+      },
+      {
+       "text": "final ACK removes that doubt",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "knows",
+      "right": "still unsure",
+      "rows": [
+       [
+        "client reached server",
+        "SYN-ACK reached client"
+       ],
+       [
+        "client wants start",
+        "client got server seq"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Lost SYN-ACK example",
+     "lines": [
+      "1) C → S : SYN seq 100",
+      "2) S → C : SYN-ACK seq 500 ack 101",
+      "3) SYN-ACK gets lost",
+      "4) no final ACK arrives",
+      "5) server must not trust connection"
+     ],
+     "marks": [
+      {
+       "text": "SYN-ACK gets lost",
+       "color": "orange"
+      },
+      {
+       "text": "server must not trust connection",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Why packet 3 matters",
+     "lines": [
+      "ACK = \"I got your start number\"",
+      "both directions confirmed",
+      "then data can begin"
+     ],
+     "marks": [
+      {
+       "text": "ACK = \"I got your start number\"",
+       "color": "blue"
+      },
+      {
+       "text": "both directions confirmed",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now notice the usual mistake: people see the server's reply and think the job is already done."
+    },
+    {
+     "block_id": "e401",
+     "say": "But a reply only proves the server heard the client. It does not yet prove the client heard the server back."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the key point. Right after sending SYN-ACK, the server is still waiting for proof that its own message actually arrived."
+    },
+    {
+     "block_id": "e402",
+     "say": "The final ACK is that proof: it tells the server, yes, the client received your starting sequence number and is ready to continue."
+    },
+    {
+     "block_id": "e403",
+     "say": "Use the number example from before. The client sends SYN with one hundred, and the server answers with SYN-ACK carrying five hundred and ack one hundred one."
+    },
+    {
+     "block_id": "e403",
+     "say": "If that SYN-ACK is lost on the way, the client cannot send the last ACK. So from the server's point of view, opening the connection would be unsafe, because it has no confirmation that the client ever got its reply."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that's why the third message is not extra. It is the moment the server learns that the return path worked too."
+    },
+    {
+     "block_id": "e404",
+     "say": "TCP waits for that confirmation before trusting the connection."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 147578,
+  "total_cost_cny": 0.634878
+ },
+ "seconds": 147.6
+}

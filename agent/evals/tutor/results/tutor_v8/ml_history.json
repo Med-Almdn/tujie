@@ -1,0 +1,802 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 278143,
+ "first_sound": 1.4,
+ "lesson": {
+  "title": "The milestones behind modern AI",
+  "goal": "You'll see why these four dates mark big jumps in what neural networks could actually do.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Four jumps, not four facts",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "1958 to 1986: from one neuron to deep learning",
+    "purpose": "definition",
+    "plan": "Explain perceptron as a single artificial neuron that can draw only simple decision boundaries, then backpropagation as the method that lets errors flow backward so many layers can adjust their weights. Use a compare sketch: single-layer perceptron vs multi-layer network, with 'simple split' vs 'learns hidden features'."
+   },
+   {
+    "id": "b3",
+    "title": "2012: why AlexNet was a turning point",
+    "purpose": "example",
+    "plan": "Show that AlexNet was not the first neural net, but the moment deep learning clearly beat older vision methods on a major benchmark. Use the concrete setting of ImageNet image classification, and mention the ingredients together: big labeled dataset, GPUs, ReLU/dropout, deep convolutional network."
+   },
+   {
+    "id": "b4",
+    "title": "2017: why Transformers changed the game",
+    "purpose": "analogy",
+    "plan": "Explain attention as letting each word look directly at the most relevant other words instead of passing information step by step through a sequence. Use a sentence example like 'The animal didn't cross the street because it was tired' and point out that 'it' can link to the right earlier word."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence map",
+    "purpose": "summary",
+    "plan": "Summarize the whole timeline in one compact line: perceptron introduced the neuron idea, backprop made deep training possible, AlexNet proved deep learning at scale, and Transformers made sequence modeling far more powerful."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One-sentence map",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Four dates, four bigger abilities",
+     "lines": [
+      "1958: perceptron → neuron idea",
+      "1986: backprop → train many layers",
+      "2012: AlexNet → deep learning wins",
+      "2017: Transformer → stronger sequences"
+     ],
+     "marks": [
+      {
+       "text": "1986: backprop → train many layers",
+       "color": "yellow"
+      },
+      {
+       "text": "2017: Transformer → stronger sequences",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Perceptron",
+       "Backprop",
+       "AlexNet",
+       "Transformer"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "1958",
+       "1986",
+       "2012",
+       "2017"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": "The pattern to remember",
+     "lines": [
+      "idea → training → proof at scale → new architecture",
+      "AI progress = methods + compute + data"
+     ],
+     "marks": [
+      {
+       "text": "idea → training → proof at scale → new architecture",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "One-sentence map",
+     "lines": [
+      "Perceptron introduced the neuron idea.",
+      "Backprop made deep training possible.",
+      "AlexNet proved deep learning at scale.",
+      "Transformers made sequence models far stronger."
+     ],
+     "marks": [
+      {
+       "text": "AlexNet proved deep learning at scale.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Here is the whole map in one view. Each date matters because it unlocked a bigger ability, not just because something new was named."
+    },
+    {
+     "block_id": "e501",
+     "say": "First came the neuron idea, then a way to train deep stacks, then a clear win for deep learning in vision, and finally a much more powerful way to handle sequences."
+    },
+    {
+     "block_id": "e502",
+     "say": "Notice the pattern. The story is not one sudden breakthrough; it is an idea, then a training method, then real success at scale, then an architecture that changes what is practical."
+    },
+    {
+     "block_id": "e502",
+     "say": "And underneath all of this, methods work best when they meet enough data and enough compute."
+    },
+    {
+     "block_id": "e503",
+     "say": "So, in one sentence: the perceptron introduced the neuron idea, backprop made deep training possible, AlexNet proved deep learning at scale, and Transformers made sequence modeling far more powerful."
+    },
+    {
+     "block_id": "e503",
+     "say": "That is the backbone of the modern AI timeline."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "1958 to 1986: from one neuron to deep learning",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "1958: perceptron",
+     "lines": [
+      "one artificial neuron",
+      "inputs × weights → output",
+      "single layer",
+      "only simple boundaries"
+     ],
+     "marks": [
+      {
+       "text": "one artificial neuron",
+       "color": "blue"
+      },
+      {
+       "text": "only simple boundaries",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "y = f(w_1 x_1 + w_2 x_2 + b)",
+      "parts": [
+       {
+        "symbol": "w_1",
+        "meaning": "weight"
+       },
+       {
+        "symbol": "w_2",
+        "meaning": "weight"
+       },
+       {
+        "symbol": "b",
+        "meaning": "bias"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "Its limit",
+     "lines": [
+      "one neuron = one split",
+      "good for simple yes/no",
+      "fails on tangled patterns"
+     ],
+     "marks": [
+      {
+       "text": "one neuron = one split",
+       "color": "yellow"
+      },
+      {
+       "text": "fails on tangled patterns",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "1986: backpropagation",
+     "lines": [
+      "many layers, many weights",
+      "compute output error",
+      "send error backward",
+      "update each weight"
+     ],
+     "marks": [
+      {
+       "text": "send error backward",
+       "color": "blue"
+      },
+      {
+       "text": "update each weight",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "output error",
+       "backward signal",
+       "better weights"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "Perceptron vs deep network",
+     "lines": [
+      "single-layer: simple split",
+      "multi-layer: hidden features",
+      "backprop trains all layers"
+     ],
+     "marks": [
+      {
+       "text": "single-layer: simple split",
+       "color": "orange"
+      },
+      {
+       "text": "multi-layer: hidden features",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Perceptron",
+      "right": "Deep net",
+      "rows": [
+       [
+        "1 layer",
+        "many layers"
+       ],
+       [
+        "simple split",
+        "hidden features"
+       ],
+       [
+        "limited patterns",
+        "richer patterns"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now we zoom in on the first jump. A perceptron is the basic neuron idea: it takes inputs, weights them, adds a bias, and produces an output."
+    },
+    {
+     "block_id": "e201",
+     "say": "But it is only one layer, so its decision boundary is simple. You can think of it as drawing one straight split between classes."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here’s the key limitation. One perceptron can separate data only when one clean line or plane is enough."
+    },
+    {
+     "block_id": "e202",
+     "say": "If the pattern is more tangled, a single neuron cannot capture it. That is why the early idea was important, but not yet deep learning."
+    },
+    {
+     "block_id": "e203",
+     "say": "Backpropagation is the method that made larger networks trainable. First the network makes a prediction, then we measure the error, and that error is sent backward through the layers."
+    },
+    {
+     "block_id": "e203",
+     "say": "Each weight gets told how it contributed to the mistake, so it can adjust in the right direction. That is the trick that lets many layers learn together."
+    },
+    {
+     "block_id": "e204",
+     "say": "Now notice the contrast. On the left, the perceptron gives you one simple split. On the right, a multi-layer network can build hidden features step by step."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the 1958 idea introduced the neuron, but 1986 supplied the training method. That is what opened the door to deep learning."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "2017: why Transformers changed the game",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "2017: Attention changes the route",
+     "lines": [
+      "old route: step by step",
+      "word 1 → word 2 → word 3",
+      "attention: direct lookup",
+      "each word checks relevant words"
+     ],
+     "marks": [
+      {
+       "text": "step by step",
+       "color": "orange"
+      },
+      {
+       "text": "direct lookup",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "word 1",
+       "word 2",
+       "word 3",
+       "word 4"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Sentence example",
+     "lines": [
+      "The animal didn't cross",
+      "the street because",
+      "it was tired",
+      "'it' → animal"
+     ],
+     "marks": [
+      {
+       "text": "'it' → animal",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Why this helps",
+     "lines": [
+      "far words stay connected",
+      "many links checked at once",
+      "better long-range meaning",
+      "less bottleneck than chaining"
+     ],
+     "marks": [
+      {
+       "text": "many links checked at once",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "step chain",
+      "right": "attention",
+      "rows": [
+       [
+        "local pass",
+        "direct links"
+       ],
+       [
+        "slow context",
+        "whole sentence"
+       ],
+       [
+        "one route",
+        "many routes"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "Attention = each word",
+      "looks where meaning is",
+      "not just next door"
+     ],
+     "marks": [
+      {
+       "text": "looks where meaning is",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now the big change is this: older sequence models mainly carried meaning along one step at a time. That works, but distant information can get weakened or delayed."
+    },
+    {
+     "block_id": "e401",
+     "say": "Attention gives a shortcut. Instead of waiting for the signal to travel through every middle word, each word can look directly at the words that matter most."
+    },
+    {
+     "block_id": "e402",
+     "say": "Take this sentence: 'The animal didn't cross the street because it was tired.' To understand 'it', the model should connect it to 'animal', not to 'street'."
+    },
+    {
+     "block_id": "e402",
+     "say": "That useful clue is earlier in the sentence, and attention lets the word 'it' reach back to it directly."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here is the payoff. Important words can stay connected even when they are far apart, and the model can compare many possible links at once."
+    },
+    {
+     "block_id": "e403",
+     "say": "So Transformers became much better at sequence tasks like language, because meaning no longer had to squeeze through a single narrow chain."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that's the core idea: a Transformer lets each word look where the meaning is, not just at the next step in line."
+    },
+    {
+     "block_id": "e404",
+     "say": "That is why 2017 was such a turning point for sequence modeling."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "2012: why AlexNet was a turning point",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "2012: a turning point",
+     "lines": [
+      "Not the first neural net",
+      "First big public win",
+      "ImageNet image classification",
+      "Deep learning beat older vision methods"
+     ],
+     "marks": [
+      {
+       "text": "First big public win",
+       "color": "yellow"
+      },
+      {
+       "text": "Deep learning beat older vision methods",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "Concrete setting: ImageNet",
+     "lines": [
+      "input: millions of labeled photos",
+      "output: 'cat', 'bus', 'dog'...",
+      "benchmark: same test for everyone",
+      "result: much lower error in 2012"
+     ],
+     "marks": [
+      {
+       "text": "millions of labeled photos",
+       "color": "blue"
+      },
+      {
+       "text": "much lower error in 2012",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "photo",
+       "neural net",
+       "label"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Why AlexNet worked",
+     "lines": [
+      "deep convolutional network",
+      "GPUs made training practical",
+      "ReLU sped learning",
+      "dropout reduced overfitting"
+     ],
+     "marks": [
+      {
+       "text": "GPUs made training practical",
+       "color": "green"
+      },
+      {
+       "text": "dropout reduced overfitting",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why historians remember 2012",
+     "lines": [
+      "proof at scale, not a first idea",
+      "deep learning became the new center"
+     ],
+     "marks": [
+      {
+       "text": "proof at scale, not a first idea",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we move to 2012. AlexNet matters not because neural nets were new, but because this was the moment they won so clearly that the field had to pay attention."
+    },
+    {
+     "block_id": "e301",
+     "say": "The task was ImageNet: look at a photo and choose the correct label from many categories. On that major benchmark, deep learning beat the older hand-engineered vision pipeline."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here is the concrete picture. You feed in huge numbers of labeled images, and every team is judged on the same test set, so the comparison is public and fair."
+    },
+    {
+     "block_id": "e302",
+     "say": "That is why the win was so convincing: it was not a vague claim that the model looked promising, but a sharp drop in error on a shared benchmark."
+    },
+    {
+     "block_id": "e303",
+     "say": "The jump came from ingredients working together. AlexNet used a deep convolutional network for images, GPUs to train fast enough, ReLU to learn better, and dropout to avoid memorizing the training set."
+    },
+    {
+     "block_id": "e303",
+     "say": "So the lesson from 2012 was bigger than one model: with enough data, enough compute, and the right training tricks, deep networks could outperform older methods at scale."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that's why 2012 is a milestone. It was the proof point that deep learning really worked at large scale on an important real task."
+    },
+    {
+     "block_id": "e304",
+     "say": "After that, many researchers shifted from asking 'can neural nets work?' to asking 'how far can we push them?'"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 180323,
+  "total_cost_cny": 0.681092
+ },
+ "seconds": 180.4
+}

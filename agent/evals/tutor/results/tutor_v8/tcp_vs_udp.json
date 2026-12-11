@@ -1,0 +1,660 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 208005,
+ "first_sound": 1.0,
+ "lesson": {
+  "title": "When to choose UDP",
+  "goal": "You'll see that you pick UDP when low delay matters more than perfect delivery and the app can handle missing or late data.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What UDP is really trading",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Concrete cases: good fit or bad fit?",
+    "purpose": "example",
+    "plan": "Show two good UDP cases and two bad ones side by side. Good: video call and online game state updates, where fresh data matters and old packets can be dropped. Bad: file download and payment request, where every byte must arrive exactly once and in order."
+   },
+   {
+    "id": "b3",
+    "title": "The hidden cost: UDP gives you responsibility",
+    "purpose": "mistake",
+    "plan": "Clear up the common misunderstanding that UDP is simply 'better because faster.' Explain that with UDP, the app may need to add its own checks for loss, ordering, retries, or congestion control. Use a simple contrast: DNS query can stay simple over UDP, but a larger reliable transfer quickly starts rebuilding TCP-like features."
+   },
+   {
+    "id": "b4",
+    "title": "One-sentence rule",
+    "purpose": "summary",
+    "plan": "End with a short rule: use UDP for real-time, loss-tolerant communication; use TCP when correctness and complete delivery matter more than a bit of delay. Include one quick pair: live audio vs bank transfer."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Concrete cases: good fit or bad fit?",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Good UDP fit: fresh beats perfect",
+     "lines": [
+      "Video call → newest sound/video matters",
+      "Late packet? drop it",
+      "Game state update → newest position matters",
+      "Old position packet? useless"
+     ],
+     "marks": [
+      {
+       "text": "Late packet? drop it",
+       "color": "green"
+      },
+      {
+       "text": "Old position packet? useless",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Video call",
+      "right": "Game update",
+      "rows": [
+       [
+        "fresh frame",
+        "fresh position"
+       ],
+       [
+        "late = drop",
+        "late = drop"
+       ],
+       [
+        "small gaps OK",
+        "small gaps OK"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "What that feels like",
+     "lines": [
+      "Call: tiny glitch, conversation continues",
+      "Game: one jumpy moment, play continues",
+      "Delay hurts more than a small miss"
+     ],
+     "marks": [
+      {
+       "text": "Delay hurts more than a small miss",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "send update",
+       "arrives late",
+       "ignore it"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Bad UDP fit: every byte matters",
+     "lines": [
+      "File download → all bytes needed",
+      "Missing chunk = broken file",
+      "Payment request → must arrive correctly once",
+      "Loss, duplicates, reorder are dangerous"
+     ],
+     "marks": [
+      {
+       "text": "Missing chunk = broken file",
+       "color": "orange"
+      },
+      {
+       "text": "Loss, duplicates, reorder are dangerous",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "File download",
+      "right": "Payment",
+      "rows": [
+       [
+        "complete file",
+        "exact request"
+       ],
+       [
+        "in order",
+        "exactly once"
+       ],
+       [
+        "can't drop bytes",
+        "can't risk duplicates"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Pick by what the app can tolerate",
+     "lines": [
+      "Use UDP when old data can be thrown away",
+      "Avoid UDP when missing data breaks meaning"
+     ],
+     "marks": [
+      {
+       "text": "Use UDP when old data can be thrown away",
+       "color": "blue"
+      },
+      {
+       "text": "Avoid UDP when missing data breaks meaning",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let’s make it concrete. UDP fits when the newest information is what matters, so waiting to repair an old packet can hurt more than simply moving on."
+    },
+    {
+     "block_id": "e201",
+     "say": "In a video call, a late chunk of audio is no longer useful once the moment has passed. In a game, an old player position is stale, because the player has already moved again."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here’s the key idea: these apps can survive a small miss. A brief glitch in audio or one jumpy game update is usually better than adding extra delay for everyone."
+    },
+    {
+     "block_id": "e202",
+     "say": "So in these cases, being fast and current matters more than being perfectly complete."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the opposite kind of task. A file download needs every byte, and it needs the bytes assembled correctly, or the file is damaged."
+    },
+    {
+     "block_id": "e203",
+     "say": "A payment request is even stricter: you do not want it lost, repeated, or arriving out of order. Here, correctness matters more than shaving off a little delay."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the test is simple: can the application safely throw away old or missing data? If yes, UDP may be a good fit."
+    },
+    {
+     "block_id": "e204",
+     "say": "If missing data changes the meaning or breaks the result, UDP is the wrong default."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "The hidden cost: UDP gives you responsibility",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "callout",
+     "heading": "UDP is not “better”",
+     "lines": [
+      "Faster only by doing less",
+      "No delivery guarantee",
+      "No order guarantee",
+      "No built-in retry"
+     ],
+     "marks": [
+      {
+       "text": "Faster only by doing less",
+       "color": "pink"
+      },
+      {
+       "text": "No delivery guarantee",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Who handles the missing pieces?",
+     "lines": [
+      "With TCP: transport handles it",
+      "With UDP: app may handle it",
+      "loss check, reordering",
+      "retry, congestion control"
+     ],
+     "marks": [
+      {
+       "text": "With UDP: app may handle it",
+       "color": "yellow"
+      },
+      {
+       "text": "retry, congestion control",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "TCP",
+      "right": "UDP",
+      "rows": [
+       [
+        "built-in checks",
+        "app decides"
+       ],
+       [
+        "ordered stream",
+        "maybe out of order"
+       ],
+       [
+        "auto retry",
+        "add your own"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Simple case: DNS query",
+     "lines": [
+      "small question → small answer",
+      "if lost: ask again",
+      "usually one quick exchange",
+      "UDP stays simple"
+     ],
+     "marks": [
+      {
+       "text": "UDP stays simple",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "example",
+     "heading": "Large reliable transfer",
+     "lines": [
+      "many chunks of data",
+      "need all bytes, in order",
+      "need retries for loss",
+      "starts looking like TCP"
+     ],
+     "marks": [
+      {
+       "text": "starts looking like TCP",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "loss",
+       "retry + reorder",
+       "TCP-like work"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now notice the trade: UDP feels fast because it leaves jobs undone. It does not promise delivery, ordering, or automatic retry, so the network stack has less work, but your app may have more."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here’s the trick: choosing UDP often means choosing responsibility. If your application needs reliable behavior, you may need to detect loss, put packets back in order, retry important data, and avoid sending too much too fast."
+    },
+    {
+     "block_id": "e303",
+     "say": "A DNS lookup is a good example of when UDP can stay simple. The message is small, the reply is small, and if one packet disappears, asking again is usually cheap and harmless."
+    },
+    {
+     "block_id": "e304",
+     "say": "But for a big reliable transfer, UDP stops being simple very quickly. Once you need every piece, in order, with retries and fairness, you begin rebuilding features TCP already gives you, so UDP is not automatically the smarter choice."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "One-sentence rule",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "One-sentence rule",
+     "lines": [
+      "UDP: real-time, loss-tolerant",
+      "TCP: complete, correct delivery",
+      "Pick by what matters more"
+     ],
+     "marks": [
+      {
+       "text": "UDP: real-time, loss-tolerant",
+       "color": "yellow"
+      },
+      {
+       "text": "TCP: complete, correct delivery",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Ask two questions",
+     "lines": [
+      "Is late data still useful?",
+      "Can I tolerate some loss?",
+      "yes + yes → UDP",
+      "no to either → TCP"
+     ],
+     "marks": [
+      {
+       "text": "yes + yes → UDP",
+       "color": "green"
+      },
+      {
+       "text": "no to either → TCP",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Quick pair",
+     "lines": [
+      "live audio → UDP",
+      "drop old sound, keep going",
+      "bank transfer → TCP",
+      "every byte must arrive"
+     ],
+     "marks": [
+      {
+       "text": "live audio → UDP",
+       "color": "green"
+      },
+      {
+       "text": "bank transfer → TCP",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "live audio",
+      "right": "bank transfer",
+      "rows": [
+       [
+        "fresh matters",
+        "correctness matters"
+       ],
+       [
+        "some loss OK",
+        "loss not OK"
+       ],
+       [
+        "UDP",
+        "TCP"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Bottom line",
+     "lines": [
+      "Fast and fresh? UDP.",
+      "Exact and complete? TCP."
+     ],
+     "marks": [
+      {
+       "text": "Fast and fresh? UDP.",
+       "color": "yellow"
+      },
+      {
+       "text": "Exact and complete? TCP.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So here is the rule to remember: pick UDP when the data must arrive quickly, and it is okay if a little goes missing."
+    },
+    {
+     "block_id": "e401",
+     "say": "Pick TCP when getting every piece correctly matters more than a bit of extra delay."
+    },
+    {
+     "block_id": "e402",
+     "say": "First ask: if this packet arrives late, do I still want it? In a live conversation, probably not."
+    },
+    {
+     "block_id": "e402",
+     "say": "Then ask: can the app survive some loss? If yes to both, UDP is usually the better fit."
+    },
+    {
+     "block_id": "e403",
+     "say": "Compare these two. Live audio cares about freshness, so dropping an old packet is often better than waiting for it."
+    },
+    {
+     "block_id": "e403",
+     "say": "A bank transfer is the opposite: missing, duplicated, or shuffled data is unacceptable, so TCP is the safe choice."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the point is simple: use UDP for real-time traffic that can tolerate loss, and use TCP when correctness and complete delivery matter more than speed."
+    },
+    {
+     "block_id": "e404",
+     "say": "That is when you would pick UDP."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 129394,
+  "total_cost_cny": 0.534242
+ },
+ "seconds": 129.4
+}

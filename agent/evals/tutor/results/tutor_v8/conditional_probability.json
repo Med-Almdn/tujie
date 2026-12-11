@@ -1,0 +1,710 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 281465,
+ "first_sound": 3.9,
+ "lesson": {
+  "title": "什么是条件概率",
+  "goal": "你会明白“已知一条信息后，概率为什么会变”，并能用一个具体例子算出条件概率。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住感觉",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "用一个抽牌例子算",
+    "purpose": "worked_example",
+    "plan": "用一副52张扑克牌。事件A是“抽到红桃”，条件B是“抽到红色牌”。一步步算：红色牌26张，其中红桃13张，所以在B内看A的比例是13/26=1/2。顺便对比原来不加条件时，抽到红桃是13/52=1/4，让 learner 看见条件改变了范围。"
+   },
+   {
+    "id": "b3",
+    "title": "公式其实就在说这个",
+    "purpose": "definition",
+    "plan": "给出标准公式 P(A|B)=P(A∩B)/P(B)，并把它翻译成人话：分母是‘已知B’后的总范围，分子是‘同时满足A和B’。用刚才扑克牌例子对上：A∩B就是‘既是红桃又是红色’，其实就是红桃13张。"
+   },
+   {
+    "id": "b4",
+    "title": "最容易搞混的地方",
+    "purpose": "mistake",
+    "plan": "澄清条件概率不是把两个概率直接相除，也不是一般都等于P(B|A)。用同一副牌对比：P(红桃|红色)=13/26=1/2，但P(红色|红桃)=13/13=1。强调‘竖线后面那个条件，决定你站在哪个范围里看’。"
+   },
+   {
+    "id": "b5",
+    "title": "最后收住",
+    "purpose": "summary",
+    "plan": "用两行总结：条件概率=知道信息后重选样本空间；计算时在条件范围内看比例。最后用一句极短复述扑克牌例子：已知红色，再看红桃，就是26张里有13张。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "最后收住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "一句话记住",
+     "lines": [
+      "条件概率 = 知道信息后",
+      "重新选样本空间"
+     ],
+     "marks": [
+      {
+       "text": "重新选样本空间",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "怎么算",
+     "lines": [
+      "先锁定条件 B",
+      "再看范围内 A 占多少",
+      "就是 P(A|B)"
+     ],
+     "marks": [
+      {
+       "text": "先锁定条件 B",
+       "color": "blue"
+      },
+      {
+       "text": "A 占多少",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "扑克牌再看一眼",
+     "lines": [
+      "已知：抽到红色牌",
+      "范围：26张红色",
+      "其中：13张是红桃",
+      "所以：P(红桃|红色)=13/26=1/2"
+     ],
+     "marks": [
+      {
+       "text": "26张红色",
+       "color": "blue"
+      },
+      {
+       "text": "13/26=1/2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "最后把它收成一句话。条件概率的关键，不是算式本身，而是你先知道了一条信息，所以观察的范围变了。"
+    },
+    {
+     "block_id": "e501",
+     "say": "原来你看的是全部情况；加上条件以后，只在符合这个条件的那一部分里看。"
+    },
+    {
+     "block_id": "e502",
+     "say": "所以计算时，第一步永远是先站到竖线后面的条件里。然后在这个新范围里，去看事件A占的比例。"
+    },
+    {
+     "block_id": "e502",
+     "say": "这就是为什么条件概率会和原来的概率不同，因为分母那个总范围已经换了。"
+    },
+    {
+     "block_id": "e503",
+     "say": "用刚才的牌例子收尾。已知抽到的是红色牌以后，我们就不再看52张，只看26张红色牌。"
+    },
+    {
+     "block_id": "e503",
+     "say": "这26张里面有13张是红桃，所以条件概率就是十三比二十六，等于二分之一。条件概率，就是知道信息后，在新范围里看比例。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "用一个抽牌例子算",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "抽牌例子",
+     "lines": [
+      "一副牌：52张",
+      "A：抽到红桃",
+      "B：抽到红色牌"
+     ],
+     "marks": [
+      {
+       "text": "A：抽到红桃",
+       "color": "blue"
+      },
+      {
+       "text": "B：抽到红色牌",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "条件先缩小范围",
+     "lines": [
+      "红色牌：26张",
+      "其中红桃：13张",
+      "所以在B内看A"
+     ],
+     "marks": [
+      {
+       "text": "红色牌：26张",
+       "color": "green"
+      },
+      {
+       "text": "其中红桃：13张",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "红色牌",
+       "其中红桃"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       26.0,
+       13.0
+      ],
+      "unit": "张",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "一步步算",
+     "lines": [
+      "P(红桃|红色) = 13/26",
+      "= 1/2",
+      "= 0.5"
+     ],
+     "marks": [
+      {
+       "text": "= 1/2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "顺便对比原来的概率",
+     "lines": [
+      "不加条件：P(红桃)=13/52=1/4",
+      "加上条件：P(红桃|红色)=13/26=1/2",
+      "条件改变了看的范围"
+     ],
+     "marks": [
+      {
+       "text": "不加条件：P(红桃)=13/52=1/4",
+       "color": "blue"
+      },
+      {
+       "text": "加上条件：P(红桃|红色)=13/26=1/2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "现在把感觉放进一个很具体的例子里。我们用一副五十二张扑克牌，A 表示抽到红桃，B 表示已经知道它是红色牌。"
+    },
+    {
+     "block_id": "e201",
+     "say": "关键是，条件概率不是在全部五十二张里看，而是先接受条件 B，再在那个范围里重新看比例。"
+    },
+    {
+     "block_id": "e202",
+     "say": "先看条件 B。已知是红色牌，就只剩红桃和方块，一共二十六张。"
+    },
+    {
+     "block_id": "e202",
+     "say": "这二十六张里面，红桃有十三张。所以我们要算的，其实就是二十六张里的十三张。"
+    },
+    {
+     "block_id": "e203",
+     "say": "于是条件概率就是十三除以二十六，得到二分之一，也就是零点五。"
+    },
+    {
+     "block_id": "e203",
+     "say": "读成人话就是：已经知道它是红色以后，再问它是不是红桃，机会是一半。"
+    },
+    {
+     "block_id": "e204",
+     "say": "现在注意对比。原来什么都不知道时，抽到红桃是五十二分之十三，也就是四分之一。"
+    },
+    {
+     "block_id": "e204",
+     "say": "可一旦先知道它是红色，范围缩到二十六张，红桃就变成了二分之一。所以条件概率会变，因为你看的总范围变了。"
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "最容易搞混的地方",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "最容易混的两件事",
+     "lines": [
+      "不是把两个概率直接相除",
+      "一般也不等于 P(B|A)",
+      "竖线后面，先定范围"
+     ],
+     "marks": [
+      {
+       "text": "不是把两个概率直接相除",
+       "color": "pink"
+      },
+      {
+       "text": "竖线后面，先定范围",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "同一副牌，两种“已知”",
+     "lines": [
+      "P(红桃|红色)",
+      "范围：26张红色牌",
+      "其中红桃：13张",
+      "结果：13/26 = 1/2"
+     ],
+     "marks": [
+      {
+       "text": "范围：26张红色牌",
+       "color": "blue"
+      },
+      {
+       "text": "结果：13/26 = 1/2",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "红色范围",
+       "其中红桃"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       26.0,
+       13.0
+      ],
+      "unit": "张",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "把条件反过来",
+     "lines": [
+      "P(红色|红桃)",
+      "范围：13张红桃",
+      "其中红色：13张",
+      "结果：13/13 = 1"
+     ],
+     "marks": [
+      {
+       "text": "范围：13张红桃",
+       "color": "blue"
+      },
+      {
+       "text": "结果：13/13 = 1",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "红桃范围",
+       "其中红色"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       13.0,
+       13.0
+      ],
+      "unit": "张",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "记住这一句",
+     "lines": [
+      "P(A|B) 先看 B",
+      "条件决定你站哪儿看",
+      "范围一变，概率就可能变"
+     ],
+     "marks": [
+      {
+       "text": "条件决定你站哪儿看",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "现在来避开最常见的误会。条件概率不是随手拿两个概率去相除，它真正做的，是先看竖线后面的条件，把范围缩小。"
+    },
+    {
+     "block_id": "e401",
+     "say": "所以读 P(A|B) 时，要先看 B。你是站在 B 这个范围里面，再问 A 占多少。"
+    },
+    {
+     "block_id": "e402",
+     "say": "先看第一个。已知抽到的是红色牌，这时你不再看全部五十二张，而是只看二十六张红色牌。"
+    },
+    {
+     "block_id": "e402",
+     "say": "在这二十六张里，红桃有十三张，所以红桃在这个范围里占一半，也就是二分之一。"
+    },
+    {
+     "block_id": "e403",
+     "say": "现在把条件反过来。已知抽到的是红桃，那范围就只剩十三张红桃。"
+    },
+    {
+     "block_id": "e403",
+     "say": "而红桃本来就全是红色，所以这十三张里有十三张满足红色，概率就是一。你看，顺序一换，范围就换，答案也会换。"
+    },
+    {
+     "block_id": "e404",
+     "say": "所以关键不是字母位置好不好看，而是谁写在竖线后面。竖线后面的条件，决定你站在哪个范围里看。"
+    },
+    {
+     "block_id": "e404",
+     "say": "这就是为什么 P(红桃|红色) 等于二分之一，但 P(红色|红桃) 等于一。好，我们回到课上。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "公式其实就在说这个",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "条件概率公式",
+     "lines": [
+      "P(A|B) = P(A∩B) / P(B)",
+      "竖线 | ：已知 B",
+      "在 B 的范围里看 A"
+     ],
+     "marks": [
+      {
+       "text": "P(A|B) = P(A∩B) / P(B)",
+       "color": "blue"
+      },
+      {
+       "text": "在 B 的范围里看 A",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "A",
+        "meaning": "目标事件"
+       },
+       {
+        "symbol": "B",
+        "meaning": "已知条件"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "分子、分母各在说什么",
+     "lines": [
+      "分母：P(B)",
+      "已知 B 后的总范围",
+      "分子：P(A∩B)",
+      "A 和 B 同时发生"
+     ],
+     "marks": [
+      {
+       "text": "分母：P(B)",
+       "color": "green"
+      },
+      {
+       "text": "分子：P(A∩B)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "先限定 B",
+       "再找 A∩B",
+       "最后看比例"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "对上扑克牌例子",
+     "lines": [
+      "A：抽到红桃",
+      "B：抽到红色牌",
+      "A∩B：既红桃又红色",
+      "其实就是红桃 13 张"
+     ],
+     "marks": [
+      {
+       "text": "其实就是红桃 13 张",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "steps",
+     "heading": "代入公式",
+     "lines": [
+      "P(红桃|红色) = P(红桃∩红色) / P(红色)",
+      "= (13/52) / (26/52)",
+      "= 13 / 26",
+      "= 1/2"
+     ],
+     "marks": [
+      {
+       "text": "= 1/2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "现在把刚才的想法写成公式。P(A|B) 的意思，不是先看全部情况，而是已经知道 B 发生了。"
+    },
+    {
+     "block_id": "e301",
+     "say": "所以关键一句就是：我们站到 B 这个范围里面，再去看 A 占了多少。"
+    },
+    {
+     "block_id": "e302",
+     "say": "先看分母。它表示你现在总共能看的那一块，也就是所有满足 B 的情况。"
+    },
+    {
+     "block_id": "e302",
+     "say": "再看分子。它是这块范围里，同时又满足 A 的那部分。条件概率，本质上就是这两个量的比例。"
+    },
+    {
+     "block_id": "e303",
+     "say": "放回刚才的牌例子里。A 是抽到红桃，B 是抽到红色牌。"
+    },
+    {
+     "block_id": "e303",
+     "say": "那 A 交 B 是什么呢？就是既是红桃又是红色。因为红桃本来就是红色，所以这一部分其实就是 13 张红桃。"
+    },
+    {
+     "block_id": "e304",
+     "say": "现在直接代进去。分子是十三除以五十二，分母是二十六除以五十二。"
+    },
+    {
+     "block_id": "e304",
+     "say": "上下同时有五十二，约掉以后就是十三比二十六，也就是二分之一。"
+    },
+    {
+     "block_id": "e304",
+     "say": "所以这个公式其实就在重复刚才那句话：已知是红色，再看红桃，在二十六张里占十三张。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 320463,
+  "total_cost_cny": 0.707395
+ },
+ "seconds": 320.8
+}

@@ -1,0 +1,202 @@
+{
+ "attention": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely entirely on text and numbers; adding diagrams of the vectors or bar charts for the weights would make the math much easier to grasp."
+ },
+ "bubble_sort": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text chains and lists of numbers; drawing actual array boxes with swapping arrows would make the mechanism much clearer."
+ },
+ "kinetic_energy": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The physical intuition for why braking distance scales with v squared (it takes more time to stop AND the car travels faster during that time) is a bit hand-wavy and could be explained more precisely."
+ },
+ "ml_history": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text tables and simple chains; actually drawing the decision boundaries or network structures mentioned in the audio would make the concepts much clearer."
+ },
+ "neural_network": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visual for the 'hill' analogy is just a text chain; drawing an actual curve with a point stepping downwards would make the gradient descent concept much clearer."
+ },
+ "results_table": {
+  "depth": 4,
+  "example": 4,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 3,
+  "weakest": "The explanation is highly repetitive, stating the exact same three conclusions across all three boards instead of progressing the idea."
+ },
+ "softmax_code": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The boards rely heavily on text split into boxes; adding visual diagrams of the arrays transforming or a graph of the exponential function would make the explanation much stronger."
+ },
+ "tcp_handshake": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals are mostly just text split into boxes; explaining a network handshake desperately needs a sequence diagram with arrows bouncing between client and server over time."
+ },
+ "tcp_vs_udp": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely entirely on text arranged in tables and simple chains; adding actual diagrams of packets arriving late or being dropped would make the concepts much clearer."
+ },
+ "sky_blue": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The diagram of the sky dome incorrectly shows sunlight hitting a single point and scattering to other parts of the sky, instead of showing parallel sunlight hitting multiple patches that each scatter light down to the eye."
+ },
+ "derivative": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the explanation is excellent, introducing the speedometer analogy at the very beginning rather than the end could give learners an immediate real-world anchor before diving into the graphs."
+ },
+ "compound_interest": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The bar charts would be much more effective if they visually separated the original principal from the accumulated interest to explicitly show the 'interest on interest' growing."
+ },
+ "recursion": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The narration starts abruptly by jumping into a math example ('Now let's put numbers on it...') before giving a simple, high-level definition of recursion."
+ },
+ "winter_cold": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Fix the coordinates in the flashlight diagram, as the current lines do not correctly represent straight versus angled beams hitting the wall."
+ },
+ "photosynthesis": {
+  "depth": 5,
+  "example": 2,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 4,
+  "weakest": "The visuals are mostly text arranged in chains or tables; adding a spatial diagram of the chloroplast or a strong real-world analogy for the energy carriers would make the abstract chemistry much easier to grasp."
+ },
+ "big_o": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 4,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Although the narration repeatedly emphasizes the 'shape' of growth, the visuals lack a line graph showing the actual curves, and the bar chart fails to plot the binary search values alongside the linear ones for comparison."
+ },
+ "conditional_probability": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "因为“红桃”是“红色”的完全子集，例子未能展示两个事件部分重叠的一般情况，若能补充一个展示交集的文氏图（Venn diagram）会使公式的普适性更清晰。"
+ },
+ "rome": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the causal chains and timelines are helpful, adding a map to visually show the migrations and the loss of key provinces like North Africa would make the historical geography much easier to grasp."
+ },
+ "pythagoras": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The outer square in the first board's sketch is missing its top and left segments (C to D and D to A), making the geometric proof visually incomplete."
+ },
+ "vaccine": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The visuals rely entirely on text boxes and simple word chains instead of illustrating the actual biological mechanisms or using a visual analogy."
+ }
+}

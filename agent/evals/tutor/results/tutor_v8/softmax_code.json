@@ -1,0 +1,526 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 224048,
+ "first_sound": 0.9,
+ "lesson": {
+  "title": "Why softmax subtracts the max",
+  "goal": "You'll see how this softmax code turns scores into probabilities, and why subtracting the largest score makes it numerically safe without changing the answer.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What softmax is trying to do",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why subtract the maximum",
+    "purpose": "definition",
+    "plan": "Explain that softmax is unchanged if the same constant is subtracted from every score: e^(x_i-c) / sum e^(x_j-c) gives the same result because the common factor cancels. Use a concrete shift like [1002, 1001, 1000] to [0, -1, -2], and emphasize that choosing c = max makes the largest entry become 0."
+   },
+   {
+    "id": "b3",
+    "title": "See the numbers work out",
+    "purpose": "worked_example",
+    "plan": "Compute softmax for shifted scores [0, -1, -2]: exp values [1, 0.368, 0.135], sum about 1.503, probabilities about [0.665, 0.245, 0.090]. Point out that doing exp on [1002, 1001, 1000] would involve enormous numbers, while the shifted version gives the same probabilities safely."
+   },
+   {
+    "id": "b4",
+    "title": "The common confusion",
+    "purpose": "mistake",
+    "plan": "Address the misconception that subtracting x.max() changes the model's preference. Show that differences stay the same: 1002-1001 = 1 and 0-(-1) = 1, so relative gaps are preserved. Mention that subtracting different numbers from different entries would change the result, but subtracting one shared constant does not."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize the whole code line by line: shift for stability, exponentiate to make all values positive and emphasize larger scores, then normalize by the sum. End with the sentence: subtracting the max changes the scale, not the probabilities."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "See the numbers work out",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Shifted scores",
+     "lines": [
+      "scores: [0, -1, -2]",
+      "softmax = exp ÷ total exp",
+      "same answer as [1002,1001,1000]"
+     ],
+     "marks": [
+      {
+       "text": "scores: [0, -1, -2]",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Exponentials",
+     "lines": [
+      "exp(0) = 1",
+      "exp(-1) ≈ 0.368",
+      "exp(-2) ≈ 0.135",
+      "total ≈ 1 + 0.368 + 0.135",
+      "total ≈ 1.503"
+     ],
+     "marks": [
+      {
+       "text": "total ≈ 1.503",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Normalize to probabilities",
+     "lines": [
+      "1 ÷ 1.503 ≈ 0.665",
+      "0.368 ÷ 1.503 ≈ 0.245",
+      "0.135 ÷ 1.503 ≈ 0.090",
+      "softmax ≈ [0.665, 0.245, 0.090]"
+     ],
+     "marks": [
+      {
+       "text": "softmax ≈ [0.665, 0.245, 0.090]",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why this is safer",
+     "lines": [
+      "exp(1002), exp(1001), exp(1000)",
+      "same ratios, huge numbers",
+      "shifted version avoids overflow"
+     ],
+     "marks": [
+      {
+       "text": "shifted version avoids overflow",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. We already shifted by the maximum, so the biggest score became zero and the others stayed one and two below it."
+    },
+    {
+     "block_id": "e301",
+     "say": "This shifted list gives the same softmax as the original large scores, but it is much safer to compute."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, exponentiate each score. Zero becomes one, negative one becomes about zero point three six eight, and negative two becomes about zero point one three five."
+    },
+    {
+     "block_id": "e302",
+     "say": "Then add them. The total is about one point five zero three."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now divide each exponential by the same total. That turns the three positive numbers into probabilities that add to one."
+    },
+    {
+     "block_id": "e303",
+     "say": "So the largest score gets about sixty-six point five percent, the next gets about twenty-four point five percent, and the last gets about nine percent."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here’s the practical reason for the shift. Taking exponentials of one thousand and something creates enormous numbers that can overflow on a computer."
+    },
+    {
+     "block_id": "e304",
+     "say": "But after shifting, the ratios are unchanged, and the calculation stays small and safe."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why subtract the maximum",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Same shift, same softmax",
+     "lines": [
+      "subtract one shared c",
+      "e^(x_i-c) / Σ e^(x_j-c)",
+      "= e^x_i · e^-c / Σ(e^x_j · e^-c)",
+      "common factor e^-c cancels"
+     ],
+     "marks": [
+      {
+       "text": "common factor e^-c cancels",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\frac{e^{x_i-c}}{\\sum_j e^{x_j-c}}=\\frac{e^{x_i}e^{-c}}{\\sum_j e^{x_j}e^{-c}}=\\frac{e^{x_i}}{\\sum_j e^{x_j}}",
+      "parts": [
+       {
+        "symbol": "c",
+        "meaning": "shared shift"
+       },
+       {
+        "symbol": "e^{-c}",
+        "meaning": "common factor"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Concrete shift",
+     "lines": [
+      "scores: [1002, 1001, 1000]",
+      "choose c = max = 1002",
+      "shifted: [0, -1, -2]",
+      "largest score becomes 0"
+     ],
+     "marks": [
+      {
+       "text": "choose c = max = 1002",
+       "color": "blue"
+      },
+      {
+       "text": "largest score becomes 0",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Why choose the maximum?",
+     "lines": [
+      "0, -1, -2 are easy to exp",
+      "exp(0) = 1",
+      "all shifted values ≤ 0",
+      "no huge exponentials"
+     ],
+     "marks": [
+      {
+       "text": "all shifted values ≤ 0",
+       "color": "yellow"
+      },
+      {
+       "text": "no huge exponentials",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now the key reason: softmax does not change when we subtract the same constant from every score."
+    },
+    {
+     "block_id": "e201",
+     "say": "Each exponent gets multiplied by the same factor, e to the minus c. Because that factor appears in the top and in every term of the bottom, it cancels out completely."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let’s make that concrete. Start with scores one thousand two, one thousand one, and one thousand."
+    },
+    {
+     "block_id": "e202",
+     "say": "If we choose c to be the maximum, one thousand two, then the shifted scores become zero, minus one, and minus two. So the biggest entry turns into zero exactly."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here’s the trick: after subtracting the maximum, every shifted value is zero or negative."
+    },
+    {
+     "block_id": "e203",
+     "say": "That means the exponentials are at most one, with exp of zero equal to one. So we keep the same probabilities, but avoid enormous numbers that can cause numerical trouble."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Softmax, line by line",
+     "lines": [
+      "scores x",
+      "shift: x - max(x)",
+      "largest score → 0",
+      "safer numbers"
+     ],
+     "marks": [
+      {
+       "text": "shift: x - max(x)",
+       "color": "blue"
+      },
+      {
+       "text": "safer numbers",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What exp does",
+     "lines": [
+      "exp(0) = 1",
+      "exp(negative) is between 0 and 1",
+      "bigger score → bigger exp",
+      "all outputs positive"
+     ],
+     "marks": [
+      {
+       "text": "bigger score → bigger exp",
+       "color": "green"
+      },
+      {
+       "text": "all outputs positive",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "steps",
+     "heading": "Normalize to probabilities",
+     "lines": [
+      "e = exp(shifted)",
+      "sum all entries",
+      "each probability = entry ÷ sum",
+      "all probabilities add to 1"
+     ],
+     "marks": [
+      {
+       "text": "each probability = entry ÷ sum",
+       "color": "blue"
+      },
+      {
+       "text": "all probabilities add to 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Takeaway",
+     "lines": [
+      "subtracting the max",
+      "changes the scale,",
+      "not the probabilities"
+     ],
+     "marks": [
+      {
+       "text": "not the probabilities",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole code into one picture. First, we take the scores and subtract the same value from all of them, choosing the maximum so the biggest score becomes zero."
+    },
+    {
+     "block_id": "e501",
+     "say": "That does not change the final probabilities. It only keeps the numbers small enough to compute safely."
+    },
+    {
+     "block_id": "e502",
+     "say": "Next, exponentials turn every shifted score into a positive number. The biggest score stays biggest, and lower scores shrink more because their exponentials are smaller."
+    },
+    {
+     "block_id": "e502",
+     "say": "So exp keeps the ranking and makes the winner stand out."
+    },
+    {
+     "block_id": "e503",
+     "say": "Last, we divide each positive value by the total of all of them. That rescales the list into probabilities, so every entry is between zero and one and the whole list adds up to one."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the code does three jobs: stabilize, emphasize larger scores, then normalize."
+    },
+    {
+     "block_id": "e504",
+     "say": "Here is the one sentence to keep: subtracting the max changes the scale, not the probabilities."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "The common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Does subtracting max change the winner?",
+     "lines": [
+      "original: [1002, 1001, 1000]",
+      "subtract 1002 → [0, -1, -2]",
+      "largest stays largest"
+     ],
+     "marks": [
+      {
+       "text": "largest stays largest",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "What really matters",
+     "lines": [
+      "compare gaps, not absolute size",
+      "1002 - 1001 = 1",
+      "0 - (-1) = 1",
+      "1002 - 1000 = 2",
+      "0 - (-2) = 2"
+     ],
+     "marks": [
+      {
+       "text": "compare gaps, not absolute size",
+       "color": "blue"
+      },
+      {
+       "text": "0 - (-1) = 1",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Safe shift vs bad shift",
+     "lines": [
+      "same constant from all: OK",
+      "different constants: changes result",
+      "[5, 4] → subtract [5, 3]",
+      "gives [0, 1]  order flips"
+     ],
+     "marks": [
+      {
+       "text": "same constant from all: OK",
+       "color": "green"
+      },
+      {
+       "text": "different constants: changes result",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "subtract max preserves preferences",
+      "it changes scale, not odds"
+     ],
+     "marks": [
+      {
+       "text": "it changes scale, not odds",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now notice the common worry: if we subtract the maximum, are we changing what the model prefers? We are not. Every score moves down by the same amount, so the top score is still on top."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here’s the trick: softmax cares about relative gaps. The distance from first to second is one before shifting, and it is still one after shifting. The distance from first to third is two before, and still two after."
+    },
+    {
+     "block_id": "e403",
+     "say": "So that is why subtracting one shared constant is safe. But if you subtract different numbers from different entries, you change the gaps, and then the probabilities really do change. In this little example, the order even flips."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the confusion clears up like this: subtracting the max does not change the model’s preference, because the comparisons between scores stay the same. It only rescales the numbers to make the computation safe."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 137144,
+  "total_cost_cny": 0.678794
+ },
+ "seconds": 137.2
+}

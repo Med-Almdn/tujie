@@ -1,0 +1,820 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 275238,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "How light becomes sugar in photosynthesis",
+  "goal": "You'll see how sunlight is first turned into chemical energy, then used to build sugar from carbon dioxide and water.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Two linked jobs",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Where the energy goes",
+    "purpose": "definition",
+    "plan": "Show the light reactions in the chloroplast membrane. Include water splitting: H2O → oxygen released, electrons replaced, ATP and NADPH produced. Emphasize that oxygen comes from water, not from carbon dioxide."
+   },
+   {
+    "id": "b3",
+    "title": "How sugar is assembled",
+    "purpose": "worked_example",
+    "plan": "Walk through the Calvin cycle at a simple level: CO2 enters, ATP and NADPH help turn it into a 3-carbon molecule, some molecules leave to help make glucose, the rest regenerate the cycle. Use the familiar summary that 6 CO2 can be built into one glucose C6H12O6."
+   },
+   {
+    "id": "b4",
+    "title": "One full picture",
+    "purpose": "visual",
+    "plan": "Combine both stages in one left-to-right diagram: sunlight + water on the left making O2, ATP, NADPH; then CO2 on the right using ATP and NADPH to make sugar. Add the overall equation 6 CO2 + 6 H2O + light → C6H12O6 + 6 O2 and point out that the equation hides the two-step process."
+   },
+   {
+    "id": "b5",
+    "title": "What to remember",
+    "purpose": "summary",
+    "plan": "End with the core sentence: photosynthesis stores light energy in chemical bonds by first making ATP/NADPH, then using them to build sugar from CO2. Briefly restate where sugar atoms come from and where oxygen comes from."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "What to remember",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Core idea",
+     "lines": [
+      "Light energy → ATP + NADPH",
+      "ATP + NADPH + CO2 → sugar",
+      "energy stored in chemical bonds"
+     ],
+     "marks": [
+      {
+       "text": "energy stored in chemical bonds",
+       "color": "yellow"
+      },
+      {
+       "text": "ATP + NADPH",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Where the atoms come from",
+     "lines": [
+      "Sugar carbon: from CO2",
+      "Sugar H, some O: from H2O",
+      "Released O2: from split water"
+     ],
+     "marks": [
+      {
+       "text": "Sugar carbon: from CO2",
+       "color": "green"
+      },
+      {
+       "text": "Released O2: from split water",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Why two stages?",
+     "lines": [
+      "Light stage = capture energy",
+      "Calvin cycle = use energy",
+      "equation hides this split"
+     ],
+     "marks": [
+      {
+       "text": "equation hides this split",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "ATP/NADPH",
+       "sugar"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember this",
+     "lines": [
+      "Photosynthesis = light stored as sugar",
+      "CO2 supplies carbon",
+      "H2O splitting releases O2"
+     ],
+     "marks": [
+      {
+       "text": "Photosynthesis = light stored as sugar",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Here’s the main sentence to keep: photosynthesis stores light energy in chemical bonds. It does that in two linked steps: first light makes ATP and NADPH, then those molecules help build sugar from carbon dioxide."
+    },
+    {
+     "block_id": "e502",
+     "say": "Now notice the atoms are not all coming from one place. The carbon in sugar comes from carbon dioxide, while water provides hydrogen and also the oxygen atoms that are released as oxygen gas."
+    },
+    {
+     "block_id": "e503",
+     "say": "The overall equation looks like one reaction, but inside the chloroplast it is really a two-stage process. First energy is captured, then that energy is spent to assemble sugar."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the big picture is simple: light becomes stored chemical energy in sugar. Carbon dioxide supplies the carbon skeleton, and splitting water is what gives off oxygen."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Where the energy goes",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Light reactions: first job",
+     "lines": [
+      "Thylakoid membrane in chloroplast",
+      "light energy → ATP + NADPH",
+      "these are temporary energy carriers"
+     ],
+     "marks": [
+      {
+       "text": "ATP + NADPH",
+       "color": "yellow"
+      },
+      {
+       "text": "Thylakoid membrane in chloroplast",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "membrane",
+       "ATP/NADPH"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Water is split",
+     "lines": [
+      "H2O → O2 + electrons + H+",
+      "electrons replace lost electrons",
+      "oxygen is released"
+     ],
+     "marks": [
+      {
+       "text": "H2O → O2 + electrons + H+",
+       "color": "green"
+      },
+      {
+       "text": "oxygen is released",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "2H_2O \\rightarrow O_2 + 4H^+ + 4e^-",
+      "parts": [
+       {
+        "symbol": "H_2O",
+        "meaning": "water"
+       },
+       {
+        "symbol": "O_2",
+        "meaning": "oxygen"
+       },
+       {
+        "symbol": "e^-",
+        "meaning": "electrons"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "What light actually does",
+     "lines": [
+      "light excites electrons",
+      "electron flow helps make ATP",
+      "electrons + H+ make NADPH"
+     ],
+     "marks": [
+      {
+       "text": "light excites electrons",
+       "color": "yellow"
+      },
+      {
+       "text": "electrons + H+ make NADPH",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light excites e-",
+       "ATP made",
+       "NADPH made"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Easy mistake to avoid",
+     "lines": [
+      "O2 comes from water",
+      "not from CO2"
+     ],
+     "marks": [
+      {
+       "text": "O2 comes from water",
+       "color": "yellow"
+      },
+      {
+       "text": "not from CO2",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now we zoom into the first stage. In the chloroplast membrane, light is not turned straight into sugar; it is first packed into two useful molecules, ATP and NADPH."
+    },
+    {
+     "block_id": "e201",
+     "say": "Think of those as short-term energy and electrons, ready to be spent in the next stage."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here is the key event: water is split. That gives electrons and hydrogen ions, and oxygen is left over and released."
+    },
+    {
+     "block_id": "e202",
+     "say": "Those electrons are important because chlorophyll loses excited electrons in light, and water supplies replacements."
+    },
+    {
+     "block_id": "e203",
+     "say": "Light boosts electrons to a higher energy state. As they move through the membrane machinery, that energy is used to make ATP."
+    },
+    {
+     "block_id": "e203",
+     "say": "At the end, the electrons and hydrogen are loaded onto NADPH. So ATP and NADPH are the energy products of the light reactions."
+    },
+    {
+     "block_id": "e204",
+     "say": "Now notice the common mix-up: the oxygen gas released in photosynthesis comes from water, not from carbon dioxide."
+    },
+    {
+     "block_id": "e204",
+     "say": "Carbon dioxide will matter in the next stage, where its carbon atoms are built into sugar."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "One full picture",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "One full picture",
+     "lines": [
+      "Left: light reactions",
+      "sunlight + H2O → O2",
+      "make ATP and NADPH",
+      "Right: Calvin cycle",
+      "CO2 + ATP + NADPH → sugar"
+     ],
+     "marks": [
+      {
+       "text": "make ATP and NADPH",
+       "color": "yellow"
+      },
+      {
+       "text": "CO2 + ATP + NADPH → sugar",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light + H2O",
+       "ATP, NADPH",
+       "CO2 → sugar"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "What moves from left to right?",
+     "lines": [
+      "ATP, NADPH carry energy",
+      "they move to sugar-making",
+      "O2 leaves as waste gas",
+      "CO2 enters to supply carbon"
+     ],
+     "marks": [
+      {
+       "text": "ATP, NADPH carry energy",
+       "color": "blue"
+      },
+      {
+       "text": "O2 leaves as waste gas",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Left stage",
+      "right": "Right stage",
+      "rows": [
+       [
+        "uses light",
+        "uses ATP/NADPH"
+       ],
+       [
+        "splits water",
+        "adds CO2"
+       ],
+       [
+        "releases O2",
+        "makes sugar"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Overall equation",
+     "lines": [
+      "6 CO2 + 6 H2O + light",
+      "→ C6H12O6 + 6 O2",
+      "useful summary, but hidden steps"
+     ],
+     "marks": [
+      {
+       "text": "useful summary, but hidden steps",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "6\\ CO_2 + 6\\ H_2O + light \\rightarrow C_6H_{12}O_6 + 6\\ O_2",
+      "parts": [
+       {
+        "symbol": "CO_2",
+        "meaning": "carbon dioxide"
+       },
+       {
+        "symbol": "H_2O",
+        "meaning": "water"
+       },
+       {
+        "symbol": "C_6H_{12}O_6",
+        "meaning": "glucose"
+       },
+       {
+        "symbol": "O_2",
+        "meaning": "oxygen"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now we can put both jobs into one picture. On the left, light energy is captured and used to make ATP and NADPH, while water is split and oxygen is released."
+    },
+    {
+     "block_id": "e401",
+     "say": "On the right, the cell spends that ATP and NADPH to build sugar from carbon dioxide. So light does not turn straight into sugar in one jump."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the key link: ATP and NADPH are the energy carriers between the two stages. They are made in the light reactions, then consumed in the Calvin cycle."
+    },
+    {
+     "block_id": "e402",
+     "say": "Notice the different roles of the molecules. Carbon dioxide brings in the carbon atoms for sugar, and oxygen is the leftover gas from splitting water."
+    },
+    {
+     "block_id": "e403",
+     "say": "This equation is the big summary of photosynthesis. It is correct, but it hides the middle step where light first becomes ATP and NADPH."
+    },
+    {
+     "block_id": "e403",
+     "say": "So when you see this equation, remember the real story is two-stage: first capture energy, then use that energy to assemble sugar."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How sugar is assembled",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Calvin cycle: builds carbon into sugar",
+     "lines": [
+      "CO2 enters the cycle",
+      "Uses ATP + NADPH",
+      "First stable product: 3-carbon"
+     ],
+     "marks": [
+      {
+       "text": "Uses ATP + NADPH",
+       "color": "yellow"
+      },
+      {
+       "text": "3-carbon",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "CO2 in",
+       "3-C made",
+       "cycle resets"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Simple count of the carbon",
+     "lines": [
+      "6 CO2 enter → 6 carbons total",
+      "ATP + NADPH reduce carbon",
+      "3-C molecules are produced",
+      "two 3-C molecules → one 6-C sugar"
+     ],
+     "marks": [
+      {
+       "text": "6 CO2 enter → 6 carbons total",
+       "color": "green"
+      },
+      {
+       "text": "one 6-C sugar",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Why the cycle keeps going",
+     "lines": [
+      "not all 3-C leaves",
+      "some 3-C makes sugar",
+      "most 3-C regenerates acceptor",
+      "cycle can accept new CO2"
+     ],
+     "marks": [
+      {
+       "text": "most 3-C regenerates acceptor",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Familiar summary",
+     "lines": [
+      "6 CO2 → one glucose",
+      "carbon in sugar comes from CO2",
+      "ATP and NADPH provide push"
+     ],
+     "marks": [
+      {
+       "text": "carbon in sugar comes from CO2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now the stored energy gets used. The Calvin cycle takes carbon dioxide and, with ATP and NADPH from the light reactions, turns that carbon into a small 3-carbon molecule."
+    },
+    {
+     "block_id": "e301",
+     "say": "That 3-carbon molecule is the key first building block. So light is not making sugar directly; it first made the chemical tools that let this cycle run."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, count the atoms. Six carbon dioxide molecules bring in six carbon atoms altogether."
+    },
+    {
+     "block_id": "e302",
+     "say": "Next, ATP and NADPH supply energy and electrons, so those carbons can be reduced into 3-carbon molecules. When two of those 3-carbon pieces are joined, they can make one 6-carbon sugar, the familiar glucose formula C6H12O6."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here is the trick: the plant cannot let every 3-carbon molecule leave. If it did, the cycle would stop after one turn."
+    },
+    {
+     "block_id": "e303",
+     "say": "So some of the 3-carbon product is used to make sugar, but most of it is rearranged to rebuild the molecule that accepts the next carbon dioxide. That is why it is called a cycle."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the simple summary is this: six carbon dioxide molecules can be built into one glucose molecule."
+    },
+    {
+     "block_id": "e304",
+     "say": "The sugar's carbon atoms come from carbon dioxide, while ATP and NADPH provide the energy and electrons that push the building process forward."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 357912,
+  "total_cost_cny": 0.679292
+ },
+ "seconds": 358.0
+}

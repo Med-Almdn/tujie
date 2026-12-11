@@ -1,0 +1,707 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 248557,
+ "first_sound": 1.6,
+ "lesson": {
+  "title": "How vaccines train your immune system",
+  "goal": "You'll see how a vaccine gives your immune system a safe practice run so it can respond much faster to the real germ.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A safe rehearsal",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What gets built during training",
+    "purpose": "definition",
+    "plan": "Explain the two main things the immune system makes: antibodies and memory cells. Show a split with 'antibodies' and 'memory cells', and emphasize that antibodies help grab the germ now while memory cells help respond much faster next time."
+   },
+   {
+    "id": "b3",
+    "title": "Walk through one example",
+    "purpose": "worked_example",
+    "plan": "Use a concrete example like a vaccine showing the spike protein from a virus. Step through: marker enters body, immune cells recognize it, antibodies are made, memory B and T cells remain, then later the real virus appears and is attacked earlier. Keep it biological but simple, no unnecessary jargon."
+   },
+   {
+    "id": "b4",
+    "title": "What vaccines do not do",
+    "purpose": "mistake",
+    "plan": "Address the common confusion that a vaccine gives you the disease or makes an impenetrable shield. Contrast 'safe training signal' with 'full uncontrolled infection', and explain that vaccines reduce risk and severity because the immune system starts sooner, though infection can still sometimes happen."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence idea",
+    "purpose": "summary",
+    "plan": "End with one sentence: a vaccine shows the immune system a safe target so it can build memory and respond faster and stronger to the real germ later."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence idea",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "One-sentence idea",
+     "lines": [
+      "Vaccine = safe target shown early",
+      "immune memory builds",
+      "later: faster, stronger response"
+     ],
+     "marks": [
+      {
+       "text": "safe target shown early",
+       "color": "yellow"
+      },
+      {
+       "text": "faster, stronger response",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why it helps",
+     "lines": [
+      "head start matters",
+      "real germ meets prepared defenses",
+      "risk and severity often reduced"
+     ],
+     "marks": [
+      {
+       "text": "head start matters",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "vaccine",
+       "memory",
+       "quick attack"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "A vaccine shows a safe target",
+      "so memory forms",
+      "and the real germ is hit sooner."
+     ],
+     "marks": [
+      {
+       "text": "the real germ is hit sooner.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole lesson into one idea. A vaccine gives your immune system a safe target before the real germ arrives."
+    },
+    {
+     "block_id": "e501",
+     "say": "That practice run builds immune memory, so later the body reacts faster and more strongly."
+    },
+    {
+     "block_id": "e502",
+     "say": "The key advantage is the head start. Instead of figuring everything out from scratch during infection, your defenses are already partly prepared."
+    },
+    {
+     "block_id": "e502",
+     "say": "So the real germ is attacked earlier, which often lowers the chance of severe illness."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the sentence to keep is this: a vaccine shows the immune system a safe target, so memory forms and the real germ is hit sooner."
+    },
+    {
+     "block_id": "e503",
+     "say": "That is how a vaccine trains the immune system."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What gets built during training",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "What gets built",
+     "lines": [
+      "Vaccine training → two results",
+      "1) antibodies",
+      "2) memory cells"
+     ],
+     "marks": [
+      {
+       "text": "two results",
+       "color": "yellow"
+      },
+      {
+       "text": "memory cells",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Antibodies",
+     "lines": [
+      "Protein defenders in blood",
+      "Bind the germ's marker",
+      "Help block and tag it"
+     ],
+     "marks": [
+      {
+       "text": "Bind the germ's marker",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Memory cells",
+     "lines": [
+      "Long-lived B and T cells",
+      "Remember the same marker",
+      "Next time: faster response"
+     ],
+     "marks": [
+      {
+       "text": "Next time: faster response",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Key difference",
+     "lines": [
+      "Antibodies → grab it now",
+      "Memory cells → speed up later"
+     ],
+     "marks": [
+      {
+       "text": "grab it now",
+       "color": "blue"
+      },
+      {
+       "text": "speed up later",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "antibodies",
+       "memory cells"
+      ],
+      "center": "training",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's name the two main things this training builds. Think of one as help for the current practice run, and the other as a record that makes the next response much faster."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, antibodies are proteins your body makes to recognize that target. They stick to the germ, or to a piece of it, so it is easier to block and easier for other immune cells to deal with."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the longer-term part: memory cells stay behind after the practice is over. If the real germ shows up later, these cells recognize it quickly and help your body start making a stronger defense much sooner."
+    },
+    {
+     "block_id": "e204",
+     "say": "So here is the simple split to remember. Antibodies help grab the target now, while memory cells are what make the next encounter faster; that faster start is a big part of why vaccines protect you."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Walk through one example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "Example: spike protein",
+     "lines": [
+      "Vaccine shows one marker",
+      "marker = spike protein",
+      "not the whole virus"
+     ],
+     "marks": [
+      {
+       "text": "spike protein",
+       "color": "blue"
+      },
+      {
+       "text": "not the whole virus",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "vaccine",
+       "spike",
+       "immune cells"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "During the training run",
+     "lines": [
+      "1. Spike marker enters body",
+      "2. Immune cells spot it",
+      "3. B cells make antibodies",
+      "4. T cells learn the target",
+      "5. Memory B and T stay"
+     ],
+     "marks": [
+      {
+       "text": "B cells make antibodies",
+       "color": "yellow"
+      },
+      {
+       "text": "Memory B and T stay",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Later: real virus arrives",
+     "lines": [
+      "real virus enters later",
+      "memory cells react sooner",
+      "antibodies grab spike fast",
+      "virus slowed earlier"
+     ],
+     "marks": [
+      {
+       "text": "memory cells react sooner",
+       "color": "yellow"
+      },
+      {
+       "text": "virus slowed earlier",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "real virus",
+       "memory cells",
+       "fast attack"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "What “training” means",
+     "lines": [
+      "safe target now",
+      "faster response later",
+      "memory makes the difference"
+     ],
+     "marks": [
+      {
+       "text": "memory makes the difference",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let’s walk through one concrete case. Imagine a vaccine that shows your body just one recognizable marker from a virus, such as the spike protein, instead of the whole virus."
+    },
+    {
+     "block_id": "e301",
+     "say": "That gives the immune system something real to study, but in a much safer form than an uncontrolled infection."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, the marker enters the body. Then immune cells notice that it does not belong there and begin the response."
+    },
+    {
+     "block_id": "e302",
+     "say": "Next, B cells make antibodies that stick to that target, and T cells also learn what to look for. The important part is that some B and T cells remain as memory cells after the practice run ends."
+    },
+    {
+     "block_id": "e303",
+     "say": "Later, if the real virus shows up, the immune system is not starting from zero. Those memory cells recognize the spike much faster than they did the first time."
+    },
+    {
+     "block_id": "e303",
+     "say": "So antibodies and killer cells are produced earlier, which can slow the virus before it spreads as much."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here’s the key idea: the vaccine does not wait for the dangerous moment to begin learning. It teaches the target ahead of time."
+    },
+    {
+     "block_id": "e304",
+     "say": "So when the real germ arrives later, speed is the advantage."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What vaccines do not do",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Not the same as the disease",
+     "lines": [
+      "vaccine = safe training signal",
+      "infection = germ multiplies in body",
+      "training target, not full attack"
+     ],
+     "marks": [
+      {
+       "text": "safe training signal",
+       "color": "yellow"
+      },
+      {
+       "text": "germ multiplies in body",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Vaccine",
+      "right": "Infection",
+      "rows": [
+       [
+        "target shown",
+        "whole germ spreads"
+       ],
+       [
+        "controlled dose",
+        "uncontrolled growth"
+       ],
+       [
+        "practice response",
+        "real illness risk"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Also not a perfect wall",
+     "lines": [
+      "vaccines lower risk",
+      "they often reduce severity",
+      "immune system starts sooner"
+     ],
+     "marks": [
+      {
+       "text": "immune system starts sooner",
+       "color": "green"
+      },
+      {
+       "text": "lower risk",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "memory ready",
+       "fast response",
+       "less severe illness"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Concrete picture",
+     "lines": [
+      "unvaccinated: slow first response",
+      "vaccinated: fast early attack",
+      "same germ, different head start"
+     ],
+     "marks": [
+      {
+       "text": "fast early attack",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "Vaccines train; they do not guarantee zero infection."
+     ],
+     "marks": [
+      {
+       "text": "train; they do not guarantee zero infection.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up a common mix-up. A vaccine is not the same thing as getting the disease, because it gives the immune system a controlled target to study, while a real infection is the germ multiplying through the body."
+    },
+    {
+     "block_id": "e401",
+     "say": "So the important contrast is practice versus uncontrolled spread. The body is being warned, not overwhelmed."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now notice the second mistake: vaccination does not mean an impenetrable shield. Infection can still happen sometimes, especially if the germ gets in before the response fully stops it."
+    },
+    {
+     "block_id": "e402",
+     "say": "But the big advantage is timing. Because memory cells and antibodies are already prepared, the immune system starts earlier, and that usually means a lower chance of serious illness."
+    },
+    {
+     "block_id": "e403",
+     "say": "Picture two people meeting the same virus. In the unvaccinated person, the immune system first has to figure out what it is, and that delay gives the virus time to spread."
+    },
+    {
+     "block_id": "e403",
+     "say": "In the vaccinated person, the immune system recognizes the target much sooner and attacks earlier. So that's why vaccines mainly reduce risk and severity: they give your defenses a head start."
+    },
+    {
+     "block_id": "e404",
+     "say": "Here’s the sentence to remember: vaccines train the immune system, but they do not promise zero infection. They work by helping your body respond sooner and more effectively when the real germ arrives."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 169580,
+  "total_cost_cny": 0.620938
+ },
+ "seconds": 169.7
+}

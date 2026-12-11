@@ -1,0 +1,491 @@
+{
+ "input": {
+  "selected_text": "Model\tAccuracy\tParams\nBERT\t91.2\t110M\nGPT-2\t89.7\t117M\nRoBERTa\t92.8\t125M",
+  "question": "What should I conclude from this table?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 192826,
+ "first_sound": 0.9,
+ "lesson": {
+  "title": "Reading the trade-off in the model table",
+  "goal": "You'll see the one clear takeaway: in this table, RoBERTa is the best performer, but its extra accuracy comes with slightly more parameters, and bigger does not automatically mean better.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the table is really comparing",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Put the numbers side by side",
+    "purpose": "example",
+    "plan": "Compare the three models concretely: BERT 91.2 at 110M, GPT-2 89.7 at 117M, RoBERTa 92.8 at 125M. Use bars for accuracy only, then say the parameter differences: RoBERTa is +1.6 points over BERT for +15M params; GPT-2 is -1.5 points vs BERT despite +7M params."
+   },
+   {
+    "id": "b3",
+    "title": "What you should conclude depends on your goal",
+    "purpose": "mistake",
+    "plan": "Explain that there is no single 'best' model without a criterion. If the goal is highest accuracy, choose RoBERTa. If the goal is smaller size with still strong performance, BERT looks attractive. Warn against claiming a general law like 'more params causes higher accuracy' from just these three rows."
+   },
+   {
+    "id": "b4",
+    "title": "One-sentence summary",
+    "purpose": "summary",
+    "plan": "End with a concise conclusion: in this table, RoBERTa is the top performer, BERT gives a strong size-performance balance, and GPT-2 shows that a larger parameter count does not automatically mean better accuracy."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "One-sentence summary",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "What this table tells you",
+     "lines": [
+      "RoBERTa: highest accuracy",
+      "BERT: strong balance",
+      "GPT-2: bigger, but worse"
+     ],
+     "marks": [
+      {
+       "text": "RoBERTa: highest accuracy",
+       "color": "yellow"
+      },
+      {
+       "text": "GPT-2: bigger, but worse",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Choose by criterion",
+     "lines": [
+      "Best accuracy → RoBERTa",
+      "Size + performance → BERT",
+      "Do not infer a law"
+     ],
+     "marks": [
+      {
+       "text": "Best accuracy → RoBERTa",
+       "color": "green"
+      },
+      {
+       "text": "Do not infer a law",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Accuracy",
+      "right": "Size trade-off",
+      "rows": [
+       [
+        "RoBERTa",
+        "BERT"
+       ],
+       [
+        "top score",
+        "leaner choice"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "One-sentence takeaway",
+     "lines": [
+      "In this table:",
+      "RoBERTa performs best,",
+      "BERT balances size well,",
+      "bigger does not mean better."
+     ],
+     "marks": [
+      {
+       "text": "bigger does not mean better.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now we can compress the whole table into three judgments. RoBERTa wins if your only goal is the best accuracy."
+    },
+    {
+     "block_id": "e401",
+     "say": "BERT is appealing because it stays smaller while still performing well. And GPT-2 is the useful counterexample: having more parameters did not give better accuracy here."
+    },
+    {
+     "block_id": "e402",
+     "say": "So the right conclusion depends on the question you care about. For highest score, pick RoBERTa; for a strong balance between size and performance, BERT is a sensible choice."
+    },
+    {
+     "block_id": "e402",
+     "say": "But do not jump from three rows to a rule like more parameters means more accuracy, because GPT-2 already breaks that pattern."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here is the takeaway in one sentence: in this table, RoBERTa is the top performer, BERT gives a strong size-performance balance, and bigger does not automatically mean better."
+    },
+    {
+     "block_id": "e403",
+     "say": "That is the conclusion you should carry forward."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What you should conclude depends on your goal",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "callout",
+     "heading": "Best by what?",
+     "lines": [
+      "No single “best” without a criterion",
+      "accuracy? size? balance?"
+     ],
+     "marks": [
+      {
+       "text": "No single “best” without a criterion",
+       "color": "yellow"
+      },
+      {
+       "text": "accuracy? size? balance?",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Choose by goal",
+     "lines": [
+      "Highest accuracy → RoBERTa",
+      "Smaller, still strong → BERT"
+     ],
+     "marks": [
+      {
+       "text": "Highest accuracy → RoBERTa",
+       "color": "green"
+      },
+      {
+       "text": "Smaller, still strong → BERT",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Accuracy",
+      "right": "Size/value",
+      "rows": [
+       [
+        "RoBERTa",
+        "BERT"
+       ],
+       [
+        "92.8 top",
+        "110M smaller"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "Mistake to avoid",
+     "lines": [
+      "More params ≠ automatically better",
+      "GPT-2: bigger than BERT, less accurate",
+      "Only 3 rows: no general law"
+     ],
+     "marks": [
+      {
+       "text": "More params ≠ automatically better",
+       "color": "orange"
+      },
+      {
+       "text": "GPT-2: bigger than BERT, less accurate",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "example",
+     "heading": "What should you conclude?",
+     "lines": [
+      "In this table:",
+      "RoBERTa wins on accuracy",
+      "BERT wins on efficiency appeal",
+      "Not: “bigger models are better”"
+     ],
+     "marks": [
+      {
+       "text": "RoBERTa wins on accuracy",
+       "color": "yellow"
+      },
+      {
+       "text": "Not: “bigger models are better”",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now the key conclusion is about your goal. A table like this does not name one best model by itself, because best always means best for some criterion."
+    },
+    {
+     "block_id": "e301",
+     "say": "If you care about accuracy, you rank one way. If you care about model size, or the balance between size and performance, you may rank differently."
+    },
+    {
+     "block_id": "e302",
+     "say": "So if the goal is simply the highest accuracy in this table, the choice is RoBERTa. It has the top score."
+    },
+    {
+     "block_id": "e302",
+     "say": "But if you want a smaller model that still performs strongly, BERT looks attractive, because it uses fewer parameters than RoBERTa and even beats GPT-2 on accuracy."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here’s the mistake to avoid: do not conclude that more parameters automatically cause higher accuracy. This table itself gives a counterexample."
+    },
+    {
+     "block_id": "e303",
+     "say": "GPT-2 is larger than BERT, yet its accuracy is lower. And because we only have three models here, this is enough for a local comparison, not a universal rule."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the clean conclusion is narrow and careful. In this table, RoBERTa is the accuracy winner, BERT is appealing for size versus performance, and the table does not support the claim that bigger models are always better."
+    },
+    {
+     "block_id": "e304",
+     "say": "That is the right reading of these three rows."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Put the numbers side by side",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Three rows, two measures",
+     "lines": [
+      "BERT: 91.2, 110M",
+      "GPT-2: 89.7, 117M",
+      "RoBERTa: 92.8, 125M"
+     ],
+     "marks": [
+      {
+       "text": "91.2, 110M",
+       "color": "blue"
+      },
+      {
+       "text": "92.8, 125M",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Accuracy only",
+     "lines": [
+      "Higher bar = better accuracy"
+     ],
+     "marks": [
+      {
+       "text": "Higher bar = better accuracy",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "GPT-2",
+       "BERT",
+       "RoBERTa"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       89.7,
+       91.2,
+       92.8
+      ],
+      "unit": "accuracy",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Compare to BERT",
+     "lines": [
+      "RoBERTa: 92.8 - 91.2 = +1.6",
+      "Params: 125M - 110M = +15M",
+      "GPT-2: 89.7 - 91.2 = -1.5",
+      "Params: 117M - 110M = +7M"
+     ],
+     "marks": [
+      {
+       "text": "+1.6",
+       "color": "green"
+      },
+      {
+       "text": "-1.5",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "What this shows",
+     "lines": [
+      "Best accuracy: RoBERTa",
+      "Best size-performance balance: maybe BERT",
+      "More params ≠ automatically better"
+     ],
+     "marks": [
+      {
+       "text": "More params ≠ automatically better",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put the numbers side by side. Each row gives two different things: accuracy, which we want high, and parameter count, which is the model size."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, look only at accuracy. On that measure, RoBERTa is highest at 92.8, BERT is next at 91.2, and GPT-2 is lowest at 89.7."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now compare both models against BERT as a baseline. RoBERTa gains 1.6 accuracy points, but it needs 15 million more parameters. GPT-2 is the interesting contrast: it uses 7 million more parameters than BERT, yet its accuracy is 1.5 points lower."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the table shows a trade-off, not just a winner. RoBERTa leads on raw performance, but bigger does not automatically mean better, because GPT-2 is larger than BERT and still performs worse."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 122213,
+  "total_cost_cny": 0.540645
+ },
+ "seconds": 122.2
+}

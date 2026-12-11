@@ -1,0 +1,720 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 253260,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "Why a right triangle has a² + b² = c²",
+  "goal": "You'll understand what the Pythagorean theorem says and see a simple picture for why the areas must add up that way.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the theorem says",
+    "purpose": "definition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why it’s true: an area picture",
+    "purpose": "visual",
+    "plan": "Draw a large square of side a + b, filled with four identical right triangles and a central tilted square of side c. Show the same large square’s area in two ways: (a + b)² and 4 × ½ab + c², then simplify to a² + b² = c²."
+   },
+   {
+    "id": "b3",
+    "title": "Work the picture with numbers",
+    "purpose": "worked_example",
+    "plan": "Use the 3-4-5 triangle from board 1. Compute the big square area as 7² = 49, the four triangles as 4 × ½ × 3 × 4 = 24, so the center square is 49 - 24 = 25 = 5². This makes the abstract proof concrete."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Clear up two confusions: it only works for right triangles, and c must be the side opposite the 90° angle. Contrast a right triangle with a non-right triangle by saying the relation changes if the angle is not 90°."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End by restating both the statement and the reason: in a right triangle, the areas of the two smaller side-squares exactly fill the square on the longest side."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "Work the picture with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "3-4-5 triangle",
+     "lines": [
+      "a = 3, b = 4, c = 5",
+      "big square side = a + b = 7",
+      "same picture as before"
+     ],
+     "marks": [
+      {
+       "text": "a = 3, b = 4, c = 5",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Area of the large square",
+     "lines": [
+      "side = 7",
+      "area = 7 × 7",
+      "7² = 49"
+     ],
+     "marks": [
+      {
+       "text": "7² = 49",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Area of the four triangles",
+     "lines": [
+      "one triangle = ½ × 3 × 4",
+      "one triangle = 6",
+      "four triangles = 4 × 6 = 24"
+     ],
+     "marks": [
+      {
+       "text": "four triangles = 4 × 6 = 24",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "steps",
+     "heading": "Center square",
+     "lines": [
+      "center area = 49 - 24",
+      "center area = 25",
+      "25 = 5² = c²"
+     ],
+     "marks": [
+      {
+       "text": "25 = 5² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on the picture. We use the classic right triangle with sides 3, 4, and 5, so the large outer square has side 3 plus 4, which is 7."
+    },
+    {
+     "block_id": "e301",
+     "say": "This is the same arrangement as before: four identical triangles around a center square. The only difference is that now every area can be computed exactly."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, find the area of the whole large square. Its side is 7, so its area is 7 times 7, which gives 49."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now find how much of that 49 is taken up by the four corner triangles. One right triangle has area one half times 3 times 4, so that is 6."
+    },
+    {
+     "block_id": "e303",
+     "say": "Since there are four of them, together they cover 24 square units."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the middle square must be whatever is left: 49 minus 24, which is 25. And 25 is 5 squared."
+    },
+    {
+     "block_id": "e304",
+     "say": "That matches the side c, because c is 5 here. So this concrete picture gives c squared equals 25, and at the same time 3 squared plus 4 squared is 9 plus 16, also 25."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why it’s true: an area picture",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "One big square, two views",
+     "lines": [
+      "big square side = a + b",
+      "inside: 4 right triangles",
+      "middle tilted square side = c"
+     ],
+     "marks": [
+      {
+       "text": "middle tilted square side = c",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 7.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 7.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "P",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 7.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "R",
+        "x": 4.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "a+b",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "a+b",
+        "style": "line"
+       },
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "c",
+        "style": "line"
+       },
+       {
+        "from": "Q",
+        "to": "R",
+        "label": "c",
+        "style": "line"
+       },
+       {
+        "from": "R",
+        "to": "S",
+        "label": "c",
+        "style": "line"
+       },
+       {
+        "from": "S",
+        "to": "P",
+        "label": "c",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "P",
+         "Q",
+         "R",
+         "S"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Area of the same square",
+     "lines": [
+      "whole area = (a + b)²",
+      "also = 4 × ½ab + c²",
+      "same shape → same area"
+     ],
+     "marks": [
+      {
+       "text": "(a + b)²",
+       "color": "yellow"
+      },
+      {
+       "text": "4 × ½ab + c²",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Simplify",
+     "lines": [
+      "(a + b)² = 4 × ½ab + c²",
+      "a² + 2ab + b² = 2ab + c²",
+      "subtract 2ab",
+      "a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Why this proves it",
+     "lines": [
+      "same large square",
+      "counted in two ways",
+      "areas must match"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now for the picture that makes the theorem believable. We build one large square with side a plus b, and inside it we place four identical right triangles."
+    },
+    {
+     "block_id": "e201",
+     "say": "The gap in the middle is another square, tilted, and each of its sides is c, the hypotenuse of those triangles."
+    },
+    {
+     "block_id": "e202",
+     "say": "First way: the whole big square has area a plus b, all squared, because its side length is a plus b."
+    },
+    {
+     "block_id": "e202",
+     "say": "Second way: it is made of four triangles, each with area one half a times b, plus the center square with area c squared. Since both expressions describe the same big square, they must be equal."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now expand the left side: a squared plus 2ab plus b squared. And four times one half ab is just 2ab."
+    },
+    {
+     "block_id": "e203",
+     "say": "So both sides contain 2ab. Subtract that from each side, and what remains is exactly a squared plus b squared equals c squared."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here’s the trick: we never guessed the formula. We counted one and the same area in two different ways."
+    },
+    {
+     "block_id": "e204",
+     "say": "So that is why the Pythagorean theorem is true for a right triangle."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Pythagorean theorem",
+     "lines": [
+      "right triangle only",
+      "a² + b² = c²",
+      "c = side opposite 90°"
+     ],
+     "marks": [
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      },
+      {
+       "text": "c = side opposite 90°",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why this is true",
+     "lines": [
+      "areas, not just lengths",
+      "small square areas add",
+      "exactly to big square area"
+     ],
+     "marks": [
+      {
+       "text": "areas, not just lengths",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "a² + b²",
+       "c²"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       25.0,
+       25.0
+      ],
+      "unit": "area",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "Think of 3-4-5",
+     "lines": [
+      "3² = 9",
+      "4² = 16",
+      "9 + 16 = 25 = 5²"
+     ],
+     "marks": [
+      {
+       "text": "9 + 16 = 25 = 5²",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "In one sentence, here is the theorem: for a right triangle, the square on one short side plus the square on the other short side equals the square on the longest side."
+    },
+    {
+     "block_id": "e501",
+     "say": "And c has a special job here. It must be the side opposite the right angle."
+    },
+    {
+     "block_id": "e502",
+     "say": "The reason is about area. The picture proof showed one large arrangement counted in two ways, and that forces the two smaller square areas to add up to the larger one."
+    },
+    {
+     "block_id": "e502",
+     "say": "So this is not a random formula to memorize. It comes from pieces fitting exactly."
+    },
+    {
+     "block_id": "e503",
+     "say": "The three, four, five triangle makes it concrete. Nine plus sixteen gives twenty-five, so the rule works perfectly there."
+    },
+    {
+     "block_id": "e503",
+     "say": "That example is the same idea as the proof: the two smaller side-squares exactly fill the square on the longest side."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Two common mistakes",
+     "lines": [
+      "Only for right triangles",
+      "c is opposite the 90° angle",
+      "Then c is the longest side"
+     ],
+     "marks": [
+      {
+       "text": "Only for right triangles",
+       "color": "orange"
+      },
+      {
+       "text": "c is opposite the 90° angle",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Name the sides correctly",
+     "lines": [
+      "legs: a and b",
+      "hypotenuse: c",
+      "a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "hypotenuse: c",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "a",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "b",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "c",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "What if the angle is not 90°?",
+     "lines": [
+      "not right angle → relation changes",
+      "example: 2, 3, 4",
+      "2² + 3² = 13",
+      "4² = 16  not equal"
+     ],
+     "marks": [
+      {
+       "text": "not right angle → relation changes",
+       "color": "orange"
+      },
+      {
+       "text": "4² = 16  not equal",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Checkpoint",
+     "lines": [
+      "Right triangle + opposite side c",
+      "then a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "then a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up the two slips people make most often. First, this theorem is not for every triangle; it works only when there is a right angle."
+    },
+    {
+     "block_id": "e401",
+     "say": "Second, the letter c is not just any side. It has to be the side across from the ninety-degree angle, so it is the longest side."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here is the naming rule on a right triangle. The two sides that meet at the right angle are a and b, and the side across from it is c, the hypotenuse."
+    },
+    {
+     "block_id": "e402",
+     "say": "If you swap the labels carelessly, the formula can look wrong even though the theorem itself is fine."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now notice what happens when the angle is not ninety degrees. The simple sum a squared plus b squared equals c squared no longer has to hold."
+    },
+    {
+     "block_id": "e403",
+     "say": "For example, a triangle can have sides two, three, and four. Then two squared plus three squared is thirteen, but four squared is sixteen, so the Pythagorean theorem does not apply there."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the safe checklist is very short: first confirm the triangle has a right angle, then make sure c is the side opposite that angle. Only then use a squared plus b squared equals c squared."
+    },
+    {
+     "block_id": "e404",
+     "say": "That is the condition people need to remember before plugging in numbers."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 234595,
+  "total_cost_cny": 0.703628
+ },
+ "seconds": 234.7
+}

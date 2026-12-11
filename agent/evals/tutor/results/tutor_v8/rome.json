@@ -1,0 +1,792 @@
+{
+ "input": {
+  "question": "Why did the Western Roman Empire fall?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 287499,
+ "first_sound": 1.2,
+ "lesson": {
+  "title": "Why the Western Roman Empire fell",
+  "goal": "You'll see that the Western Empire did not collapse from one cause, but from a chain: weaker money and armies, political chaos, and growing pressure from migrating groups.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Not one blow, but a weakening system",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the empire grew weaker inside",
+    "purpose": "definition",
+    "plan": "Explain the internal problems concretely: tax base shrank, trade and cities weakened in some regions, the army cost more, and emperors were often made and removed by soldiers. Use the simple chain: less revenue → harder to pay troops and officials → weaker control."
+   },
+   {
+    "id": "b3",
+    "title": "What changed at the borders",
+    "purpose": "example",
+    "plan": "Show the external pressure with a few key events: Goths entering the empire after Hunnic pressure, the sack of Rome in 410, Vandals taking North Africa in 439, and the loss of tax-rich provinces. Emphasize that losing North Africa badly hurt western finances and grain supply."
+   },
+   {
+    "id": "b4",
+    "title": "Why 476 matters, and why it isn't the whole story",
+    "purpose": "mistake",
+    "plan": "Clear up the classic confusion: 476, when Romulus Augustulus was deposed by Odoacer, is the usual symbolic end of the Western Empire, but the empire had already lost much of its power earlier. Contrast 'symbolic date' with 'real decline over decades'."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End by tying the pieces together in one clear sentence: the Western Empire fell because political instability and economic weakness left it unable to fund armies or hold provinces when migration and invasion pressures intensified."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Why the empire grew weaker inside",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Inside the empire: strength drained away",
+     "lines": [
+      "tax base shrank",
+      "some towns and trade weakened",
+      "army costs stayed high",
+      "emperors changed too fast"
+     ],
+     "marks": [
+      {
+       "text": "tax base shrank",
+       "color": "yellow"
+      },
+      {
+       "text": "emperors changed too fast",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "taxes",
+       "trade",
+       "army",
+       "rule"
+      ],
+      "center": "weakness",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "The basic chain",
+     "lines": [
+      "less revenue",
+      "→ harder to pay troops",
+      "→ harder to pay officials",
+      "→ weaker control"
+     ],
+     "marks": [
+      {
+       "text": "less revenue",
+       "color": "yellow"
+      },
+      {
+       "text": "weaker control",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "less revenue",
+       "pay troops",
+       "pay officials",
+       "weaker control"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "A concrete picture",
+     "lines": [
+      "province yields less tax",
+      "frontier army still needs pay",
+      "local officials lose authority",
+      "rebellion or breakaway risk rises"
+     ],
+     "marks": [
+      {
+       "text": "frontier army still needs pay",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Why politics made it worse",
+     "lines": [
+      "short reigns = no steady policy",
+      "army chose emperors too often",
+      "civil wars wasted men and money",
+      "internal weakness invited pressure"
+     ],
+     "marks": [
+      {
+       "text": "civil wars wasted men and money",
+       "color": "pink"
+      },
+      {
+       "text": "internal weakness invited pressure",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's look inside the empire itself. The problem was not just enemies at the border; its own system was becoming harder to hold together."
+    },
+    {
+     "block_id": "e201",
+     "say": "First, the state collected less reliable tax revenue in some western regions, while trade and urban life weakened there too. At the same time, the army was expensive, and politics became unstable because emperors were often raised up or pushed out by soldiers."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's the key chain to remember. If the government has less money coming in, it struggles to pay the army and the officials who keep provinces governed and taxes flowing."
+    },
+    {
+     "block_id": "e202",
+     "say": "Once that happens, control gets weaker. And weaker control usually means even less revenue next time, so the problem feeds itself."
+    },
+    {
+     "block_id": "e203",
+     "say": "Picture one western province bringing in less tax than before. The frontier troops still expect pay, supplies, and commanders, because the border danger has not disappeared."
+    },
+    {
+     "block_id": "e203",
+     "say": "If the center cannot cover those costs, local officials lose authority and military loyalty becomes shaky. That makes revolts, usurpers, and breakaway regions more likely."
+    },
+    {
+     "block_id": "e204",
+     "say": "Now notice the political side. When emperors changed quickly, long-term repair became much harder, and civil wars used up soldiers and money that should have defended the empire."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the Western Empire grew weaker from the inside before it finally broke apart from the outside. Internal weakness made every external shock more dangerous."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What changed at the borders",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Pressure at the borders",
+     "lines": [
+      "Huns push westward",
+      "Goths seek entry into empire",
+      "border pressure becomes migration",
+      "not one raid, but movement"
+     ],
+     "marks": [
+      {
+       "text": "Huns push westward",
+       "color": "orange"
+      },
+      {
+       "text": "border pressure becomes migration",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Huns",
+       "Goths move",
+       "Roman border"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "A key shock: 410",
+     "lines": [
+      "376: Goths enter empire",
+      "conflict with Roman authorities",
+      "410: Visigoths sack Rome",
+      "huge psychological blow"
+     ],
+     "marks": [
+      {
+       "text": "410: Visigoths sack Rome",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Why North Africa mattered",
+     "lines": [
+      "439: Vandals seize North Africa",
+      "rich taxes lost",
+      "grain supply damaged",
+      "West grows poorer, weaker"
+     ],
+     "marks": [
+      {
+       "text": "439: Vandals seize North Africa",
+       "color": "orange"
+      },
+      {
+       "text": "rich taxes lost",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Before 439",
+      "right": "After 439",
+      "rows": [
+       [
+        "Africa taxes",
+        "lost"
+       ],
+       [
+        "grain flows",
+        "disrupted"
+       ],
+       [
+        "western income",
+        "lower"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "What these events did",
+     "lines": [
+      "lose provinces → lose taxes",
+      "lose taxes → weaker armies",
+      "weaker armies → more losses"
+     ],
+     "marks": [
+      {
+       "text": "lose provinces → lose taxes",
+       "color": "yellow"
+      },
+      {
+       "text": "weaker armies → more losses",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "province lost",
+       "less tax",
+       "weaker army",
+       "more losses"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we turn to the borders. A major change was that whole groups were on the move, not just small raiding bands."
+    },
+    {
+     "block_id": "e301",
+     "say": "The Huns pushed west, and that pressure drove Goths toward Roman territory. So the empire faced migration and military stress at the same time."
+    },
+    {
+     "block_id": "e302",
+     "say": "A concrete example helps here. Goths entered the empire in 376, but Roman handling of them was poor, and conflict grew."
+    },
+    {
+     "block_id": "e302",
+     "say": "Then in 410, the Visigoths sacked Rome. Rome was no longer the main political center, but the event showed how weak western defense had become."
+    },
+    {
+     "block_id": "e303",
+     "say": "The most damaging loss was North Africa in 439, when the Vandals took it. That province was wealthy and supplied grain, so this was not just a map change."
+    },
+    {
+     "block_id": "e303",
+     "say": "Losing North Africa meant less tax money and a weaker food supply network. That hit the Western Empire right where it was already fragile: its finances."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here is the pattern to remember. When the West lost tax-rich provinces, it lost the money needed to hold the rest."
+    },
+    {
+     "block_id": "e304",
+     "say": "So external pressure mattered not only because enemies attacked, but because every loss made the next defense harder."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Put the pieces together",
+     "lines": [
+      "Political instability",
+      "Economic weakness",
+      "Army harder to fund",
+      "Provinces harder to hold"
+     ],
+     "marks": [
+      {
+       "text": "Political instability",
+       "color": "yellow"
+      },
+      {
+       "text": "Economic weakness",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "chaos",
+       "less money",
+       "weaker army",
+       "lost land"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Then pressure increased",
+     "lines": [
+      "Migration pressure rose",
+      "Border wars intensified",
+      "Key provinces were lost",
+      "Recovery became much harder"
+     ],
+     "marks": [
+      {
+       "text": "Key provinces were lost",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "One-sentence takeaway",
+     "lines": [
+      "The Western Empire fell because",
+      "political chaos + economic weakness",
+      "left it unable to fund armies",
+      "or hold provinces under pressure."
+     ],
+     "marks": [
+      {
+       "text": "political chaos + economic weakness",
+       "color": "yellow"
+      },
+      {
+       "text": "unable to fund armies",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can combine the whole story. The West was shaken from inside by repeated power struggles and a weaker economy, so it had less money and less steady control."
+    },
+    {
+     "block_id": "e501",
+     "say": "That made it harder to pay soldiers, support officials, and keep distant provinces loyal and defended."
+    },
+    {
+     "block_id": "e502",
+     "say": "At the same time, pressure at the borders increased as migrating groups and invading forces pushed into the empire. Once major provinces were lost, especially rich ones, the West had even fewer resources to recover."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the clearest one-sentence answer is this: the Western Roman Empire fell because political chaos and economic weakness left it unable to fund armies or hold provinces when outside pressure intensified."
+    },
+    {
+     "block_id": "e503",
+     "say": "That is why it was not one sudden blow, but a long weakening that finally broke the Western Empire."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why 476 matters, and why it isn't the whole story",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "476: important, but symbolic",
+     "lines": [
+      "476: Romulus Augustulus deposed",
+      "Odoacer takes control in Italy",
+      "usual date for western 'fall'",
+      "not a sudden collapse that year"
+     ],
+     "marks": [
+      {
+       "text": "476: Romulus Augustulus deposed",
+       "color": "blue"
+      },
+      {
+       "text": "not a sudden collapse that year",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": "Symbolic date ≠ full explanation",
+     "lines": [
+      "symbolic date = easy marker",
+      "real decline = decades long",
+      "power, land, revenue lost earlier"
+     ],
+     "marks": [
+      {
+       "text": "symbolic date = easy marker",
+       "color": "yellow"
+      },
+      {
+       "text": "real decline = decades long",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "What had already gone wrong?",
+     "lines": [
+      "410: Rome sacked",
+      "439: North Africa lost",
+      "tax income shrank badly",
+      "emperors became weaker figures"
+     ],
+     "marks": [
+      {
+       "text": "439: North Africa lost",
+       "color": "orange"
+      },
+      {
+       "text": "tax income shrank badly",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "A long weakening, then a last marker",
+     "lines": [
+      "decline over time",
+      "476 marks the endpoint"
+     ],
+     "marks": [
+      {
+       "text": "476 marks the endpoint",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "410 sack",
+       "439 Africa lost",
+       "476 deposed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "410",
+       "439",
+       "476"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now we can clear up a very common mistake. The year 476 matters because a western emperor, Romulus Augustulus, was removed by Odoacer in Italy."
+    },
+    {
+     "block_id": "e401",
+     "say": "That makes 476 a neat date for textbooks, but it does not mean the whole Western Empire was strong in 475 and then instantly vanished in 476."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the key distinction: a symbolic date is just a marker we use to name the end. The real decline had been happening for decades before that."
+    },
+    {
+     "block_id": "e402",
+     "say": "By 476, the West had already lost territory, money, and the ability to control events in many provinces."
+    },
+    {
+     "block_id": "e403",
+     "say": "Think of the earlier blows we just saw. Rome was sacked in 410, and even more damaging, North Africa was lost in 439."
+    },
+    {
+     "block_id": "e403",
+     "say": "That meant less grain and far less tax revenue, so later emperors ruled with much less money and much less real power."
+    },
+    {
+     "block_id": "e404",
+     "say": "So picture 476 as the end label on a long downward path, not as the single cause. The fall of the Western Empire is better understood as a long weakening that finally became undeniable in 476."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that's why 476 matters, and also why it is not the whole story."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 356758,
+  "total_cost_cny": 0.660548
+ },
+ "seconds": 356.8
+}

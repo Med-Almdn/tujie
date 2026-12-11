@@ -1,0 +1,649 @@
+{
+ "input": {
+  "selected_text": "Attention weights are computed by taking the dot product of the query with each key, scaling the result by the square root of the key dimension, and applying a softmax function. The weights are then used to compute a weighted sum of the values."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 244069,
+ "lesson": {
+  "title": "How attention turns queries into weighted sums",
+  "goal": "You'll see how a query uses keys to decide what matters, and why that produces a weighted sum of values.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The basic picture",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How the scores become weights",
+    "purpose": "definition",
+    "plan": "Explain the pipeline exactly once: dot product(query, key) gives a score, divide by √d_k to keep scores from getting too large, then softmax turns scores into positive weights that sum to 1. Use a tiny 2D vector example like q = [1,1], k1 = [1,1], k2 = [1,0], k3 = [-1,-1] to show higher dot product means better alignment."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work one through",
+    "purpose": "worked_example",
+    "plan": "Do a full numeric example after board 2. Use scores 2, 1, 0 with d_k = 4 so scaling gives 1, 0.5, 0; then softmax weights are approximately 0.51, 0.31, 0.19. Pair these with simple scalar values 10, 4, 0 and compute the weighted sum ≈ 0.51×10 + 0.31×4 + 0.19×0 ≈ 6.3."
+   },
+   {
+    "id": "b4",
+    "title": "Why scaling and softmax matter",
+    "purpose": "mistake",
+    "plan": "Address two confusions: the dot products are not the final weights, and scaling is not arbitrary. Explain that in high dimensions dot products can get large just because vectors have many components, making softmax too peaky; dividing by √d_k keeps the distribution usable. Contrast 'raw scores' vs 'probability-like weights' side by side."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize the whole flow in one line: compare query to keys, normalize into weights, then mix values. Reuse the barking-animal idea from board 1 briefly so the abstraction lands."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "How the scores become weights",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "From match to weight",
+     "lines": [
+      "q · k = score",
+      "bigger score = better alignment",
+      "then divide by √d_k",
+      "then softmax → weights"
+     ],
+     "marks": [
+      {
+       "text": "q · k = score",
+       "color": "blue"
+      },
+      {
+       "text": "softmax → weights",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "q·k score",
+       "÷√d_k",
+       "softmax",
+       "weights"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Tiny 2D example",
+     "lines": [
+      "q = [1,1]",
+      "k1 = [1,1] → q·k1 = 2",
+      "k2 = [1,0] → q·k2 = 1",
+      "k3 = [-1,-1] → q·k3 = -2",
+      "2 > 1 > -2"
+     ],
+     "marks": [
+      {
+       "text": "2 > 1 > -2",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "Why divide by √d_k?",
+     "lines": [
+      "more dimensions → bigger raw scores",
+      "not more meaning, just more components",
+      "÷ √d_k keeps sizes reasonable"
+     ],
+     "marks": [
+      {
+       "text": "÷ √d_k keeps sizes reasonable",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "What softmax does",
+     "lines": [
+      "turns scores into positive weights",
+      "all weights sum to 1",
+      "high score → bigger share",
+      "these weights will mix values"
+     ],
+     "marks": [
+      {
+       "text": "all weights sum to 1",
+       "color": "yellow"
+      },
+      {
+       "text": "high score → bigger share",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now we turn the intuition into the actual pipeline. First, the query compares with each key using a dot product, and that gives a score: larger means the key points more in the same direction as the query."
+    },
+    {
+     "block_id": "e201",
+     "say": "Then we scale by square root of d k so the scores do not blow up, and finally softmax converts those scores into usable weights."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here is the concrete picture. With q equal to one one, key one matches perfectly, so the dot product is two."
+    },
+    {
+     "block_id": "e202",
+     "say": "Key two matches only partly, so its score is one. Key three points the opposite way, so the score is negative two. Higher dot product means better alignment."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice why the scaling is there. In higher dimensions, dot products tend to grow just because there are more components being added."
+    },
+    {
+     "block_id": "e203",
+     "say": "So dividing by square root of d k keeps the score sizes under control before softmax sees them."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here is the trick: softmax does not just keep the scores. It turns them into positive weights that add up to one, so we can treat them like shares of attention."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the best-matching key gets the biggest share, and those shares are what we use next to combine the values."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's work one through",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "One full attention example",
+     "lines": [
+      "scores: 2, 1, 0",
+      "d_k = 4  →  √d_k = 2",
+      "scaled scores: 1, 0.5, 0"
+     ],
+     "marks": [
+      {
+       "text": "scaled scores: 1, 0.5, 0",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Softmax on the scaled scores",
+     "lines": [
+      "e^1 ≈ 2.72",
+      "e^0.5 ≈ 1.65",
+      "e^0 = 1",
+      "sum ≈ 2.72 + 1.65 + 1 = 5.37",
+      "weights ≈ 0.51, 0.31, 0.19"
+     ],
+     "marks": [
+      {
+       "text": "weights ≈ 0.51, 0.31, 0.19",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Use the weights on values",
+     "lines": [
+      "values: 10, 4, 0",
+      "0.51 × 10 = 5.10",
+      "0.31 × 4 = 1.24",
+      "0.19 × 0 = 0",
+      "weighted sum ≈ 6.34 ≈ 6.3"
+     ],
+     "marks": [
+      {
+       "text": "weighted sum ≈ 6.34 ≈ 6.3",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "What this means",
+     "lines": [
+      "higher score → larger weight",
+      "larger weight → stronger pull",
+      "output = mixture of values"
+     ],
+     "marks": [
+      {
+       "text": "output = mixture of values",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. We start with three raw scores: 2, 1, and 0."
+    },
+    {
+     "block_id": "e301",
+     "say": "Because the key dimension is 4, we divide each score by square root of 4, which is 2. So the scaled scores become 1, 0.5, and 0."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here is the softmax step. First exponentiate each scaled score, then add those results."
+    },
+    {
+     "block_id": "e302",
+     "say": "Finally, divide each one by the total 5.37. That gives weights about 0.51, 0.31, and 0.19, which are positive and add up to 1."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now attach the values 10, 4, and 0 to those three positions. Attention does not pick just one value; it mixes them."
+    },
+    {
+     "block_id": "e303",
+     "say": "Multiply each value by its weight and add. The result is about 6.3, so the biggest contribution comes from the value with the biggest weight."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the whole mechanism is visible in one number. Scores decide the weights, and the weights decide how much each value pulls the final output."
+    },
+    {
+     "block_id": "e304",
+     "say": "That is why attention turns comparison into a weighted sum."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "example",
+     "heading": "Barking-animal picture",
+     "lines": [
+      "query: \"barking?\"",
+      "keys: dog, cat, car",
+      "dog key matches best",
+      "so dog value counts most"
+     ],
+     "marks": [
+      {
+       "text": "dog key matches best",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Attention flow",
+     "lines": [
+      "1) compare query with keys",
+      "2) get raw scores",
+      "3) softmax → weights",
+      "4) mix the values"
+     ],
+     "marks": [
+      {
+       "text": "3) softmax → weights",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "query vs keys",
+       "scores",
+       "weights",
+       "value mix"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "The sentence to keep",
+     "lines": [
+      "Attention = compare, normalize, mix",
+      "keys decide importance",
+      "values provide the content"
+     ],
+     "marks": [
+      {
+       "text": "Attention = compare, normalize, mix",
+       "color": "yellow"
+      },
+      {
+       "text": "values provide the content",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Think back to the barking example. If the query is asking about barking, the dog key lines up best, so the dog's value should influence the answer the most."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here is the whole flow in order. First we compare the query with each key, then those comparison scores are turned into weights, and finally those weights mix the values."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the big idea is: attention compares, normalizes, and then mixes. Keys decide what matters, and values carry the information you actually combine."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why scaling and softmax matter",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Two common mix-ups",
+     "lines": [
+      "dot products = raw scores",
+      "not the final weights",
+      "scale by √d_k for a reason"
+     ],
+     "marks": [
+      {
+       "text": "not the final weights",
+       "color": "pink"
+      },
+      {
+       "text": "scale by √d_k for a reason",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Raw scores vs weights",
+     "lines": [
+      "scores can be any real numbers",
+      "softmax → all positive",
+      "softmax → sum = 1",
+      "usable as attention weights"
+     ],
+     "marks": [
+      {
+       "text": "softmax → sum = 1",
+       "color": "yellow"
+      },
+      {
+       "text": "usable as attention weights",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "raw scores",
+      "right": "weights",
+      "rows": [
+       [
+        "-3, 2, 7",
+        "0.00, 0.12, 0.88"
+       ],
+       [
+        "can be negative",
+        "all positive"
+       ],
+       [
+        "don't sum to 1",
+        "sum to 1"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Why scale at all?",
+     "lines": [
+      "higher d_k → bigger dot products",
+      "many components add together",
+      "softmax can get too peaky",
+      "one key wins too hard"
+     ],
+     "marks": [
+      {
+       "text": "softmax can get too peaky",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "more dimensions",
+       "larger scores",
+       "sharp softmax"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "The fix",
+     "lines": [
+      "divide scores by √d_k",
+      "keeps score size controlled",
+      "softmax stays sensitive",
+      "better spread of attention"
+     ],
+     "marks": [
+      {
+       "text": "divide scores by √d_k",
+       "color": "yellow"
+      },
+      {
+       "text": "better spread of attention",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up two easy mistakes. First, the dot products are only scores for matching, not the weights used at the end."
+    },
+    {
+     "block_id": "e401",
+     "say": "Second, dividing by root d k is not a random extra step. It fixes a real problem that shows up when vectors get larger."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here is the key contrast. Raw scores can be negative, positive, big, or small, so they are not yet ready to mix values."
+    },
+    {
+     "block_id": "e402",
+     "say": "Softmax turns them into probability-like weights. That means every weight is positive, and together they add up to one."
+    },
+    {
+     "block_id": "e403",
+     "say": "Why do scores grow in high dimensions? Because the dot product adds many component-by-component products together."
+    },
+    {
+     "block_id": "e403",
+     "say": "So even ordinary vectors can produce large totals. Then softmax exaggerates the biggest score too much, and one key can dominate almost completely."
+    },
+    {
+     "block_id": "e404",
+     "say": "Here's the trick: divide by root d k before softmax. This keeps the score scale under control as the dimension grows."
+    },
+    {
+     "block_id": "e404",
+     "say": "So softmax can still tell differences between keys without collapsing into an almost one-hot choice. That is why scaling helps attention stay usable."
+    }
+   ]
+  }
+ },
+ "first_sound": 26.5,
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 305073,
+  "total_cost_cny": 0.681025
+ },
+ "seconds": 306.6
+}

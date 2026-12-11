@@ -1,0 +1,762 @@
+{
+ "input": {
+  "selected_text": "The kinetic energy of an object is E = 1/2 m v^2, where m is the mass and v is the velocity. Doubling the velocity quadruples the energy.",
+  "question": "Why does speed matter so much more than mass?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 240597,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "Why speed matters more than mass",
+  "goal": "You'll see why kinetic energy rises much faster with speed than with mass, so a small increase in speed can make a huge difference.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Speed and mass do different jobs",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Put real numbers on it",
+    "purpose": "worked_example",
+    "plan": "Use one object of 1000 kg at 10 m/s and 20 m/s: ½×1000×10² = 50,000 J, then ½×1000×20² = 200,000 J. Show that doubling speed makes energy 4 times larger. Then compare changing mass instead: 1000 kg to 2000 kg at 10 m/s gives 50,000 J to 100,000 J, only 2 times larger."
+   },
+   {
+    "id": "b3",
+    "title": "Why the square appears",
+    "purpose": "intuition",
+    "plan": "Explain with stopping distance or work: to stop a faster object, you must remove its motion over more distance, so the energy rises faster than speed itself. Use a simple image of braking: twice the speed means much more distance and much more work to stop."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Address the common misunderstanding that a heavy object is always more dangerous than a fast one. Compare a 1000 kg car at 10 m/s (50,000 J) with a 500 kg object at 20 m/s (100,000 J): half the mass but double the speed gives double the energy."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with the key sentence: mass scales kinetic energy linearly, but speed scales it quadratically, so speed usually has the bigger effect."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Mass vs speed",
+     "lines": [
+      "mass ×2 → energy ×2",
+      "speed ×2 → energy ×4",
+      "because energy uses v²"
+     ],
+     "marks": [
+      {
+       "text": "speed ×2 → energy ×4",
+       "color": "yellow"
+      },
+      {
+       "text": "because energy uses v²",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "How to read the formula",
+     "lines": [
+      "E = ½ m v²",
+      "m changes energy linearly",
+      "v changes energy quadratically"
+     ],
+     "marks": [
+      {
+       "text": "m changes energy linearly",
+       "color": "green"
+      },
+      {
+       "text": "v changes energy quadratically",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "E_k = \\tfrac{1}{2} m v^2",
+      "parts": [
+       {
+        "symbol": "m",
+        "meaning": "mass"
+       },
+       {
+        "symbol": "v",
+        "meaning": "speed"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Takeaway",
+     "lines": [
+      "Mass matters.",
+      "Speed matters more.",
+      "In kinetic energy, speed usually dominates."
+     ],
+     "marks": [
+      {
+       "text": "Speed matters more.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole idea into one contrast. If you double the mass, the kinetic energy only doubles, but if you double the speed, the energy becomes four times as large."
+    },
+    {
+     "block_id": "e501",
+     "say": "The reason is simple: mass appears by itself, while speed is squared. That square makes speed grow much more strongly."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here is the reading habit to keep. Linear means change mass by some factor, and energy changes by the same factor."
+    },
+    {
+     "block_id": "e502",
+     "say": "Quadratic means change speed by some factor, and energy changes by that factor squared. So a modest speed increase can create a very large jump in energy."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the takeaway is not that mass does not matter. It does."
+    },
+    {
+     "block_id": "e503",
+     "say": "But for kinetic energy, speed usually has the bigger effect, because it is squared. That is the one sentence to remember."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Common mistake",
+     "lines": [
+      "Heavy ≠ always more energy",
+      "Speed can outweigh mass",
+      "Because energy uses v²"
+     ],
+     "marks": [
+      {
+       "text": "Heavy ≠ always more energy",
+       "color": "pink"
+      },
+      {
+       "text": "v²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Compare two objects",
+     "lines": [
+      "Car A: m = 1000 kg, v = 10 m/s",
+      "E = ½ × 1000 × 10² = 50,000 J",
+      "Object B: m = 500 kg, v = 20 m/s",
+      "E = ½ × 500 × 20² = 100,000 J"
+     ],
+     "marks": [
+      {
+       "text": "50,000 J",
+       "color": "blue"
+      },
+      {
+       "text": "100,000 J",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Which matters more here?",
+     "lines": [
+      "Half the mass",
+      "Double the speed",
+      "Result: 2× the energy"
+     ],
+     "marks": [
+      {
+       "text": "Double the speed",
+       "color": "yellow"
+      },
+      {
+       "text": "2× the energy",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Car A",
+      "right": "Object B",
+      "rows": [
+       [
+        "1000 kg",
+        "500 kg"
+       ],
+       [
+        "10 m/s",
+        "20 m/s"
+       ],
+       [
+        "50,000 J",
+        "100,000 J"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Mass changes energy linearly",
+      "Speed changes energy quadratically",
+      "Fast can beat heavy"
+     ],
+     "marks": [
+      {
+       "text": "linearly",
+       "color": "blue"
+      },
+      {
+       "text": "quadratically",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now notice the trap people fall into. They think heavier automatically means more dangerous, but kinetic energy does not treat mass and speed the same way."
+    },
+    {
+     "block_id": "e401",
+     "say": "Mass is a straight multiplier, while speed is squared, so a speed increase can beat a mass increase very quickly."
+    },
+    {
+     "block_id": "e402",
+     "say": "First, for the car: ten squared is one hundred, and half times one thousand times one hundred gives fifty thousand joules."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now the lighter object: its mass is only five hundred kilograms, but twenty squared is four hundred, so the energy becomes one hundred thousand joules."
+    },
+    {
+     "block_id": "e403",
+     "say": "So here is the surprise: object B has half the mass, yet it carries twice the kinetic energy."
+    },
+    {
+     "block_id": "e403",
+     "say": "That is exactly why saying heavy is always worse can mislead you. A big jump in speed can matter more than a big drop in mass."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that's the rule to keep in your head: mass changes kinetic energy linearly, but speed changes it quadratically."
+    },
+    {
+     "block_id": "e404",
+     "say": "That is why a lighter but faster object can still hit harder in energy terms."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why the square appears",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Why does v get squared?",
+     "lines": [
+      "braking removes motion",
+      "work = force × distance",
+      "more speed → longer stopping"
+     ],
+     "marks": [
+      {
+       "text": "work = force × distance",
+       "color": "blue"
+      },
+      {
+       "text": "more speed → longer stopping",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Simple braking picture",
+     "lines": [
+      "same brakes each time",
+      "10 m/s → stop here",
+      "20 m/s → much farther"
+     ],
+     "marks": [
+      {
+       "text": "same brakes each time",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 7.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 1.2,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 1.8,
+        "y": 1.2,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 0.0,
+        "y": 2.4,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 4.6,
+        "y": 2.4,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "road",
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "E",
+        "label": "10 m/s",
+        "style": "arrow"
+       },
+       {
+        "from": "F",
+        "to": "G",
+        "label": "20 m/s",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "Why speed matters more",
+     "lines": [
+      "2× speed → more force to remove",
+      "and force acts over more distance",
+      "so energy rises faster than speed"
+     ],
+     "marks": [
+      {
+       "text": "so energy rises faster than speed",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's build the picture behind the formula. Kinetic energy measures how much work you must do to stop something, and work depends on force times distance."
+    },
+    {
+     "block_id": "e301",
+     "say": "So if an object is moving faster, you do not just have more motion to remove. You usually have to keep braking over more distance as well."
+    },
+    {
+     "block_id": "e302",
+     "say": "Picture the same car with the same brakes. If it starts at ten meters per second, it stops after some distance; if it starts at twenty, the stopping distance is much longer."
+    },
+    {
+     "block_id": "e302",
+     "say": "The key idea is that the brakes are applying a similar stopping force, but that force has to act through more road before all the motion is gone."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here's the trick: higher speed means the object resists stopping more, and the stopping has to happen over more distance too."
+    },
+    {
+     "block_id": "e303",
+     "say": "That double effect is why speed enters as v squared. So speed matters much more than mass when kinetic energy grows."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Put real numbers on it",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Same object, change speed",
+     "lines": [
+      "E = ½mv²",
+      "m = 1000 kg fixed",
+      "10 m/s → ?",
+      "20 m/s → ?"
+     ],
+     "marks": [
+      {
+       "text": "v²",
+       "color": "yellow"
+      },
+      {
+       "text": "m = 1000 kg fixed",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "E_k = \\tfrac{1}{2} m v^2",
+      "parts": [
+       {
+        "symbol": "m",
+        "meaning": "mass"
+       },
+       {
+        "symbol": "v",
+        "meaning": "speed"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Double the speed",
+     "lines": [
+      "v = 10 m/s → v² = 100",
+      "E = ½×1000×100 = 50,000 J",
+      "v = 20 m/s → v² = 400",
+      "E = ½×1000×400 = 200,000 J",
+      "speed ×2 → energy ×4"
+     ],
+     "marks": [
+      {
+       "text": "E = ½×1000×400 = 200,000 J",
+       "color": "green"
+      },
+      {
+       "text": "speed ×2 → energy ×4",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Now change mass instead",
+     "lines": [
+      "v = 10 m/s fixed",
+      "m = 1000 kg → 50,000 J",
+      "m = 2000 kg → 100,000 J",
+      "mass ×2 → energy ×2"
+     ],
+     "marks": [
+      {
+       "text": "v = 10 m/s fixed",
+       "color": "blue"
+      },
+      {
+       "text": "mass ×2 → energy ×2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "What the numbers show",
+     "lines": [
+      "mass is linear",
+      "speed is squared",
+      "small speed rise = big energy rise"
+     ],
+     "marks": [
+      {
+       "text": "speed is squared",
+       "color": "yellow"
+      },
+      {
+       "text": "small speed rise = big energy rise",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "10 m/s",
+       "20 m/s",
+       "1000 kg",
+       "2000 kg"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50000.0,
+       200000.0,
+       50000.0,
+       100000.0
+      ],
+      "unit": "J",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. We keep the mass the same, one thousand kilograms, so the only thing changing is speed."
+    },
+    {
+     "block_id": "e201",
+     "say": "That lets us see the effect of v squared very clearly."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, at ten meters per second, v squared is one hundred, so the kinetic energy is fifty thousand joules."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now double the speed to twenty. The squared part jumps to four hundred, so the energy becomes two hundred thousand joules."
+    },
+    {
+     "block_id": "e202",
+     "say": "So the speed only doubled, but the energy became four times as large."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the contrast. This time we keep the speed fixed at ten meters per second and change only the mass."
+    },
+    {
+     "block_id": "e203",
+     "say": "Doubling the mass from one thousand to two thousand kilograms doubles the energy from fifty thousand to one hundred thousand joules, not four times."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here’s the key comparison: mass scales energy linearly, but speed scales energy quadratically."
+    },
+    {
+     "block_id": "e204",
+     "say": "That is why, in real situations, a modest increase in speed can matter much more than the same proportional increase in mass."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 202784,
+  "total_cost_cny": 0.679783
+ },
+ "seconds": 202.9
+}
