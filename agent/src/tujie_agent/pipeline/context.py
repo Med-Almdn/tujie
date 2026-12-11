@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -75,6 +76,24 @@ class RequestContext:
     cost_cny: float = 0.0
     started_at: float = field(default_factory=time.perf_counter)
     finished: bool = False
+    parent: RequestContext | None = None
+    """An aside (a question asked mid-lesson): the request whose lesson it adds a board to."""
+    lesson_plan: Any = None
+    """The lesson as the learner sees it now (LessonPlanEvent), asides included; kept on the
+    request that started the lesson, so a later aside finds it."""
+    lesson_boards: dict[str, Any] = field(default_factory=dict)
+    """Every board of that lesson written so far (LessonBoard), by board id."""
+    voice_free: asyncio.Event = field(default_factory=asyncio.Event)
+    """Cleared while an answer to a question is being voiced: the lesson's own voice waits
+    between lines, so the one voice model makes the answer first (the learner is waiting)."""
+
+    def __post_init__(self) -> None:
+        self.voice_free.set()
+
+    @property
+    def root(self) -> RequestContext:
+        """The request that started the lesson this one belongs to."""
+        return self.parent.root if self.parent is not None else self
 
     def elapsed_ms(self) -> int:
         return int((time.perf_counter() - self.started_at) * 1000)

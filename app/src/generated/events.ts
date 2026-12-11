@@ -31,10 +31,19 @@ export type Box = [number, number, number, number];
  */
 export type Language1 = "zh" | "en";
 /**
- * What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding.
+ * What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding, or answer a question the learner asked mid-lesson.
  */
 export type BoardPurpose =
-  "intuition" | "definition" | "example" | "worked_example" | "analogy" | "visual" | "mistake" | "summary" | "check";
+  | "intuition"
+  | "definition"
+  | "example"
+  | "worked_example"
+  | "analogy"
+  | "visual"
+  | "mistake"
+  | "summary"
+  | "check"
+  | "answer";
 /**
  * Unique in the lesson (e1, e2, ... across all boards), so audio sections can point at it.
  */

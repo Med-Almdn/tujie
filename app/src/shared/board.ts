@@ -33,6 +33,8 @@ export interface BoardDeck {
   lessonTitle: string;
   /** The board is still being written. */
   writing: boolean;
+  /** The voice is paused (the pause button shows play); undefined without a voice. */
+  paused?: boolean;
 }
 
 export interface BoardScene {

@@ -34,3 +34,26 @@ async def test_a_new_request_stops_the_one_still_running() -> None:
     hub.start(request)
     await asyncio.sleep(0.01)
     assert orchestrator.cancelled == [first]
+
+
+async def test_a_question_mid_lesson_does_not_stop_the_lesson() -> None:
+    from tujie_agent.contracts import FollowupRequest
+
+    orchestrator = _Slow()
+    container = SimpleNamespace(
+        orchestrator=orchestrator, settings=SimpleNamespace(default_language="en")
+    )
+    hub = RequestHub(container)  # type: ignore[arg-type]
+    lesson = hub.start(ExplainRequest(screen_rect=[0, 0, 10, 10], question="why?"))
+    hub._contexts[lesson].lesson_plan = object()  # the lesson has been shown
+    await asyncio.sleep(0)
+    aside = hub.start_followup(
+        FollowupRequest(request_id=lesson, kind="aside", question="wait, why?", after_board="b1")
+    )
+    await asyncio.sleep(0.01)
+    assert aside is not None and orchestrator.cancelled == []
+    assert hub._contexts[aside].parent is hub._contexts[lesson]
+    # a new question (not an aside) still replaces everything
+    hub.start(ExplainRequest(screen_rect=[0, 0, 10, 10], question="something else"))
+    await asyncio.sleep(0.01)
+    assert sorted(orchestrator.cancelled) == sorted([lesson, aside])

@@ -199,3 +199,56 @@ async def test_a_board_whose_reply_is_broken_is_asked_for_once_more() -> None:
     assert len(final) == 2 and all(len(b.blocks) == 2 for b in final)  # no stand-in
     assert len(clients[role_model(settings, "filler")].calls) == 3
     assert any("(try 1)" in note for note in ctx.notes)
+
+
+async def test_a_question_mid_lesson_becomes_a_board_after_the_one_the_learner_was_on() -> None:
+    from tujie_agent.contracts import FollowupRequest
+
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    plan = json.loads(PLAN)
+    plan["first_board"] = json.loads(_board("A"))
+    # the answer is written by the fast model (the planner's), like board 1
+    replies = _replies(settings, planner=[json.dumps(plan), _board("Q")], filler=[_board("B")])
+    container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+    _, root = await _run(container, _request())
+
+    asked = FollowupRequest(
+        request_id="t1", kind="aside", question="Why squared?", after_board="b1"
+    )
+    recorder, _ = await _run(container, _request(), followup=asked, source=root.source, parent=root)
+
+    shown = next(e for e in recorder.events if isinstance(e, LessonPlanEvent))
+    assert [b.id for b in shown.boards] == ["b1", "b101", "b2"]
+    assert shown.boards[1].purpose == "answer" and shown.boards[1].title == "Why squared?"
+    board = next(e for e in recorder.events if isinstance(e, LessonBoardEvent) and e.complete)
+    assert board.board.id == "b101" and board.index == 1
+    assert board.board.blocks[0].id == "e10101"  # never one of board 2's (e201...)
+    clips = [e for e in recorder.events if isinstance(e, AudioEvent) and not e.streaming]
+    assert [c.board_id for c in clips] == ["b101"]
+    assert [b.id for b in root.lesson_plan.boards] == ["b1", "b101", "b2"]  # a later aside sees it
+    prompt = clients[role_model(settings, "planner")].calls[-1][-1].content
+    assert "asked_on_board" in prompt and "Why squared?" in prompt
+
+
+def test_a_plan_shown_again_keeps_the_answer_boards_where_they_were_asked() -> None:
+    from tujie_agent.pipeline.steps.lesson import with_asides
+
+    def plan(*ids: str) -> LessonPlanEvent:
+        return LessonPlanEvent(
+            event="lesson_plan",
+            request_id="r",
+            lesson_id="L",
+            title="t",
+            goal="g",
+            language="en",
+            boards=[BoardOutline(id=i, title=i, purpose="intuition") for i in ids],
+        )
+
+    shown = plan("b1", "b101", "b2")
+    assert [b.id for b in with_asides(plan("b1", "b2", "b3"), shown).boards] == [
+        "b1",
+        "b101",
+        "b2",
+        "b3",
+    ]
+    assert with_asides(plan("b1"), None).boards == plan("b1").boards

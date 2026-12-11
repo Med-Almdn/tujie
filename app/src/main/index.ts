@@ -183,6 +183,9 @@ void app.whenReady().then(() => {
     if (!highlighter.owns(event.sender) || typeof index !== "number" || !Number.isInteger(index) || index < 0) return;
     panel.webContents.send(Channels.boardGo, index);
   });
+  ipcMain.on(Channels.boardPause, (event) => {
+    if (highlighter.owns(event.sender)) panel.webContents.send(Channels.boardToggle);
+  });
   ipcMain.on(Channels.panelResize, (event, height: number) => {
     if (!fromPanel(event) || typeof height !== "number" || !Number.isFinite(height)) return;
     const { workArea } = screen.getDisplayMatching(panel.getBounds());

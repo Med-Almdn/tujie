@@ -30,6 +30,7 @@ from tujie_agent.adapters.storage import (
     SqliteDatabase,
     SqliteGlossary,
 )
+from tujie_agent.adapters.tls import tls
 from tujie_agent.adapters.voice import (
     CosyVoiceTts,
     FallbackAsr,
@@ -273,6 +274,8 @@ def build_container(
         factory = _lazy(factory)
     gateway = build_gateway(settings, factory)
 
+    if adapters is None:
+        tls()  # load the certificate store now, not on the event loop at the first request
     used = adapters if adapters is not None else real_adapters(settings)
     if not settings.features.voice_input:
         used = Adapters(ocr=used.ocr, layout=used.layout, tts=used.tts, asr=None)

@@ -90,4 +90,33 @@ describe("AudioQueue", () => {
     queue.enqueue({ elementId: "e1", url: "a" });
     expect(queue.now()?.clip).toBe(0);
   });
+
+  it("plays a board inserted mid-lesson after the one it was asked on, then goes on", () => {
+    const player = new FakePlayer();
+    const queue = new AudioQueue(player, () => undefined);
+    const outline = ["b1", "b101", "b2", "b3"]; // b101: the answer to a question asked on b1
+    queue.setOrder((clip) => outline.indexOf(clip.boardId ?? ""));
+    queue.enqueue({ elementId: "e101", url: "one", boardId: "b1" });
+    queue.enqueue({ elementId: "e201", url: "two", boardId: "b2" });
+    queue.enqueue({ elementId: "e301", url: "three", boardId: "b3" });
+    queue.pause(); // the learner asks while b1 is spoken
+    queue.enqueue({ elementId: "e10101", url: "answer", boardId: "b101" });
+    expect(queue.jump(3)).toBe(true); // its clip came last: the app goes to it
+    player.finish();
+    player.finish();
+    expect(player.played).toEqual(["one", "answer", "two", "three"]);
+  });
+
+  it("puts a late clip in its board's place", () => {
+    const player = new FakePlayer();
+    const queue = new AudioQueue(player, () => undefined);
+    const outline = ["b1", "b2", "b101", "b3"];
+    queue.setOrder((clip) => outline.indexOf(clip.boardId ?? ""));
+    queue.enqueue({ elementId: "e101", url: "one", boardId: "b1" });
+    queue.enqueue({ elementId: "e301", url: "three", boardId: "b3" });
+    queue.enqueue({ elementId: "e10101", url: "answer", boardId: "b101" });
+    player.finish();
+    player.finish();
+    expect(player.played).toEqual(["one", "answer", "three"]);
+  });
 });

@@ -21,6 +21,7 @@ import base64
 import binascii
 import itertools
 import json
+import time
 import uuid
 from typing import Any
 
@@ -71,6 +72,33 @@ MAX_BLOCKS = 6
 # something within about a second. Its own id: it reveals no block of the board.
 OPENERS = {"en": "Let's take this slowly.", "zh": "我们慢慢来看。"}
 OPENER_ID = "e100"
+# A streamed reply is read again (whole) at most this often: reading it on every chunk costs
+# ~1 s of the event loop per board (it grows with the square of the length), and with five
+# boards streaming at once the agent stopped answering for 15 s at a time (measured).
+PARSE_EVERY_S = 0.2
+
+
+class Every:
+    """True at most once per `seconds`: for work that need not run on every streamed chunk."""
+
+    def __init__(self, seconds: float) -> None:
+        self._seconds = seconds
+        self._last = float("-inf")
+
+    def __call__(self) -> bool:
+        now = time.monotonic()
+        if now - self._last < self._seconds:
+            return False
+        self._last = now
+        return True
+
+
+# Boards answering a question asked mid-lesson are b101, b102, ...: never a planned board's id.
+ASIDE_BASE = 100
+ASIDE_TITLE = 40
+# Pacing of the voice: a moment after each beat to take it in, a breath before each new board.
+BEAT_PAUSE_MS = 450
+BOARD_LEAD_MS = 700
 # Formulas are read by OCR alone (no vision model): fractions, powers and sums come out garbled
 # or empty. The writer rebuilds them from the words around them.
 FORMULA_OCR = (
@@ -201,6 +229,29 @@ def board_from(outline: BoardOutline, blocks: list[tuple[LessonBlock, list[str]]
     )
 
 
+def with_asides(plan: LessonPlanEvent, shown: LessonPlanEvent | None) -> LessonPlanEvent:
+    """`plan` with the answer boards (asides) the learner already has in `shown`, each still
+    after the board it was asked on: the lesson's plan can come again after an aside."""
+    if shown is None or shown.lesson_id != plan.lesson_id:
+        return plan
+    after: dict[str, list[BoardOutline]] = {}
+    anchor = ""
+    for board in shown.boards:
+        if int(board.id[1:]) > ASIDE_BASE:
+            after.setdefault(anchor, []).append(board)
+        else:
+            anchor = board.id
+    if not after:
+        return plan
+    boards: list[BoardOutline] = list(after.pop("", []))
+    for board in plan.boards:
+        boards.append(board)
+        boards.extend(after.pop(board.id, []))
+    for rest in after.values():  # asked on a board this plan does not have yet
+        boards.extend(rest)
+    return plan.model_copy(update={"boards": boards})
+
+
 def stand_in(outline: BoardOutline, board: int) -> LessonBoard:
     """When a board could not be written: its title, so the lesson still holds. Never its plan:
     that is an instruction to the writer ("End with ..."), not something to show the learner."""
@@ -236,6 +287,9 @@ class BoardWriter:
         self.plan = plan
         self.index = index
         self.outline = plan.boards[index]
+        # Block ids come from the board's id, not its place: a board inserted mid-lesson (an
+        # aside) shifts the places of the ones after it, never their ids.
+        self.number = int(self.outline.id[1:])
         self.lines: asyncio.Queue[tuple[str, str] | None] = asyncio.Queue()
         self._blocks: list[tuple[LessonBlock, list[str]]] = []
         self.board: LessonBoard | None = None
@@ -259,7 +313,7 @@ class BoardWriter:
 
     async def grow(self, data: dict[str, Any] | None) -> None:
         """The board as far as it has been written (`data` is its partial JSON)."""
-        blocks = blocks_from(data, self.index + 1, final=False, screen=self._screen)
+        blocks = blocks_from(data, self.number, final=False, screen=self._screen)
         if len(blocks) <= len(self._blocks):
             return
         for block, says in blocks[len(self._blocks) :]:
@@ -269,7 +323,7 @@ class BoardWriter:
 
     async def finish(self, data: dict[str, Any] | None) -> LessonBoard:
         """The board written in full (or a stand-in if nothing usable came)."""
-        blocks = blocks_from(data, self.index + 1, final=True, screen=self._screen)
+        blocks = blocks_from(data, self.number, final=True, screen=self._screen)
         if len(blocks) < len(self._blocks):  # never take back what was shown
             blocks = self._blocks
         if blocks:
@@ -278,10 +332,11 @@ class BoardWriter:
             self._blocks = blocks
             board = board_from(self.outline, blocks)
         else:
-            board = stand_in(self.outline, self.index + 1)
+            board = stand_in(self.outline, self.number)
             self.lines.put_nowait((board.blocks[0].id, board.beats[0].say))
         self.lines.put_nowait(None)
         self.board = board
+        self._ctx.root.lesson_boards[board.id] = board  # an aside may be asked about it
         await self._send(board, complete=True)
         return board
 
@@ -367,6 +422,15 @@ class LessonStep:
             "boards": [b.model_dump(exclude_none=True) for b in plan.boards],
         }
         payload["write_board"] = plan.boards[index].model_dump(exclude_none=True)
+        if plan.boards[index].purpose == "answer" and index > 0:
+            # What the learner was looking at when they asked.
+            on = ctx.root.lesson_boards.get(plan.boards[index - 1].id)
+            if on is not None:
+                payload["asked_on_board"] = {
+                    "title": on.title,
+                    "lines": [line for block in on.blocks for line in block.lines],
+                    "said": [beat.say for beat in on.beats],
+                }
         payload["position"] = (
             "the first board"
             if index == 0
@@ -384,14 +448,18 @@ class LessonStep:
             Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
         ]
 
-    async def _write(self, ctx: RequestContext, writer: BoardWriter) -> LessonBoard:
+    async def _write(
+        self, ctx: RequestContext, writer: BoardWriter, role: Role = "filler"
+    ) -> LessonBoard:
         """A board of its own call (boards 2..n, or board 1 if the plan did not write it)."""
         buffer: list[str] = []
         plan = writer.plan
+        due = Every(PARSE_EVERY_S)
 
         async def on_text(chunk: str) -> None:
             buffer.append(chunk)
-            await writer.grow(parse_partial("".join(buffer)))
+            if due():  # the whole reply is read once it ends (`finish`)
+                await writer.grow(parse_partial("".join(buffer)))
 
         data: dict[str, Any] | None = None
         # A board that fails (broken JSON, every model down) is asked for once more: boards 2+
@@ -400,7 +468,7 @@ class LessonStep:
             buffer.clear()
             try:
                 completion = await self._gateway.stream(
-                    "filler", self.board_messages(ctx, plan, writer.index), on_text=on_text
+                    role, self.board_messages(ctx, plan, writer.index), on_text=on_text
                 )
                 ctx.record(completion)
                 data = extract_object(completion.text)
@@ -445,6 +513,67 @@ class LessonStep:
             if clip is not None:
                 await self._finish(ctx, bus, writer.outline.id, clip)
 
+    async def _aside(self, ctx: RequestContext, bus: EventBus) -> None:
+        """A question asked mid-lesson: one new board answering it, right after the board the
+        learner was on, written and voiced now. The lesson's own request goes on meanwhile."""
+        current: LessonPlanEvent | None = ctx.root.lesson_plan
+        followup = ctx.followup
+        if current is None or followup is None or ctx.root is ctx:
+            raise SpecInvalidError("an aside needs a lesson")
+        ids = [b.id for b in current.boards]
+        after = followup.after_board if followup.after_board in ids else ids[-1]
+        number = ASIDE_BASE + 1
+        while f"b{number}" in ids:
+            number += 1
+        question = " ".join((followup.question or "").split())
+        outline = BoardOutline(
+            id=f"b{number}",
+            title=question[:ASIDE_TITLE] + ("…" if len(question) > ASIDE_TITLE else ""),
+            purpose="answer",
+            plan=f"The learner paused here and asked: {question}",
+        )
+        at = ids.index(after) + 1
+        plan = current.model_copy(
+            update={
+                "request_id": ctx.request_id,
+                "boards": [*current.boards[:at], outline, *current.boards[at:]],
+            }
+        )
+        ctx.root.lesson_plan = plan
+        await bus.publish(plan)
+        ctx.published = True
+        writer = BoardWriter(ctx, bus, plan, at, self._screen(ctx))
+        voice = self._voice(ctx, bus, outline.id)
+
+        async def speak() -> None:
+            if voice is None:
+                while await writer.lines.get() is not None:
+                    pass
+                return
+            try:
+                while (item := await writer.lines.get()) is not None:
+                    voice.say(*item)
+                clip = await voice.result()
+            except asyncio.CancelledError:
+                await asyncio.shield(stop(voice))
+                raise
+            if clip is not None:
+                await self._finish(ctx, bus, outline.id, clip)
+
+        speaking = asyncio.create_task(speak())
+        ctx.root.voice_free.clear()
+        try:
+            # The learner is waiting for this one, as for board 1: the fast model if one is set.
+            await self._write(ctx, writer, "planner" if self._gateway.has("planner") else "filler")
+            await speaking
+        except BaseException:
+            if writer.board is None:
+                writer.lines.put_nowait(None)
+            speaking.cancel()
+            raise
+        finally:
+            ctx.root.voice_free.set()
+
     def _voice(self, ctx: RequestContext, bus: EventBus, board_id: str) -> EarlyVoice | None:
         if not isinstance(self._tts, StreamingTts) or self._audio is None:
             return None
@@ -456,6 +585,10 @@ class LessonStep:
             ctx.language,
             board_id=board_id,
             shorten=False,
+            lead_ms=0 if board_id == "b1" else BOARD_LEAD_MS,
+            beat_pause_ms=BEAT_PAUSE_MS,
+            # The lesson's own boards give way to an answer being voiced; an answer never waits.
+            turn=None if ctx.root is not ctx else ctx.voice_free,
         )
 
     async def _finish(
@@ -498,6 +631,8 @@ class LessonStep:
         )
 
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
+        if ctx.followup is not None and ctx.followup.kind == "aside":
+            return await self._aside(ctx, bus)
         if ctx.fallback_used is not None and not ctx.published:
             # The orchestrator's text-card fallback restates the selection, which is what a
             # lesson must not do: fail honestly instead.
@@ -518,7 +653,9 @@ class LessonStep:
 
         async def show(plan: LessonPlanEvent) -> None:
             """The lesson is known as far as `plan`: show it, write and voice its new boards."""
-            await bus.publish(plan)
+            shown = with_asides(plan, ctx.root.lesson_plan)
+            ctx.root.lesson_plan = shown
+            await bus.publish(shown)
             ctx.published = True  # from here a failure leaves the lesson as far as it got
             fresh = [
                 BoardWriter(ctx, bus, plan, i, screen)
@@ -530,8 +667,15 @@ class LessonStep:
                 tasks.extend(asyncio.create_task(self._write(ctx, w)) for w in fresh)
             writers.extend(fresh)
 
+        due = Every(PARSE_EVERY_S)
+
         async def on_text(chunk: str) -> None:
             buffer.append(chunk)
+            if due():
+                await take()
+
+        async def take() -> None:
+            """Shows what the reply holds so far: board 1 as soon as it starts, then its blocks."""
             partial = parse_partial("".join(buffer))
             if partial is None:
                 return
@@ -550,6 +694,7 @@ class LessonStep:
             role: Role = "planner" if self._gateway.has("planner") else "filler"
             completion = await self._gateway.stream(role, self.plan_messages(ctx), on_text=on_text)
             ctx.record(completion)
+            await take()  # the last chunks may have come between two readings
             try:
                 data = extract_object(completion.text)
             except (ValueError, json.JSONDecodeError) as error:

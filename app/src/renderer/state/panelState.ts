@@ -67,6 +67,8 @@ export interface PanelState {
 export type LocalAction =
   | { event: "local_request_started" }
   | { event: "local_followup_started"; question: string | null }
+  /** A question asked mid-lesson: the lesson stays, its answer comes as a new board in it. */
+  | { event: "local_aside_started"; question: string }
   | { event: "local_failed"; message: string };
 
 export type PanelAction = StreamEvent | LocalAction;
@@ -94,6 +96,8 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
   switch (action.event) {
     case "local_request_started":
       return { ...initialPanelState, status: "waiting" };
+    case "local_aside_started":
+      return { ...state, question: action.question };
     case "local_followup_started":
       // Keep the current drawing and its source on screen until the answer replaces them.
       return {
@@ -156,13 +160,17 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
     }
     case "lesson_board": {
       const lesson = state.lesson;
-      if (!lesson || lesson.id !== action.lesson_id || action.index >= lesson.outline.length) return state;
+      if (!lesson || lesson.id !== action.lesson_id) return state;
+      // By the board's id: a board inserted mid-lesson (an answer) moves the ones after it, and
+      // the lesson's own request still counts places without it.
+      const at = lesson.outline.findIndex((b) => b.id === action.board.id);
+      if (at < 0) return state;
       return {
         ...state,
         lesson: {
           ...lesson,
-          boards: lesson.boards.map((b, i) => (i === action.index ? action.board : b)),
-          complete: lesson.complete.map((c, i) => (i === action.index ? (action.complete ?? false) : c)),
+          boards: lesson.boards.map((b, i) => (i === at ? action.board : b)),
+          complete: lesson.complete.map((c, i) => (i === at ? (action.complete ?? false) : c)),
         },
       };
     }

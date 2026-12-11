@@ -112,7 +112,7 @@
         "request_id",
         "kind"
       ],
-      "description": "A follow-up on a finished explanation. Answered like /explain: returns ExplainAccepted.",
+      "description": "A follow-up on a finished explanation. Answered like /explain: returns ExplainAccepted. kind 'aside': a question asked in the middle of a lesson; answered as a new board of that lesson, without stopping it.",
       "properties": {
         "request_id": {
           "type": "string",
@@ -123,7 +123,8 @@
           "enum": [
             "example",
             "question",
-            "language"
+            "language",
+            "aside"
           ]
         },
         "question": {
@@ -143,6 +144,15 @@
             }
           ],
           "default": null
+        },
+        "after_board": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^b[0-9]+$",
+          "default": null,
+          "description": "aside: the lesson board the learner was on when they asked. The answer is written as a new board after it, in the same lesson, and the lesson goes on."
         }
       }
     },

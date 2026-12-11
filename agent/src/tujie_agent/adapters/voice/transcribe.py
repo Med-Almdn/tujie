@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import httpx
 
+from tujie_agent.adapters.tls import tls
 from tujie_agent.contracts import Language
 from tujie_agent.language import detect_language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
@@ -33,7 +34,7 @@ class TranscriptionAsr:
         name = f"speech.{_EXTENSIONS.get(mime, 'webm')}"
         try:
             async with httpx.AsyncClient(
-                timeout=self._timeout, transport=self._transport
+                verify=tls(), timeout=self._timeout, transport=self._transport
             ) as client:
                 response = await client.post(
                     f"{self._base_url}/audio/transcriptions",

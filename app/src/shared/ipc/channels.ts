@@ -166,6 +166,8 @@ export const Channels = {
   boardHover: "board:hover", // highlighter → main (boolean: the mouse is on a button)
   boardNav: "board:nav", // highlighter → main (board index)
   boardGo: "board:go", // main → panel (board index)
+  boardPause: "board:pause", // highlighter → main (the board's pause / play button)
+  boardToggle: "board:toggle", // main → panel (pause or resume the voice)
   homeSection: "home:section", // main → home (which section to show)
   homeClose: "home:close", // home → main
   homeMinimize: "home:minimize", // home → main
@@ -196,6 +198,8 @@ export interface PanelBridge {
   onDrawingChanged(callback: (on: boolean) => void): () => void;
   /** The board's previous/next button was clicked: show this board of the lesson. */
   onBoardGo(callback: (index: number) => void): () => void;
+  /** The board's pause / play button was clicked. */
+  onBoardToggle(callback: () => void): () => void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */
@@ -251,4 +255,6 @@ export interface HighlighterBridge {
   boardHover(on: boolean): void;
   /** Show this board of the lesson. */
   boardNav(index: number): void;
+  /** Pause the lesson's voice, or play it again. */
+  boardPause(): void;
 }

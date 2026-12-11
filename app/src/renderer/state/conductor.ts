@@ -111,7 +111,9 @@ export function sceneKey(scene: GlassScene | null): string {
     scene.marks.length,
     current.join(";"),
     (scene.board?.blocks ?? []).map((b) => `${b.shown ? "+" : "-"}${b.active ? "*" : ""}`).join(""),
-    scene.board?.deck ? `${scene.board.deck.boardId}${scene.board.deck.writing ? "…" : ""}` : "",
+    scene.board?.deck
+      ? `${scene.board.deck.boardId}${scene.board.deck.writing ? "…" : ""}${scene.board.deck.paused ? "‖" : ""}`
+      : "",
   ].join("|");
 }
 

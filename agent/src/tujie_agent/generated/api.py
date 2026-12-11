@@ -68,7 +68,7 @@ class ExplainRequest(BaseModel):
 
 class FollowupRequest(BaseModel):
     """
-    A follow-up on a finished explanation. Answered like /explain: returns ExplainAccepted.
+    A follow-up on a finished explanation. Answered like /explain: returns ExplainAccepted. kind 'aside': a question asked in the middle of a lesson; answered as a new board of that lesson, without stopping it.
     """
 
     model_config = ConfigDict(
@@ -78,9 +78,13 @@ class FollowupRequest(BaseModel):
     """
     The explanation being followed up.
     """
-    kind: Literal["example", "question", "language"]
+    kind: Literal["example", "question", "language", "aside"]
     question: str | None = None
     language: Literal["zh", "en"] | None = None
+    after_board: str | None = Field(None, pattern="^b[0-9]+$")
+    """
+    aside: the lesson board the learner was on when they asked. The answer is written as a new board after it, in the same lesson, and the lesson goes on.
+    """
 
 
 class VoiceResult(BaseModel):

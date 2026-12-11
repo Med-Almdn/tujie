@@ -455,6 +455,8 @@ export interface DeckNav {
   go(index: number): void;
   /** The mouse is on a button (true) or left it: the glass takes clicks only on the buttons. */
   hover(on: boolean): void;
+  /** Pause the voice, or play it again. */
+  toggle(): void;
 }
 
 let deckNav: DeckNav | null = null;
@@ -476,7 +478,28 @@ export function setDeckNav(nav: DeckNav): void {
 const NAV_LABELS = {
   prev: { latin: "Previous board", cjk: "上一块黑板" },
   next: { latin: "Next board", cjk: "下一块黑板" },
+  pause: { latin: "Pause (ask a question in the bar)", cjk: "暂停（可在工具栏提问）" },
+  play: { latin: "Go on", cjk: "继续" },
 } as const;
+
+const PLAY_ICONS = {
+  pause:
+    '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+};
+
+function playButton(paused: boolean, title: string): HTMLButtonElement {
+  const way = paused ? "play" : "pause";
+  const label = NAV_LABELS[way][face(title)];
+  const button = document.createElement("button");
+  button.className = `deck-btn ${way}`;
+  button.type = "button";
+  button.innerHTML = PLAY_ICONS[way];
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", () => deckNav?.toggle());
+  return button;
+}
 
 const ARROWS = {
   prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -501,6 +524,7 @@ function deckHead(board: BoardScene): HTMLDivElement | null {
   if (!deck) return null;
   const head = el("div", "deck-head");
   head.append(el("span", "lesson", deck.lessonTitle));
+  if (deck.paused !== undefined) head.append(playButton(deck.paused, deck.lessonTitle));
   if (deck.count > 1) {
     const nav = el("span", "deck-nav");
     const dots = el("span", "deck-dots");

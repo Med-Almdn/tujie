@@ -524,9 +524,10 @@ class LessonBoard(BaseModel):
         "mistake",
         "summary",
         "check",
+        "answer",
     ] = Field(..., title="BoardPurpose")
     """
-    What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding.
+    What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding, or answer a question the learner asked mid-lesson.
     """
     blocks: list[LessonBlock] = Field(..., min_length=1)
     beats: list[Beat] = Field(..., min_length=1)
@@ -548,9 +549,10 @@ class BoardOutline(BaseModel):
         "mistake",
         "summary",
         "check",
+        "answer",
     ] = Field(..., title="BoardPurpose")
     """
-    What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding.
+    What a board does for the learner: build intuition, define, show an example, work one through, compare to something familiar, show a picture, correct a common mistake, sum up, or check understanding, or answer a question the learner asked mid-lesson.
     """
     plan: str | None = None
     """

@@ -55,7 +55,7 @@ export interface HealthResponse {
   protocol_version: number;
 }
 /**
- * A follow-up on a finished explanation. Answered like /explain: returns ExplainAccepted.
+ * A follow-up on a finished explanation. Answered like /explain: returns ExplainAccepted. kind 'aside': a question asked in the middle of a lesson; answered as a new board of that lesson, without stopping it.
  *
  * This interface was referenced by `Api`'s JSON-Schema
  * via the `definition` "FollowupRequest".
@@ -65,9 +65,13 @@ export interface FollowupRequest {
    * The explanation being followed up.
    */
   request_id: string;
-  kind: "example" | "question" | "language";
+  kind: "example" | "question" | "language" | "aside";
   question?: string | null;
   language?: Language | null;
+  /**
+   * aside: the lesson board the learner was on when they asked. The answer is written as a new board after it, in the same lesson, and the lesson goes on.
+   */
+  after_board?: string | null;
 }
 /**
  * This interface was referenced by `Api`'s JSON-Schema

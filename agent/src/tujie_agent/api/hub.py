@@ -37,6 +37,8 @@ class RequestHub:
         original = self._contexts.get(followup.request_id)
         if original is None:
             return None
+        if followup.kind == "aside":
+            return self._aside(original, followup)
         update: dict[str, object] = {}
         if followup.kind == "question":
             update["question"] = followup.question
@@ -60,6 +62,24 @@ class RequestHub:
         )
         return self._launch(ctx)
 
+    def _aside(self, original: RequestContext, followup: FollowupRequest) -> str | None:
+        """A question in the middle of a lesson: answered as a new board of that lesson while
+        the lesson goes on writing and voicing its own boards (it is not stopped)."""
+        root = original.root
+        if root.lesson_plan is None:
+            return None
+        ctx = RequestContext(
+            request_id=uuid.uuid4().hex,
+            request=root.request.model_copy(update={"question": followup.question}),
+            default_language=root.language,
+            followup=followup,
+            source=root.source,
+            ocr_lines=root.ocr_lines,
+            page_context=root.page_context,
+            parent=root,
+        )
+        return self._launch(ctx, stop_others=False)
+
     def has(self, request_id: str) -> bool:
         return request_id in self._queues
 
@@ -69,11 +89,11 @@ class RequestHub:
             self._queues.pop(request_id, None)
         return event
 
-    def _launch(self, ctx: RequestContext) -> str:
+    def _launch(self, ctx: RequestContext, *, stop_others: bool = True) -> str:
         # One learner, one answer at a time: a new request stops the ones still running (a
         # lesson keeps writing boards and making its voice for minutes otherwise, and its CPU
         # use slows the new one's start).
-        for running in list(self._tasks):
+        for running in list(self._tasks) if stop_others else []:
             running.cancel()
         queue: asyncio.Queue[StreamEvent] = asyncio.Queue()
         self._queues[ctx.request_id] = queue

@@ -9,6 +9,7 @@ from typing import Any
 
 import httpx
 
+from tujie_agent.adapters.tls import tls
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
 from tujie_agent.ports.models import Completion, Message, StreamItem, Usage
 
@@ -52,7 +53,7 @@ class OpenAICompatibleClient:
             payload["response_format"] = {"type": "json_object"}
         started = time.perf_counter()
         try:
-            async with httpx.AsyncClient(timeout=timeout_s) as client:
+            async with httpx.AsyncClient(verify=tls(), timeout=timeout_s) as client:
                 response = await client.post(
                     f"{self._base_url}/chat/completions", headers=self._headers(), json=payload
                 )
@@ -86,7 +87,7 @@ class OpenAICompatibleClient:
         }
         try:
             async with (
-                httpx.AsyncClient(timeout=timeout_s) as client,
+                httpx.AsyncClient(verify=tls(), timeout=timeout_s) as client,
                 client.stream(
                     "POST",
                     f"{self._base_url}/chat/completions",

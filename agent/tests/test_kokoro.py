@@ -41,6 +41,7 @@ def test_samples_become_a_16_bit_mono_wav() -> None:
 def test_symbols_are_said_as_words() -> None:
     assert speakable("温度 → 气压  ≈ 3×") == "温度 , 气压 about 3 times"
     assert speakable("50%") == "50 percent"
+    assert speakable("We’ll see why it’s squared") == "We'll see why it's squared"
 
 
 class _Audio:

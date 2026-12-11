@@ -105,6 +105,36 @@ describe("panel reducer", () => {
     expect(reducePanel(scripted, { event: "local_followup_started", question: null }).script).toEqual([]);
     expect(reducePanel(scripted, { event: "local_request_started" }).script).toEqual([]);
   });
+  it("places a board by its id when an answer was inserted before it", () => {
+    const outline = (id: string) => ({ id, title: `Board ${id}`, purpose: "intuition" as const });
+    const plan = (ids: string[]): PanelAction =>
+      ({
+        event: "lesson_plan",
+        request_id: "r",
+        lesson_id: "L",
+        title: "T",
+        goal: "G",
+        language: "en",
+        boards: ids.map(outline),
+      }) as PanelAction;
+    // The lesson's own request still counts b2 as its board 1 (index 1).
+    const b2 = {
+      event: "lesson_board",
+      request_id: "r",
+      lesson_id: "L",
+      index: 1,
+      complete: true,
+      board: { id: "b2", title: "Board b2", purpose: "intuition", blocks: [], beats: [] },
+    } as unknown as PanelAction;
+    const asked = reducePanel(reducePanel(initialPanelState, plan(["b1", "b2"])), {
+      event: "local_aside_started",
+      question: "why?",
+    });
+    expect(asked.lesson?.outline).toHaveLength(2); // the lesson stays while the answer comes
+    const state = [plan(["b1", "b101", "b2"]), b2].reduce(reducePanel, asked);
+    expect(state.lesson?.boards.map((b) => b?.id ?? null)).toEqual([null, null, "b2"]);
+    expect(state.lesson?.complete).toEqual([false, false, true]);
+  });
   it("keeps board 1 when the whole lesson plan arrives after it", () => {
     const outline = (id: string) => ({ id, title: `Board ${id}`, purpose: "intuition" as const });
     const plan = (ids: string[]): PanelAction =>

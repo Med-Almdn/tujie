@@ -22,6 +22,7 @@ import httpx
 from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
+from tujie_agent.adapters.tls import tls
 from tujie_agent.contracts import Language
 from tujie_agent.language import detect_language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
@@ -143,7 +144,7 @@ class QwenAsr:
             "stream": False,
         }
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
+            async with httpx.AsyncClient(verify=tls(), timeout=self._timeout) as client:
                 response = await client.post(
                     f"{self._base_url}/chat/completions",
                     headers={"Authorization": f"Bearer {self._api_key}"},
@@ -217,7 +218,9 @@ class QwenTts:
         sent = 0  # bytes of `pcm` already handed to on_pcm (always whole 16-bit samples)
         try:
             async with (
-                httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client,
+                httpx.AsyncClient(
+                    verify=tls(), timeout=self._timeout, transport=self._transport
+                ) as client,
                 client.stream("POST", self._url, headers=headers, json=payload) as response,
             ):
                 if response.status_code >= 400:

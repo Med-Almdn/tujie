@@ -104,3 +104,32 @@ async def test_the_app_hears_of_a_clip_only_once_its_lead_is_made() -> None:
     await voice.result()
     assert made_when_told[0] >= LEAD_MS  # not after the first second
     assert len(made_when_told) == 2  # then once more when e2 starts
+
+
+async def test_a_lesson_voice_breathes_before_a_board_and_after_each_beat() -> None:
+    repo = _Repo()
+    voice = EarlyVoice(  # type: ignore[arg-type]
+        "r1", EventBus(), _Voice(), repo, "en", lead_ms=700, beat_pause_ms=450
+    )
+    voice.say("e1", "First idea.")
+    voice.say("e2", "Second idea.")
+    clip = await voice.result()
+
+    assert clip is not None
+    # 0.7 s lead, 1 s line, 0.45 s pause, 1 s line, 0.45 s pause
+    assert clip.sections == [("e1", 700), ("e2", 2150)]
+    assert clip.duration_ms == 3600
+
+
+async def test_a_lesson_voice_waits_its_turn_while_an_answer_is_voiced() -> None:
+    import asyncio
+
+    turn = asyncio.Event()  # an answer is being voiced
+    repo = _Repo()
+    voice = EarlyVoice("r1", EventBus(), _Voice(), repo, "en", turn=turn)  # type: ignore[arg-type]
+    voice.say("e1", "First idea.")
+    await asyncio.sleep(0.05)
+    assert repo.streamed == bytearray()  # nothing made while it waits
+    turn.set()
+    clip = await voice.result()
+    assert clip is not None and clip.sections == [("e1", 0)]

@@ -11,6 +11,7 @@ from collections.abc import Mapping
 
 import httpx
 
+from tujie_agent.adapters.tls import tls
 from tujie_agent.contracts import Language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError, TuJieError
 from tujie_agent.ports.voice import OnPcm, SpeechClip, SpokenWord, StreamingTts, TtsEngine
@@ -106,7 +107,7 @@ class GatewayTts:
         }
         try:
             async with httpx.AsyncClient(
-                timeout=self._timeout, transport=self._transport
+                verify=tls(), timeout=self._timeout, transport=self._transport
             ) as client:
                 response = await client.post(
                     f"{self._base_url}/audio/speech",

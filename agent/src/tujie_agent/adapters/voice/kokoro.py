@@ -129,6 +129,9 @@ ACRONYM = re.compile(r"\b([A-Z]{2,6})(s?)\b")
 def speakable(text: str, known: set[str] | frozenset[str] = frozenset()) -> str:
     """Kokoro reads a few symbols badly: say them as words. An acronym it does not know
     ("UDP") is spelled out letter by letter, or it would be skipped."""
+    # Its lexicon knows "we'll", not "we’ll": a curly apostrophe made it skip the whole word.
+    for curly in "’‘ʼ":
+        text = text.replace(curly, "'")
     for symbol, word in (("→", ", "), ("≈", " about "), ("×", " times "), ("%", " percent")):
         text = text.replace(symbol, word)
     if known:

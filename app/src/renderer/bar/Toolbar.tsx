@@ -57,8 +57,12 @@ export function Toolbar(props: ToolbarProps) {
   const { state, features } = props;
   const language: Language = props.uiLanguage;
   const [question, setQuestion] = useState("");
-  const busy = state.status === "waiting" || state.status === "routed" || (state.status === "drawing" && !state.spec);
-  const hasExplanation = state.spec !== null;
+  // A lesson can be asked about while it is still being written and spoken.
+  const busy =
+    state.status === "waiting" ||
+    state.status === "routed" ||
+    (state.status === "drawing" && !state.spec && !state.lesson);
+  const hasExplanation = state.spec !== null || state.lesson !== null;
 
   useEffect(() => window.tujie.resize(BAR_WINDOW_HEIGHT), []);
 
@@ -253,7 +257,7 @@ function Middle(props: MiddleProps) {
   }
   if (props.notice) return <Status tone="muted">{t(language, props.notice)}</Status>;
   if (!props.hasExplanation) return <Status tone="muted">{t(language, "idle")}</Status>;
-  const title = state.spec?.title ?? "";
+  const title = state.spec?.title ?? state.lesson?.title ?? "";
   return (
     <div
       style={{

@@ -90,6 +90,30 @@ export function App() {
     [audio, client],
   );
 
+  /** A question asked mid-lesson: its own stream, beside the lesson's (which goes on writing and
+   * voicing its boards). Closing the lesson's stream closes this one too. */
+  const runAside = useCallback(
+    async (start: (agent: AgentClient, onEvent: (event: StreamEvent) => void) => Promise<() => void>) => {
+      setNotice(null);
+      try {
+        const close = await start(await client(), dispatch);
+        const lesson = closeStreamRef.current;
+        closeStreamRef.current = () => {
+          lesson?.();
+          close();
+        };
+      } catch (error) {
+        asideRef.current = null;
+        audio().resume();
+        setNotice(error instanceof NotSupportedError ? "followupUnavailable" : null);
+      }
+    },
+    [audio, client],
+  );
+  // While an answer is coming: the boards the lesson had when the question was asked. The first
+  // clip of a board not among them is the answer's: the voice goes to it at once.
+  const asideRef = useRef<Set<string> | null>(null);
+
   // Settings: load once, follow changes from the tray.
   useEffect(() => {
     void window.tujie.getSettings().then(setSettings);
@@ -221,13 +245,36 @@ export function App() {
     });
   }, [state.status, state.spec, state.requestId, state.source, state.script, state.question]);
 
+  // A lesson's voice goes board by board in the lesson's order, answers included.
+  const hasLesson = state.lesson !== null;
+  useEffect(() => {
+    audio().setOrder(
+      hasLesson
+        ? (clip) => {
+            const at = stateRef.current.lesson?.outline.findIndex((b) => b.id === clip.boardId) ?? -1;
+            return at < 0 ? Number.MAX_SAFE_INTEGER : at;
+          }
+        : null,
+    );
+  }, [audio, hasLesson]);
+
   // Narration: play each new clip once, in order.
   useEffect(() => {
     const fresh = state.narration.slice(playedRef.current);
     if (fresh.length === 0) return;
     if (!clientRef.current && !fresh.every((clip) => clip.url.startsWith(DEMO_CLIP))) return;
+    const first = state.narration.length - fresh.length;
     playedRef.current = state.narration.length;
-    for (const clip of fresh) audio().enqueue({ elementId: clip.elementId, url: clipUrl(clip.url) });
+    for (const clip of fresh)
+      audio().enqueue({ elementId: clip.elementId, url: clipUrl(clip.url), boardId: clip.boardId });
+    const asked = asideRef.current;
+    const answer = asked ? fresh.findIndex((clip) => clip.boardId && !asked.has(clip.boardId)) : -1;
+    if (answer >= 0) {
+      asideRef.current = null;
+      pinnedRef.current = null;
+      wholeRef.current = false;
+      audio().jump(first + answer);
+    }
   }, [audio, clipUrl, state.narration]);
 
   // The glass, conducted by the narration: every 50 ms the playhead (which clip, how far into
@@ -297,6 +344,13 @@ export function App() {
         lastReveal = rk;
         setReveal(shown);
       }
+      // The board's pause / play button: shown while a voice tells the lesson.
+      if (scene?.board?.deck && voiceOn && s.narration.length > 0) {
+        scene = {
+          ...scene,
+          board: { ...scene.board, deck: { ...scene.board.deck, paused: queue?.isPaused() ?? false } },
+        };
+      }
       const key = sceneKey(scene);
       if (key === lastKey) return;
       lastKey = key;
@@ -331,13 +385,30 @@ export function App() {
       const requestId = stateRef.current.requestId;
       if (!requestId) return;
       if (requestId.startsWith("demo-")) return setNotice("demoNoFollowup");
+      const lesson = stateRef.current.lesson;
+      if (lesson && request.kind === "question" && request.question) {
+        // Mid-lesson: the voice stops where it is; the answer comes as a board after this one.
+        const queue = audio();
+        const at = pinnedRef.current ?? lessonBoardAt(stateRef.current, queue.now() ?? lastHeadRef.current) ?? 0;
+        if (queue.isBusy()) queue.pause();
+        asideRef.current = new Set(lesson.outline.map((b) => b.id));
+        dispatch({ event: "local_aside_started", question: request.question });
+        const question = request.question;
+        void runAside((agent, onEvent) =>
+          agent.followup(
+            { request_id: requestId, kind: "aside", question, after_board: lesson.outline[at]?.id ?? null },
+            onEvent,
+          ),
+        );
+        return;
+      }
       dispatch({
         event: "local_followup_started",
         question: request.kind === "question" ? (request.question ?? null) : null,
       });
       void runStream((agent, onEvent) => agent.followup({ request_id: requestId, ...request }, onEvent));
     },
-    [runStream],
+    [runStream, runAside, audio],
   );
 
   const toggleMic = useCallback(async () => {
@@ -402,6 +473,19 @@ export function App() {
   );
   // The board's own ◀ ▶ buttons (on the glass).
   useEffect(() => window.tujie.onBoardGo(goToBoard), [goToBoard]);
+  // Its pause / play button: play goes on from the board on screen when the user moved to
+  // another one while paused.
+  useEffect(
+    () =>
+      window.tujie.onBoardToggle(() => {
+        const queue = audio();
+        if (!queue.isPaused()) return queue.isBusy() && queue.pause();
+        const pinned = pinnedRef.current;
+        if (pinned !== null) return goToBoard(pinned);
+        queue.resume();
+      }),
+    [audio, goToBoard],
+  );
   // Drawing happens on the board: when the board goes away, so does the pen.
   useEffect(() => {
     if (drawing && (boardHidden || !hasBoard)) window.tujie.setDrawing(false, "");

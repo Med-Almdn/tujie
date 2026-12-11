@@ -280,6 +280,7 @@ const ink = createInk({ done: "Done" }, () => window.tujieHighlighter.inkDone())
 setDeckNav({
   go: (index) => window.tujieHighlighter.boardNav(index),
   hover: (on) => window.tujieHighlighter.boardHover(on),
+  toggle: () => window.tujieHighlighter.boardPause(),
 });
 window.tujieHighlighter.onInkMode(({ on, doneLabel }) => {
   ink.setMode(on);

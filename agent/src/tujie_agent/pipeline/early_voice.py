@@ -69,11 +69,20 @@ class EarlyVoice:
         *,
         board_id: str | None = None,
         shorten: bool = True,
+        lead_ms: int = 0,
+        beat_pause_ms: int = 0,
+        turn: asyncio.Event | None = None,
     ) -> None:
         # A lesson board's clip names its board, and says its lines whole (they are written
         # to be spoken); the one-board answer shortens each line as before.
         self._board_id = board_id
         self._shorten = shorten
+        # Pacing: silence before the clip's first word (a breath between boards) and after each
+        # line (a beat: one idea, then a moment to take it in).
+        self._lead_ms = lead_ms
+        self._beat_pause_ms = beat_pause_ms
+        # Waited for before each line, when set: another voice goes first meanwhile.
+        self._turn = turn
         self._request_id = request_id
         self._bus = bus
         self._tts = tts
@@ -141,6 +150,7 @@ class EarlyVoice:
         if self._live is None:
             self._rate = sample_rate
             self._live = self._audio.open_stream(wav_stream_header(sample_rate), "audio/wav")
+            self._silence(self._lead_ms)
         if sample_rate != self._rate:
             return  # a different voice mid-clip: skip what cannot be joined
         start = self._now_ms()
@@ -153,6 +163,14 @@ class EarlyVoice:
                 await self._announce(line)
         elif not self._announced and self._now_ms() >= LEAD_MS:
             await self._announce(line)
+
+    def _silence(self, ms: int) -> None:
+        """Appends `ms` of silence (16-bit mono) to the clip being made."""
+        if self._live is None or ms <= 0:
+            return
+        quiet = bytes(round(self._rate * ms / 1000) * 2)
+        self._audio.append(self._live, quiet)
+        self._pcm.extend(quiet)
 
     async def _announce(self, line: str) -> None:
         assert self._live is not None
@@ -189,9 +207,12 @@ class EarlyVoice:
         chars = 0
         while (item := await self._queue.get()) is not None:
             element_id, line = item
+            if self._turn is not None:
+                await self._turn.wait()
             if not await self._speak(element_id, line):
                 break
             chars += len(line)
+            self._silence(self._beat_pause_ms)
         if self._live is None:
             return None
         self._audio.finish(self._live, _wav(bytes(self._pcm), self._rate))
