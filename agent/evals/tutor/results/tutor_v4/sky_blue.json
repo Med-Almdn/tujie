@@ -1,0 +1,419 @@
+{
+ "input": {
+  "question": "Why is the sky blue?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 162192,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "Why the sky looks blue",
+  "goal": "You'll see that the sky looks blue because air scatters short-wavelength sunlight much more strongly than long-wavelength light.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Sunlight gets sorted by the air",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How much more scattering?",
+    "purpose": "definition",
+    "plan": "Introduce Rayleigh scattering with the simple rule: scattering strength is proportional to 1 over wavelength to the fourth. Compare blue at about 450 nm with red at about 650 nm, and note blue scatters roughly 4 times as much because (650/450)^4 is about 4.3. Emphasize the trend, not memorizing the formula."
+   },
+   {
+    "id": "b3",
+    "title": "A concrete picture of what your eye sees",
+    "purpose": "analogy",
+    "plan": "Use a visual of the Sun overhead, straight sunlight continuing forward, and blue light being scattered sideways toward an observer looking at the sky away from the Sun. Contrast two directions: toward the Sun you get direct sunlight; away from it you mostly get scattered light, which is bluer."
+   },
+   {
+    "id": "b4",
+    "title": "Why not violet?",
+    "purpose": "mistake",
+    "plan": "Address the common confusion: violet has even shorter wavelength, so why isn't the sky violet? Explain that sunlight has less violet to begin with, the upper atmosphere absorbs some violet, and human eyes are less sensitive to violet than blue. Conclude that the combined result is a blue sky."
+   },
+   {
+    "id": "b5",
+    "title": "Sunset connects the same idea",
+    "purpose": "example",
+    "plan": "Use the same mechanism at sunset: sunlight travels through more atmosphere, so much of the blue is scattered out of the direct beam before it reaches you. What remains in the direct sunlight is richer in red and orange, so sunsets look warm-colored."
+   },
+   {
+    "id": "b6",
+    "title": "One-sentence wrap-up",
+    "purpose": "summary",
+    "plan": "End with one clean sentence: the sky looks blue because air molecules scatter short-wavelength sunlight much more strongly than long-wavelength light, and our eyes receive that scattered blue light from all directions."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "One-sentence wrap-up",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "The sky looks blue because air molecules scatter short-wavelength sunlight much more strongly than long-wavelength light, and our eyes receive that scattered blue light from all directions."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "To sum it up, the sky looks blue because air molecules scatter short-wavelength sunlight much more strongly than long-wavelength light, and our eyes receive that scattered blue light from all directions. This is why the sky appears blue to us."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why not violet?",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Violet has even shorter wavelength",
+     "lines": [
+      "Sunlight: less violet than blue",
+      "Upper atmosphere: absorbs violet",
+      "Eyes: less sensitive to violet"
+     ],
+     "marks": [
+      {
+       "text": "Sunlight: less violet than blue",
+       "color": "yellow"
+      },
+      {
+       "text": "Eyes: less sensitive to violet",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Sky appears blue, not violet",
+      "Due to combined effects"
+     ],
+     "marks": [
+      {
+       "text": "Sky appears blue, not violet",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "You might wonder, since violet light has an even shorter wavelength than blue, why the sky doesn't appear violet. First, let's note that sunlight contains less violet light compared to blue. Additionally, as sunlight travels through the upper atmosphere, some of the violet light is absorbed. Lastly, our eyes are not as good at detecting violet light as they are at seeing blue. These factors together contribute to the sky appearing blue rather than violet."
+    },
+    {
+     "block_id": "e402",
+     "say": "So, because of the combination of these effects, the sky we see is predominantly blue. This is a great example of how multiple factors in nature work together to produce the world around us."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "How much more scattering?",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Rayleigh Scattering",
+     "lines": [
+      "Scattering strength ∝ 1/λ⁴",
+      "λ: wavelength of light"
+     ],
+     "marks": [
+      {
+       "text": "1/λ⁴",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Blue (450 nm) vs Red (650 nm)",
+      "(650/450)⁴ ≈ 4.3"
+     ],
+     "marks": [
+      {
+       "text": "4.3",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's introduce the concept of Rayleigh scattering. The key idea is that the scattering strength is proportional to one over the wavelength to the fourth power. This means shorter wavelengths, like blue and violet, are scattered much more strongly than longer wavelengths, like red and orange."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, let's compare blue light, which has a wavelength of about 450 nanometers, with red light, which has a wavelength of about 650 nanometers. When we calculate (650 divided by 450) to the fourth power, we get approximately 4.3. This means blue light is scattered roughly 4 times as much as red light. The important thing to remember is the trend, not the exact formula."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A concrete picture of what your eye sees",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Sunlight and Scattering",
+     "lines": [
+      "Sun overhead, sunlight travels straight.",
+      "Blue light scattered sideways."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 5.0,
+        "label": null
+       },
+       {
+        "name": "O",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": -3.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "label": "Direct sunlight",
+        "style": "line"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "label": "Scattered blue",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Imagine the Sun is directly overhead. The sunlight travels in a straight line through the atmosphere. But as it does, some of the blue light gets scattered in all directions, including sideways toward an observer on the ground."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Sunset connects the same idea",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Sunset and the same scattering",
+     "lines": [
+      "Sunlight travels through more atmosphere at sunset.",
+      "Blue light is scattered out of the direct beam."
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "A",
+        "x": 5.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 8.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "E",
+        "label": "sunlight path",
+        "style": "line"
+       },
+       {
+        "from": "S",
+        "to": "A",
+        "label": "blue scattered",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Result: warm-colored sunsets",
+     "lines": [
+      "Direct sunlight has less blue, more red and orange.",
+      "This makes sunsets look warm-colored."
+     ],
+     "marks": [
+      {
+       "text": "warm-colored",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 8.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "E",
+        "label": "richer in red and…",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's see how this mechanism explains sunsets. At sunset, sunlight has to travel through a much thicker layer of the atmosphere to reach our eyes. As it does, much of the blue light gets scattered out in all directions, leaving the direct beam with less blue and more red and orange light."
+    },
+    {
+     "block_id": "e502",
+     "say": "So, what we see as the direct sunlight is now richer in red and orange, which gives sunsets their characteristic warm colors. This is why sunsets often appear in beautiful shades of red, orange, and even purple."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 114500,
+  "total_cost_cny": 0.202972
+ },
+ "seconds": 114.5
+}

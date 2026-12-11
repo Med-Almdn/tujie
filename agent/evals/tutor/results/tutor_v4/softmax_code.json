@@ -1,0 +1,438 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 163043,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "Why softmax subtracts the max",
+  "goal": "You'll see how this code turns scores into probabilities, and why subtracting the largest score keeps the computation safe without changing the answer.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What softmax is trying to do",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the shift does not change softmax",
+    "purpose": "definition",
+    "plan": "Show the formula softmax(x_i) = exp(x_i)/sum exp(x_j), then replace each x_i by x_i - c. Explain that exp(x_i - c) = exp(x_i)/exp(c), so the same common factor appears in numerator and denominator and cancels. Use c = max(x) to connect directly to the code."
+   },
+   {
+    "id": "b3",
+    "title": "Let's trace the code on real numbers",
+    "purpose": "worked_example",
+    "plan": "Use x = [1000, 1001, 999]. First show that exp(1000) and exp(1001) are dangerously huge. Then apply the code: shifted = [-1, 0, -2], e ≈ [0.368, 1, 0.135], sum ≈ 1.503, output ≈ [0.245, 0.665, 0.090]. Emphasize that the biggest score becomes 0 after shifting, so all exponentials are at most 1."
+   },
+   {
+    "id": "b4",
+    "title": "The common mistake",
+    "purpose": "mistake",
+    "plan": "Warn that subtracting the max is not to make negatives 'better' or to change which class wins. Compare [2,1,0] and [102,101,100]: same softmax outputs after shifting, same ranking. The point is numerical stability: avoid overflow while preserving probabilities."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Give the final takeaway in one sentence: softmax uses exponentials then normalizes, and subtracting the maximum keeps numbers safe because adding or subtracting the same constant from every score does not change the resulting probabilities."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "softmax: exponentials, then normalize.",
+      "Subtract max for numerical safety."
+     ],
+     "marks": [
+      {
+       "text": "Subtract max for numerical safety.",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To sum up, softmax uses exponentials and then normalizes the values. Subtracting the maximum score is a technique to ensure numerical stability without changing the probabilities. This is the key takeaway from our lesson on why softmax subtracts the max."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's trace the code on real numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Input scores",
+     "lines": [
+      "x = [1000, 1001, 999]"
+     ],
+     "marks": [
+      {
+       "text": "1000, 1001, 999",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Code walkthrough",
+     "lines": [
+      "shifted = [-1, 0, -2]",
+      "e ≈ [0.368, 1, 0.135]",
+      "sum ≈ 1.503",
+      "output ≈ [0.245, 0.665, 0.090]"
+     ],
+     "marks": [
+      {
+       "text": "0.368, 1, 0.135",
+       "color": "green"
+      },
+      {
+       "text": "0.245, 0.665, 0.090",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's take the input scores as x equals 1000, 1001, and 999. These numbers are large, and their exponentials would be dangerously huge, causing potential overflow in computation."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, we subtract the maximum score, which is 1001, from each element, giving us shifted values of -1, 0, and -2. Next, we calculate the exponential of each shifted value, resulting in approximately 0.368, 1, and 0.135. We then sum these exponentials, getting about 1.503. Finally, dividing each exponential by this sum gives us the output probabilities: roughly 0.245, 0.665, and 0.090. Notice how the largest score becomes 0 after shifting, ensuring all exponentials are at most 1, thus avoiding numerical issues."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why the shift does not change softmax",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Softmax Formula",
+     "lines": [
+      "softmax(x_i) = exp(x_i) / Σ exp(x_j)"
+     ],
+     "marks": [
+      {
+       "text": "exp(x_i)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "softmax(x_i) = \\frac{\\exp(x_i)}{\\sum_j \\exp(x_j)}",
+      "parts": [
+       {
+        "symbol": "x_i",
+        "meaning": "score"
+       },
+       {
+        "symbol": "exp",
+        "meaning": "exponential function"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Replace x_i with (x_i - c)"
+     ],
+     "marks": [
+      {
+       "text": "(x_i - c)",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "softmax(x_i - c) = \\frac{\\exp(x_i - c)}{\\sum_j \\exp(x_j - c)}",
+      "parts": [
+       {
+        "symbol": "c",
+        "meaning": "constant"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "exp(x_i - c) = exp(x_i) / exp(c)"
+     ],
+     "marks": [
+      {
+       "text": "exp(c)",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\exp(x_i - c) = \\frac{\\exp(x_i)}{\\exp(c)}",
+      "parts": [
+       {
+        "symbol": "exp(c)",
+        "meaning": "common factor"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Common factor cancels out"
+     ],
+     "marks": [
+      {
+       "text": "cancels out",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "softmax(x_i - c) = \\frac{\\exp(x_i) / \\exp(c)}{\\sum_j (\\exp(x_j) / \\exp(c))} = \\frac{\\exp(x_i)}{\\sum_j \\exp(x_j)}",
+      "parts": [
+       {
+        "symbol": "exp(c)",
+        "meaning": "canceled"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the formula for softmax. It takes each score, x_i, and turns it into a probability by dividing the exponential of that score by the sum of the exponentials of all scores."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, let's replace each x_i with (x_i - c). This is the shift we see in the code, where c is a constant."
+    },
+    {
+     "block_id": "e203",
+     "say": "Using the properties of exponents, we can rewrite exp(x_i - c) as exp(x_i) divided by exp(c). Notice that exp(c) is a common factor in both the numerator and the denominator."
+    },
+    {
+     "block_id": "e204",
+     "say": "When we put this back into the softmax formula, the exp(c) terms in the numerator and the denominator cancel each other out. This means the shift does not change the final probabilities. In the code, c is chosen to be the maximum of the scores, which keeps the computation safe from overflow."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "The common mistake",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Subtracting max is not for negatives"
+     ],
+     "marks": [
+      {
+       "text": "Subtracting max is not for negatives",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "x = [2, 1, 0]",
+      "shifted = [-2, -1, -3]",
+      "softmax ≈ [0.881, 0.119, 0.000]"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "trace",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "step",
+        "x",
+        "shifted",
+        "exp(shifted)"
+       ],
+       [
+        "1",
+        "[2, 1, 0]",
+        "[-2, -1, -3]",
+        "[0.135, 0.368,"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "x = np.array([2, 1, 0])\nshifted = x - x.max()\ne = np.exp(shifted)\noutput = e / e.sum()",
+      "language": "python",
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's address a common misunderstanding. Some might think that subtracting the maximum value from each score is to make negative numbers 'better' or to change which class has the highest probability. This is not the case."
+    },
+    {
+     "block_id": "e402",
+     "say": "Let's look at an example. If we have scores of 2, 1, and 0, after shifting by the maximum, the softmax function will produce these probabilities. The highest score, 2, still results in the highest probability, 0.881, even though it becomes -2 after shifting. The ranking remains the same."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 113079,
+  "total_cost_cny": 0.206945
+ },
+ "seconds": 113.1
+}

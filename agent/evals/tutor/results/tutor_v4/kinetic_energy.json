@@ -1,0 +1,307 @@
+{
+ "input": {
+  "selected_text": "The kinetic energy of an object is E = 1/2 m v^2, where m is the mass and v is the velocity. Doubling the velocity quadruples the energy.",
+  "question": "Why does speed matter so much more than mass?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 161750,
+ "first_sound": 1.8,
+ "lesson": {
+  "title": "Why speed matters more than mass in kinetic energy",
+  "goal": "You'll see why increasing speed changes kinetic energy much faster than increasing mass does.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Speed gets squared",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the square appears",
+    "purpose": "intuition",
+    "plan": "Explain that kinetic energy is the work needed to bring something up to speed. Use the idea that if speed doubles, both the momentum-like push needed and the distance over which force acts grow, giving a squared effect. Keep it conceptual, not calculus-heavy."
+   },
+   {
+    "id": "b3",
+    "title": "Let's put numbers on it",
+    "purpose": "worked_example",
+    "plan": "Use one object with fixed mass, say 1000 kg, at 10 m/s and 20 m/s: ½×1000×10² = 50,000 J and ½×1000×20² = 200,000 J. Then compare fixed speed with mass doubling: 1000 kg vs 2000 kg at 10 m/s gives 50,000 J vs 100,000 J. Show clearly that doubling speed has a bigger effect than doubling mass."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Address the common misunderstanding that mass is always more important because heavy things feel dangerous. Contrast a heavy truck rolling slowly with a lighter car moving fast, and note that danger also depends on braking, structure, and collision details; here we are isolating kinetic energy only."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize in one clean line: in kinetic energy, mass is a multiplier but speed is squared, so speed changes produce much larger energy changes."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Common misunderstanding",
+     "lines": [
+      "Heavy things feel dangerous",
+      "But kinetic energy depends on v², not just m"
+     ],
+     "marks": [
+      {
+       "text": "v²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Heavy truck rolling slowly",
+      "Lighter car moving fast"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 8.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "slow truck",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "fast car",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Danger also depends on braking, structure, and collision details"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's address a common misunderstanding. Often, people think that mass is always more important because heavy things feel dangerous. But remember, kinetic energy depends on the square of velocity, not just mass."
+    },
+    {
+     "block_id": "e402",
+     "say": "Picture this: a heavy truck rolling slowly versus a lighter car moving fast. The truck might feel more intimidating, but it's the speed that has a much greater impact on kinetic energy."
+    },
+    {
+     "block_id": "e403",
+     "say": "It's important to note that danger in real-world scenarios also depends on other factors such as braking, the structure of the vehicle, and the specifics of the collision. Here, we are focusing solely on kinetic energy."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's put numbers on it",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": "Fixed mass, different speeds",
+     "lines": [
+      "½ × 1000 kg × (10 m/s)² = 50,000 J",
+      "½ × 1000 kg × (20 m/s)² = 200,000 J"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Different masses, same speed",
+     "lines": [
+      "½ × 1000 kg × (10 m/s)² = 50,000 J",
+      "½ × 2000 kg × (10 m/s)² = 100,000 J"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. Let's take an object with a fixed mass of 1000 kilograms. At 10 meters per second, its kinetic energy is 50,000 joules. But at 20 meters per second, the energy jumps to 200,000 joules. Notice how the energy quadruples when we double the speed."
+    },
+    {
+     "block_id": "e302",
+     "say": "Next, let's look at what happens when we double the mass but keep the speed the same. With 1000 kilograms at 10 meters per second, we have 50,000 joules again. But now, if we double the mass to 2000 kilograms, the energy only doubles to 100,000 joules. This shows that doubling the speed has a much larger effect on the energy than doubling the mass."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why the square appears",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Kinetic energy as work",
+     "lines": [
+      "KE = work to reach speed",
+      "Push × distance"
+     ],
+     "marks": [
+      {
+       "text": "Push × distance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Double speed: double push",
+      "Double speed: double distance"
+     ],
+     "marks": [
+      {
+       "text": "Double speed: double push",
+       "color": "green"
+      },
+      {
+       "text": "Double speed: double distance",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "2× push × 2× distance",
+      "4× work → 4× KE"
+     ],
+     "marks": [
+      {
+       "text": "4× work → 4× KE",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's think of kinetic energy as the amount of work needed to bring an object up to a certain speed. This work is like a push over a distance."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, if you double the speed, you need to apply a force, or push, that's twice as strong. But not only that, you also have to apply this stronger push over twice the distance. That's because it takes longer to accelerate to a higher speed, so the force acts for a longer time and over a greater distance."
+    },
+    {
+     "block_id": "e203",
+     "say": "So, when you double the speed, you're essentially doubling the push and doubling the distance. This means the total work done, and thus the kinetic energy, is four times greater. This is why the speed term in the kinetic energy formula is squared – it captures this combined effect of both the increased force and the increased distance over which it acts."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "In kinetic energy, mass is a multiplier but speed is squared, so speed changes produce much larger energy changes."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So, in kinetic energy, the mass acts as a simple multiplier, but because speed is squared, any change in speed has a much more significant impact on the energy. This is why speed matters so much more than mass when it comes to kinetic energy."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 110975,
+  "total_cost_cny": 0.191826
+ },
+ "seconds": 111.0
+}

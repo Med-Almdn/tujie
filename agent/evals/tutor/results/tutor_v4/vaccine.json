@@ -1,0 +1,317 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 155564,
+ "first_sound": 2.3,
+ "lesson": {
+  "title": "How vaccines train your immune system",
+  "goal": "You'll see how a vaccine gives your immune system a safe practice run, so it can react much faster to the real germ.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A safe practice run",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What your body actually does",
+    "purpose": "definition",
+    "plan": "Explain the main players: antigen, antibodies, B cells, T cells, and memory cells. Use a simple cause-and-effect flow: vaccine antigen is noticed, helper T cells activate B cells, antibodies are made, and memory B and T cells remain."
+   },
+   {
+    "id": "b3",
+    "title": "A concrete timeline",
+    "purpose": "example",
+    "plan": "Use a familiar timeline: first vaccine dose causes a slower first response over days, then a later real exposure triggers a much faster response because memory cells expand quickly. Show two side-by-side timelines or a compare sketch: first exposure = slower build, later exposure = faster defense."
+   },
+   {
+    "id": "b4",
+    "title": "What vaccines do not do",
+    "purpose": "mistake",
+    "plan": "Correct common confusions: vaccines do not teach your body by giving you the full disease in the usual sense, and mRNA vaccines do not change your DNA. Contrast 'temporary instructions in the cell fluid' with 'DNA kept in the nucleus'."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Finish with one sentence: a vaccine safely exposes the immune system to a germ signal, so memory cells and antibodies can respond much faster and reduce harm when the real germ appears."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "A vaccine safely exposes the immune system to a germ signal, so memory cells and antibodies can respond much faster and reduce harm when the real germ appears."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's how vaccines prepare your body. A vaccine safely exposes the immune system to a germ signal, so memory cells and antibodies can respond much faster and reduce harm when the real germ appears. This is the key takeaway from our discussion on how vaccines train your immune system."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What your body actually does",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Key Players in the Immune Response",
+     "lines": [
+      "Antigen: The signal from the vaccine",
+      "B cells: Produce antibodies",
+      "T cells: Help and attack",
+      "Memory cells: Remember for future"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's meet the key players in the immune system. An antigen is like a flag that signals to the immune system there's something foreign. B cells are responsible for producing antibodies, which can neutralize the antigen. T cells have two main roles: some help activate other immune cells, while others directly attack infected cells. Memory cells, both B and T, stay in the body to remember the antigen for a faster response next time."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A concrete timeline",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "First vs. Later Exposure",
+     "lines": [
+      "First exposure: slow buildup",
+      "Later exposure: rapid defense"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "First Exposure (Vaccine)",
+      "right": "Later Exposure (Real Germ)",
+      "rows": [
+       [
+        "Days to peak response",
+        "2-3 weeks",
+        "1-2 days"
+       ],
+       [
+        "Immune system activity",
+        "Ramp up",
+        "Quick surge"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Timeline of Immune Response",
+     "lines": [
+      "First dose: initial slower response",
+      "Later: quick response due to memory cells"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "First Vaccine Dose",
+       "Peak Response",
+       "Memory Cells Formed",
+       "Real Germ Exposure",
+       "Rapid Defense"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "Day 0",
+       "Weeks 2-3",
+       "After Peak",
+       "Any Time Later",
+       "1-2 Days After Exposure"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. When you get your first vaccine, the immune response takes about 2 to 3 weeks to fully ramp up. But when you encounter the real germ later, the response is much faster, taking only 1 to 2 days. This is because of the memory cells that were created during the first exposure."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's a timeline to illustrate. The first vaccine dose is given on day 0, and it takes 2 to 3 weeks for the immune response to peak. Memory cells are then formed after this peak. If the real germ comes along at any time later, the rapid defense kicks in within just 1 to 2 days, thanks to these memory cells."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What vaccines do not do",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Vaccines do not give you the full disease."
+     ],
+     "marks": [
+      {
+       "text": "Vaccines do not give you the full disease.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "mRNA vaccines and DNA",
+     "lines": [
+      "mRNA: Temporary instructions",
+      "in cell fluid (cytoplasm)"
+     ],
+     "marks": [
+      {
+       "text": "Temporary instructions",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "nucleus",
+       "cytoplasm"
+      ],
+      "center": "Cell",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "DNA: Kept in the nucleus",
+      "Not changed by mRNA vaccines"
+     ],
+     "marks": [
+      {
+       "text": "Not changed by mRNA vaccines",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "First, it's important to understand that vaccines do not teach your body by giving you the full disease in the usual sense. They only provide a harmless piece of the germ, or something that looks like it."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now, mRNA vaccines work by providing temporary instructions in the cell fluid, also known as the cytoplasm. These instructions are not part of your DNA, which is kept safely in the nucleus of the cell. The mRNA is just a message that tells your cells how to make a protein that triggers an immune response."
+    },
+    {
+     "block_id": "e403",
+     "say": "So, here's the key point: your DNA, which is stored in the nucleus, is not altered or affected by mRNA vaccines. The mRNA does its job and then naturally degrades, without ever entering the nucleus or interacting with your DNA. This is why mRNA vaccines cannot change your genetic material."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 114827,
+  "total_cost_cny": 0.180703
+ },
+ "seconds": 114.9
+}

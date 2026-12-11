@@ -1,0 +1,380 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 155465,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "Why TCP needs three messages to start",
+  "goal": "You'll understand what each step in SYN → SYN-ACK → ACK does, and why two messages are not enough.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Two sides must agree they're both ready",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What SYN, SYN-ACK, and ACK each mean",
+    "purpose": "definition",
+    "plan": "Define each segment by its job, not just its name. Show that SYN means 'I want to start, here is my initial sequence number'; SYN-ACK means 'I got yours, and here is mine'; ACK means 'I got yours too', using a formula sketch with seq x and ack x+1 on both sides."
+   },
+   {
+    "id": "b3",
+    "title": "Walk through one concrete handshake",
+    "purpose": "worked_example",
+    "plan": "Use real sequence numbers: client sends SYN seq=100, server replies SYN-ACK seq=500 ack=101, client sends ACK ack=501. Make each step explicit so the learner sees why each side now knows the other's starting number and knows it was received."
+   },
+   {
+    "id": "b4",
+    "title": "Why not just two messages?",
+    "purpose": "mistake",
+    "plan": "Address the classic confusion directly: after SYN then SYN-ACK, the client knows both sides are ready, but the server cannot tell whether its SYN-ACK was lost. Use a small lost-packet picture: server sends SYN-ACK, it disappears, so without the final ACK the server might wait unnecessarily."
+   },
+   {
+    "id": "b5",
+    "title": "The point",
+    "purpose": "summary",
+    "plan": "Summarize in one sentence: TCP uses three messages so both sides synchronize sequence numbers and confirm two-way readiness before data starts. Keep it short and tie back to the concrete example from the worked example board."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Why not just two messages?",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "The classic confusion",
+     "lines": [
+      "SYN, SYN-ACK: client knows readiness",
+      "Server can't tell if SYN-ACK was lost"
+     ],
+     "marks": [
+      {
+       "text": "Server can't tell if SYN-ACK was lost",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 5.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "C",
+        "label": "SYN-ACK",
+        "style": "arrow"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "label": "Lost?",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's address a common misunderstanding. After the SYN and SYN-ACK, the client is sure both sides are ready to go. But the server faces a problem. If its SYN-ACK gets lost, the server won't know. It could end up waiting unnecessarily."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Walk through one concrete handshake",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": null,
+     "lines": [
+      "Client sends SYN, seq=100",
+      "Server receives SYN, seq=100",
+      "Server replies SYN-ACK, seq=500, ack=101",
+      "Client receives SYN-ACK, seq=500, ack=101",
+      "Client sends ACK, ack=501",
+      "Server receives ACK, ack=501"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "What each side learns",
+     "lines": [
+      "Client: Server starts at 500, heard 100",
+      "Server: Client starts at 100, heard 500"
+     ],
+     "marks": [
+      {
+       "text": "Client: Server starts at 500, heard 100",
+       "color": "green"
+      },
+      {
+       "text": "Server: Client starts at 100, heard 500",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's walk through a concrete example of the TCP three-way handshake. First, the client initiates the connection by sending a SYN segment with an initial sequence number of 100. The server receives this and knows the client is starting at 100. Then, the server responds with a SYN-ACK, setting its own sequence number to 500 and acknowledging receipt of the client's message by setting the acknowledgment number to 101. The client gets this and now knows both the server's starting point and that its own message was received. Finally, the client sends an ACK with the acknowledgment number set to 501, which the server receives, confirming that the client got the server's message. Now, both sides are synchronized and ready."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, let's see what each side has learned. The client knows the server's starting sequence number is 500 and that the server has acknowledged the client's sequence number 100. Similarly, the server knows the client's starting sequence number is 100 and that the client has acknowledged the server's sequence number 500. This mutual acknowledgment ensures that both sides are ready and synchronized before any data transfer begins."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What SYN, SYN-ACK, and ACK each mean",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "SYN: Start and Initial Sequence",
+     "lines": [
+      "'I want to start, here is my initial sequence number'",
+      "Client sends SYN with seq = x"
+     ],
+     "marks": [
+      {
+       "text": "'I want to start, here is my initial sequence number'",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "seq = x",
+      "parts": [
+       {
+        "symbol": "x",
+        "meaning": "initial sequence number"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "SYN-ACK: Acknowledge and Send Own Sequence",
+     "lines": [
+      "'I got yours, and here is mine'",
+      "Server replies with SYN-ACK, seq = y, ack = x+1"
+     ],
+     "marks": [
+      {
+       "text": "'I got yours, and here is mine'",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "ack = x+1, seq = y",
+      "parts": [
+       {
+        "symbol": "x+1",
+        "meaning": "acknowledgment of received seq"
+       },
+       {
+        "symbol": "y",
+        "meaning": "server's initial sequence number"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "ACK: Confirm Receipt",
+     "lines": [
+      "'I got yours too'",
+      "Client sends ACK, ack = y+1"
+     ],
+     "marks": [
+      {
+       "text": "'I got yours too'",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "ack = y+1",
+      "parts": [
+       {
+        "symbol": "y+1",
+        "meaning": "acknowledgment of server's seq"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's define what the SYN segment does. It's like saying, 'I want to start, here is my initial sequence number.' The client initiates the connection by sending a SYN segment with its starting sequence number, which we'll call x."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, the server responds with a SYN-ACK. This means, 'I got your sequence number, and here is mine.' The server acknowledges the client's sequence number by setting the acknowledgment field to x plus one, and it also sends its own initial sequence number, which we'll call y."
+    },
+    {
+     "block_id": "e203",
+     "say": "Finally, the client sends an ACK. This simply means, 'I got your sequence number too.' The client sets the acknowledgment field to y plus one, confirming that it has received the server's sequence number. This completes the handshake, ensuring both sides are synchronized and ready to communicate."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The point",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "The point"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "The point"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 107851,
+  "total_cost_cny": 0.19323
+ },
+ "seconds": 107.9
+}

@@ -1,0 +1,357 @@
+{
+ "input": {
+  "question": "How does compound interest work?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 188876,
+ "first_sound": 2.5,
+ "lesson": {
+  "title": "How compound interest builds money",
+  "goal": "You'll see why compound interest means earning interest on both your original money and past interest, so growth speeds up over time.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Interest starts earning interest",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Let's work through the numbers",
+    "purpose": "worked_example",
+    "plan": "Use the same example: $100 at 10% per year for 3 years. Show each step explicitly: 100 → 110, then 110 → 121, then 121 → 133.10. Contrast briefly with simple interest ending at $130."
+   },
+   {
+    "id": "b3",
+    "title": "The formula behind it",
+    "purpose": "definition",
+    "plan": "Introduce A = P(1 + r)^t with plain meanings: P starting amount, r rate per period, t number of periods. Use P = 100, r = 0.10, t = 3 to match the previous board and show why the exponent appears: multiply by 1.10 again and again."
+   },
+   {
+    "id": "b4",
+    "title": "A common confusion",
+    "purpose": "mistake",
+    "plan": "Clear up that 10% for 3 years is not the same as adding 30% when interest compounds. Use the same numbers: 30% of 100 gives 130, but compounding gives 133.10 because year 2 and 3 interest include earlier interest."
+   },
+   {
+    "id": "b5",
+    "title": "What to watch for in real life",
+    "purpose": "summary",
+    "plan": "Summarize that compounding depends on three levers: principal, rate, and time, with time often the biggest. Mention that compounding can happen yearly, monthly, or daily, and more frequent compounding makes a small extra difference. End with one sentence: money grows faster because each round of interest is paid on a larger balance."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "A common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "A common mistake",
+     "lines": [
+      "10% for 3 years ≠ 30%"
+     ],
+     "marks": [
+      {
+       "text": "10% for 3 years ≠ 30%",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "30% of $100 = $130",
+      "Compounding: $100 → $133.10"
+     ],
+     "marks": [
+      {
+       "text": "$100 → $133.10",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Year 2 and 3 include earlier interest",
+      "→ Growth accelerates over time"
+     ],
+     "marks": [
+      {
+       "text": "Growth accelerates over time",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's clear up a common confusion. Some people think that if you get 10% interest per year for 3 years, it's the same as getting 30% in total. But that's not how it works with compound interest."
+    },
+    {
+     "block_id": "e402",
+     "say": "If you simply add 30% to your initial $100, you'd end up with $130. However, with compounding, the final amount after 3 years is actually $133.10. This is because each year, the interest is calculated on the new balance, which includes the interest from previous years."
+    },
+    {
+     "block_id": "e403",
+     "say": "In the second and third years, the interest isn't just on the original $100; it's also on the interest earned in the first year. This means the growth accelerates over time, leading to a higher final amount than simple addition would suggest."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Let's work through the numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "steps",
+     "heading": "Year 1: 100 → 110",
+     "lines": [
+      "100 + 10% of 100 = 110"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Year 2: 110 → 121",
+     "lines": [
+      "110 + 10% of 110 = 121"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Year 3: 121 → 133.10",
+     "lines": [
+      "121 + 10% of 121 = 133.10"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "Simple Interest Comparison",
+     "lines": [
+      "100 + 10% × 3 years = 130"
+     ],
+     "marks": [
+      {
+       "text": "130",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's start with the first year. If you have $100 and it earns 10% interest, you add 10% of 100, which is 10, to get 110."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, in the second year, you don't just earn 10% on the original 100, but on the new total of 110. So, 10% of 110 is 11, and 110 plus 11 gives you 121."
+    },
+    {
+     "block_id": "e203",
+     "say": "Finally, in the third year, you're earning 10% on 121. 10% of 121 is 12.10, so 121 plus 12.10 equals 133.10. Notice how each year, the amount of interest grows because it's calculated on a larger sum."
+    },
+    {
+     "block_id": "e204",
+     "say": "If this were simple interest, where you only earn 10% on the original 100 each year, after three years, you'd end up with 130. But with compound interest, as we saw, the final amount is 133.10, showing that your money grows faster over time."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "What to watch for in real life",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Three levers of compounding",
+     "lines": [
+      "Principal (P): Starting amount",
+      "Rate (r): Interest per period",
+      "Time (t): Number of periods"
+     ],
+     "marks": [
+      {
+       "text": "Time (t)",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Frequency of compounding",
+     "lines": [
+      "Yearly, monthly, daily",
+      "More frequent = Slightly more growth"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Yearly",
+       "Monthly",
+       "Daily"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       133.1,
+       134.94,
+       135.08
+      ],
+      "unit": "$",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Money grows faster because each round of interest is paid on a larger balance."
+     ],
+     "marks": [
+      {
+       "text": "larger balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now, let's summarize the key points. Compound interest depends on three main factors: the principal, which is your starting amount; the rate, which is the interest percentage per period; and time, or the number of periods. Among these, time often has the biggest impact, as it allows the effect of compounding to really take hold."
+    },
+    {
+     "block_id": "e502",
+     "say": "Compounding can occur at different frequencies, such as yearly, monthly, or even daily. The more frequently interest is compounded, the slightly more growth you'll see over time. For example, with $100 at 10% for 3 years, the final amounts would be around $133.10 for yearly, $134.94 for monthly, and $135.08 for daily compounding. The difference is small but noticeable."
+    },
+    {
+     "block_id": "e503",
+     "say": "In summary, money grows faster with compound interest because each round of interest is paid on a larger balance, including both the original principal and the accumulated interest from previous periods. This is what makes compound interest so powerful over time."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "The formula behind it",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The formula for compound interest",
+     "lines": [
+      "A = P(1 + r)^t",
+      "P: starting amount",
+      "r: rate per period",
+      "t: number of periods"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P(1 + r)^t",
+      "parts": [
+       {
+        "symbol": "P",
+        "meaning": "starting amount"
+       },
+       {
+        "symbol": "r",
+        "meaning": "rate per period"
+       },
+       {
+        "symbol": "t",
+        "meaning": "number of periods"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now, let's look at the formula behind compound interest. The formula is A equals P times one plus r to the power of t. Here, A is the final amount, P is the starting amount, r is the rate per period, and t is the number of periods."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 133553,
+  "total_cost_cny": 0.185125
+ },
+ "seconds": 133.6
+}

@@ -53,14 +53,53 @@ def _close(stack: list[str]) -> str:
 
 
 def extract_object(text: str) -> dict[str, Any]:
-    """The first complete JSON object in `text`. Raises ValueError if there is none."""
+    """The first complete JSON object in `text`. Raises ValueError if there is none.
+    A reply that left a bracket unclosed somewhere inside is mended (see `_mend`)."""
     s, end, _, _, _ = _scan(text)
     if end is None:
-        raise ValueError("the reply has no complete JSON object")
-    value = json.loads(s[:end])
+        value = _mend(s)
+        if value is None:
+            raise ValueError("the reply has no complete JSON object")
+    else:
+        try:
+            value = json.loads(s[:end])
+        except json.JSONDecodeError:
+            value = _mend(s)
+            if value is None:
+                raise
     if not isinstance(value, dict):
         raise ValueError("the reply is not a JSON object")
     return value
+
+
+MEND_ROUNDS = 3
+MEND_COMMAS = 12
+
+
+def _mend(s: str) -> Any | None:
+    """A model writing deep JSON (a figure inside a block inside a board) sometimes forgets one
+    `}` or `]` (e.g. ends a sketch without closing it, then goes on with the block's "say").
+    Tries the missing closer at each of the last commas before the error and keeps the fix that
+    gets furthest; a few rounds. None if no fix parses."""
+    for _ in range(MEND_ROUNDS):
+        try:
+            return json.loads(s)
+        except json.JSONDecodeError as error:
+            at = error.pos
+        best: tuple[int, str] | None = None
+        commas = [i for i, _ in _scan(s)[2] if i < len(s) and s[i] == "," and i <= at]
+        for c in reversed(commas[-MEND_COMMAS:]):
+            for closer in "}]":
+                fixed = s[:c] + closer + s[c:]
+                try:
+                    return json.loads(fixed)
+                except json.JSONDecodeError as again:
+                    if again.pos > at + 1 and (best is None or again.pos > best[0]):
+                        best = (again.pos, fixed)
+        if best is None:
+            return None
+        s = best[1]
+    return None
 
 
 def parse_partial(text: str) -> dict[str, Any] | None:

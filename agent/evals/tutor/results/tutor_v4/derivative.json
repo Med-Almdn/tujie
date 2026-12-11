@@ -1,0 +1,406 @@
+{
+ "input": {
+  "question": "What is a derivative, intuitively?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 144584,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "What a derivative really measures",
+  "goal": "You'll see that a derivative is the instantaneous rate of change: how fast something is changing right now.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A speedometer idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why not just use two points?",
+    "purpose": "analogy",
+    "plan": "Explain that ordinary slope uses two points and gives an average change, like average speed over 10 seconds. Then shrink the gap between the two points until they are extremely close, so the average change approaches the instantaneous change; mention this is why the derivative is the slope of the tangent line."
+   },
+   {
+    "id": "b3",
+    "title": "One concrete example",
+    "purpose": "worked_example",
+    "plan": "Use f(x) = x² at x = 3. Compute average slopes from nearby points: from 3 to 4 gives 7, from 3 to 3.1 gives 6.1, from 3 to 3.01 gives 6.01, showing they approach 6. Connect this to the derivative at x = 3 being 6."
+   },
+   {
+    "id": "b4",
+    "title": "A common confusion",
+    "purpose": "mistake",
+    "plan": "Clear up that the derivative is not the function's height, but how fast that height is changing. Use x² at x = 3: the function value is 9, but the derivative is 6, so one is position on the graph and the other is steepness."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "Summarize with the two intuitions together: derivative means instantaneous rate of change and, on a graph, slope at a point. End with one crisp sentence the learner can remember."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Derivative: instantaneous rate of change",
+      "Graphically, it's the slope at a point"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "The derivative is about now, not over time"
+     ],
+     "marks": [
+      {
+       "text": "now, not over time",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To sum up, the derivative captures how fast something is changing right at this instant. And when we look at a graph, that rate of change shows up as the slope of the curve at that exact spot."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember, the key is to think of the derivative as capturing the change happening right now, not averaged out over a period of time. This immediate rate of change is what makes derivatives so powerful for understanding dynamic situations."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "A common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "A common confusion",
+     "lines": [
+      "Function value at x = 3: 9",
+      "Derivative at x = 3: 6"
+     ],
+     "marks": [
+      {
+       "text": "Function value at x = 3: 9",
+       "color": "yellow"
+      },
+      {
+       "text": "Derivative at x = 3: 6",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "f(x) = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       5.0
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 3.0,
+        "y": 9.0,
+        "label": ""
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's clear up a common misunderstanding. The derivative is not the height of the function, but how fast that height is changing. For f(x) equals x squared, at x equals 3, the function's value is 9. But the derivative, which tells us the rate of change, is 6. This means, while 9 represents the position on the graph, 6 indicates the steepness or slope at that point."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "One concrete example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "f(x) = x² at x = 3",
+     "lines": [
+      "Average slope from 3 to 4:",
+      "m = (4² - 3²) / (4 - 3)",
+      "m = 7"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "f(x) = x²"
+       }
+      ],
+      "x_range": [
+       2.0,
+       5.0
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "A",
+        "x": 3.0,
+        "y": 9.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 16.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "slope 7",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Closer points, closer to 6",
+     "lines": [
+      "From 3 to 3.1: m = 6.1",
+      "From 3 to 3.01: m = 6.01",
+      "Approaches 6 as gap → 0"
+     ],
+     "marks": [
+      {
+       "text": "Approaches 6 as gap → 0",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's take a concrete example. We'll use the function f of x equals x squared, and we'll look at the point where x is 3. First, let's calculate the average slope between x equals 3 and x equals 4. The slope m is the difference in y values divided by the difference in x values, which gives us 7."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, if we bring the second point closer to 3, say 3.1, the average slope becomes 6.1. If we get even closer, like 3.01, the slope is now 6.01. As the gap between the two points gets smaller and smaller, the average slope approaches 6. This value, 6, is the derivative of f at x equals 3, or how fast the function is changing right at that point."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why not just use two points?",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Average change over an interval",
+     "lines": [
+      "Slope between 2 points: (y₂ - y₁) / (x₂ - x₁)",
+      "Like average speed over 10 seconds"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 16.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "slope",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Shrinking the gap",
+     "lines": [
+      "As (x₂ - x₁) → 0",
+      "Average change → Instantaneous change"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "C",
+        "x": 3.0,
+        "y": 9.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 3.05,
+        "y": 9.3025,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "C",
+        "to": "D",
+        "label": "tangent",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's start with the ordinary slope. It uses two points on a graph to calculate the average change, like finding your average speed over 10 seconds."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, if we shrink the distance between these two points, making them extremely close together, the average change starts to look more and more like the instantaneous change. This is why the derivative, which gives us this instantaneous rate, is essentially the slope of the tangent line at a point."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 102810,
+  "total_cost_cny": 0.195719
+ },
+ "seconds": 102.8
+}

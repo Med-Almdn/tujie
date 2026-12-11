@@ -1,0 +1,388 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 190813,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "How photosynthesis turns light into sugar",
+  "goal": "You'll see how light energy is first captured and stored, then used to build glucose from carbon dioxide.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Two-stage idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How light becomes usable chemical energy",
+    "purpose": "definition",
+    "plan": "Show the light reactions more concretely: chlorophyll absorbs photons, electrons gain energy, water is split to replace electrons, oxygen is released, and an electron transport chain makes ATP and NADPH. Use a cause-and-effect chain from light to ATP/NADPH, and explicitly mention that O2 is a byproduct from water."
+   },
+   {
+    "id": "b3",
+    "title": "How carbon dioxide becomes sugar",
+    "purpose": "worked_example",
+    "plan": "Walk through the Calvin cycle at a simple level: CO2 enters, is attached to a 5-carbon molecule, ATP and NADPH help reduce it to a 3-carbon sugar, and many turns combine these small sugars into glucose. Use the concrete count that 6 CO2 can supply the carbons for 1 glucose."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Correct the classic misunderstandings side by side: sugar is not made directly from light, oxygen does not come from CO2, and plants do both photosynthesis and respiration. Use a compare sketch with 'wrong idea' versus 'what actually happens'."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End by tying both stages together in one clean sentence: light reactions store energy in ATP and NADPH; the Calvin cycle uses that energy to build glucose from CO2. Keep it brief and memorable."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Light reactions → ATP & NADPH",
+      "Calvin cycle → Glucose from CO2"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "To sum it all up, the light reactions capture energy and store it in ATP and NADPH. Then, the Calvin cycle uses this stored energy to build glucose from carbon dioxide. That's how photosynthesis turns light into sugar."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Common misunderstandings",
+     "lines": [
+      "Wrong idea: Sugar from light",
+      "What actually happens: Energy for sugar",
+      "Wrong idea: Oxygen from CO2",
+      "What actually happens: Oxygen from H2O",
+      "Wrong idea: Only photosynthesis",
+      "What actually happens: Both photosynthesis and respiration"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Wrong idea",
+      "right": "What actually happens",
+      "rows": [
+       [
+        "Sugar from light",
+        "Energy for sugar"
+       ],
+       [
+        "Oxygen from CO2",
+        "Oxygen from H2O"
+       ],
+       [
+        "Only photosynthesis",
+        "Both photosynthesis and respiration"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's address some common misconceptions about photosynthesis. First, it's often thought that sugar is made directly from light, but in reality, light provides the energy needed to build sugar. Another confusion is that oxygen comes from carbon dioxide, whereas it actually comes from water. Lastly, people sometimes think plants only perform photosynthesis, when in fact, they also undergo respiration."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How carbon dioxide becomes sugar",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Calvin Cycle Overview",
+     "lines": [
+      "CO2 enters the cycle",
+      "Attached to 5-carbon RuBP",
+      "Reduced to 3-carbon sugar (G3P)",
+      "6 CO2 → 1 glucose"
+     ],
+     "marks": [
+      {
+       "text": "6 CO2 → 1 glucose",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "CO2 enters",
+       "Attached to RuBP",
+       "Reduced to G3P",
+       "Glucose forms"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Building Glucose",
+     "lines": [
+      "CO2 + RuBP → 6-C compound",
+      "6-C splits into 2 G3P (3-C)",
+      "5 G3P regenerate RuBP",
+      "1 G3P exits cycle",
+      "6 cycles → 6 G3P",
+      "6 G3P → 1 glucose"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "In the Calvin cycle, carbon dioxide is taken in and used to build glucose. Let's walk through the key steps. First, CO2 enters the cycle and gets attached to a 5-carbon molecule called RuBP. This combination is then reduced using energy from ATP and NADPH, which we'll see helps form a 3-carbon sugar known as G3P. It takes six turns of this cycle, with each turn starting with one CO2, to produce enough 3-carbon sugars to make one glucose. So, 6 CO2 molecules are needed to supply all the carbons for 1 glucose."
+    },
+    {
+     "block_id": "e302",
+     "say": "Let's break down the process. When CO2 combines with RuBP, it forms a 6-carbon compound. This 6-carbon compound then splits into two 3-carbon compounds, or G3Ps. Out of these, five G3Ps are used to regenerate RuBP, so the cycle can continue, while one G3P exits the cycle. After six full cycles, you have six G3Ps, which can then be combined to form one glucose molecule. This step-by-step process is how plants convert carbon dioxide into the sugars they need for energy and growth."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "How light becomes usable chemical energy",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Light Reactions: Energy Capture",
+     "lines": [
+      "Chlorophyll absorbs light (photons)",
+      "Electrons gain energy, get excited",
+      "Water splits to replace electrons",
+      "Oxygen is released as a byproduct",
+      "Electron transport chain makes ATP, NADPH"
+     ],
+     "marks": [
+      {
+       "text": "Chlorophyll absorbs light (photons)",
+       "color": "yellow"
+      },
+      {
+       "text": "Oxygen is released as a byproduct",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "excited electrons",
+       "ATP, NADPH"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Role of Water and Oxygen",
+     "lines": [
+      "Water is essential for electron replacement",
+      "Oxygen release is a side effect, not a goal"
+     ],
+     "marks": [
+      {
+       "text": "Oxygen release is a side effect, not a goal",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "H2O",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "O2",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "electrons",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, let's focus on how the light reactions capture and convert light into usable chemical energy. Chlorophyll in the leaves absorbs light, which excites the electrons. These energized electrons are then passed through an electron transport chain, which ultimately generates ATP and NADPH. During this process, water molecules are split to replenish the electrons, and oxygen is released as a byproduct."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, it's important to understand the role of water and oxygen. Water is crucial because it provides the electrons needed to keep the electron transport chain running. When water is split, oxygen is released, but this is just a side effect. The main goal is to generate ATP and NADPH, which will be used in the next stage to build glucose from carbon dioxide."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 130947,
+  "total_cost_cny": 0.19334
+ },
+ "seconds": 131.0
+}

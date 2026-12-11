@@ -1,0 +1,228 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 186311,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "When to choose UDP",
+  "goal": "You'll see that you pick UDP when timeliness matters more than perfect delivery, and why that tradeoff makes sense.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What UDP is really for",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Good fits for UDP",
+    "purpose": "example",
+    "plan": "Give 4 concrete cases: voice/video calls, online games, live streaming, DNS query. For each, say why timeliness or low overhead matters more than perfect delivery, and note that apps can tolerate a little loss or retry at the app level."
+   },
+   {
+    "id": "b3",
+    "title": "When UDP is a bad choice",
+    "purpose": "mistake",
+    "plan": "Contrast with file download, web page HTML, email, and database traffic. Explain that missing or out-of-order bytes break the result, so TCP's delivery and ordering are worth the extra delay."
+   },
+   {
+    "id": "b4",
+    "title": "The practical decision",
+    "purpose": "summary",
+    "plan": "End with a simple checklist: pick UDP if you can tolerate loss, handle missing data yourself, and care about low latency more than perfect order. Finish with one sentence: use UDP when fresh data matters more than flawless delivery."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "The practical decision",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Tolerate loss",
+      "Handle missing data",
+      "Prioritize low latency"
+     ],
+     "marks": [
+      {
+       "text": "Tolerate loss",
+       "color": "yellow"
+      },
+      {
+       "text": "Prioritize low latency",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Use UDP when fresh data matters more than flawless delivery."
+     ],
+     "marks": [
+      {
+       "text": "fresh data matters more",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, to make a practical decision, let's summarize the key points. You should pick UDP if you can tolerate some data loss, handle missing data at the application level, and prioritize low latency over perfect order."
+    },
+    {
+     "block_id": "e402",
+     "say": "So, in one sentence, use UDP when fresh, timely data is more important than having every single packet arrive perfectly. This tradeoff makes sense for applications where a little bit of loss is acceptable, but timeliness is crucial."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "When UDP is a bad choice",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Bad fits for UDP",
+     "lines": [
+      "File downloads: need all bytes",
+      "Web page HTML: missing parts break UI",
+      "Email: attachments, text must be complete",
+      "Database traffic: data integrity is crucial"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "TCP's reliability is essential here"
+     ],
+     "marks": [
+      {
+       "text": "TCP's reliability is essential here",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now, let's consider when UDP would not be a good choice. For file downloads, every byte of the file needs to be received in order to have the complete file."
+    },
+    {
+     "block_id": "e301",
+     "say": "Similarly, with web pages, if parts of the HTML are missing or out of order, the webpage might not display correctly, leading to a broken user interface."
+    },
+    {
+     "block_id": "e301",
+     "say": "In the case of email, both the text and any attachments require complete and accurate delivery to ensure the message is fully communicated as intended."
+    },
+    {
+     "block_id": "e301",
+     "say": "Lastly, database traffic demands high data integrity; missing or out-of-order packets could corrupt the data, which is unacceptable."
+    },
+    {
+     "block_id": "e302",
+     "say": "In these scenarios, TCP's guaranteed delivery and ordering are worth the extra delay because they ensure that the data is complete and in the correct sequence, maintaining the integrity of the information being transmitted."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Good fits for UDP",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "example",
+     "heading": "Voice/Video Calls",
+     "lines": [
+      "Timeliness > Perfect delivery",
+      "Tolerates minor loss, retries at app level"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Online Games",
+     "lines": [
+      "Latency is key, not all packets need to arrive",
+      "Fast, frequent updates are more important"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "Live Streaming",
+     "lines": [
+      "Continuous flow of data, minimal buffering",
+      "App can handle occasional missing frames"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "example",
+     "heading": "DNS Query",
+     "lines": [
+      "Small, quick responses needed",
+      "Low overhead, no connection setup"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's start with voice and video calls. In these applications, it's crucial that the data is delivered as quickly as possible to maintain a smooth conversation. A slight delay or even a small amount of data loss can be tolerated and often corrected by the application itself. This makes UDP a great choice for real-time communication."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, let's look at online games. Here, the latency, or the time it takes for information to travel between players, is extremely important. It's more critical to have fast, frequent updates than to ensure every single packet arrives. If a packet is lost, the game can often compensate without the player noticing, making UDP an excellent fit for this scenario."
+    },
+    {
+     "block_id": "e203",
+     "say": "Next up is live streaming. For live video streams, the continuous flow of data is essential, and minimizing buffering is a top priority. While it's ideal for all data to arrive, the application can usually handle the occasional missing frame without significantly impacting the viewer's experience. This is another area where UDP shines."
+    },
+    {
+     "block_id": "e204",
+     "say": "Finally, let's consider DNS queries. These are typically small, quick requests that require fast responses. The low overhead and lack of connection setup in UDP make it perfect for these types of transactions. Even if a query fails, the application can easily retry, making the trade-off for speed and efficiency well worth it."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 126857,
+  "total_cost_cny": 0.163979
+ },
+ "seconds": 126.9
+}

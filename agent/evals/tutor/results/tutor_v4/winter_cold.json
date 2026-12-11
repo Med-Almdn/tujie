@@ -1,0 +1,53 @@
+{
+ "input": {
+  "question": "为什么冬天比夏天冷？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 3040,
+ "first_sound": 2.3,
+ "lesson": {
+  "title": "为什么冬天比夏天冷",
+  "goal": "你会明白：冬天更冷，主要不是因为离太阳更远，而是因为太阳照射角度更低、白天更短，地面收到的能量更少。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住真正原因",
+    "purpose": "intuition",
+    "plan": null
+   }
+  ]
+ },
+ "lesson_boards": {
+  "0": {
+   "id": "b1",
+   "title": "先抓住真正原因",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e101",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "先抓住真正原因"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e101",
+     "say": "先抓住真正原因"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 11133,
+  "total_cost_cny": 0.162142
+ },
+ "seconds": 11.2
+}

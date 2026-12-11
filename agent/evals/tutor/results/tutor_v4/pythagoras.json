@@ -1,0 +1,403 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 125557,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "Why a right triangle gives a² + b² = c²",
+  "goal": "You'll understand what the Pythagorean theorem says and see a simple picture-based reason it must be true.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the theorem is really saying",
+    "purpose": "definition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A picture proof with four triangles",
+    "purpose": "visual",
+    "plan": "Draw a large square of side a + b. Inside it, place four identical right triangles so their hypotenuses form a tilted inner square of side c. Label the outer square area (a + b)², the four triangles total area 4 × ½ab = 2ab, and the inner square area c². The key step is: same big square, so (a + b)² = 2ab + c², which simplifies to a² + b² = c²."
+   },
+   {
+    "id": "b3",
+    "title": "Work it on a familiar triangle",
+    "purpose": "worked_example",
+    "plan": "Use the 3-4-5 right triangle. Compute 3² + 4² = 9 + 16 = 25, and 5² = 25. Show three bars or a tiny table with 9, 16, and 25 so the match is visible. Emphasize this is a check of the theorem, not the reason it is true."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Clear up two classic confusions: first, it only works for right triangles; mention a non-right triangle does not satisfy it in general. Second, a² + b² = c² does not mean a + b = c; use 3, 4, 5 to show 3 + 4 = 7, not 5."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End by restating the idea in plain language: in any right triangle, the area of the square on the hypotenuse equals the combined areas of the squares on the legs, which is why a² + b² = c²."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "In any right triangle, the area of the square on the hypotenuse equals the combined areas of the squares on the legs."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So, in plain language, the Pythagorean theorem tells us that for any right triangle, the area of the square on the hypotenuse is equal to the sum of the areas of the squares on the other two sides. This is why a squared plus b squared equals c squared."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Pythagorean theorem only for right triangles"
+     ],
+     "marks": [
+      {
+       "text": "only for right triangles",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "a + b ≠ c in 3-4-5 triangle",
+      "3 + 4 = 7, not 5"
+     ],
+     "marks": [
+      {
+       "text": "3 + 4 = 7, not 5",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "First, it's important to note that the Pythagorean theorem applies specifically to right triangles. For any other type of triangle, this relationship does not hold."
+    },
+    {
+     "block_id": "e402",
+     "say": "Second, a common mistake is to think that if a² + b² = c², then a + b must equal c. Let's take the 3-4-5 triangle as an example. Here, 3 + 4 equals 7, which is clearly not 5. This shows that you cannot simply add the lengths of the two legs to get the length of the hypotenuse."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work it on a familiar triangle",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "3-4-5 right triangle"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 3.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "3",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "4",
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "A",
+        "label": "5",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's use a familiar 3-4-5 right triangle to check the theorem."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A picture proof with four triangles",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Picture Proof Setup",
+     "lines": [
+      "Large square side: a + b",
+      "4 right triangles inside",
+      "Hypotenuses form inner square"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 5.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 5.0,
+        "y": 5.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 5.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 2.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 3.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 3.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "H",
+        "x": 2.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "E",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "F",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "H",
+        "label": null,
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "color": null
+       },
+       {
+        "points": [
+         "E",
+         "F",
+         "G",
+         "H"
+        ],
+        "color": "pink"
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Areas Calculation",
+     "lines": [
+      "Outer square area: (a + b)²",
+      "Triangles total area: 4 × ½ab = 2ab",
+      "Inner square area: c²"
+     ],
+     "marks": [
+      {
+       "text": "Outer square area: (a + b)²",
+       "color": "yellow"
+      },
+      {
+       "text": "Inner square area: c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Key Step",
+     "lines": [
+      "(a + b)² = 2ab + c²",
+      "Simplifies to a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "Simplifies to a² + b² = c²",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put this into a visual. Imagine a large square with each side being the sum of a and b. Inside this square, we place four identical right triangles. The hypotenuses of these triangles form a smaller, tilted square in the center. This setup is key to understanding the theorem visually."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let's label the areas. The outer square has an area of (a + b) squared. The four triangles together have a total area of 4 times ½ab, which simplifies to 2ab. Finally, the inner square, formed by the hypotenuses, has an area of c squared. These labels will help us see the relationship clearly."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the key step. Since the area of the large square can be expressed as the sum of the areas of the four triangles and the inner square, we have (a + b) squared equals 2ab plus c squared. Simplifying this, we get a squared plus b squared equals c squared. This is the Pythagorean theorem, and this picture shows why it must be true."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 89442,
+  "total_cost_cny": 0.207838
+ },
+ "seconds": 89.5
+}

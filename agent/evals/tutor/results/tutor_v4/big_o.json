@@ -1,0 +1,258 @@
+{
+ "input": {
+  "question": "What does Big-O notation mean?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 179897,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "What Big-O really tells you",
+  "goal": "You'll understand Big-O as a way to describe how an algorithm's work grows as the input gets bigger.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Growth, not exact time",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A concrete comparison",
+    "purpose": "worked_example",
+    "plan": "Compare a single loop and a double loop on the same task size. Use n = 10 and n = 1000: about n steps versus n² steps, so roughly 10 vs 100 and 1000 vs 1,000,000; make the contrast visual with bars."
+   },
+   {
+    "id": "b3",
+    "title": "What the common Big-O's feel like",
+    "purpose": "definition",
+    "plan": "Show a short ladder of common growth rates: O(1), O(log n), O(n), O(n log n), O(n²). For each, give a familiar image such as constant-time array access, binary search halving the search space, one pass through a list, efficient sorting, and checking every pair."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up that Big-O is usually an upper bound used to describe growth, not an exact runtime. Mention that O(2n) and O(n) are the same Big-O, and that Big-O does not tell you which small input is faster in practice."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End by restating the core idea in one sentence: Big-O tells how runtime or work scales with input size, especially for large n, so we can compare algorithms by growth rather than exact timing."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Big-O is an upper bound",
+     "lines": [
+      "Describes growth, not exact time",
+      "O(n) means ≤ c·n for some c"
+     ],
+     "marks": [
+      {
+       "text": "≤ c·n for some c",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "O(2n) = O(n)",
+      "Same growth, different constants"
+     ],
+     "marks": [
+      {
+       "text": "O(2n) = O(n)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Big-O doesn't compare small inputs",
+      "It's about scaling with large n"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up a common confusion. Big-O notation is typically used to describe the upper bound of an algorithm's growth rate, not its exact runtime. This means that when we say an algorithm has a time complexity of O(n), we're saying that the time it takes to run the algorithm will grow no faster than a constant times n."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's another point to remember: O(2n) and O(n) are considered the same in Big-O notation. Both indicate linear growth, even though the actual running time might differ by a constant factor. The key is they grow at the same rate as n gets larger."
+    },
+    {
+     "block_id": "e403",
+     "say": "Lastly, Big-O does not tell you which algorithm will be faster on smaller input sizes. It's primarily concerned with how the algorithm scales as the input size grows very large. So, always consider the context and the specific problem size when choosing an algorithm."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A concrete comparison",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Single vs Double Loop",
+     "lines": [
+      "n = 10: 10 steps vs 100 steps",
+      "n = 1000: 1000 steps vs 1,000,000 steps"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "n = 10 (single)",
+       "n = 10 (double)",
+       "n = 1000 (single)",
+       "n = 1000 (double)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       10.0,
+       100.0,
+       1000.0,
+       1000000.0
+      ],
+      "unit": "steps",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Example: Counting pairs",
+     "lines": [
+      "Single loop: count elements",
+      "Double loop: check every pair"
+     ],
+     "marks": [
+      {
+       "text": "check every pair",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. If we have a single loop and a double loop, the difference in the number of steps is dramatic. For an input size of n equals 10, a single loop will take about 10 steps, while a double loop takes around 100 steps. But when n is 1000, a single loop takes 1000 steps, whereas a double loop skyrockets to 1,000,000 steps. The bars show this contrast clearly."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's a concrete case. In a single loop, you might just count the elements, which is linear. But in a double loop, if you're checking every pair, the work grows quadratically. This is why the double loop can become so much slower as the input size increases."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What the common Big-O's feel like",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Common Big-O growth rates",
+     "lines": [
+      "O(1) - constant time",
+      "O(log n) - halves search space",
+      "O(n) - one pass through data",
+      "O(n log n) - efficient sorting",
+      "O(n²) - checking all pairs"
+     ],
+     "marks": [
+      {
+       "text": "O(1) - constant time",
+       "color": "blue"
+      },
+      {
+       "text": "O(n²) - checking all pairs",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's look at a few common Big-O notations and what they mean in practice. We start with O(1), which means the operation takes the same amount of time, no matter how big the input is, like accessing an array element. Then we have O(log n), which describes algorithms that cut the problem size in half each step, such as binary search. Next, O(n) represents a single pass through the data, for example, finding the maximum value in a list. Moving on, O(n log n) is typical for efficient sorting algorithms, where you divide and conquer, but also process each item. Finally, O(n²) is when you check every pair, like in a nested loop, and this can get really slow as the input grows."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Big-O in one sentence",
+     "lines": [
+      "Big-O tells how runtime scales with input size, especially for large n, so we can compare algorithms by growth rather than exact timing."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "In summary, Big-O notation provides a way to describe the scalability of an algorithm's runtime or work as the input size grows, particularly for large inputs. This allows us to compare different algorithms based on their growth patterns, not their exact execution times."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 128189,
+  "total_cost_cny": 0.195436
+ },
+ "seconds": 128.2
+}

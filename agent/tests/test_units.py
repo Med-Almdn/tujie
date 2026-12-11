@@ -193,7 +193,7 @@ def test_wav_header_matches_the_pcm() -> None:
 
 
 async def test_stream_falls_back_before_the_first_chunk_and_prices_the_usage() -> None:
-    down = FakeModelClient("down", [ModelUnavailableError("down")])
+    down = FakeModelClient("down", [ModelUnavailableError("down")] * 2)
     up = FakeModelClient("up", ["hello world"], tokens=(1_000_000, 1_000_000))
     prices = {"up": (1.0, 2.0)}
     chain = FallbackChain(
@@ -208,7 +208,22 @@ async def test_stream_falls_back_before_the_first_chunk_and_prices_the_usage() -
     result = await gateway.stream("filler", [Message("user", "hi")], on_text=collect)
     assert "".join(chunks) == result.text == "hello world"
     assert result.model == "up" and result.cost_cny == pytest.approx(3.0)
-    assert result.attempts == ["down: model_unavailable", "up: ok"]
+    # a refused model is asked once more before the next one takes over
+    assert result.attempts == ["down: model_unavailable", "down: model_unavailable", "up: ok"]
+
+
+async def test_a_model_refused_once_is_asked_again_before_a_weaker_one() -> None:
+    busy = FakeModelClient("busy", [ModelUnavailableError("502"), "board"])
+    backup = FakeModelClient("backup", ["weaker board"])
+    gateway = ModelGateway(
+        {"filler": FallbackChain([TimeoutClient(busy), TimeoutClient(backup)])}, {"filler": 5}
+    )
+
+    async def ignore(chunk: str) -> None:
+        return None
+
+    result = await gateway.stream("filler", [Message("user", "hi")], on_text=ignore)
+    assert result.model == "busy" and result.text == "board"
 
 
 async def test_a_stream_that_runs_too_long_times_out() -> None:

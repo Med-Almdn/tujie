@@ -1,0 +1,466 @@
+{
+ "input": {
+  "selected_text": "A neural network is made of layers of neurons. Each neuron applies weights and an activation function. Training adjusts the weights using gradient descent to minimise a loss function."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 196805,
+ "first_sound": 2.3,
+ "lesson": {
+  "title": "How a neural network actually learns",
+  "goal": "You'll see how layers, weights, activation, loss, and gradient descent fit together as one learning process.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From inputs to a guess",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why activation is needed",
+    "purpose": "definition",
+    "plan": "Explain that without activation, many layers collapse into one big linear rule, so depth would add no new power. Use a simple contrast: stacking linear layers still gives a straight-line mapping, but adding ReLU lets the model bend and create piecewise behavior."
+   },
+   {
+    "id": "b3",
+    "title": "How training knows what to change",
+    "purpose": "worked_example",
+    "plan": "Use a tiny numeric example with one neuron: inputs x=2, weight w=3, no bias, prediction ŷ=6, target y=10, squared loss = (10-6)^2 = 16. Show that increasing w would raise the prediction and lower the loss, so the gradient tells the direction and size of the weight update."
+   },
+   {
+    "id": "b4",
+    "title": "Gradient descent in one picture",
+    "purpose": "visual",
+    "plan": "Draw loss as a bowl-shaped curve against one weight value. Mark current weight on the slope and show stepping downhill in small moves; connect this to repeating updates over many weights until average loss gets smaller."
+   },
+   {
+    "id": "b5",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two classic misunderstandings: the network does not manually 'understand' features, it only adjusts numbers to reduce error; and gradient descent does not try every weight, it uses local slope information to choose a better direction efficiently."
+   },
+   {
+    "id": "b6",
+    "title": "The whole loop",
+    "purpose": "summary",
+    "plan": "Summarize the learning cycle in a 4-step chain: forward pass → compare with target using loss → compute gradients → update weights. End with one sentence: learning is just using error to slightly retune the network's weighted decisions."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "The whole loop",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Learning is just using error to slightly retune the network's weighted decisions."
+     ],
+     "marks": [
+      {
+       "text": "Learning is just using error to slightly retune the network's weighted decisions.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So that's why we say learning is just using the error from the loss to make small adjustments to the network's weighted decisions, gradually improving its predictions over time."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why activation is needed",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Why activation is needed",
+     "lines": [
+      "Without activation, layers collapse into a single linear rule.",
+      "Depth would not add new power."
+     ],
+     "marks": [
+      {
+       "text": "Without activation, layers collapse into a single linear rule.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Stacking linear layers",
+      "Adding ReLU"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Stacking linear layers",
+      "right": "Adding ReLU",
+      "rows": [
+       [
+        "Straight-line mapping",
+        "Piecewise behavior"
+       ],
+       [
+        "No bending",
+        "Can bend"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's start with why we need activation functions. Without an activation function, no matter how many layers you stack, the whole network can be simplified to just one big linear equation. This means that adding more layers, or depth, wouldn't actually give the model any new capabilities."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now, let's compare two scenarios: stacking linear layers versus adding a non-linear activation like ReLU. If you only have linear layers, the output will always be a straight-line relationship with the input. However, by adding ReLU, the model gains the ability to create piecewise linear mappings, allowing it to 'bend' and fit more complex data patterns."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How training knows what to change",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Tiny example with one neuron",
+     "lines": [
+      "x = 2 (input)",
+      "w = 3 (weight)",
+      "ŷ = 6 (prediction)",
+      "y = 10 (target)",
+      "Loss = (10-6)² = 16"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Adjusting the weight to reduce loss",
+     "lines": [
+      "Increase w → increase ŷ",
+      "ŷ closer to y → lower loss",
+      "Gradient shows direction and size of change"
+     ],
+     "marks": [
+      {
+       "text": "Increase w → increase ŷ",
+       "color": "green"
+      },
+      {
+       "text": "Gradient shows direction and size of change",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's consider a very simple case, with just one neuron. The input, x, is 2. The weight, w, is 3. There's no bias in this example. So, the prediction, ŷ, is 6. Our target value, y, is 10. The loss, which we calculate as the square of the difference between the target and the prediction, comes out to be 16."
+    },
+    {
+     "block_id": "e302",
+     "say": "If we were to increase the weight, w, it would also increase the prediction, ŷ. As ŷ gets closer to our target, y, the loss decreases. The gradient of the loss with respect to the weight tells us both the direction and the size of the change needed for w to bring the loss down. This is how the network knows what and how much to adjust during training."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "The network doesn't 'understand' features."
+     ],
+     "marks": [
+      {
+       "text": "doesn't 'understand'",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "It adjusts weights",
+      "to minimize loss."
+     ],
+     "marks": [
+      {
+       "text": "minimize loss",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Gradient descent isn't brute force."
+     ],
+     "marks": [
+      {
+       "text": "isn't brute force",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "A common misunderstanding is that the neural network somehow manually understands or recognizes specific features. In reality, it's just a process of adjusting numbers to reduce the error."
+    },
+    {
+     "block_id": "e502",
+     "say": "What the network actually does is adjust its weights. It tweaks these numbers in a way that minimizes the loss, which is a measure of how far off the predictions are from the actual targets."
+    },
+    {
+     "block_id": "e503",
+     "say": "Another misconception is that gradient descent tries every possible weight. Instead, it uses the local slope information to efficiently find a better direction for the weights."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Gradient descent in one picture",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Loss as a curve",
+     "lines": [
+      "Loss vs. weight value",
+      "Bowl-shaped curve"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2 + 5",
+        "label": "Loss"
+       }
+      ],
+      "x_range": [
+       -4.0,
+       4.0
+      ],
+      "y_range": [
+       0.0,
+       20.0
+      ],
+      "x_label": "Weight",
+      "y_label": "Loss",
+      "points": [
+       {
+        "name": "W1",
+        "x": 3.0,
+        "y": 14.0,
+        "label": null
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Current weight and steps",
+     "lines": [
+      "Mark current weight on slope",
+      "Small steps downhill reduce loss"
+     ],
+     "marks": [
+      {
+       "text": "Small steps downhill reduce loss",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2 + 5",
+        "label": "Loss"
+       }
+      ],
+      "x_range": [
+       -4.0,
+       4.0
+      ],
+      "y_range": [
+       0.0,
+       20.0
+      ],
+      "x_label": "Weight",
+      "y_label": "Loss",
+      "points": [
+       {
+        "name": "W1",
+        "x": 3.0,
+        "y": 14.0,
+        "label": null
+       },
+       {
+        "name": "W2",
+        "x": 2.5,
+        "y": 10.25,
+        "label": null
+       },
+       {
+        "name": "W3",
+        "x": 2.0,
+        "y": 9.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "W1",
+        "to": "W2",
+        "label": "Step 1",
+        "style": "arrow"
+       },
+       {
+        "from": "W2",
+        "to": "W3",
+        "label": "Step 2",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Repeating for many weights",
+     "lines": [
+      "Repeat for all weights",
+      "Average loss gets smaller"
+     ],
+     "marks": [
+      {
+       "text": "Average loss gets smaller",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's visualize the loss as a bowl-shaped curve, with the x-axis showing different values of a single weight and the y-axis showing the corresponding loss. The shape of this curve tells us how the loss changes as we adjust the weight."
+    },
+    {
+     "block_id": "e402",
+     "say": "We mark our current weight on the slope of the curve. To minimize the loss, we take small steps downhill, which means adjusting the weight in the direction that reduces the loss. Each step brings us closer to the minimum point of the curve, where the loss is lowest."
+    },
+    {
+     "block_id": "e403",
+     "say": "This process is repeated for all the weights in the network. As we continue to make these adjustments, the average loss across all the training data gradually decreases. This is how the network learns, by making incremental improvements to its predictions through small, calculated changes to the weights."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 136514,
+  "total_cost_cny": 0.207658
+ },
+ "seconds": 136.5
+}

@@ -1,0 +1,301 @@
+{
+ "input": {
+  "selected_text": "Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest remaining element moves to the end."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 99516,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "How bubble sort actually moves values",
+  "goal": "You'll see why repeated adjacent swaps make the biggest unsorted value drift to the end after each pass.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Why the biggest value reaches the end",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Walk through one complete sort",
+    "purpose": "worked_example",
+    "plan": "Use the list 5, 1, 4, 2. Show pass 1 step by step: 5 1 4 2 → 1 5 4 2 → 1 4 5 2 → 1 4 2 5, emphasizing that 5 reached its final spot. Then show pass 2 briefly: 1 4 2 5 → 1 2 4 5."
+   },
+   {
+    "id": "b3",
+    "title": "Why repeated passes are needed",
+    "purpose": "definition",
+    "plan": "Explain that one pass only fixes the last position, not the whole list. Use 2, 3, 1 to show that after one pass you get 2, 1, 3: the largest is correct, but the first two still need sorting."
+   },
+   {
+    "id": "b4",
+    "title": "A common misunderstanding",
+    "purpose": "mistake",
+    "plan": "Address the idea that bubble sort 'finds the smallest first.' Contrast what actually happens in the usual left-to-right version: the largest bubbles to the end each pass. A simple side-by-side compare with 4, 1, 3, 2 after one pass is enough."
+   },
+   {
+    "id": "b5",
+    "title": "The point to remember",
+    "purpose": "summary",
+    "plan": "Summarize in one sentence: adjacent swaps move large values right one step at a time, so each full pass locks the next-largest value at the end. Optionally mention that this is why bubble sort is simple but not very efficient."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "A common misunderstanding",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "A common misunderstanding",
+     "lines": [
+      "Bubble sort does not find the smallest first."
+     ],
+     "marks": [
+      {
+       "text": "Bubble sort does not find the smallest first.",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "What actually happens",
+     "lines": [
+      "Smallest first (wrong)",
+      "Largest to end (correct)"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Smallest first (wrong)",
+      "right": "Largest to end (correct)",
+      "rows": [
+       [
+        "4, 1, 3, 2",
+        "4, 1, 3, 2"
+       ],
+       [
+        "1, 4, 3, 2",
+        "1, 3, 2, 4"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's address a common misunderstanding. Many people think that bubble sort finds the smallest element first. But this is not the case."
+    },
+    {
+     "block_id": "e402",
+     "say": "In the usual left-to-right version of bubble sort, the largest value bubbles up to the end each pass. Let's compare what happens with the list 4, 1, 3, 2 after one pass. On the left, we have the incorrect assumption, and on the right, the correct process where 4, the largest, moves to the end."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why repeated passes are needed",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "One pass effect",
+     "lines": [
+      "2, 3, 1 → 2, 1, 3"
+     ],
+     "marks": [
+      {
+       "text": "2, 1, 3",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "trace",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "step",
+        "i",
+        "array"
+       ],
+       [
+        "0",
+        "0",
+        "[2, 3, 1]"
+       ],
+       [
+        "1",
+        "1",
+        "[2, 1, 3]"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "arr = [2, 3, 1]\nfor i in range(len(arr) - 1):\n    if arr[i] > arr[i + 1]:\n        arr[i], arr[i + 1] = arr[i + 1], arr[i]",
+      "language": "python",
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's see what happens with just one pass. We start with the list 2, 3, 1. After one pass, we get 2, 1, 3. Notice that the largest number, 3, is now in its correct place, but the rest of the list is still not sorted."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The point to remember",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Adjacent swaps move large values right, one step at a time.",
+      "Each full pass locks the next-largest value at the end."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's how bubble sort works: by making adjacent swaps, it gradually moves larger values to the right, and after each full pass, the next largest value is locked into its correct position at the end. This simplicity is why bubble sort is easy to understand, but also why it's not very efficient for large lists."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Walk through one complete sort",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "First Pass",
+     "lines": [
+      "5 1 4 2 → 1 5 4 2",
+      "→ 1 4 5 2",
+      "→ 1 4 2 5"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "trace",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "step",
+        "i",
+        "arr"
+       ],
+       [
+        "1",
+        "0",
+        "[1, 5, 4, 2]"
+       ],
+       [
+        "2",
+        "1",
+        "[1, 4, 5, 2]"
+       ],
+       [
+        "3",
+        "2",
+        "[1, 4, 2, 5]"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "arr = [5, 1, 4, 2]\nfor i in range(len(arr) - 1):\n    if arr[i] > arr[i + 1]:\n        arr[i], arr[i + 1] = arr[i + 1], arr[i]",
+      "language": "python",
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "In the first pass, we start with the list 5, 1, 4, 2. We compare each pair of adjacent elements and swap them if they are in the wrong order. After three comparisons, we see that the largest number, 5, has moved to its correct position at the end."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 78743,
+  "total_cost_cny": 0.192094
+ },
+ "seconds": 78.8
+}

@@ -130,8 +130,17 @@ def _sketch(raw: object) -> BoardSketch | None:
         return None
 
 
+BLOCK_KEYS = ("say", "lines", "marks", "heading")
+
+
 def block_from(raw: dict[str, Any], board: int, n: int) -> tuple[LessonBlock, list[str]] | None:
     """One block of a board, with what is said while it is written; None if it has no lines."""
+    inner = raw.get("sketch")
+    if isinstance(inner, dict):
+        # A reply mended for a missing `}` can leave the block's own keys inside its sketch.
+        stray = {k: inner[k] for k in BLOCK_KEYS if k in inner and k not in raw}
+        if stray:
+            raw = {**raw, **stray}
     lines = _texts(raw.get("lines"))
     if not lines:
         return None

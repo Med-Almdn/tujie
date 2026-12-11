@@ -1,0 +1,341 @@
+{
+ "input": {
+  "selected_text": "Attention weights are computed by taking the dot product of the query with each key, scaling the result by the square root of the key dimension, and applying a softmax function. The weights are then used to compute a weighted sum of the values."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 182794,
+ "first_sound": 2.6,
+ "lesson": {
+  "title": "How attention turns similarity into a weighted lookup",
+  "goal": "You'll see how query, key, and value work together so attention can pick the most relevant information and blend it.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What attention is really doing",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How the weights are made",
+    "purpose": "definition",
+    "plan": "Show the formula flow: score = q·k, then divide by √d_k, then softmax. Use a formula sketch with 'q·k' as similarity, '√d_k' as scale control, and softmax producing positive weights that sum to 1. Emphasize that larger dot product means more similar direction, so more relevance."
+   },
+   {
+    "id": "b3",
+    "title": "Let's do one with numbers",
+    "purpose": "worked_example",
+    "plan": "Use a tiny 2D example: q = [2, 1], k1 = [2, 1], k2 = [1, -1], values v1 = 'dog info', v2 = 'ball info'. Compute scores: q·k1 = 5, q·k2 = 1; scale by √2 to get about 3.54 and 0.71; softmax gives about 0.94 and 0.06. Then show output = 0.94·v1 + 0.06·v2, meaning mostly the first value."
+   },
+   {
+    "id": "b4",
+    "title": "Why divide by square root?",
+    "purpose": "mistake",
+    "plan": "Address the common confusion that scaling changes which key wins. Explain it usually does not change the ranking; it keeps scores from getting too large when key dimension grows. Use a small comparison: without scaling, scores like 20 and 18 make softmax too peaky; with division by √16 = 4, they become 5 and 4.5, still same winner but less extreme."
+   },
+   {
+    "id": "b5",
+    "title": "The whole pipeline in one sentence",
+    "purpose": "summary",
+    "plan": "Summarize as a three-step picture: compare query with keys, normalize into weights, blend values. Reuse the memory-card analogy from board 1 and end with: attention retrieves information by relevance, not by fixed position."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Why divide by square root?",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Why divide by √d_k?",
+     "lines": [
+      "Keeps scores from getting too large",
+      "as the key dimension grows."
+     ],
+     "marks": [
+      {
+       "text": "Keeps scores from getting too large",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Without scaling",
+      "right": "With scaling",
+      "rows": [
+       [
+        "20, 18",
+        "5, 4.5"
+       ],
+       [
+        "too peaky",
+        "less extreme"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's address a common confusion about why we divide by the square root of the key dimension. The main reason is to keep the scores from becoming too large as the key dimension increases. To illustrate, consider two scores: 20 and 18. Without scaling, these would make the softmax output very peaky, heavily favoring the first score. But when we divide both by the square root of 16, which is 4, they become 5 and 4.5. The ranking stays the same, but the difference is less extreme, making the attention more balanced."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The whole pipeline in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Attention in 3 steps",
+     "lines": [
+      "Compare query with keys",
+      "Normalize into weights",
+      "Blend values"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Query & Keys",
+       "Weights",
+       "Values"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Retrieves by relevance, not position"
+     ],
+     "marks": [
+      {
+       "text": "Retrieves by relevance, not position",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's summarize the whole attention process in a simple, three-step picture. First, we compare the query with each key to find their similarity. Then, we normalize these similarities into positive weights that sum up to 1. Finally, we use these weights to blend the corresponding values together."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember, the key idea of attention is that it retrieves information based on relevance, not by its fixed position. It's like finding the right memory card from a deck, but instead of looking for a specific card, you're searching for the most relevant one based on what you need at the moment."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "How the weights are made",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "The formula flow",
+     "lines": [
+      "score = q·k",
+      "scaled score = score / √d_k",
+      "weights = softmax(scaled scores)"
+     ],
+     "marks": [
+      {
+       "text": "q·k",
+       "color": "yellow"
+      },
+      {
+       "text": "√d_k",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "w_i = \\frac{\\exp(\\frac{q \\cdot k_i}{\\sqrt{d_k}})}{\\sum_j \\exp(\\frac{q \\cdot k_j}{\\sqrt{d_k}})}",
+      "parts": [
+       {
+        "symbol": "q·k",
+        "meaning": "similarity"
+       },
+       {
+        "symbol": "√d_k",
+        "meaning": "scale control"
+       },
+       {
+        "symbol": "softmax",
+        "meaning": "positive weights, sum to 1"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "First, we calculate the dot product between the query and each key, which gives us a score. This score is a measure of similarity: the larger the dot product, the more similar the directions, meaning higher relevance. Next, we scale these scores by dividing them by the square root of the key dimension. This scaling helps control the magnitude of the scores, especially when the dimension of the keys is large. Finally, we apply the softmax function to these scaled scores, converting them into positive weights that add up to 1, effectively turning the similarity scores into attention weights."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's do one with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Tiny 2D Example",
+     "lines": [
+      "q = [2, 1]",
+      "k1 = [2, 1]",
+      "k2 = [1, -1]",
+      "v1 = 'dog info'",
+      "v2 = 'ball info'"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Compute Scores",
+     "lines": [
+      "q·k1 = 5",
+      "q·k2 = 1",
+      "Scale by √2: 3.54, 0.71",
+      "Softmax: 0.94, 0.06"
+     ],
+     "marks": [
+      {
+       "text": "q·k1 = 5",
+       "color": "green"
+      },
+      {
+       "text": "q·k2 = 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Output",
+     "lines": [
+      "output = 0.94·v1 + 0.06·v2",
+      "≈ mostly 'dog info'"
+     ],
+     "marks": [
+      {
+       "text": "mostly 'dog info'",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's work through a small example to see this in action. We have a query and two keys, with corresponding values. The values here represent information about a dog and a ball."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, we compute the dot product of the query with each key. q·k1 gives us 5, and q·k2 gives 1. These scores reflect how similar the directions are. Then, we scale these scores by the square root of the key dimension, which is √2, resulting in approximately 3.54 and 0.71. Finally, applying softmax, we get weights of around 0.94 for the first key and 0.06 for the second key. Notice that the higher score, 5, remains the more significant after scaling and softmax, but the difference becomes less extreme."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now, using these weights, we calculate the output as a weighted sum of the values. This means the output is about 94% 'dog info' and 6% 'ball info'. So, the result is predominantly the information related to the dog, reflecting its higher relevance based on the initial similarity scores."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 122949,
+  "total_cost_cny": 0.198317
+ },
+ "seconds": 123.2
+}

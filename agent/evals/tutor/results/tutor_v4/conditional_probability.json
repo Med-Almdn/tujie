@@ -1,0 +1,352 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 161868,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "什么是条件概率",
+  "goal": "你会明白“已知一个条件发生后，概率为什么要换底盘重算”，并能用一个具体例子算出条件概率。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住核心感觉",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "用班级例子算一次",
+    "purpose": "worked_example",
+    "plan": "用具体人数：全班30人，女生18人，其中会弹钢琴的女生6人。板书条件概率 P(会弹钢琴|女生)=6/18=1/3。强调不是6/30，因为已知“女生”后，样本空间变成18人。可配一个 compare 或 table 小表格列出“女生18、其中钢琴6；全班30”。"
+   },
+   {
+    "id": "b3",
+    "title": "公式在说什么",
+    "purpose": "definition",
+    "plan": "给出标准写法 P(A|B)=P(A∩B)/P(B)，并把 A 解释成“会弹钢琴”，B 解释成“是女生”。重点解释为什么分子是‘同时满足A和B的人’，分母是‘满足B的人’，因为我们只在 B 里面看 A 占多少。配 formula 草图。"
+   },
+   {
+    "id": "b4",
+    "title": "最常见的误会",
+    "purpose": "mistake",
+    "plan": "指出条件概率不等于两件事一起发生的概率，也不一定等于 P(B|A)。用同一个班级例子提醒：P(会弹钢琴|女生)=6/18，而 P(女生|会弹钢琴) 若全班会弹钢琴共8人，则是6/8，两个值不同。用 compare 对照这两个概率。"
+   },
+   {
+    "id": "b5",
+    "title": "最后收住",
+    "purpose": "summary",
+    "plan": "总结三句话：先看已知条件是什么；把总范围缩到条件内；再算目标事件在这个小范围中的比例。最后用一句话收尾：条件概率就是‘知道了一部分信息后，重新算概率’。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "最后收住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "先看已知条件是什么。",
+      "把总范围缩到条件内。",
+      "算目标事件在小范围中的比例。"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "条件概率就是：",
+      "知道了一部分信息后，重新算概率。"
+     ],
+     "marks": [
+      {
+       "text": "知道了一部分信息后，重新算概率。",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "首先，我们要明确知道的条件是什么。接着，根据这个条件缩小我们的样本空间。最后，在这个新的、更小的范围内计算我们感兴趣的事件的概率。"
+    },
+    {
+     "block_id": "e502",
+     "say": "总结一下，条件概率的核心思想是当我们知道了某些特定的信息之后，基于这些信息来调整和重新计算某事件发生的可能性。这就好比是在一个新的、被限定的条件下重新审视问题。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "用班级例子算一次",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "班级例子",
+     "lines": [
+      "全班30人",
+      "女生18人",
+      "其中会弹钢琴的女生6人"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "",
+        "人数"
+       ],
+       [
+        "全班",
+        "30"
+       ],
+       [
+        "女生",
+        "18"
+       ],
+       [
+        "其中钢琴",
+        "6"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "计算 P(会弹钢琴|女生)",
+     "lines": [
+      "P(会弹钢琴|女生) = 6/18",
+      "= 1/3"
+     ],
+     "marks": [
+      {
+       "text": "6/18",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "注意：不是6/30",
+      "样本空间变成了18人"
+     ],
+     "marks": [
+      {
+       "text": "样本空间变成了18人",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "现在我们用一个具体的班级来计算条件概率。假设全班有30人，其中女生18人，而在这18名女生中，有6人会弹钢琴。"
+    },
+    {
+     "block_id": "e202",
+     "say": "我们要计算的是，在已知是女生的情况下，会弹钢琴的概率。根据我们的数据，这等于6除以18，简化后得到1/3。记住，这里分母是18而不是30，因为我们已经知道这个人是女生，所以样本空间缩小到了18人。"
+    },
+    {
+     "block_id": "e203",
+     "say": "重要的一点是，当我们说‘在已知某条件下的概率’时，实际上是在这个条件下重新定义了样本空间。在这个例子中，样本空间从整个班级缩小到了所有女生。因此，我们只考虑这18名女生中会弹钢琴的比例。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "公式在说什么",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "条件概率公式",
+     "lines": [
+      "P(A|B) = P(A∩B) / P(B)"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A|B) = \\frac{P(A\\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "A",
+        "meaning": "会弹钢琴"
+       },
+       {
+        "symbol": "B",
+        "meaning": "是女生"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "分子：同时满足A和B的人数",
+      "分母：满足B的人数"
+     ],
+     "marks": [
+      {
+       "text": "同时满足A和B的人数",
+       "color": "yellow"
+      },
+      {
+       "text": "满足B的人数",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "因为我们只在 B 里面看 A 占多少"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "现在我们来看看条件概率的公式。这里 A 代表“会弹钢琴”，B 代表“是女生”。"
+    },
+    {
+     "block_id": "e302",
+     "say": "在计算条件概率时，我们只关心那些已经符合 B 条件的情况。所以，分子指的是同时会弹钢琴且是女生的人数；而分母则是班上所有女生的数量。"
+    },
+    {
+     "block_id": "e303",
+     "say": "记住，关键在于当我们知道了某个条件后，我们的样本空间就缩小了。因此，我们要重新计算在这个更小的范围内事件发生的概率。"
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "最常见的误会",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "条件概率 ≠ 两件事一起发生的概率",
+     "lines": [
+      "P(会弹钢琴|女生) ≠ P(会弹钢琴 ∩ 女生)"
+     ],
+     "marks": [
+      {
+       "text": "P(会弹钢琴|女生) ≠ P(会弹钢琴 ∩ 女生)",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "条件改变了样本空间"
+     ],
+     "marks": [
+      {
+       "text": "条件改变了样本空间",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "现在我们来澄清一个常见的误会。条件概率并不等于两件事同时发生的概率。比如，P(会弹钢琴|女生) 并不等于 P(会弹钢琴 ∩ 女生)。"
+    },
+    {
+     "block_id": "e402",
+     "say": "关键在于，条件改变了我们考虑的样本空间。当我们说‘已知是女生’时，我们只在女生中计算；而说‘已知会弹钢琴’时，我们在所有会弹钢琴的人中计算。这就是为什么这两个概率不同。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 122195,
+  "total_cost_cny": 0.18765
+ },
+ "seconds": 122.2
+}

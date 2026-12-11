@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 
@@ -14,6 +15,9 @@ def estimate_tokens(text: str) -> int:
     ~4 characters per token otherwise."""
     cjk = sum(1 for ch in text if "一" <= ch <= "鿿")
     return cjk + (len(text) - cjk + 3) // 4
+
+
+RETRY_AFTER_S = 0.5
 
 
 class FallbackChain:
@@ -63,37 +67,44 @@ class FallbackChain:
         attempts: list[str] = []
         last: TuJieError | None = None
         for client in self._clients:
-            started = time.perf_counter()
-            chunks: list[str] = []
-            usage: Usage | None = None
-            try:
-                items: AsyncIterator[StreamItem] = client.stream(messages, timeout_s=timeout_s)
-                async for item in items:
-                    if isinstance(item, Usage):
-                        usage = item
-                    else:
-                        chunks.append(item)
-                        await on_text(item)
-            except (ModelTimeoutError, ModelUnavailableError) as error:
-                attempts.append(f"{client.model}: {error.code}")
-                last = error
-                if chunks:
-                    raise
-                continue
-            text = "".join(chunks)
-            if usage is None:
-                prompt = "".join(m.content for m in messages)
-                usage = Usage(estimate_tokens(prompt), estimate_tokens(text))
-                attempts.append("tokens estimated")
-            return Completion(
-                text=text,
-                model=client.model,
-                tokens_in=usage.tokens_in,
-                tokens_out=usage.tokens_out,
-                ms=int((time.perf_counter() - started) * 1000),
-                cost_cny=usage.cost_cny,
-                attempts=[*attempts, f"{client.model}: ok"],
-            )
+            for n in (1, 2):
+                if n == 2:
+                    # A gateway under load refuses some requests (HTTP 502) that it answers a
+                    # moment later: one more try before the next, weaker model takes over.
+                    await asyncio.sleep(RETRY_AFTER_S)
+                started = time.perf_counter()
+                chunks: list[str] = []
+                usage: Usage | None = None
+                try:
+                    items: AsyncIterator[StreamItem] = client.stream(messages, timeout_s=timeout_s)
+                    async for item in items:
+                        if isinstance(item, Usage):
+                            usage = item
+                        else:
+                            chunks.append(item)
+                            await on_text(item)
+                except (ModelTimeoutError, ModelUnavailableError) as error:
+                    attempts.append(f"{client.model}: {error.code}")
+                    last = error
+                    if chunks:
+                        raise
+                    if isinstance(error, ModelUnavailableError):
+                        continue  # refused: try this model once more
+                    break  # timed out: no time for a second try, the next model
+                text = "".join(chunks)
+                if usage is None:
+                    prompt = "".join(m.content for m in messages)
+                    usage = Usage(estimate_tokens(prompt), estimate_tokens(text))
+                    attempts.append("tokens estimated")
+                return Completion(
+                    text=text,
+                    model=client.model,
+                    tokens_in=usage.tokens_in,
+                    tokens_out=usage.tokens_out,
+                    ms=int((time.perf_counter() - started) * 1000),
+                    cost_cny=usage.cost_cny,
+                    attempts=[*attempts, f"{client.model}: ok"],
+                )
         assert last is not None
         raise last
 

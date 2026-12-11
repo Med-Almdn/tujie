@@ -1,0 +1,199 @@
+{
+ "input": {
+  "selected_text": "Model\tAccuracy\tParams\nBERT\t91.2\t110M\nGPT-2\t89.7\t117M\nRoBERTa\t92.8\t125M",
+  "question": "What should I conclude from this table?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 126988,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "Reading the model comparison table",
+  "goal": "You'll see what this table does and does not let you conclude: RoBERTa is best on accuracy here, but only by a small margin and not simply because it has more parameters.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the table is really comparing",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Put the differences in numbers",
+    "purpose": "worked_example",
+    "plan": "Compute the accuracy gaps directly: RoBERTa vs BERT is 92.8 - 91.2 = 1.6 points, BERT vs GPT-2 is 1.5 points, RoBERTa vs GPT-2 is 3.1 points. Also compare params: 125M vs 110M vs 117M, to show size differences are modest and do not line up perfectly with accuracy."
+   },
+   {
+    "id": "b3",
+    "title": "What you can and cannot conclude",
+    "purpose": "mistake",
+    "plan": "Warn against two common overreads: 'RoBERTa is universally best' and 'more params cause better accuracy.' Use BERT vs GPT-2 as the counterexample: BERT has fewer params than GPT-2 but higher accuracy. Mention that without task, dataset, and variance, this is only a comparison for this specific setting."
+   },
+   {
+    "id": "b4",
+    "title": "One-sentence conclusion",
+    "purpose": "summary",
+    "plan": "End with the clean takeaway: in this table, RoBERTa has the highest accuracy, but parameter count alone does not explain performance, so choose based on both accuracy and size for this task."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "What you can and cannot conclude",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Don't assume RoBERTa is always the best."
+     ],
+     "marks": [
+      {
+       "text": "Don't assume RoBERTa is always the best.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "More parameters do not guarantee better accuracy.",
+      "Example: BERT (91.2%, 110M) vs GPT-2 (89.7%, 117M)"
+     ],
+     "marks": [
+      {
+       "text": "More parameters do not guarantee better accuracy.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "This comparison is specific to the task, dataset, and setting used."
+     ],
+     "marks": [
+      {
+       "text": "This comparison is specific to the task, dataset, and setting used.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "First, it's important to be cautious. Don't assume that just because RoBERTa has the highest accuracy in this table, it will always be the best model for every task and dataset."
+    },
+    {
+     "block_id": "e302",
+     "say": "Next, having more parameters does not necessarily mean a model will perform better. For example, look at BERT and GPT-2. BERT has fewer parameters but a higher accuracy than GPT-2, which shows that parameter count alone isn't the deciding factor."
+    },
+    {
+     "block_id": "e303",
+     "say": "Lastly, remember that this comparison is specific to the task, dataset, and the particular settings under which these models were tested. Without knowing these details, we can't generalize the results to other contexts or claim universal superiority of any one model."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Put the differences in numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "steps",
+     "heading": "Accuracy Gaps",
+     "lines": [
+      "RoBERTa vs BERT: 92.8 - 91.2 = 1.6 points",
+      "BERT vs GPT-2: 91.2 - 89.7 = 1.5 points",
+      "RoBERTa vs GPT-2: 92.8 - 89.7 = 3.1 points"
+     ],
+     "marks": [
+      {
+       "text": "1.6 points",
+       "color": "green"
+      },
+      {
+       "text": "1.5 points",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Parameter Count",
+     "lines": [
+      "RoBERTa: 125M",
+      "BERT: 110M",
+      "GPT-2: 117M"
+     ],
+     "marks": [
+      {
+       "text": "125M",
+       "color": "blue"
+      },
+      {
+       "text": "110M",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. First, we calculate the accuracy gaps. RoBERTa is 1.6 points more accurate than BERT, and BERT is 1.5 points more accurate than GPT-2. The largest gap, 3.1 points, is between RoBERTa and GPT-2. These differences are modest, so we can't say one model is vastly better than the others."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, let's look at the parameter counts. RoBERTa has 125 million parameters, BERT has 110 million, and GPT-2 has 117 million. The size differences are also relatively small, and they don't perfectly align with the accuracy rankings. For example, even though BERT has fewer parameters than GPT-2, it still achieves higher accuracy."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "One-sentence conclusion",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "RoBERTa has the highest accuracy.",
+      "But, more params do not always mean better accuracy."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So, in this table, RoBERTa shows the highest accuracy. However, it's important to note that a higher parameter count does not necessarily lead to better performance, as we've seen with BERT and GPT-2. Therefore, when choosing a model for this task, consider both its accuracy and its size."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 92280,
+  "total_cost_cny": 0.181681
+ },
+ "seconds": 92.3
+}

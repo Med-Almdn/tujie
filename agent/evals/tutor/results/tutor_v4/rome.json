@@ -1,0 +1,469 @@
+{
+ "input": {
+  "question": "Why did the Western Roman Empire fall?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 217879,
+ "first_sound": 2.8,
+ "lesson": {
+  "title": "Why the Western Roman Empire fell",
+  "goal": "You'll understand that the Western Empire did not collapse from one cause, but from several long pressures that made its government and army too weak to hold the West together.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Not one big crash",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "The four main pressures",
+    "purpose": "definition",
+    "plan": "Name the main causes clearly: political instability, economic weakness, military problems, and outside pressures from migrating and invading groups. Show them as a split diagram around 'Western Empire', with one short line under each: 'many emperors/civil wars', 'heavy taxes/inflation', 'reliance on recruits/less loyalty', 'Goths, Vandals, Huns pressing borders'."
+   },
+   {
+    "id": "b3",
+    "title": "How the spiral worked",
+    "purpose": "analogy",
+    "plan": "Use a concrete analogy of a large house with leaking roof, unpaid guards, and family arguments: any one problem is survivable, but together the house cannot be kept up. Then map it back to Rome: civil wars wasted troops, tax base shrank, frontier defense weakened, more provinces were lost."
+   },
+   {
+    "id": "b4",
+    "title": "A few turning points",
+    "purpose": "example",
+    "plan": "Give a short timeline with 3-4 events: 376 Goths enter empire, 378 Adrianople Roman defeat, 410 sack of Rome by Visigoths, 455 sack by Vandals, 476 Romulus Augustulus deposed. Emphasize these are signs of weakening, not the whole cause by themselves."
+   },
+   {
+    "id": "b5",
+    "title": "A common mistake",
+    "purpose": "mistake",
+    "plan": "Correct the idea that 'barbarians destroyed Rome overnight' or that '476 means all Rome ended.' Contrast West vs East: the Western Empire ended in 476, but the Eastern Roman Empire continued for nearly 1000 more years. Make the warning explicit."
+   },
+   {
+    "id": "b6",
+    "title": "So why did it fall?",
+    "purpose": "summary",
+    "plan": "End with one clean synthesis: the West fell because unstable rule, weaker finances, military strain, and external pressures combined into a self-reinforcing decline. Include the final one-sentence takeaway: 'Rome fell in the West when it could no longer raise money, command loyalty, and defend its provinces at the same time.'"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "The four main pressures",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "Western Empire",
+      "Political instability",
+      "Economic weakness",
+      "Military problems",
+      "Outside pressures"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Political instability",
+       "Economic weakness",
+       "Military problems",
+       "Outside pressures"
+      ],
+      "center": "Western Empire",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "many emperors/civil wars",
+      "heavy taxes/inflation",
+      "reliance on recruits/less loyalty",
+      "Goths, Vandals, Huns pressing borders"
+     ],
+     "marks": [
+      {
+       "text": "many emperors/civil wars",
+       "color": "orange"
+      },
+      {
+       "text": "heavy taxes/inflation",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "To understand why the Western Roman Empire fell, we need to look at four main pressures that were acting on it. Picture the Western Empire at the center, with these pressures surrounding it."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, political instability: there were many emperors and frequent civil wars, which weakened central authority. Next, economic weakness: heavy taxes and inflation made life hard for the people and reduced the empire's financial strength. The military faced its own issues: reliance on foreign recruits led to less loyalty among the troops. Finally, outside pressures from migrating and invading groups like the Goths, Vandals, and Huns constantly pressed against the empire's borders, stretching its defenses thin. Each of these pressures played a significant role in the decline of the Western Empire."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "A common mistake",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Barbarians did not destroy Rome overnight."
+     ],
+     "marks": [
+      {
+       "text": "Barbarians did not destroy Rome overnight.",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "476: West fell",
+      "East continued 1000 years"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "West fell",
+       "Constantinople falls"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "476",
+       "1453"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Don't confuse the fall of the West with the whole of Rome."
+     ],
+     "marks": [
+      {
+       "text": "Don't confuse the fall of the West with the whole of Rome.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now, let's address a common misconception. The idea that barbarians destroyed Rome overnight is a simplification and it's not accurate. The fall of the Western Roman Empire was a much more complex and gradual process."
+    },
+    {
+     "block_id": "e502",
+     "say": "In 476, the last Roman emperor in the West, Romulus Augustulus, was deposed. This date marks the end of the Western Roman Empire. However, it's important to note that the Eastern Roman Empire, with its capital at Constantinople, continued to exist for nearly a thousand more years until 1453. So, 476 does not mean all of Rome ended; it only refers to the Western part."
+    },
+    {
+     "block_id": "e503",
+     "say": "So, don't confuse the fall of the Western Roman Empire with the end of the entire Roman world. The Eastern Empire, also known as the Byzantine Empire, remained a significant power long after the West had fallen. This distinction is crucial for understanding the full history of the Roman Empire."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "A few turning points",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": null,
+     "lines": [
+      "These events show signs of weakening.",
+      "Not the whole cause by themselves."
+     ],
+     "marks": [
+      {
+       "text": "These events show signs of weakening.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, these events are not the sole reasons for the fall of the Western Roman Empire. Instead, they are clear signs of the weakening that had been happening over a long period. The collapse was due to a combination of factors, not just these individual events."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How the spiral worked",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "House analogy",
+     "lines": [
+      "Leaking roof",
+      "Unpaid guards",
+      "Family arguments"
+     ],
+     "marks": [
+      {
+       "text": "Leaking roof",
+       "color": "orange"
+      },
+      {
+       "text": "Unpaid guards",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Leaking roof",
+       "Unpaid guards",
+       "Family arguments"
+      ],
+      "center": "Large House",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Mapping to Rome",
+     "lines": [
+      "Civil wars → wasted troops",
+      "Heavy taxes → shrank tax base",
+      "Frontier defense → weakened",
+      "Lost more provinces"
+     ],
+     "marks": [
+      {
+       "text": "wasted troops",
+       "color": "orange"
+      },
+      {
+       "text": "shrank tax base",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Wasted troops",
+       "Shrinking tax base",
+       "Weakened defense",
+       "Lost provinces"
+      ],
+      "center": "Western Empire",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's use a concrete analogy to understand the pressures on the Western Roman Empire. Imagine a large house with three main issues: a leaking roof, unpaid guards, and family arguments. Each problem alone is manageable, but together, they make it impossible to keep the house in good condition."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now, let's map this back to the Western Roman Empire. Civil wars were like the family arguments, wasting troops and weakening the military. Heavy taxes and inflation, similar to the unpaid guards, led to a shrinking tax base. The frontier defense, like the leaking roof, was weakened, and as a result, more provinces were lost. Together, these pressures created a spiral of decline that the empire could not escape."
+    }
+   ]
+  },
+  "5": {
+   "id": "b6",
+   "title": "So why did it fall?",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "Why did the Western Roman Empire fall?",
+     "lines": [
+      "Unstable rule",
+      "Weaker finances",
+      "Military strain",
+      "External pressures"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "many emperors/civil wars",
+       "heavy taxes/inflation",
+       "reliance on recruits/less loyalty",
+       "Goths, Vandals, Huns pressing borders"
+      ],
+      "center": "Western Empire",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Rome fell in the West when it could no longer raise money, command loyalty, and defend its provinces at the same time."
+     ],
+     "marks": [
+      {
+       "text": "raise money, command loyalty, and defend its provinces",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So why did it fall? Let's summarize. The Western Roman Empire fell because of a combination of factors: unstable rule with many emperors and civil wars, weaker finances due to heavy taxes and inflation, military strain from reliance on less loyal recruits, and external pressures from migrating and invading groups like the Goths, Vandals, and Huns. These pressures combined into a self-reinforcing decline."
+    },
+    {
+     "block_id": "e602",
+     "say": "In one sentence: Rome fell in the West when it could no longer raise money, command loyalty, and defend its provinces at the same time. This is the key takeaway from our lesson."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 151220,
+  "total_cost_cny": 0.208576
+ },
+ "seconds": 151.2
+}

@@ -1,0 +1,579 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 220631,
+ "first_sound": 2.0,
+ "lesson": {
+  "title": "Why these AI milestones mattered",
+  "goal": "You'll see how these four dates mark big jumps in what neural networks could learn and why progress came in waves.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The big picture",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "1958 to 1986: from one neuron to deep learning",
+    "purpose": "definition",
+    "plan": "Explain that the perceptron is a single artificial neuron making a simple decision from weighted inputs, like classifying points with one straight line. Then show why that is limited and how backpropagation in 1986 let many layers learn by sending error backward to adjust weights throughout the network."
+   },
+   {
+    "id": "b3",
+    "title": "2012: why AlexNet was a turning point",
+    "purpose": "example",
+    "plan": "Use image classification as the concrete case: many labeled images, a deep convolutional network, GPU training, and a clear benchmark win on ImageNet. Emphasize that the importance was not just a new model, but visible proof that deep neural nets could beat older hand-crafted approaches at scale."
+   },
+   {
+    "id": "b4",
+    "title": "2017: why Transformers changed the game",
+    "purpose": "analogy",
+    "plan": "Use the analogy of reading a sentence and being able to look at all words at once instead of one-by-one memory. Contrast recurrent processing with attention, and explain that Transformers made sequence tasks like translation and later large language models much more scalable."
+   },
+   {
+    "id": "b5",
+    "title": "How to connect the whole timeline",
+    "purpose": "summary",
+    "plan": "Summarize in one chain: perceptron = basic unit, backprop = training method, AlexNet = large-scale success, Transformer = better sequence architecture. End with one sentence: AI progress came from combining ideas, training, data, compute, and architectures that fit the task."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "How to connect the whole timeline",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Key advances",
+     "lines": [
+      "- Perceptron: basic unit",
+      "- Backprop: training method",
+      "- AlexNet: large-scale success",
+      "- Transformer: sequence architecture"
+     ],
+     "marks": [
+      {
+       "text": "Perceptron: basic unit",
+       "color": "blue"
+      },
+      {
+       "text": "Backprop: training method",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "AI progress came from combining ideas, training, data, compute, and architectures that fit the task."
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "The perceptron introduced the basic unit of artificial neurons. Backpropagation provided a way to train these networks by adjusting weights. AlexNet showed that deep neural networks could achieve large-scale success, especially in image classification. The Transformer changed the game for sequence tasks with its attention mechanism, allowing models to consider all parts of the input at once."
+    },
+    {
+     "block_id": "e502",
+     "say": "So that's why AI progress came in waves. It was the combination of new ideas, effective training methods, more data, increased computational power, and architectures that better suited the tasks at hand."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "1958 to 1986: from one neuron to deep learning",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "The Perceptron (1958)",
+     "lines": [
+      "Single artificial neuron",
+      "Decision from weighted inputs",
+      "Classifies with a line"
+     ],
+     "marks": [
+      {
+       "text": "Single artificial neuron",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 7.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "C",
+        "label": "line",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Limitations of Perceptron",
+     "lines": [
+      "Cannot solve XOR problem",
+      "Only linear separable tasks"
+     ],
+     "marks": [
+      {
+       "text": "Cannot solve XOR problem",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Backpropagation (1986)",
+     "lines": [
+      "Error calculated at output",
+      "Propagated backward",
+      "Weights adjusted in all layers",
+      "Enables deep networks"
+     ],
+     "marks": [
+      {
+       "text": "Enables deep networks",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the key idea: the perceptron is like a single artificial neuron. It makes a decision based on the weighted sum of its inputs. For example, it can classify points using just one straight line."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice the limitation: the perceptron cannot solve the XOR problem. It can only handle tasks where the data is linearly separable, meaning you can draw a single line to separate the classes."
+    },
+    {
+     "block_id": "e203",
+     "say": "In 1986, backpropagation was introduced. This method calculates the error at the output and then propagates it backward through the network. As it goes, it adjusts the weights in all layers. This is crucial because it enables the training of deep neural networks, which can learn much more complex patterns."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "2012: why AlexNet was a turning point",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "2012: AlexNet and Image Classification",
+     "lines": [
+      "Many labeled images",
+      "Deep convolutional network",
+      "Trained on GPUs",
+      "Won ImageNet challenge"
+     ],
+     "marks": [
+      {
+       "text": "Won ImageNet challenge",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Labeled Images",
+       "Convolutional Layers",
+       "GPU Training",
+       "ImageNet Win"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": null,
+     "lines": [
+      "Task: Classify images into 1000 categories",
+      "Data: Over 1 million images, 150,000 for testing",
+      "Model: 8 layers, 650,000 neurons, 60 million parameters",
+      "Result: 15.3% error rate (previous best: 26.2%)"
+     ],
+     "marks": [
+      {
+       "text": "Result: 15.3% error rate (previous best: 26.2%)",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Previous Best",
+       "AlexNet"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       26.2,
+       15.3
+      ],
+      "unit": "% Error Rate",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Visible proof of deep learning's power at scale"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "In 2012, AlexNet was a major breakthrough in image classification. It used a deep convolutional neural network trained with many labeled images. The training was done on GPUs, which significantly sped up the process. Most importantly, it won the ImageNet challenge, showing that deep neural networks could outperform traditional methods."
+    },
+    {
+     "block_id": "e302",
+     "say": "The task was to classify images into one of 1000 categories. The dataset had over 1 million images, with 150,000 reserved for testing. AlexNet was a deep model with 8 layers, 650,000 neurons, and 60 million parameters. The result was a significant improvement, with an error rate of 15.3%, compared to the previous best of 26.2%."
+    },
+    {
+     "block_id": "e303",
+     "say": "The importance of AlexNet wasn't just in its new architecture, but in providing visible proof that deep neural networks could beat older, hand-crafted approaches at a large scale. This was a turning point that sparked further research and development in deep learning."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "2017: why Transformers changed the game",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Reading a sentence",
+     "lines": [
+      "One-by-one memory (RNNs)",
+      "All at once (Transformers)"
+     ],
+     "marks": [
+      {
+       "text": "One-by-one memory (RNNs)",
+       "color": "orange"
+      },
+      {
+       "text": "All at once (Transformers)",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "word 1",
+       "...",
+       "word n"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Attention vs Recurrent Processing",
+     "lines": [
+      "Recurrent: step-by-step",
+      "Attention: parallel, weighted focus"
+     ],
+     "marks": [
+      {
+       "text": "Recurrent: step-by-step",
+       "color": "orange"
+      },
+      {
+       "text": "Attention: parallel, weighted focus",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 1.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 2.0,
+        "y": 1.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": null,
+        "style": "arrow"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": null,
+        "style": "arrow"
+       },
+       {
+        "from": "D",
+        "to": "E",
+        "label": null,
+        "style": "arrow"
+       },
+       {
+        "from": "E",
+        "to": "F",
+        "label": null,
+        "style": "arrow"
+       },
+       {
+        "from": "D",
+        "to": "A",
+        "label": null,
+        "style": "dashed"
+       },
+       {
+        "from": "E",
+        "to": "B",
+        "label": null,
+        "style": "dashed"
+       },
+       {
+        "from": "F",
+        "to": "C",
+        "label": null,
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Why Transformers matter",
+     "lines": [
+      "Scalable sequence tasks",
+      "Better translation, large language models"
+     ],
+     "marks": [
+      {
+       "text": "Scalable sequence tasks",
+       "color": "green"
+      },
+      {
+       "text": "Better translation, large language models",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, let's think about reading a sentence. Previously, with recurrent neural networks, or RNNs, the model processed each word one by one, maintaining a kind of memory as it went along. This was like having to read and remember the sentence word by word. But with Transformers, the model can look at all the words in the sentence at once, which is much more efficient."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the trick: while recurrent processing goes step-by-step, attention allows for parallel, weighted focus. In the figure, the dashed lines represent how each word in the new layer (w1', w2', w3') can directly connect to any word in the previous layer (w1, w2, w3). This means that each word in the new layer can consider all the other words, not just the one right before it."
+    },
+    {
+     "block_id": "e403",
+     "say": "So that's why Transformers changed the game. They made sequence tasks like translation and later, large language models, much more scalable. By allowing the model to consider all parts of the input at once, they significantly improved the efficiency and effectiveness of these tasks."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 152226,
+  "total_cost_cny": 0.199501
+ },
+ "seconds": 152.3
+}

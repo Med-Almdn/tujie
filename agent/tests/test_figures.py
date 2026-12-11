@@ -123,3 +123,21 @@ def test_segments_and_angles_reach_the_app_as_from_not_from_() -> None:
     assert figure is not None
     sent = figure.model_dump_json(by_alias=True)  # as the WebSocket sends every event
     assert '"from":"A"' in sent and '"from":"B"' in sent and "from_" not in sent
+
+
+def test_a_reply_missing_one_closing_brace_is_mended() -> None:
+    from tujie_agent.pipeline.spec_json import extract_object
+    from tujie_agent.pipeline.steps.lesson import block_from
+
+    broken = (
+        '{"blocks": [{"id": "e1", "kind": "note", "lines": ["light spreads"], '
+        '"sketch": {"kind": "figure", "points": [{"name": "A", "x": 0, "y": 0}, '
+        '{"name": "B", "x": 4, "y": 0}], "segments": [{"from": "A", "to": "B"}], '
+        '"say": ["The same beam covers more ground."]}, '
+        '{"id": "e2", "kind": "note", "lines": ["so less heat"], "say": ["Less heat."]}]}'
+    )
+    data = extract_object(broken)
+    assert len(data["blocks"]) == 2
+    first = block_from(data["blocks"][0], 1, 1)
+    assert first is not None and first[1] == ["The same beam covers more ground."]
+    assert first[0].sketch is not None and first[0].sketch.kind == "figure"
