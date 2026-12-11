@@ -323,7 +323,7 @@
     },
     "BoardSketch": {
       "title": "BoardSketch",
-      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit.",
+      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -342,7 +342,10 @@
             "bars",
             "timeline",
             "compare",
-            "code"
+            "code",
+            "plot",
+            "figure",
+            "trace"
           ]
         },
         "items": {
@@ -380,7 +383,7 @@
             }
           },
           "default": [],
-          "description": "table: the rows, the first one is the header. compare: [left, right] pairs, one per point."
+          "description": "table: the rows, the first one is the header. compare: [left, right] pairs, one per point. trace: the header (the variables, the first column the line or step) then one row per step."
         },
         "formula": {
           "type": "string",
@@ -430,7 +433,7 @@
         },
         "code": {
           "type": "string",
-          "description": "code: up to 8 lines, newline-separated."
+          "description": "code, trace: up to 8 lines, newline-separated."
         },
         "language": {
           "type": "string",
@@ -443,6 +446,202 @@
           },
           "default": [],
           "description": "code: the 1-based lines to light up."
+        },
+        "curves": {
+          "type": "array",
+          "default": [],
+          "description": "plot: the functions of x to draw, at most 3.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expr"
+            ],
+            "properties": {
+              "expr": {
+                "type": "string",
+                "description": "In x: numbers, + - * / ^, parentheses, sin cos tan exp ln log sqrt abs, pi, e. E.g. 0.5*x^2 - 1."
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "x_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "plot: [min, max] of x."
+        },
+        "y_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "plot: [min, max] of y; from the curves when absent."
+        },
+        "x_label": {
+          "type": "string",
+          "description": "plot: the x axis."
+        },
+        "y_label": {
+          "type": "string",
+          "description": "plot: the y axis."
+        },
+        "points": {
+          "type": "array",
+          "default": [],
+          "description": "plot, figure: named points, in the plot's or the figure's coordinates.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string",
+                "description": "Written beside the point; the name when absent, nothing when empty."
+              }
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "default": [],
+          "description": "plot, figure: lines between two named points.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "line",
+                  "arrow",
+                  "dashed"
+                ],
+                "default": "line"
+              }
+            }
+          }
+        },
+        "polygons": {
+          "type": "array",
+          "default": [],
+          "description": "figure: shapes through named points, lightly shaded.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "points"
+            ],
+            "properties": {
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "yellow",
+                  "green",
+                  "orange",
+                  "blue",
+                  "pink"
+                ]
+              }
+            }
+          }
+        },
+        "circles": {
+          "type": "array",
+          "default": [],
+          "description": "figure: circles around a named point.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "center",
+              "radius"
+            ],
+            "properties": {
+              "center": {
+                "type": "string"
+              },
+              "radius": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "angles": {
+          "type": "array",
+          "default": [],
+          "description": "figure: the angle at a named point between two others.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "right": {
+                "type": "boolean",
+                "default": false,
+                "description": "Drawn as a small square."
+              }
+            }
+          }
         }
       }
     },

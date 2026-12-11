@@ -272,10 +272,23 @@ export interface BoardMark {
   color: "yellow" | "green" | "orange" | "blue" | "pink";
 }
 /**
- * A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit.
+ * A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step.
  */
 export interface BoardSketch {
-  kind: "cross" | "chain" | "cycle" | "split" | "table" | "formula" | "bars" | "timeline" | "compare" | "code";
+  kind:
+    | "cross"
+    | "chain"
+    | "cycle"
+    | "split"
+    | "table"
+    | "formula"
+    | "bars"
+    | "timeline"
+    | "compare"
+    | "code"
+    | "plot"
+    | "figure"
+    | "trace";
   /**
    * chain, cycle, split, bars, timeline: the labels, in order.
    */
@@ -295,7 +308,7 @@ export interface BoardSketch {
    */
   right?: string;
   /**
-   * table: the rows, the first one is the header. compare: [left, right] pairs, one per point.
+   * table: the rows, the first one is the header. compare: [left, right] pairs, one per point. trace: the header (the variables, the first column the line or step) then one row per step.
    */
   rows?: string[][];
   /**
@@ -325,7 +338,7 @@ export interface BoardSketch {
    */
   dates?: string[];
   /**
-   * code: up to 8 lines, newline-separated.
+   * code, trace: up to 8 lines, newline-separated.
    */
   code?: string;
   /**
@@ -336,6 +349,87 @@ export interface BoardSketch {
    * code: the 1-based lines to light up.
    */
   focus?: number[];
+  /**
+   * plot: the functions of x to draw, at most 3.
+   */
+  curves?: {
+    /**
+     * In x: numbers, + - * / ^, parentheses, sin cos tan exp ln log sqrt abs, pi, e. E.g. 0.5*x^2 - 1.
+     */
+    expr: string;
+    label?: string;
+  }[];
+  /**
+   * plot: [min, max] of x.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  x_range?: [number, number];
+  /**
+   * plot: [min, max] of y; from the curves when absent.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  y_range?: [number, number];
+  /**
+   * plot: the x axis.
+   */
+  x_label?: string;
+  /**
+   * plot: the y axis.
+   */
+  y_label?: string;
+  /**
+   * plot, figure: named points, in the plot's or the figure's coordinates.
+   */
+  points?: {
+    name: string;
+    x: number;
+    y: number;
+    /**
+     * Written beside the point; the name when absent, nothing when empty.
+     */
+    label?: string;
+  }[];
+  /**
+   * plot, figure: lines between two named points.
+   */
+  segments?: {
+    from: string;
+    to: string;
+    label?: string;
+    style?: "line" | "arrow" | "dashed";
+  }[];
+  /**
+   * figure: shapes through named points, lightly shaded.
+   */
+  polygons?: {
+    points: string[];
+    color?: "yellow" | "green" | "orange" | "blue" | "pink";
+  }[];
+  /**
+   * figure: circles around a named point.
+   */
+  circles?: {
+    center: string;
+    radius: number;
+    label?: string;
+  }[];
+  /**
+   * figure: the angle at a named point between two others.
+   */
+  angles?: {
+    at: string;
+    from: string;
+    to: string;
+    label?: string;
+    /**
+     * Drawn as a small square.
+     */
+    right?: boolean;
+  }[];
 }
 export interface AudioEvent {
   event: "audio";

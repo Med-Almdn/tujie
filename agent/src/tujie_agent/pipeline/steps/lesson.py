@@ -39,6 +39,7 @@ from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.early_voice import EarlyClip, EarlyVoice, stop
 from tujie_agent.pipeline.errors import SpecInvalidError, TuJieError
 from tujie_agent.pipeline.events import EventBus
+from tujie_agent.pipeline.figures import CLEANERS
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.pipeline.source_view import NO_SELECTION, source_view
 from tujie_agent.pipeline.spec_json import extract_object, parse_partial
@@ -120,6 +121,8 @@ def _texts(value: object) -> list[str]:
 def _sketch(raw: object) -> BoardSketch | None:
     if not isinstance(raw, dict):
         return None
+    if (clean := CLEANERS.get(str(raw.get("kind")))) is not None:
+        return clean(raw)  # plots, figures, traces: checked point by point
     known = {k: v for k, v in raw.items() if k in BoardSketch.model_fields}
     try:
         return BoardSketch.model_validate(known)

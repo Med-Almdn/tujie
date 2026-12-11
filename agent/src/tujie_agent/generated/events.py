@@ -122,9 +122,74 @@ class Part(BaseModel):
     meaning: str
 
 
+class Curve(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    expr: str
+    """
+    In x: numbers, + - * / ^, parentheses, sin cos tan exp ln log sqrt abs, pi, e. E.g. 0.5*x^2 - 1.
+    """
+    label: str | None = None
+
+
+class Point(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    name: str
+    x: float
+    y: float
+    label: str | None = None
+    """
+    Written beside the point; the name when absent, nothing when empty.
+    """
+
+
+class Segment(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    from_: str = Field(..., alias="from")
+    to: str
+    label: str | None = None
+    style: Literal["line", "arrow", "dashed"] | None = "line"
+
+
+class Polygon(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    points: list[str]
+    color: Literal["yellow", "green", "orange", "blue", "pink"] | None = None
+
+
+class Circle(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    center: str
+    radius: float
+    label: str | None = None
+
+
+class Angle(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    at: str
+    from_: str = Field(..., alias="from")
+    to: str
+    label: str | None = None
+    right: bool | None = False
+    """
+    Drawn as a small square.
+    """
+
+
 class BoardSketch(BaseModel):
     """
-    A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit.
+    A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step.
     """
 
     model_config = ConfigDict(
@@ -141,6 +206,9 @@ class BoardSketch(BaseModel):
         "timeline",
         "compare",
         "code",
+        "plot",
+        "figure",
+        "trace",
     ]
     items: list[str] | None = []
     """
@@ -162,7 +230,7 @@ class BoardSketch(BaseModel):
     """
     rows: list[list[str]] | None = []
     """
-    table: the rows, the first one is the header. compare: [left, right] pairs, one per point.
+    table: the rows, the first one is the header. compare: [left, right] pairs, one per point. trace: the header (the variables, the first column the line or step) then one row per step.
     """
     formula: str | None = None
     """
@@ -186,7 +254,7 @@ class BoardSketch(BaseModel):
     """
     code: str | None = None
     """
-    code: up to 8 lines, newline-separated.
+    code, trace: up to 8 lines, newline-separated.
     """
     language: str | None = None
     """
@@ -195,6 +263,46 @@ class BoardSketch(BaseModel):
     focus: list[int] | None = []
     """
     code: the 1-based lines to light up.
+    """
+    curves: list[Curve] | None = Field([], validate_default=True)
+    """
+    plot: the functions of x to draw, at most 3.
+    """
+    x_range: list[float] | None = Field(None, max_length=2, min_length=2)
+    """
+    plot: [min, max] of x.
+    """
+    y_range: list[float] | None = Field(None, max_length=2, min_length=2)
+    """
+    plot: [min, max] of y; from the curves when absent.
+    """
+    x_label: str | None = None
+    """
+    plot: the x axis.
+    """
+    y_label: str | None = None
+    """
+    plot: the y axis.
+    """
+    points: list[Point] | None = Field([], validate_default=True)
+    """
+    plot, figure: named points, in the plot's or the figure's coordinates.
+    """
+    segments: list[Segment] | None = Field([], validate_default=True)
+    """
+    plot, figure: lines between two named points.
+    """
+    polygons: list[Polygon] | None = Field([], validate_default=True)
+    """
+    figure: shapes through named points, lightly shaded.
+    """
+    circles: list[Circle] | None = Field([], validate_default=True)
+    """
+    figure: circles around a named point.
+    """
+    angles: list[Angle] | None = Field([], validate_default=True)
+    """
+    figure: the angle at a named point between two others.
     """
 
 

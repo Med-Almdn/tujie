@@ -5,6 +5,7 @@
 // No DOM here, so all of it is unit-tested; the glass window draws it.
 import type { BoardSketch } from "./contracts";
 import type { OverlayRect } from "./ipc/channels";
+import { figureShape, plotShape } from "./figures";
 
 export type BoardColor = "yellow" | "green" | "orange" | "blue" | "pink";
 
@@ -105,28 +106,39 @@ export interface SketchLabel {
   align: "start" | "middle" | "end";
   /** The centre label of a split or cross: written larger. */
   main?: boolean;
+  /** Axis numbers and names: written smaller and dimmer. */
+  small?: boolean;
 }
+
+/** How a stroke is drawn: an axis (thin, dim), dashed, or a curve's own colour (1-3). */
+export type StrokeTone = "axis" | "dashed" | "c1" | "c2" | "c3";
 
 export interface SketchShape {
   width: number;
   height: number;
   /** Pen strokes (SVG path data), in drawing order. */
   strokes: string[];
+  /** Per stroke, when not plain chalk. */
+  tones?: (StrokeTone | null)[];
+  /** Shaded areas, drawn under the strokes. */
+  fills?: { d: string; color: BoardColor }[];
+  /** Marked points (small filled dots). */
+  dots?: Point[];
   labels: SketchLabel[];
 }
 
-interface Point {
+export interface Point {
   x: number;
   y: number;
 }
 
 /** A small, repeatable wobble, so strokes look drawn by hand. */
-function wobble(seed: number): number {
+export function wobble(seed: number): number {
   const s = Math.sin(seed * 12.9898) * 43758.5453;
   return (s - Math.floor(s) - 0.5) * 2;
 }
 
-const f = (n: number) => n.toFixed(1);
+export const f = (n: number) => n.toFixed(1);
 
 /** A nearly straight hand-drawn arrow from `a` to `b`: a slightly bowed shaft and an open head. */
 export function handArrow(a: Point, b: Point, seed: number): string[] {
@@ -145,7 +157,7 @@ export function handArrow(a: Point, b: Point, seed: number): string[] {
 }
 
 /** A hand-drawn line (no head). */
-function handLine(a: Point, b: Point, seed: number): string {
+export function handLine(a: Point, b: Point, seed: number): string {
   return handArrow(a, b, seed)[0]!;
 }
 
@@ -156,6 +168,8 @@ export function sketchShape(sketch: BoardSketch, seed = 1): SketchShape | null {
   if (sketch.kind === "split") return splitShape(sketch.center ?? "", sketch.items ?? [], seed);
   if (sketch.kind === "bars") return barsShape(sketch.items ?? [], sketch.values ?? [], sketch.unit ?? "", seed);
   if (sketch.kind === "timeline") return timelineShape(sketch.items ?? [], sketch.dates ?? [], seed);
+  if (sketch.kind === "plot") return plotShape(sketch, seed);
+  if (sketch.kind === "figure") return figureShape(sketch, seed);
   return null;
 }
 

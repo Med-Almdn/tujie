@@ -188,7 +188,7 @@ def create_app(container: Container, token: str) -> FastAPI:
         try:
             while True:
                 event = await hub.next_event(request_id)
-                await websocket.send_text(event.model_dump_json())
+                await websocket.send_text(event.model_dump_json(by_alias=True))
                 if event.event in TERMINAL:
                     break
         except WebSocketDisconnect:

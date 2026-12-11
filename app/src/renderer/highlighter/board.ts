@@ -64,6 +64,18 @@ style.textContent = `
   @keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
   .sketch text { fill: ${palette.white}; font-size: 22px; }
   .sketch text.main { font-size: 25px; }
+  .sketch text.small { font-size: 17px; fill: rgba(243,243,243,0.6); }
+  .sketch path.axis { stroke: rgba(243,243,243,0.5); stroke-width: 1.6; }
+  .sketch path.dashed { stroke-dasharray: 7 6; stroke: rgba(243,243,243,0.85); }
+  .sketch path.c1 { stroke: #FFD86B; stroke-width: 2.8; }
+  .sketch path.c2 { stroke: #7FD1FF; stroke-width: 2.8; }
+  .sketch path.c3 { stroke: #FF9BB8; stroke-width: 2.8; }
+  .sketch path.area { stroke: none; }
+  .sketch circle { fill: ${palette.white}; }
+  .write .sketch path.area, .write .sketch path.dashed, .write .sketch circle { animation: fade 400ms ease-out var(--delay) both; }
+  .trace { display: flex; gap: 0.7em; align-items: flex-start; }
+  .trace .code { margin-top: 0.45em; }
+  .trace table.steps tr:first-child td { color: #FFD86B; }
   .write .sketch text { animation: fade 300ms ease-out var(--delay) both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   .chain { margin-top: 0.3em; line-height: 1.6; }
@@ -210,23 +222,40 @@ function sketchEl(sketch: BoardSketch, seed: number): Element | null {
   if (sketch.kind === "formula") return formulaEl(sketch);
   if (sketch.kind === "compare") return compareEl(sketch);
   if (sketch.kind === "code") return codeEl(sketch);
+  if (sketch.kind === "trace") return traceEl(sketch);
   const shape = sketchShape(sketch, seed);
   if (!shape) return null;
   const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", "sketch");
+  svg.setAttribute("class", `sketch ${sketch.kind}`);
   svg.setAttribute("viewBox", `0 0 ${shape.width} ${shape.height}`);
   svg.style.width = `calc(${shape.width}px * var(--scale, 1))`;
-  for (const d of shape.strokes) {
+  for (const fill of shape.fills ?? []) {
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", fill.d);
+    path.setAttribute("class", "area");
+    path.style.fill = HIGHLIGHT[fill.color];
+    svg.append(path);
+  }
+  shape.strokes.forEach((d, i) => {
     const path = document.createElementNS(SVG, "path");
     path.setAttribute("d", d);
+    const tone = shape.tones?.[i];
+    if (tone) path.setAttribute("class", tone);
     svg.append(path);
+  });
+  for (const dot of shape.dots ?? []) {
+    const circle = document.createElementNS(SVG, "circle");
+    circle.setAttribute("cx", dot.x.toFixed(1));
+    circle.setAttribute("cy", dot.y.toFixed(1));
+    circle.setAttribute("r", "4.5");
+    svg.append(circle);
   }
   for (const label of shape.labels) {
     const text = document.createElementNS(SVG, "text");
     text.setAttribute("x", String(label.x));
     text.setAttribute("y", String(label.y));
     text.setAttribute("text-anchor", label.align);
-    text.setAttribute("class", `${face(label.text)}${label.main ? " main" : ""}`);
+    text.setAttribute("class", `${face(label.text)}${label.main ? " main" : ""}${label.small ? " small" : ""}`);
     text.textContent = label.text;
     svg.append(text);
   }
@@ -301,6 +330,22 @@ function codeEl(sketch: BoardSketch): HTMLDivElement {
   return div;
 }
 
+/** Code beside a table of its variables, one row per step: how the values change. */
+function traceEl(sketch: BoardSketch): HTMLDivElement {
+  const div = el("div", "trace");
+  div.append(
+    codeEl({ kind: "code", code: sketch.code ?? "", ...(sketch.language ? { language: sketch.language } : {}) }),
+  );
+  const table = el("table", `steps ${face((sketch.rows ?? []).flat().join(""))}`);
+  (sketch.rows ?? []).forEach((row) => {
+    const tr = el("tr");
+    for (const cell of row) tr.append(el("td", "", cell));
+    table.append(tr);
+  });
+  div.append(table);
+  return div;
+}
+
 const TAGS = {
   example: { latin: "Example", cjk: "例子" },
   callout: { latin: "Key idea", cjk: "要点" },
@@ -337,7 +382,10 @@ function write(block: HTMLDivElement, start: number): number {
   }
   const svg = block.querySelector("svg.sketch");
   if (svg) {
-    for (const path of svg.querySelectorAll("path")) {
+    for (const path of svg.querySelectorAll<SVGPathElement>("path.area, path.dashed, circle")) {
+      path.style.setProperty("--delay", `${at}ms`); // faded in, not drawn: a dash pattern stays
+    }
+    for (const path of svg.querySelectorAll<SVGPathElement>("path:not(.area):not(.dashed)")) {
       const length = Math.ceil(path.getTotalLength());
       const ms = Math.min(600, Math.max(160, length * 3));
       path.style.strokeDasharray = `${length}`;
