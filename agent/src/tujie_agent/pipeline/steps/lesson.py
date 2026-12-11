@@ -99,6 +99,8 @@ ASIDE_TITLE = 40
 # Pacing of the voice: a moment after each beat to take it in, a breath before each new board.
 BEAT_PAUSE_MS = 450
 BOARD_LEAD_MS = 700
+# A check-in board waits this long after its question, for the learner to think and guess.
+THINK_MS = 6000
 # Formulas are read by OCR alone (no vision model): fractions, powers and sums come out garbled
 # or empty. The writer rebuilds them from the words around them.
 FORMULA_OCR = (
@@ -503,7 +505,13 @@ class LessonStep:
                 continue
             writer = writers[index]
             index += 1
-            voice = opening if index == 1 and opening else self._voice(ctx, bus, writer.outline.id)
+            voice = (
+                opening
+                if index == 1 and opening
+                else self._voice(
+                    ctx, bus, writer.outline.id, think=writer.outline.purpose == "check"
+                )
+            )
             if voice is None:
                 return
             try:
@@ -577,7 +585,9 @@ class LessonStep:
         finally:
             ctx.root.voice_free.set()
 
-    def _voice(self, ctx: RequestContext, bus: EventBus, board_id: str) -> EarlyVoice | None:
+    def _voice(
+        self, ctx: RequestContext, bus: EventBus, board_id: str, think: bool = False
+    ) -> EarlyVoice | None:
         if not isinstance(self._tts, StreamingTts) or self._audio is None:
             return None
         return EarlyVoice(
@@ -590,6 +600,7 @@ class LessonStep:
             shorten=False,
             lead_ms=0 if board_id == "b1" else BOARD_LEAD_MS,
             beat_pause_ms=BEAT_PAUSE_MS,
+            think_ms=THINK_MS if think else 0,
             # The lesson's own boards give way to an answer being voiced; an answer never waits.
             turn=None if ctx.root is not ctx else ctx.voice_free,
         )

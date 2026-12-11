@@ -71,6 +71,7 @@ class EarlyVoice:
         shorten: bool = True,
         lead_ms: int = 0,
         beat_pause_ms: int = 0,
+        think_ms: int = 0,
         turn: asyncio.Event | None = None,
     ) -> None:
         # A lesson board's clip names its board, and says its lines whole (they are written
@@ -81,6 +82,9 @@ class EarlyVoice:
         # line (a beat: one idea, then a moment to take it in).
         self._lead_ms = lead_ms
         self._beat_pause_ms = beat_pause_ms
+        # A check-in board: after the first block's lines (the question), a silence long enough
+        # for the learner to think and guess before the answer is said (and written).
+        self._think_ms = think_ms
         # Waited for before each line, when set: another voice goes first meanwhile.
         self._turn = turn
         self._request_id = request_id
@@ -205,8 +209,14 @@ class EarlyVoice:
 
     async def _run(self) -> EarlyClip | None:
         chars = 0
+        first: str | None = None
+        previous: str | None = None
         while (item := await self._queue.get()) is not None:
             element_id, line = item
+            first = first or element_id
+            if self._think_ms and previous == first and element_id != first:
+                self._silence(self._think_ms)
+            previous = element_id
             if self._turn is not None:
                 await self._turn.wait()
             if not await self._speak(element_id, line):

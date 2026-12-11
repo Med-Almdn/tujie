@@ -121,6 +121,21 @@ async def test_a_lesson_voice_breathes_before_a_board_and_after_each_beat() -> N
     assert clip.duration_ms == 3600
 
 
+async def test_a_check_in_is_silent_after_its_question_so_the_learner_can_guess() -> None:
+    repo = _Repo()
+    voice = EarlyVoice(  # type: ignore[arg-type]
+        "r1", EventBus(), _Voice(), repo, "en", beat_pause_ms=450, think_ms=6000
+    )
+    voice.say("e1", "What happens? Take a moment to think.")  # the question block
+    voice.say("e2", "Here is the answer.")
+    voice.say("e3", "And why.")
+    clip = await voice.result()
+
+    assert clip is not None
+    # 1 s and 0.45 s of pause, then 6 s of thinking before the answer; no gap before the next
+    assert clip.sections == [("e1", 0), ("e2", 7450), ("e3", 8900)]
+
+
 async def test_a_lesson_voice_waits_its_turn_while_an_answer_is_voiced() -> None:
     import asyncio
 

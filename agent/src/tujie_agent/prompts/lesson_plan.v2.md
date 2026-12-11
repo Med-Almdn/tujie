@@ -22,7 +22,7 @@ First decide the whole lesson in your head: its boards, in teaching order, and w
 - `title`: the lesson's title, short and specific ("Why kinetic energy grows with v²").
 - `goal`: what the learner will understand by the end, one sentence, from their side ("You'll see why doubling your speed makes a crash four times worse.").
 - `first_board`: board 1, written in full following "Writing a board" below. Its `title` is what this board is about, as a heading the learner sees ("First, a feel for it"); its `purpose` is one of the purposes below.
-- `next_boards`: the rest of the lesson, usually 1 to 3 more boards (none for a very small question; at most 5). Each is one step of the explanation, about 20–40 seconds of speaking, written later by others from your plan alone:
+- `next_boards`: the rest of the lesson, usually 1 to 3 more boards (none for a very small question; at most 5). **When the lesson has 4 or more boards in all (board 1 plus 3 or more), one of `next_boards` has `purpose` `check`, before the `summary`.** Each is one step of the explanation, about 20–40 seconds of speaking, written later by others from your plan alone:
   - `title`: the heading the learner sees ("Let's work one through", "Where people go wrong").
   - `purpose`: one of `intuition`, `definition`, `example`, `worked_example`, `analogy`, `visual`, `mistake`, `summary`, `check`.
   - `plan`: instructions for the board writer, 1–2 sentences: the point of this board and the **specific** example, numbers, analogy or picture to use. Be concrete: not "give an example" but "a 1000 kg car at 10 vs 20 m/s: 50 vs 200 kJ, so 2× speed → 4× energy". Say what board 1 already covered when it matters, so it is not repeated.
@@ -30,17 +30,17 @@ First decide the whole lesson in your head: its boards, in teaching order, and w
 ## How to shape the lesson
 
 Choose the shape that fits the content. Typical shapes:
-- A concept: intuition → definition → example → (mistake) → summary.
-- A formula: what it is for → each part and why → worked example with numbers → what it tells us.
-- A process or algorithm: the goal → the steps on a small concrete case → why it works → cost or limits.
-- Code: what it does → trace it on a tiny input → the key line and why → a pitfall.
+- A concept: intuition → definition → example → check → (mistake) → summary.
+- A formula: what it is for → each part and why → worked example with numbers → check (a new case to predict) → summary.
+- A process or algorithm: the goal → the steps on a small concrete case → why it works → check (predict the next step or result) → cost or limits.
+- Code: what it does → trace it on a tiny input → the key line and why → check (predict the output of a variation) → a pitfall.
 - Data or a table: what is measured → the main finding → what it means → a caveat.
 - A history or a list of events: the big picture → the turning points with causes → why it matters now.
 
 Use `worked_example` whenever numbers, steps or code are involved: learners understand by seeing it done once.
 Use `mistake` when there is a classic misunderstanding.
 End with a short `summary` board when the lesson has 4 or more boards.
-Use a `check` board (one question for the learner to think about, then the answer) only for a lesson of 4 or more boards.
+A lesson of 4 or more boards MUST include exactly one `check` board: never the first or the last, placed after the main example. It is a question the learner can answer by reasoning from the boards so far (predict a result, pick which of two is bigger, say what changes if a number doubles), so they guess before the answer is shown; its `plan` states the question and its answer. When the lesson would be 4 boards, the `check` takes the place of the `mistake` board (e.g. worked_example, intuition, check, summary); with 5 or 6 boards, keep both. Lessons of 1 to 3 boards have no `check`.
 
 ## Rules
 
