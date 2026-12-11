@@ -21,7 +21,8 @@ pipeline:
     one: [ingest, read_formula, look, pick, cache, fill_all, check, repair, publish, script, narrate, remember]
     # The tutor: a lesson of 1-6 boards (plan, then every board written at once), each board
     # spoken as soon as its first block is written. See docs/plan-tutor.md.
-    tutor: [ingest, read_formula, look, pick, lesson]
+    # No vision model: formulas are taken as OCR reads them (a vision call cost 7-8 s at the start).
+    tutor: [ingest, pick, lesson]
     # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
     # a fixture source, else fixture_spec). Used by the tests and for offline demos.
     # `script` there has no model: each element's script is its label.

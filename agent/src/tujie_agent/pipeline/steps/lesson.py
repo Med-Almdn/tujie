@@ -66,6 +66,14 @@ MAX_BLOCKS = 6
 # something within about a second. Its own id: it reveals no block of the board.
 OPENERS = {"en": "Let's take this slowly.", "zh": "我们慢慢来看。"}
 OPENER_ID = "e100"
+# Formulas are read by OCR alone (no vision model): fractions, powers and sums come out garbled
+# or empty. The writer rebuilds them from the words around them.
+FORMULA_OCR = (
+    "Formula regions were read by plain OCR, which garbles fractions, powers, roots and sums "
+    "(e.g. '2 Ek = it-nv' for E_k = 1/2 m v^2) or loses them. Rebuild each formula from the "
+    "text around it and what the field standardly writes. Write the correct formula on the "
+    "board; if it is uncertain which formula it was, say on the board which one you assume."
+)
 
 
 # ---- reading the model's replies ---------------------------------------------------------------
@@ -281,6 +289,10 @@ class LessonStep:
             payload["selection"] = source_view(ctx.source, self._max_chars)
         if ctx.page_context:
             payload["page_context"] = ctx.page_context
+        if ctx.source.origin == "ocr" and any(
+            r.kind == "formula" and not r.latex for r in ctx.source.regions
+        ):
+            payload["formula_note"] = FORMULA_OCR
         return payload
 
     def plan_messages(self, ctx: RequestContext) -> list[Message]:
