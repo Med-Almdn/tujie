@@ -116,7 +116,7 @@ def test_segments_and_angles_reach_the_app_as_from_not_from_() -> None:
                 {"name": "B", "x": 1, "y": 0},
                 {"name": "C", "x": 0, "y": 1},
             ],
-            "segments": [{"from": "A", "to": "B"}],
+            "segments": [{"from": "A", "to": "B", "label": "side"}],
             "angles": [{"at": "A", "from": "B", "to": "C", "right": True}],
         }
     )
@@ -132,7 +132,8 @@ def test_a_reply_missing_one_closing_brace_is_mended() -> None:
     broken = (
         '{"blocks": [{"id": "e1", "kind": "note", "lines": ["light spreads"], '
         '"sketch": {"kind": "figure", "points": [{"name": "A", "x": 0, "y": 0}, '
-        '{"name": "B", "x": 4, "y": 0}], "segments": [{"from": "A", "to": "B"}], '
+        '{"name": "B", "x": 4, "y": 0}], '
+        '"segments": [{"from": "A", "to": "B", "label": "ground"}], '
         '"say": ["The same beam covers more ground."]}, '
         '{"id": "e2", "kind": "note", "lines": ["so less heat"], "say": ["Less heat."]}]}'
     )
@@ -141,3 +142,40 @@ def test_a_reply_missing_one_closing_brace_is_mended() -> None:
     first = block_from(data["blocks"][0], 1, 1)
     assert first is not None and first[1] == ["The same beam covers more ground."]
     assert first[0].sketch is not None and first[0].sketch.kind == "figure"
+
+
+def test_a_figure_with_only_point_letters_is_refused() -> None:
+    from tujie_agent.pipeline.figures import clean_figure
+
+    pts = [
+        {"name": "A", "x": 0, "y": 0},
+        {"name": "B", "x": 4, "y": 0},
+        {"name": "C", "x": 2, "y": 3},
+    ]
+    bare = {"points": pts, "polygons": [{"points": ["A", "B", "C"]}]}
+    assert clean_figure(bare) is None
+    worded = {**bare, "segments": [{"from": "A", "to": "B", "label": "base = 4"}]}
+    assert clean_figure(worded) is not None
+
+
+def test_flat_polygons_and_zero_length_segments_are_dropped() -> None:
+    from tujie_agent.pipeline.figures import clean_figure
+
+    pts = [
+        {"name": "A", "x": 0, "y": 0},
+        {"name": "B", "x": 2, "y": 0},
+        {"name": "C", "x": 4, "y": 0},
+        {"name": "D", "x": 0, "y": 0},
+    ]
+    sketch = clean_figure(
+        {
+            "points": pts,
+            "polygons": [{"points": ["A", "B", "C"]}],
+            "segments": [
+                {"from": "A", "to": "D", "label": "nothing"},
+                {"from": "A", "to": "C", "label": "ground"},
+            ],
+        }
+    )
+    assert sketch is not None
+    assert sketch.polygons == [] and [s.to for s in sketch.segments] == ["C"]

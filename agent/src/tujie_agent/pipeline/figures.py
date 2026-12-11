@@ -125,15 +125,28 @@ def clean_plot(raw: dict[str, Any]) -> BoardSketch | None:
     return BoardSketch.model_validate(data)
 
 
+def _flat(corners: list[tuple[float, float]]) -> bool:
+    """True when the polygon has (almost) no area: its corners lie on one line."""
+    area = 0.0
+    for (x1, y1), (x2, y2) in zip(corners, corners[1:] + corners[:1], strict=True):
+        area += x1 * y2 - x2 * y1
+    xs, ys = [c[0] for c in corners], [c[1] for c in corners]
+    span = max(max(xs) - min(xs), max(ys) - min(ys), 1e-9)
+    return abs(area) / 2 < 0.02 * span * span
+
+
 def clean_figure(raw: dict[str, Any]) -> BoardSketch | None:
     points = _points(raw)
     names = {p["name"] for p in points}
-    segments = _segments(raw, names)
+    where = {p["name"]: (p["x"], p["y"]) for p in points}
+    segments = [s for s in _segments(raw, names) if where[s["from"]] != where[s["to"]]]
     polygons: list[dict[str, Any]] = []
     for poly in _dicts(raw.get("polygons"), MAX_POLYGONS):
         corners = [_name(n) for n in poly.get("points") or [] if isinstance(n, str)]
         if len(corners) < 3 or any(c not in names for c in corners):
             continue
+        if _flat([where[c] for c in corners]):
+            continue  # corners on one line: no shape to shade
         polygon: dict[str, Any] = {"points": corners}
         if poly.get("color") in COLORS:
             polygon["color"] = poly["color"]
@@ -163,6 +176,10 @@ def clean_figure(raw: dict[str, Any]) -> BoardSketch | None:
         angles.append(angle)
     if len(points) < 2 or not (segments or polygons or circles):
         return None  # points alone are not a figure
+    worded = [x.get("label") for x in (*segments, *circles, *angles)]
+    worded += [p.get("label") for p in points if len(p.get("label") or "") > 1]
+    if not any(worded):
+        return None  # only point letters: nothing says what the shapes stand for
     return BoardSketch.model_validate(
         {
             "kind": "figure",
