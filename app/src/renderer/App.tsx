@@ -13,6 +13,7 @@ import { Recorder } from "./services/Recorder";
 import { demoEvents } from "./state/demo";
 import { DEMO_CLIP, recordedEvents } from "@shared/demoRun";
 import {
+  comeBackPoint,
   glassSceneAt,
   lessonBoardAt,
   revealAt,
@@ -111,8 +112,9 @@ export function App() {
     [audio, client],
   );
   // While an answer is coming: the boards the lesson had when the question was asked. The first
-  // clip of a board not among them is the answer's: the voice goes to it at once.
-  const asideRef = useRef<Set<string> | null>(null);
+  // clip of a board not among them is the answer's: the voice goes to it at once, then comes
+  // back to where it was stopped (`comeBack`: that clip, from the start of the block it was on).
+  const asideRef = useRef<{ boards: Set<string>; comeBack?: { clip: number; ms: number } } | null>(null);
 
   // Settings: load once, follow changes from the tray.
   useEffect(() => {
@@ -268,12 +270,12 @@ export function App() {
     for (const clip of fresh)
       audio().enqueue({ elementId: clip.elementId, url: clipUrl(clip.url), boardId: clip.boardId });
     const asked = asideRef.current;
-    const answer = asked ? fresh.findIndex((clip) => clip.boardId && !asked.has(clip.boardId)) : -1;
+    const answer = asked ? fresh.findIndex((clip) => clip.boardId && !asked.boards.has(clip.boardId)) : -1;
     if (answer >= 0) {
       asideRef.current = null;
       pinnedRef.current = null;
       wholeRef.current = false;
-      audio().jump(first + answer);
+      audio().jump(first + answer, asked?.comeBack);
     }
   }, [audio, clipUrl, state.narration]);
 
@@ -390,8 +392,12 @@ export function App() {
         // Mid-lesson: the voice stops where it is; the answer comes as a board after this one.
         const queue = audio();
         const at = pinnedRef.current ?? lessonBoardAt(stateRef.current, queue.now() ?? lastHeadRef.current) ?? 0;
+        const head = queue.now();
         if (queue.isBusy()) queue.pause();
-        asideRef.current = new Set(lesson.outline.map((b) => b.id));
+        asideRef.current = {
+          boards: new Set(lesson.outline.map((b) => b.id)),
+          comeBack: comeBackPoint(stateRef.current.narration, head, lesson.outline[at]?.id) ?? undefined,
+        };
         dispatch({ event: "local_aside_started", question: request.question });
         const question = request.question;
         void runAside((agent, onEvent) =>

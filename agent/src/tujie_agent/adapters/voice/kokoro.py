@@ -124,11 +124,57 @@ def build_forms(lexicon: Path, target: Path) -> None:
 
 
 ACRONYM = re.compile(r"\b([A-Z]{2,6})(s?)\b")
+WORD = re.compile(r"[A-Za-z][A-Za-z']*")
+CAMEL = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
+LETTERS_THEN_CAPS = re.compile(r"[a-z]{1,2}[A-Z]{2,5}s?")  # mRNA, tRNAs
+
+
+def split_compound(word: str, known: set[str] | frozenset[str]) -> list[str] | None:
+    """2 or 3 known words that make up `word` ("softmax": soft max, "kilojoules": kilo
+    joules), fewest parts first, then the longest first part; None if there are none. Parts are
+    3+ letters: shorter ones match almost anything and read as noise."""
+
+    def parts(rest: str, left: int) -> list[str] | None:
+        if len(rest) >= 3 and rest in known:
+            return [rest]
+        if left == 1:
+            return None
+        for cut in range(len(rest) - 3, 2, -1):
+            head = rest[:cut]
+            if head in known and (tail := parts(rest[cut:], left - 1)) is not None:
+                return [head, *tail]
+        return None
+
+    for most in (2, 3):
+        found = parts(word.lower(), most)
+        if found is not None and len(found) > 1:
+            return found
+    return None
+
+
+def mend_word(word: str, known: set[str] | frozenset[str]) -> str:
+    """A word the lexicon lacks, said with words it has: Kokoro skips unknown words silently."""
+    if len(word) < 3 or word.lower() in known or word in known:
+        return word
+    bare = word.strip("'")
+    if bare != word:
+        return mend_word(bare, known)
+    if LETTERS_THEN_CAPS.fullmatch(word):
+        plural = word.endswith("s")
+        return " ".join(word.removesuffix("s") if plural else word) + ("'s" if plural else "")
+    pieces = CAMEL.findall(word)
+    if len(pieces) > 1 and "".join(pieces) == word:  # AlexNet, ImageNet, RoBERTa
+        return " ".join(mend_word(piece, known) for piece in pieces)
+    if word.isupper() and len(word) <= 6:
+        return " ".join(word)
+    found = split_compound(word, known)
+    return " ".join(found) if found else word
 
 
 def speakable(text: str, known: set[str] | frozenset[str] = frozenset()) -> str:
     """Kokoro reads a few symbols badly: say them as words. An acronym it does not know
-    ("UDP") is spelled out letter by letter, or it would be skipped."""
+    ("UDP") is spelled out letter by letter, and an unknown compound is said in its known parts
+    ("softmax": soft max), or it would be skipped."""
     # Its lexicon knows "we'll", not "we’ll": a curly apostrophe made it skip the whole word.
     for curly in "’‘ʼ":
         text = text.replace(curly, "'")
@@ -143,6 +189,7 @@ def speakable(text: str, known: set[str] | frozenset[str] = frozenset()) -> str:
             return " ".join(letters) + ("'s" if plural else "")
 
         text = ACRONYM.sub(spell, text)
+        text = WORD.sub(lambda match: mend_word(match.group(0), known), text)
     return " ".join(text.split())
 
 

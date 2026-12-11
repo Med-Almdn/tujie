@@ -10,6 +10,7 @@ import base64
 import binascii
 import logging
 import os
+import re
 import secrets
 from pathlib import Path
 
@@ -52,6 +53,30 @@ from tujie_agent.runtime_models import (
 log = logging.getLogger(__name__)
 
 UNPROCESSABLE = 422  # Starlette renamed the constant; the number is stable
+
+
+BYTE_RANGE = re.compile(r"bytes=(\d*)-(\d*)")
+
+
+def clip_response(data: bytes, mime_type: str, range_header: str) -> Response:
+    """A finished clip, whole or the byte range asked for: <audio> seeks with ranges (the voice
+    picks a board up part-way after the learner's question was answered)."""
+    headers = {"Cache-Control": "no-store", "Accept-Ranges": "bytes"}
+    match = BYTE_RANGE.fullmatch(range_header.strip())
+    if not match or not data or match.group(1) == match.group(2) == "":
+        return Response(content=data, media_type=mime_type, headers=headers)
+    first, last = match.groups()
+    size = len(data)
+    if first == "":  # the last N bytes
+        start, end = max(size - int(last), 0), size - 1
+    else:
+        start, end = int(first), min(int(last), size - 1) if last else size - 1
+    if start >= size or start > end:
+        return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+    headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+    return Response(
+        content=data[start : end + 1], status_code=206, media_type=mime_type, headers=headers
+    )
 
 
 def create_app(container: Container, token: str) -> FastAPI:
@@ -162,7 +187,9 @@ def create_app(container: Container, token: str) -> FastAPI:
         )
 
     @app.get("/audio/{audio_id}", dependencies=[Depends(require_query_token)])
-    async def audio(audio_id: str) -> Response:
+    async def audio(
+        audio_id: str, range_header: str = Header(default="", alias="Range")
+    ) -> Response:
         # A clip still being made is sent as it arrives, so the voice starts early.
         live = container.audio.live(audio_id)
         if live is not None:
@@ -174,7 +201,7 @@ def create_app(container: Container, token: str) -> FastAPI:
         if clip is None:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown audio")
         data, mime_type = clip
-        return Response(content=data, media_type=mime_type, headers={"Cache-Control": "no-store"})
+        return clip_response(data, mime_type, range_header)
 
     @app.websocket("/stream/{request_id}")
     async def stream(websocket: WebSocket, request_id: str) -> None:

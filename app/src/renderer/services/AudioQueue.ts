@@ -10,8 +10,22 @@ export interface Clip {
   boardId?: string | null;
 }
 
+/** A clip played again from part-way, right after another one (see `jump`'s `comeBack`). */
+interface Replay extends Clip {
+  /** Its index among the clips enqueued (like `now().clip`). */
+  source: number;
+  startMs: number;
+  /** Played right after this clip, before what comes after it. */
+  after: Clip;
+}
+
+function isReplay(clip: Clip): clip is Replay {
+  return "source" in clip;
+}
+
 export interface Player {
-  play(url: string, onEnded: () => void): void;
+  /** Plays from `startMs` into the clip (0 when left out). */
+  play(url: string, onEnded: () => void, startMs?: number): void;
   stop(): void;
   pause(): void;
   resume(): void;
@@ -22,12 +36,22 @@ export interface Player {
 export class HtmlAudioPlayer implements Player {
   private audio: HTMLAudioElement | null = null;
 
-  play(url: string, onEnded: () => void): void {
+  play(url: string, onEnded: () => void, startMs = 0): void {
     this.stop();
     const audio = new Audio(url);
     audio.onended = onEnded;
     audio.onerror = onEnded; // a broken clip must not block the rest
     this.audio = audio;
+    if (startMs > 0) {
+      // A clip still being streamed cannot seek: it is then played from its start.
+      audio.addEventListener(
+        "loadedmetadata",
+        () => {
+          if (Number.isFinite(audio.duration) && audio.duration * 1000 > startMs) audio.currentTime = startMs / 1000;
+        },
+        { once: true },
+      );
+    }
     void audio.play().catch(onEnded);
   }
 
@@ -114,8 +138,16 @@ export class AudioQueue {
     this.order = order;
   }
 
-  /** Plays clip `index` (counted like `now().clip`) from its start, then the ones after it. */
-  jump(index: number): boolean {
+  /** Where a clip is played: its board's place, or just after the clip a replay follows. */
+  private rank(clip: Clip): number {
+    if (isReplay(clip)) return this.rank(clip.after) + 0.5;
+    return this.order ? this.order(clip) : this.history.indexOf(clip);
+  }
+
+  /** Plays clip `index` (counted like `now().clip`) from its start, then the ones after it.
+   * With `comeBack`, clip `comeBack.clip` is played again from `comeBack.ms` right after it:
+   * the board the learner asked on goes on where it was stopped, after the answer. */
+  jump(index: number, comeBack?: { clip: number; ms: number }): boolean {
     const clip = this.history[index];
     if (!clip) return false;
     const order = this.order;
@@ -124,6 +156,12 @@ export class AudioQueue {
           (other, i) => i !== index && (order(other) > order(clip) || (order(other) === order(clip) && i > index)),
         )
       : this.history.slice(index + 1);
+    const back = comeBack ? this.history[comeBack.clip] : undefined;
+    if (back && comeBack && back !== clip) {
+      const { clip: source, ms } = comeBack;
+      const replay: Replay = { ...back, source, startMs: ms, after: clip };
+      after.push(replay);
+    }
     this.pending.splice(0, this.pending.length, ...after);
     this.paused = false;
     this.player.stop();
@@ -146,18 +184,19 @@ export class AudioQueue {
    * how far into it; null when nothing is playing. */
   now(): Playhead | null {
     if (!this.current) return null;
-    return { clip: this.history.indexOf(this.current), ms: this.player.position() };
+    const clip = isReplay(this.current) ? this.current.source : this.history.indexOf(this.current);
+    return { clip, ms: this.player.position() };
   }
 
   private next(): void {
     let at = 0;
-    const order = this.order;
-    if (order) {
-      for (let i = 1; i < this.pending.length; i++) if (order(this.pending[i]!) < order(this.pending[at]!)) at = i;
+    if (this.order || this.pending.some(isReplay)) {
+      for (let i = 1; i < this.pending.length; i++)
+        if (this.rank(this.pending[i]!) < this.rank(this.pending[at]!)) at = i;
     }
     const clip = this.pending.splice(at, 1)[0] ?? null;
     this.current = clip;
     this.onSpeaking(clip?.elementId ?? null);
-    if (clip) this.player.play(clip.url, () => this.next());
+    if (clip) this.player.play(clip.url, () => this.next(), isReplay(clip) ? clip.startMs : 0);
   }
 }

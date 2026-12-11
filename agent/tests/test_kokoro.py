@@ -124,3 +124,20 @@ def test_unknown_acronyms_are_spelled_and_known_ones_kept() -> None:
     assert speakable("TCP vs UDP", {"tcp"}) == "TCP vs U D P"
     assert speakable("two ACKs", {"tcp"}) == "two A C K's"
     assert speakable("UDP") == "UDP"  # without a word list nothing is spelled
+
+
+def test_a_word_the_voice_lacks_is_said_in_parts_it_knows() -> None:
+    from tujie_agent.adapters.voice.kokoro import mend_word
+
+    known = {"soft", "max", "kilo", "joules", "back", "propagation", "image", "net", "the", "it"}
+    assert mend_word("softmax", known) == "soft max"
+    assert mend_word("Kilojoules", known) == "kilo joules"
+    assert mend_word("backpropagation", known) == "back propagation"
+    assert (
+        mend_word("ImageNet", known) == "image net" or mend_word("ImageNet", known) == "Image Net"
+    )
+    assert mend_word("mRNA", known) == "m R N A"
+    assert mend_word("'it'", known) == "it"
+    assert mend_word("the", known) == "the"
+    assert mend_word("Odoacer", known) == "Odoacer"  # nothing to split: left as it is
+    assert speakable("Softmax uses kilojoules", known | {"uses"}) == "soft max uses kilo joules"

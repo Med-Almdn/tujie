@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Source } from "@shared/contracts";
-import { glassSceneAt, marksAt, revealAt, revealKey, sceneKey } from "@renderer/state/conductor";
+import { comeBackPoint, glassSceneAt, marksAt, revealAt, revealKey, sceneKey } from "@renderer/state/conductor";
 import { initialPanelState, type NarrationClip } from "@renderer/state/panelState";
 
 type B = [number, number, number, number];
@@ -152,5 +152,26 @@ describe("the diagram reveal", () => {
   it("never hides an element the narration does not speak about", () => {
     const partial = { ...state, script: script.slice(0, 1), narration: narration.slice(0, 2) };
     expect(revealAt(partial, { clip: -1, ms: 0 })?.hidden).toEqual(["e1"]);
+  });
+});
+
+describe("coming back after an answer", () => {
+  const clip = (boardId: string, sections: number[]): NarrationClip => ({
+    elementId: "e101",
+    url: "u",
+    durationMs: 9000,
+    part: null,
+    marks: [],
+    sections: sections.map((ms, i) => ({ elementId: `e10${i + 1}`, ms })),
+    boardId,
+  });
+  it("starts again at the block that was being spoken", () => {
+    const narration = [clip("b1", [0, 1200, 3000]), clip("b2", [0])];
+    expect(comeBackPoint(narration, { clip: 0, ms: 2500 }, "b1")).toEqual({ clip: 0, ms: 1200 });
+    expect(comeBackPoint(narration, { clip: 0, ms: 400 }, "b1")).toEqual({ clip: 0, ms: 0 });
+  });
+  it("does not come back to a board the learner had left", () => {
+    expect(comeBackPoint([clip("b1", [0])], { clip: 0, ms: 500 }, "b2")).toBeNull();
+    expect(comeBackPoint([clip("b1", [0])], null, "b1")).toBeNull();
   });
 });

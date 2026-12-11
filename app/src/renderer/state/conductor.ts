@@ -26,6 +26,20 @@ export function lessonBoardAt(state: Pick<PanelState, "narration" | "lesson">, h
   return index >= 0 ? index : null;
 }
 
+/** Where the voice picks a board up again after the learner's question was answered: the clip it
+ * was stopped in, from the start of the block being spoken (heard again whole, so the sentence
+ * makes sense). Null when it was not speaking `boardId` (the learner had moved to another board). */
+export function comeBackPoint(
+  narration: NarrationClip[],
+  head: Playhead | null,
+  boardId: string | undefined,
+): { clip: number; ms: number } | null {
+  const clip = head ? narration[head.clip] : undefined;
+  if (!head || !clip || !boardId || clip.boardId !== boardId) return null;
+  const starts = clip.sections.map((section) => section.ms).filter((ms) => ms <= head.ms);
+  return { clip: head.clip, ms: starts.length > 0 ? Math.max(...starts) : 0 };
+}
+
 /** One element's turn in the narration: a clip, or one section of a clip that explains several. */
 interface Turn {
   elementId: string;

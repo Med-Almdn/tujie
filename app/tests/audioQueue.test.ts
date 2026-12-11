@@ -4,8 +4,9 @@ import { AudioQueue, type Player } from "@renderer/services/AudioQueue";
 class FakePlayer implements Player {
   played: string[] = [];
   private onEnded: (() => void) | null = null;
-  play(url: string, onEnded: () => void) {
-    this.played.push(url);
+  play(url: string, onEnded: () => void, startMs = 0) {
+    this.played.push(startMs ? `${url}@${startMs}` : url);
+    this.ms = startMs;
     this.onEnded = onEnded;
   }
   stop() {
@@ -118,5 +119,23 @@ describe("AudioQueue", () => {
     player.finish();
     player.finish();
     expect(player.played).toEqual(["one", "answer", "three"]);
+  });
+
+  it("after the answer, goes back to the board it was asked on, from where it stopped", () => {
+    const player = new FakePlayer();
+    const queue = new AudioQueue(player, () => undefined);
+    const outline = ["b1", "b101", "b2"];
+    queue.setOrder((clip) => outline.indexOf(clip.boardId ?? ""));
+    queue.enqueue({ elementId: "e101", url: "one", boardId: "b1" });
+    queue.enqueue({ elementId: "e201", url: "two", boardId: "b2" });
+    queue.pause();
+    queue.enqueue({ elementId: "e10101", url: "answer", boardId: "b101" });
+    queue.jump(2, { clip: 0, ms: 1200 });
+    player.finish();
+    expect(queue.now()?.clip).toBe(0); // the glass shows board 1 again, at 1.2 s
+    expect(queue.now()?.ms).toBe(1200);
+    player.finish();
+    player.finish();
+    expect(player.played).toEqual(["one", "answer", "one@1200", "two"]);
   });
 });

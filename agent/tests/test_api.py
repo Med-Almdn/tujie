@@ -249,6 +249,24 @@ def test_audio_is_served_with_the_query_token(settings: Settings) -> None:
     assert client.get(f"/audio/missing?token={TOKEN}").status_code == 404
 
 
+def test_a_finished_clip_is_served_in_ranges_so_the_voice_can_start_part_way(
+    settings: Settings,
+) -> None:
+    container = _container(settings)
+    audio_id = container.audio.put(b"0123456789", "audio/wav")
+    client = _client(settings, container)
+    url = f"/audio/{audio_id}?token={TOKEN}"
+
+    part = client.get(url, headers={"Range": "bytes=4-"})
+    assert part.status_code == 206
+    assert part.content == b"456789"
+    assert part.headers["content-range"] == "bytes 4-9/10"
+    assert client.get(url, headers={"Range": "bytes=2-3"}).content == b"23"
+    assert client.get(url, headers={"Range": "bytes=-3"}).content == b"789"
+    assert client.get(url, headers={"Range": "bytes=12-"}).status_code == 416
+    assert client.get(url).headers["accept-ranges"] == "bytes"
+
+
 # --- live pipeline through the API ------------------------------------------------------------
 
 
