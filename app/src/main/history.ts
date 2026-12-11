@@ -6,6 +6,13 @@ import { join, normalize, relative, sep } from "node:path";
 import { app } from "electron";
 import type { HistoryEntry } from "@shared/ipc/channels";
 import { LESSON_SUFFIX, parseLessonRecord, type LessonRecord } from "@shared/lessonRecord";
+import {
+  fixWavSizes,
+  VOICE_FOLDER_SUFFIX,
+  voiceFileName,
+  type SavedVoiceClip,
+  type VoiceClipData,
+} from "@shared/lessonVoice";
 
 export function defaultHistoryDir(): string {
   return join(app.getPath("documents"), "TuJie History");
@@ -85,7 +92,38 @@ export function deleteHistory(dir: string, file: string): boolean {
   if (!full || !existsSync(full)) return false;
   rmSync(full);
   rmSync(sidecar(full), { force: true });
+  rmSync(voiceFolder(full), { recursive: true, force: true });
   return true;
+}
+
+/** Where a lesson's board clips are kept, beside its Markdown file. */
+function voiceFolder(markdownPath: string): string {
+  return markdownPath.replace(/\.md$/i, VOICE_FOLDER_SUFFIX);
+}
+
+/** Saves the board clips; returns what the record lists of them (clips that are not a board's,
+ * or empty, are skipped). */
+function writeVoice(markdownPath: string, clips: VoiceClipData[]): SavedVoiceClip[] {
+  const saved: SavedVoiceClip[] = [];
+  for (const clip of clips) {
+    const name = voiceFileName(clip.boardId, clip.mime);
+    if (!name || !(clip.data instanceof Uint8Array) || clip.data.length === 0) continue;
+    mkdirSync(voiceFolder(markdownPath), { recursive: true });
+    writeFileSync(join(voiceFolder(markdownPath), name), fixWavSizes(clip.data));
+    saved.push({ boardId: clip.boardId, file: name, durationMs: clip.durationMs, sections: clip.sections });
+  }
+  return saved;
+}
+
+/** A saved board's clip, or null. */
+export function readVoice(dir: string, file: string, boardId: string): Uint8Array | null {
+  const full = inside(dir, file);
+  const record = readLesson(dir, file);
+  const clip = record?.voice?.find((v) => v.boardId === boardId);
+  if (!full || !clip || voiceFileName(clip.boardId, "audio/wav") === null) return null;
+  const path = join(voiceFolder(full), clip.file);
+  if (!/^b\d{1,4}\.(wav|mp3|ogg)$/.test(clip.file) || !existsSync(path)) return null;
+  return new Uint8Array(readFileSync(path));
 }
 
 /** Where a lesson's boards are kept, beside its Markdown file. */
@@ -125,12 +163,14 @@ export function writeLesson(
   markdown: string,
   record: LessonRecord,
   file?: string,
+  voice: VoiceClipData[] = [],
 ): string {
   const again = file ? inside(dir, file) : null;
   const saved = again && existsSync(again) ? file! : writeHistory(dir, day, name, markdown);
   const full = inside(dir, saved)!;
   if (saved === file) writeFileSync(full, markdown, "utf8");
-  writeFileSync(sidecar(full), JSON.stringify(record), "utf8");
+  const clips = writeVoice(full, voice);
+  writeFileSync(sidecar(full), JSON.stringify({ ...record, voice: clips }), "utf8");
   return saved;
 }
 

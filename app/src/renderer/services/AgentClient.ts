@@ -49,7 +49,9 @@ export class AgentClient {
   /** The glossary saved for one document; empty if the agent has none or does not support it. */
   async glossary(documentId: string): Promise<GlossaryResponse> {
     try {
-      return await this.request<GlossaryResponse>(`/document/${encodeURIComponent(documentId)}/glossary`, { method: "GET" });
+      return await this.request<GlossaryResponse>(`/document/${encodeURIComponent(documentId)}/glossary`, {
+        method: "GET",
+      });
     } catch (error) {
       if (error instanceof NotSupportedError) return { document_id: documentId, entries: [] };
       throw error;
@@ -61,6 +63,19 @@ export class AgentClient {
     const absolute = /^https?:\/\//.test(url) ? url : `${this.info.baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
     if (!absolute.startsWith(this.info.baseUrl)) return absolute;
     return `${absolute}${absolute.includes("?") ? "&" : "?"}token=${encodeURIComponent(this.info.token)}`;
+  }
+
+  /** A clip's bytes (to keep it with a saved lesson); null when the agent no longer has it. A clip
+   * still being made is read to its end. */
+  async audioBytes(url: string): Promise<{ data: Uint8Array; mime: string } | null> {
+    const absolute = this.audioUrl(url);
+    if (!absolute.startsWith(this.info.baseUrl)) return null;
+    const response = await this.fetchImpl(absolute);
+    if (!response.ok) return null;
+    return {
+      data: new Uint8Array(await response.arrayBuffer()),
+      mime: response.headers.get("content-type") ?? "audio/wav",
+    };
   }
 
   private post<T>(path: string, body: unknown): Promise<T> {

@@ -3,6 +3,7 @@
 // tested; `parseLessonRecord` checks a file the user may have edited.
 import type { EarlierLesson, Language, LessonBoard } from "./contracts";
 import { quoteYaml, sketchMarkdown } from "./historyMarkdown";
+import type { SavedVoiceClip } from "./lessonVoice";
 
 export interface LessonRecord {
   version: 1;
@@ -21,6 +22,8 @@ export interface LessonRecord {
   /** The id of the first lesson of its thread (follow-ups asked in the Study window); null for
    * a lesson that starts one. */
   thread: string | null;
+  /** Each board's voice, saved beside the lesson (set when the files are written). */
+  voice?: SavedVoiceClip[];
 }
 
 /** At most this many earlier lessons go with a follow-up (the latest ones). */
@@ -120,6 +123,18 @@ function isBoard(v: unknown): v is LessonBoard {
   );
 }
 
+function isVoice(v: unknown): v is SavedVoiceClip {
+  if (!v || typeof v !== "object") return false;
+  const c = v as Record<string, unknown>;
+  return (
+    isText(c.boardId) &&
+    isText(c.file) &&
+    typeof c.durationMs === "number" &&
+    Array.isArray(c.sections) &&
+    c.sections.every((s) => s && typeof s === "object" && isText(s.elementId) && typeof s.ms === "number")
+  );
+}
+
 /** A record read from a file, or null when it is not one (edited, broken, another version). */
 export function parseLessonRecord(value: unknown): LessonRecord | null {
   if (!value || typeof value !== "object") return null;
@@ -138,5 +153,6 @@ export function parseLessonRecord(value: unknown): LessonRecord | null {
     date: r.date,
     boards: r.boards,
     thread: isText(r.thread) ? r.thread : null,
+    ...(Array.isArray(r.voice) ? { voice: r.voice.filter(isVoice) } : {}),
   };
 }

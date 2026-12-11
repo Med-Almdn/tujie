@@ -287,7 +287,7 @@ export function HistoryView(props: { language: UiLanguage }) {
                     {exporting}
                   </div>
                 ) : null}
-                <LessonStage record={lesson} language={lang} onIndex={setBoardIndex} />
+                <LessonStage record={lesson} file={open ?? undefined} language={lang} onIndex={setBoardIndex} />
                 <form
                   onSubmit={(event) => {
                     event.preventDefault();

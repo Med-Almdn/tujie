@@ -132,3 +132,14 @@ describe("a lesson printed as a PDF", () => {
     expect(html).toContain("default-src 'none'");
   });
 });
+
+describe("a lesson's saved voice", () => {
+  it("is read back with the record, and a broken clip entry is dropped", () => {
+    const voice = [
+      { boardId: "b1", file: "b1.wav", durationMs: 9000, sections: [{ elementId: "e11", ms: 0 }] },
+      { boardId: "b2", file: 7 },
+    ];
+    const back = parseLessonRecord({ ...record, voice });
+    expect(back?.voice).toEqual([voice[0]]);
+  });
+});

@@ -25,11 +25,13 @@ import {
   listHistory,
   readHistory,
   readLesson,
+  readVoice,
   threadUpTo,
   writeHistory,
   writeLesson,
 } from "./history";
 import { earlierLessons, lessonMarkdown, parseLessonRecord } from "@shared/lessonRecord";
+import type { VoiceClipData } from "@shared/lessonVoice";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
@@ -200,7 +202,12 @@ void app.whenReady().then(() => {
   });
   // Each lesson's file, by lesson id: saved again (an answer board was added) in the same file.
   const lessonFiles = new Map<string, string>();
-  ipcMain.on(Channels.lessonSave, (event, value: unknown) => {
+  ipcMain.handle(Channels.lessonVoice, (event, file: unknown, boardId: unknown) =>
+    fromHome(event) && typeof file === "string" && typeof boardId === "string"
+      ? readVoice(historyDir(), file, boardId)
+      : null,
+  );
+  ipcMain.on(Channels.lessonSave, (event, value: unknown, voice: unknown) => {
     if (!fromPanel(event) || !settings.get().historyEnabled) return;
     const record = parseLessonRecord(value);
     if (!record) return;
@@ -213,6 +220,7 @@ void app.whenReady().then(() => {
         lessonMarkdown(record),
         record,
         lessonFiles.get(record.id),
+        Array.isArray(voice) ? (voice as VoiceClipData[]) : [],
       );
       lessonFiles.set(record.id, file);
       if (home && !home.isDestroyed()) home.webContents.send(Channels.historyChanged);

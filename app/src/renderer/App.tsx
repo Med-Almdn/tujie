@@ -22,6 +22,7 @@ import {
   type Playhead,
   type Reveal,
 } from "./state/conductor";
+import type { VoiceClipData } from "@shared/lessonVoice";
 import { lessonRecord, lessonSaveKey } from "./state/lessonSave";
 import { groundingFor, initialPanelState, reducePanel } from "./state/panelState";
 
@@ -268,6 +269,36 @@ export function App() {
     const question = s.question ?? s.source?.question ?? null;
     lessonStartRef.current = { id: lessonId, date: new Date(), question, thread: threadRef.current };
   }, [lessonId]);
+  /** Each board's voice, fetched from the agent to be saved with the lesson. A clip still being
+   * made is read to its end; its exact length and block starts are taken once it is done. */
+  const lessonVoice = useCallback(async (boardIds: string[]): Promise<VoiceClipData[]> => {
+    const voiceOn = features.voiceOutput && (settingsRef.current?.voiceOutput ?? true);
+    if (!voiceOn || !clientRef.current) return [];
+    const clipFor = (id: string) => stateRef.current.narration.filter((c) => c.boardId === id).at(-1);
+    const fetched = await Promise.all(
+      boardIds.map(async (boardId) => {
+        const clip = clipFor(boardId);
+        if (!clip || clip.url.startsWith(DEMO_CLIP)) return null;
+        try {
+          const got = await clientRef.current?.audioBytes(clip.url);
+          if (!got || got.data.length === 0) return null;
+          const done = clipFor(boardId) ?? clip;
+          const saved: VoiceClipData = {
+            boardId,
+            mime: got.mime,
+            durationMs: done.durationMs,
+            sections: done.sections,
+            data: got.data,
+          };
+          return saved;
+        } catch {
+          return null; // the lesson is saved without this board's voice
+        }
+      }),
+    );
+    return fetched.filter((clip): clip is VoiceClipData => clip !== null);
+  }, []);
+
   const lessonSavedRef = useRef<string | null>(null);
   const lessonKey = lessonSaveKey(state);
   useEffect(() => {
@@ -276,8 +307,8 @@ export function App() {
     const record = lessonRecord(stateRef.current, start);
     if (!record || record.id !== start.id) return;
     lessonSavedRef.current = lessonKey;
-    window.tujie.saveLesson(record);
-  }, [lessonKey]);
+    void lessonVoice(record.boards.map((b) => b.id)).then((voice) => window.tujie.saveLesson(record, voice));
+  }, [lessonKey, lessonVoice]);
 
   // A lesson's voice goes board by board in the lesson's order, answers included.
   const hasLesson = state.lesson !== null;
