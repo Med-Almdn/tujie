@@ -4,6 +4,8 @@
 import type { EarlierLesson, Language, LessonBoard } from "./contracts";
 import { quoteYaml, sketchMarkdown } from "./historyMarkdown";
 import type { SavedVoiceClip } from "./lessonVoice";
+import type { Quiz } from "./contracts";
+import { parseQuiz } from "./quiz";
 
 export interface LessonRecord {
   version: 1;
@@ -24,6 +26,8 @@ export interface LessonRecord {
   thread: string | null;
   /** Each board's voice, saved beside the lesson (set when the files are written). */
   voice?: SavedVoiceClip[];
+  /** The last quiz made from it (Quiz me), asked again until new questions are wanted. */
+  quiz?: Quiz;
 }
 
 /** At most this many earlier lessons go with a follow-up (the latest ones). */
@@ -154,5 +158,6 @@ export function parseLessonRecord(value: unknown): LessonRecord | null {
     boards: r.boards,
     thread: isText(r.thread) ? r.thread : null,
     ...(Array.isArray(r.voice) ? { voice: r.voice.filter(isVoice) } : {}),
+    ...(parseQuiz(r.quiz) ? { quiz: parseQuiz(r.quiz)! } : {}),
   };
 }

@@ -38,6 +38,11 @@ export type {
   VoiceResult,
   GlossaryResponse,
   EarlierLesson,
+  GradeRequest,
+  GradeResult,
+  Quiz,
+  QuizQuestion,
+  QuizRequest,
 } from "@generated/api";
 export type { FlowBody, FlowEdge } from "@generated/visuals/flow";
 export type { TextCardBody } from "@generated/visuals/text_card";

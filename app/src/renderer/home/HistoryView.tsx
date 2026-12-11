@@ -8,6 +8,7 @@ import { t } from "../i18n";
 import type { LessonRecord } from "@shared/lessonRecord";
 import { threadOrder } from "./threads";
 import { LessonStage } from "./LessonStage";
+import { QuizView } from "./QuizView";
 import { Button, ui } from "./ui";
 
 const css = document.createElement("style");
@@ -327,6 +328,7 @@ export function HistoryView(props: { language: UiLanguage }) {
                       : "Teaching it on your screen; it opens here when it's done."}
                   </div>
                 ) : null}
+                {open ? <QuizView record={lesson} file={open} language={lang} /> : null}
               </>
             ) : (
               /* Sanitised by DOMPurify above. */

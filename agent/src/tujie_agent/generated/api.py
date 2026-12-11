@@ -68,6 +68,76 @@ class EarlierLesson(BaseModel):
     """
 
 
+class Line(RootModel[str]):
+    root: str = Field(..., max_length=300)
+
+
+class QuizBoard(BaseModel):
+    """
+    A board of the lesson, as the quiz is made from it.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    title: str = Field(..., max_length=200)
+    said: str | None = Field("", max_length=4000)
+    """
+    What was said on it.
+    """
+    lines: list[Line] | None = Field([], max_length=60, validate_default=True)
+    """
+    What was written on it.
+    """
+
+
+class Choice(RootModel[str]):
+    root: str = Field(..., max_length=200)
+
+
+class QuizQuestion(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: str = Field(..., max_length=20)
+    kind: Literal["choice", "short", "numeric"]
+    prompt: str = Field(..., max_length=600)
+    choices: list[Choice] | None = Field([], max_length=5, validate_default=True)
+    """
+    For kind choice: the options, one of them the answer.
+    """
+    answer: str = Field(..., max_length=400)
+    """
+    The right answer: a choice's text, a number, or a model answer.
+    """
+    explain: str = Field(..., max_length=800)
+    """
+    Why it is the answer, shown after answering.
+    """
+    board: int | None = Field(None, ge=0)
+    """
+    The board it checks (0-based).
+    """
+
+
+class Quiz(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    questions: list[QuizQuestion] = Field(..., max_length=5, min_length=1)
+
+
+class GradeResult(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    verdict: Literal["right", "partly", "wrong"]
+    feedback: str = Field(..., max_length=800)
+    """
+    One or two sentences to the learner.
+    """
+
+
 class ExplainRequest(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -129,3 +199,33 @@ class GlossaryResponse(BaseModel):
     )
     document_id: str
     entries: list[spec.GlossaryEntry]
+
+
+class QuizRequest(BaseModel):
+    """
+    Make a few questions that check the lesson was understood.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    title: str = Field(..., max_length=200)
+    goal: str | None = Field(None, max_length=500)
+    language: Literal["zh", "en"] = Field(..., title="Language")
+    boards: list[QuizBoard] = Field(..., max_length=12, min_length=1)
+    count: int | None = Field(3, ge=1, le=5)
+
+
+class GradeRequest(BaseModel):
+    """
+    Grade a learner's own words against a question's model answer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    language: Literal["zh", "en"] = Field(..., title="Language")
+    prompt: str = Field(..., max_length=600)
+    expected: str = Field(..., max_length=400)
+    explain: str | None = Field("", max_length=800)
+    answer: str = Field(..., max_length=2000)

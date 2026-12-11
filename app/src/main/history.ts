@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { join, normalize, relative, sep } from "node:path";
 import { app } from "electron";
 import type { HistoryEntry } from "@shared/ipc/channels";
+import type { Quiz } from "@shared/contracts";
 import { LESSON_SUFFIX, parseLessonRecord, type LessonRecord } from "@shared/lessonRecord";
 import {
   fixWavSizes,
@@ -152,6 +153,13 @@ export function readLesson(dir: string, file: string): LessonRecord | null {
   } catch {
     return null;
   }
+}
+
+/** Keeps a quiz made from a saved lesson with it. */
+export function saveQuiz(dir: string, file: string, quiz: Quiz): void {
+  const full = inside(dir, file);
+  const record = readLesson(dir, file);
+  if (full && record) writeFileSync(sidecar(full), JSON.stringify({ ...record, quiz }), "utf8");
 }
 
 /** Writes a lesson: its Markdown and its boards. `file` (from an earlier save of the same lesson)

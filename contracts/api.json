@@ -260,6 +260,214 @@
           "description": "What it ended on: its last board's last words."
         }
       }
+    },
+    "QuizBoard": {
+      "title": "QuizBoard",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "description": "A board of the lesson, as the quiz is made from it.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "said": {
+          "type": "string",
+          "maxLength": 4000,
+          "default": "",
+          "description": "What was said on it."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 60,
+          "default": [],
+          "description": "What was written on it."
+        }
+      }
+    },
+    "QuizRequest": {
+      "title": "QuizRequest",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "language",
+        "boards"
+      ],
+      "description": "Make a few questions that check the lesson was understood.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "goal": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "default": null
+        },
+        "language": {
+          "$ref": "common.json#/$defs/Language"
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuizBoard"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 3
+        }
+      }
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "prompt",
+        "answer",
+        "explain"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "choice",
+            "short",
+            "numeric"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 5,
+          "default": [],
+          "description": "For kind choice: the options, one of them the answer."
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "The right answer: a choice's text, a number, or a model answer."
+        },
+        "explain": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Why it is the answer, shown after answering."
+        },
+        "board": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "default": null,
+          "description": "The board it checks (0-based)."
+        }
+      }
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questions"
+      ],
+      "properties": {
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuizQuestion"
+          },
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "GradeRequest": {
+      "title": "GradeRequest",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "prompt",
+        "expected",
+        "answer"
+      ],
+      "description": "Grade a learner's own words against a question's model answer.",
+      "properties": {
+        "language": {
+          "$ref": "common.json#/$defs/Language"
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "expected": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "explain": {
+          "type": "string",
+          "maxLength": 800,
+          "default": ""
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "GradeResult": {
+      "title": "GradeResult",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict",
+        "feedback"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "right",
+            "partly",
+            "wrong"
+          ]
+        },
+        "feedback": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "One or two sentences to the learner."
+        }
+      }
     }
   }
 }

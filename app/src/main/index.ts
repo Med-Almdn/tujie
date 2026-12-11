@@ -26,12 +26,20 @@ import {
   readHistory,
   readLesson,
   readVoice,
+  saveQuiz,
   threadUpTo,
   writeHistory,
   writeLesson,
 } from "./history";
 import { earlierLessons, lessonMarkdown, parseLessonRecord } from "@shared/lessonRecord";
 import type { VoiceClipData } from "@shared/lessonVoice";
+import type { GradeRequest } from "@shared/contracts";
+import { gradeAnswer, makeQuiz } from "./quiz";
+
+const isGradeRequest = (v: unknown): v is GradeRequest =>
+  !!v &&
+  typeof v === "object" &&
+  ["prompt", "expected", "answer", "language"].every((k) => typeof (v as Record<string, unknown>)[k] === "string");
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
@@ -163,6 +171,18 @@ void app.whenReady().then(() => {
       console.warn("[history] not saved:", error);
     }
   });
+  ipcMain.handle(Channels.quizMake, async (event, file: unknown, fresh: unknown) => {
+    if (!fromHome(event) || typeof file !== "string") return { error: "bad request" };
+    const record = readLesson(historyDir(), file);
+    if (!record) return { error: "no lesson" };
+    if (record.quiz && fresh !== true) return { ok: record.quiz };
+    const made = await makeQuiz(agentInfo(), record);
+    if ("ok" in made) saveQuiz(historyDir(), file, made.ok);
+    return made;
+  });
+  ipcMain.handle(Channels.quizGrade, (event, request: unknown) =>
+    fromHome(event) && isGradeRequest(request) ? gradeAnswer(agentInfo(), request) : { error: "bad request" },
+  );
   ipcMain.handle(Channels.lessonRead, (event, file: string) =>
     fromHome(event) && typeof file === "string" ? readLesson(historyDir(), file) : null,
   );

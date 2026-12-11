@@ -147,3 +147,149 @@ export interface GlossaryEntry {
   en: string;
   zh: string;
 }
+/**
+ * A board of the lesson, as the quiz is made from it.
+ *
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "QuizBoard".
+ */
+export interface QuizBoard {
+  title: string;
+  /**
+   * What was said on it.
+   */
+  said?: string;
+  /**
+   * What was written on it.
+   *
+   * @maxItems 60
+   */
+  lines?: string[];
+}
+/**
+ * Make a few questions that check the lesson was understood.
+ *
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "QuizRequest".
+ */
+export interface QuizRequest {
+  title: string;
+  goal?: string | null;
+  language: Language;
+  /**
+   * @minItems 1
+   * @maxItems 12
+   */
+  boards:
+    | [QuizBoard]
+    | [QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard, QuizBoard]
+    | [
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard
+      ]
+    | [
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard,
+        QuizBoard
+      ];
+  count?: number;
+}
+/**
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "QuizQuestion".
+ */
+export interface QuizQuestion {
+  id: string;
+  kind: "choice" | "short" | "numeric";
+  prompt: string;
+  /**
+   * For kind choice: the options, one of them the answer.
+   *
+   * @maxItems 5
+   */
+  choices?:
+    | []
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string];
+  /**
+   * The right answer: a choice's text, a number, or a model answer.
+   */
+  answer: string;
+  /**
+   * Why it is the answer, shown after answering.
+   */
+  explain: string;
+  /**
+   * The board it checks (0-based).
+   */
+  board?: number | null;
+}
+/**
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "Quiz".
+ */
+export interface Quiz {
+  /**
+   * @minItems 1
+   * @maxItems 5
+   */
+  questions:
+    | [QuizQuestion]
+    | [QuizQuestion, QuizQuestion]
+    | [QuizQuestion, QuizQuestion, QuizQuestion]
+    | [QuizQuestion, QuizQuestion, QuizQuestion, QuizQuestion]
+    | [QuizQuestion, QuizQuestion, QuizQuestion, QuizQuestion, QuizQuestion];
+}
+/**
+ * Grade a learner's own words against a question's model answer.
+ *
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "GradeRequest".
+ */
+export interface GradeRequest {
+  language: Language;
+  prompt: string;
+  expected: string;
+  explain?: string;
+  answer: string;
+}
+/**
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "GradeResult".
+ */
+export interface GradeResult {
+  verdict: "right" | "partly" | "wrong";
+  /**
+   * One or two sentences to the learner.
+   */
+  feedback: string;
+}

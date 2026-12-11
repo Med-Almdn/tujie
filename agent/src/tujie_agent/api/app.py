@@ -36,11 +36,17 @@ from tujie_agent.contracts import (
     ExplainRequest,
     FollowupRequest,
     GlossaryResponse,
+    GradeRequest,
+    GradeResult,
     HealthResponse,
+    Quiz,
+    QuizRequest,
     VoiceRequest,
     VoiceResult,
 )
 from tujie_agent.pipeline.errors import ConfigError, ModelTimeoutError, ModelUnavailableError
+from tujie_agent.pipeline.prompts import PromptLibrary
+from tujie_agent.pipeline.quiz import QuizMaker
 from tujie_agent.runtime_models import (
     ALL_ROLES,
     ModelRuntime,
@@ -148,6 +154,29 @@ def create_app(container: Container, token: str) -> FastAPI:
         return VoiceResult(text=text, language=language)
 
     runtime = container.runtime or RuntimeModels(container.gateway)
+    quizzes = QuizMaker(container.gateway, PromptLibrary())
+
+    @app.post("/quiz", response_model=Quiz, dependencies=[Depends(require_token)])
+    async def quiz(request: QuizRequest) -> Quiz:
+        """A few questions that check a finished lesson was understood."""
+        try:
+            return await quizzes.quiz(request)
+        except ModelTimeoutError as error:
+            raise HTTPException(status.HTTP_504_GATEWAY_TIMEOUT, error.message) from error
+        except ModelUnavailableError as error:
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, error.message) from error
+
+    @app.post("/quiz/grade", response_model=GradeResult, dependencies=[Depends(require_token)])
+    async def grade(request: GradeRequest) -> GradeResult:
+        """A learner's own words, judged against the question's model answer."""
+        if not request.answer.strip():
+            raise HTTPException(UNPROCESSABLE, "empty answer")
+        try:
+            return await quizzes.grade(request)
+        except ModelTimeoutError as error:
+            raise HTTPException(status.HTTP_504_GATEWAY_TIMEOUT, error.message) from error
+        except ModelUnavailableError as error:
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, error.message) from error
 
     def runtime_status() -> RuntimeStatus:
         gateway = container.gateway

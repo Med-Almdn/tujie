@@ -1,9 +1,22 @@
 // Every IPC channel between the Electron main process and the renderers is declared here, once.
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
-import type { EarlierLesson, ScriptSegment, Source, Spec, StreamEvent } from "../contracts";
+import type {
+  EarlierLesson,
+  GradeRequest,
+  GradeResult,
+  Quiz,
+  ScriptSegment,
+  Source,
+  Spec,
+  StreamEvent,
+} from "../contracts";
 import type { GlassScene, GlassSceneDraw } from "../glass";
 import type { LessonRecord } from "../lessonRecord";
 import type { VoiceClipData } from "../lessonVoice";
+
+/** The agent's answer to Quiz me, or why there is none: "offline" (agent not running),
+ * "timeout", "old-agent" (an agent from before Quiz me), or the agent's status. */
+export type QuizAnswer<T> = { ok: T } | { error: string };
 
 /** [x1, y1, x2, y2] */
 export type Box = [number, number, number, number];
@@ -174,6 +187,8 @@ export const Channels = {
   lessonSave: "history:save-lesson", // panel → main (a finished lesson, LessonRecord)
   lessonRead: "history:read-lesson", // home → main (invoke: a saved lesson's boards)
   lessonVoice: "history:lesson-voice", // home → main (invoke: a saved board's voice)
+  quizMake: "study:quiz", // home → main (invoke: a saved lesson's quiz, made by the agent)
+  quizGrade: "study:grade", // home → main (invoke: own words graded by the agent)
   studyAsk: "study:ask", // home → main (a follow-up to a saved lesson: its file and the question)
   studyQuestion: "study:question", // main → panel (StudyQuestion: teach it)
   lessonExport: "history:export", // home → main (invoke: save a board as PNG or the lesson as PDF)
@@ -258,6 +273,10 @@ export interface HomeBridge {
   readHistory(file: string): Promise<string | null>;
   /** A saved lesson's boards, for the Study page; null when the file has none. */
   readLesson(file: string): Promise<LessonRecord | null>;
+  /** The lesson's quiz: the one kept with it, or (`fresh`, or none yet) new questions. */
+  makeQuiz(file: string, fresh: boolean): Promise<QuizAnswer<Quiz>>;
+  /** A learner's own words graded against the question's model answer. */
+  gradeAnswer(request: GradeRequest): Promise<QuizAnswer<GradeResult>>;
   /** A saved lesson board's voice (a WAV), or null when it has none. */
   readLessonVoice(file: string, boardId: string): Promise<Uint8Array | null>;
   /** Asks a follow-up to the saved lesson `file`: taught on the screen, knowing its thread. */
