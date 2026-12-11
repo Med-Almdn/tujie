@@ -1,0 +1,728 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 250032,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "When UDP is the better choice",
+  "goal": "You'll see that you pick UDP when low delay matters more than perfect delivery, and the app can handle missing or out-of-order data.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What decision are you really making?",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Concrete cases: pick UDP or not?",
+    "purpose": "example",
+    "plan": "Show four familiar cases side by side: video call, online game, live stream, and file download. Mark the first three as usually UDP because old data loses value quickly, and file download as TCP because every byte must arrive correctly."
+   },
+   {
+    "id": "b3",
+    "title": "Why UDP helps latency",
+    "purpose": "analogy",
+    "plan": "Use a simple analogy: sending quick voice updates like shouting positions during a soccer game versus mailing numbered pages of a contract. Explain that TCP waits to confirm and reorder, while UDP avoids that waiting, so the app sees newer data sooner."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Clear up two misconceptions: 'UDP is always faster' and 'UDP is only for streaming.' Explain that UDP removes transport guarantees, but the app may still add checks or retries, and many non-streaming real-time systems like DNS queries or multiplayer games also use UDP."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence test",
+    "purpose": "summary",
+    "plan": "End with a quick decision test: if missing one packet is worse than waiting, use TCP; if waiting is worse than missing one packet, consider UDP. Give one final pair: bank transfer -> TCP, player position updates -> UDP."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence test",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The one-sentence test",
+     "lines": [
+      "Which hurts more?",
+      "missing one packet",
+      "or waiting for it"
+     ],
+     "marks": [
+      {
+       "text": "Which hurts more?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Waiting is worse",
+      "right": "Missing is worse",
+      "rows": [
+       [
+        "old data is useless",
+        "every byte counts"
+       ],
+       [
+        "consider UDP",
+        "use TCP"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": "Remember this",
+     "lines": [
+      "Missing worse than waiting → TCP",
+      "Waiting worse than missing → UDP"
+     ],
+     "marks": [
+      {
+       "text": "TCP",
+       "color": "blue"
+      },
+      {
+       "text": "UDP",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "One last pair",
+     "lines": [
+      "Bank transfer → TCP",
+      "Player position updates → UDP"
+     ],
+     "marks": [
+      {
+       "text": "Bank transfer → TCP",
+       "color": "blue"
+      },
+      {
+       "text": "Player position updates → UDP",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Case",
+        "Missing one",
+        "Choice"
+       ],
+       [
+        "Bank transfer",
+        "Disaster",
+        "TCP"
+       ],
+       [
+        "Player position",
+        "Next update fixes it",
+        "UDP"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the feel for it. Now let's squeeze the whole choice into one test."
+    },
+    {
+     "block_id": "e501",
+     "say": "Ask yourself: which hurts more, missing one packet, or waiting for it to be resent?"
+    },
+    {
+     "block_id": "e502",
+     "say": "If a missing packet is worse than waiting, pick TCP, because it will wait and resend until everything arrives."
+    },
+    {
+     "block_id": "e502",
+     "say": "If waiting is worse than a missing packet, consider UDP, because newer data is more useful than old data that arrives late."
+    },
+    {
+     "block_id": "e503",
+     "say": "Try it on a bank transfer. Losing one packet could mean a wrong balance, so you wait and get it right. That's TCP."
+    },
+    {
+     "block_id": "e503",
+     "say": "Now a player's position in a game. If one update is lost, the next one arrives a split second later and replaces it. Waiting would only make things lag. That's UDP."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the point in one sentence: choose UDP when fresh data matters more than perfect data, and your app can cope with gaps."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Two common myths",
+     "lines": [
+      "Myth 1: UDP is always faster",
+      "Myth 2: UDP is only for streaming"
+     ],
+     "marks": [
+      {
+       "text": "UDP is always faster",
+       "color": "pink"
+      },
+      {
+       "text": "UDP is only for streaming",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Myth 1: \"always faster\"",
+     "lines": [
+      "UDP drops the transport guarantees",
+      "no waiting, no resend, no reordering",
+      "but the app can add its own checks",
+      "add retries → delay comes back"
+     ],
+     "marks": [
+      {
+       "text": "the app can add its own checks",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "UDP",
+       "app adds checks",
+       "app adds retries",
+       "delay returns"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Myth 2: \"only streaming\"",
+     "lines": [
+      "DNS lookup: one small question, one small answer",
+      "multiplayer game: player positions many times a second",
+      "neither is a stream of video or audio"
+     ],
+     "marks": [
+      {
+       "text": "neither is a stream of video or audio",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "What UDP really is",
+     "lines": [
+      "a trade, not a upgrade",
+      "you lose guarantees, you gain control"
+     ],
+     "marks": [
+      {
+       "text": "you lose guarantees, you gain control",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Myth",
+      "right": "Reality",
+      "rows": [
+       [
+        "always faster",
+        "less waiting, if app allows"
+       ],
+       [
+        "only streaming",
+        "any real-time or tiny exchange"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's the feel for the choice. Now let's clear up two ideas that trip people up."
+    },
+    {
+     "block_id": "e401",
+     "say": "Myth one says UDP is always faster, and myth two says UDP is only for streaming. Both are half-true at best."
+    },
+    {
+     "block_id": "e402",
+     "say": "First, UDP isn't magically fast. It just removes the transport's promises: no confirmation, no resending, no reordering."
+    },
+    {
+     "block_id": "e402",
+     "say": "If your app then adds its own checks and retries, you are rebuilding part of TCP, and the delay creeps back. UDP gives you the choice, not a free speed boost."
+    },
+    {
+     "block_id": "e403",
+     "say": "Second, UDP isn't just for streaming. A DNS lookup is one tiny question and one tiny answer, so setting up a full connection would cost more than the data itself."
+    },
+    {
+     "block_id": "e403",
+     "say": "And a multiplayer game sends positions again and again, so a lost update is quickly replaced by a newer one."
+    },
+    {
+     "block_id": "e404",
+     "say": "So here's the reality. UDP is a trade: you give up guarantees and get control over what happens when data is late or missing."
+    },
+    {
+     "block_id": "e404",
+     "say": "Keep that in mind, and the final test on the next board will be easy."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why UDP helps latency",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Two ways to send updates",
+     "lines": [
+      "Contract: numbered pages, mailed",
+      "Soccer: shout positions, live",
+      "Which one needs speed?"
+     ],
+     "marks": [
+      {
+       "text": "shout positions, live",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Mail contract",
+      "right": "Shout updates",
+      "rows": [
+       [
+        "numbered pages",
+        "quick calls"
+       ],
+       [
+        "confirm each",
+        "no waiting"
+       ],
+       [
+        "all must arrive",
+        "newest matters"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "TCP behaves like the mail",
+     "lines": [
+      "Wait for confirmation",
+      "Reorder pages if needed",
+      "Resend lost pages"
+     ],
+     "marks": [
+      {
+       "text": "Wait for confirmation",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "UDP behaves like shouting",
+     "lines": [
+      "Send now, don't wait",
+      "Lost call? Next one replaces it",
+      "App sees newest data sooner"
+     ],
+     "marks": [
+      {
+       "text": "Send now, don't wait",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Position 1",
+       "Position 2",
+       "Position 3"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "example",
+     "heading": "Game, 3 updates",
+     "lines": [
+      "Update 2 lost",
+      "TCP: stall until resent → stale",
+      "UDP: skip it, show update 3"
+     ],
+     "marks": [
+      {
+       "text": "stall until resent",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Think of two ways to pass information along. First, mailing a contract: every page is numbered, and you confirm each one arrived, because a missing page ruins everything."
+    },
+    {
+     "block_id": "e301",
+     "say": "Second, shouting positions during a soccer game: you just call it out, and keep going."
+    },
+    {
+     "block_id": "e302",
+     "say": "TCP works like the mailed contract. If one page is lost, everything after it waits until the missing page is resent and put back in order."
+    },
+    {
+     "block_id": "e302",
+     "say": "That is perfect for a contract, but it adds delay."
+    },
+    {
+     "block_id": "e303",
+     "say": "UDP is the shout. You send the position and move on, with no waiting for a reply."
+    },
+    {
+     "block_id": "e303",
+     "say": "If one call is lost, it hardly matters, because the next position is already coming and makes the old one useless."
+    },
+    {
+     "block_id": "e303",
+     "say": "So the app gets fresh data sooner, and that is why UDP helps latency."
+    },
+    {
+     "block_id": "e304",
+     "say": "Say update 2 gets lost. With TCP, the game freezes until update 2 is resent, and then it shows an old position."
+    },
+    {
+     "block_id": "e304",
+     "say": "With UDP, the game skips it and shows update 3 right away, which is exactly what the player needs."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Concrete cases: pick UDP or not?",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Four cases: UDP or not?",
+     "lines": [
+      "Video call → UDP",
+      "Online game → UDP",
+      "Live stream → UDP",
+      "File download → TCP"
+     ],
+     "marks": [
+      {
+       "text": "File download → TCP",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Case",
+        "Pick"
+       ],
+       [
+        "Video call",
+        "UDP"
+       ],
+       [
+        "Online game",
+        "UDP"
+       ],
+       [
+        "Live stream",
+        "UDP"
+       ],
+       [
+        "File download",
+        "TCP"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Video call",
+     "lines": [
+      "Packet with 0.2 s of audio is lost",
+      "Retry arrives 1 s later",
+      "Old sound is useless now → skip it"
+     ],
+     "marks": [
+      {
+       "text": "Old sound is useless now",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Game and live stream: same story",
+     "lines": [
+      "Game: old player position → useless",
+      "Stream: a skipped frame → tiny glitch",
+      "Newest data matters most"
+     ],
+     "marks": [
+      {
+       "text": "Newest data matters most",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "old data",
+       "loses value",
+       "skip it",
+       "show newest"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "File download: the opposite",
+     "lines": [
+      "Every byte must arrive, in order",
+      "One missing byte → broken file",
+      "Waiting is fine → TCP"
+     ],
+     "marks": [
+      {
+       "text": "Every byte must arrive",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Call, game, stream",
+      "right": "File download",
+      "rows": [
+       [
+        "old data useless",
+        "every byte counts"
+       ],
+       [
+        "UDP",
+        "TCP"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the idea in the abstract. Now let's test it on four familiar cases."
+    },
+    {
+     "block_id": "e201",
+     "say": "Video call, online game, live stream, and file download. Three of these usually pick UDP, and one picks TCP. Let's see why."
+    },
+    {
+     "block_id": "e202",
+     "say": "Start with a video call. Say one packet carrying a fraction of a second of your friend's voice gets lost."
+    },
+    {
+     "block_id": "e202",
+     "say": "If we waited for a resend, it would show up a second late, and the conversation has already moved on. So it's better to skip that tiny gap and play the newest sound."
+    },
+    {
+     "block_id": "e203",
+     "say": "An online game works the same way. If your opponent's position from half a second ago arrives late, it's wrong anyway. The next update replaces it."
+    },
+    {
+     "block_id": "e203",
+     "say": "A live stream is similar: one skipped frame is a tiny glitch, but stopping to wait would freeze everything. In all three, old data loses value quickly."
+    },
+    {
+     "block_id": "e204",
+     "say": "Now the contrast. Imagine downloading a program. If even one byte is missing, the file may not open at all."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here waiting a little is far better than losing data, so TCP is the right choice. The difference is whether old data still has value."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 188778,
+  "total_cost_cny": 0.841003
+ },
+ "seconds": 188.8
+}

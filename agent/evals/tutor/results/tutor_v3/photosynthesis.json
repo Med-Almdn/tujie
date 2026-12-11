@@ -1,0 +1,716 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 249946,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "How light becomes sugar in photosynthesis",
+  "goal": "You'll see how plants use light energy to build glucose from carbon dioxide and water.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Two linked jobs",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Stage 1: catching light",
+    "purpose": "definition",
+    "plan": "Show chlorophyll in the chloroplast membrane absorbing light. Explain that light excites electrons, water is split to replace them, oxygen is released, and the energy is captured as ATP and NADPH. Use a chain sketch: light → excited electrons → ATP/NADPH, with water feeding in and O2 coming out."
+   },
+   {
+    "id": "b3",
+    "title": "Stage 2: building sugar",
+    "purpose": "worked_example",
+    "plan": "Explain the Calvin cycle as using ATP and NADPH to attach carbon from CO2 into a 3-carbon molecule, then eventually glucose. Keep it concrete with the standard count: 6 CO2 provide the 6 carbons for one glucose. Emphasize that ATP/NADPH are spent here, like charged batteries being used."
+   },
+   {
+    "id": "b4",
+    "title": "Where the sugar atoms come from",
+    "purpose": "mistake",
+    "plan": "Directly address the classic mistake that plants get mass mainly from soil or light. Use a compare sketch: CO2 gives carbon atoms, H2O gives hydrogen and electrons, light gives energy. Mention oxygen gas comes from splitting water in the light reactions."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence picture",
+    "purpose": "summary",
+    "plan": "Wrap up the whole mechanism in one compact flow: light captured by chlorophyll makes ATP/NADPH; those power the conversion of CO2 and water into glucose, with O2 released. End with the single sentence takeaway."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Stage 1: catching light",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Where does light get caught?",
+     "lines": [
+      "Chloroplast → thylakoid membrane",
+      "Chlorophyll absorbs light",
+      "Light → excites electrons"
+     ],
+     "marks": [
+      {
+       "text": "Chlorophyll absorbs light",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "thylakoid",
+       "chlorophyll",
+       "stroma"
+      ],
+      "center": "Chloroplast",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Replacing the lost electrons",
+     "lines": [
+      "Excited electrons leave chlorophyll",
+      "Water is split to refill them",
+      "2 H2O → O2 + hydrogen + electrons"
+     ],
+     "marks": [
+      {
+       "text": "Water is split to refill them",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Saving the energy",
+     "lines": [
+      "Electrons move down a chain",
+      "Energy stored as ATP and NADPH",
+      "Light reactions: light → chemical energy"
+     ],
+     "marks": [
+      {
+       "text": "ATP and NADPH",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "excited electrons",
+       "ATP + NADPH"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Stage 1 in short",
+     "lines": [
+      "In: light + water",
+      "Out: O2 + ATP + NADPH",
+      "No sugar yet!"
+     ],
+     "marks": [
+      {
+       "text": "No sugar yet!",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So here's where it starts. Inside a leaf cell, the chloroplast has stacked membranes called thylakoids, and they are packed with chlorophyll."
+    },
+    {
+     "block_id": "e201",
+     "say": "Chlorophyll absorbs light, and that energy kicks electrons up to a higher energy level."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice, those electrons have to come from somewhere, or chlorophyll would run out."
+    },
+    {
+     "block_id": "e202",
+     "say": "The plant gets them by splitting water. That is the trick: the water breaks apart, supplies electrons and hydrogen, and releases oxygen gas as a leftover."
+    },
+    {
+     "block_id": "e203",
+     "say": "The excited electrons then pass along a chain of carriers, and their energy is captured in two molecules: ATP and NADPH."
+    },
+    {
+     "block_id": "e203",
+     "say": "Think of them as charged batteries. Light energy is now stored as chemical energy, ready for stage two."
+    },
+    {
+     "block_id": "e204",
+     "say": "So stage one takes in light and water, and gives out oxygen, ATP and NADPH."
+    },
+    {
+     "block_id": "e204",
+     "say": "Notice that no sugar has been made yet. That comes next, using those charged batteries."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where the sugar atoms come from",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "A classic mistake",
+     "lines": [
+      "Plants grow from soil? ✗",
+      "Plants grow from light? ✗",
+      "Most dry mass comes from air and water"
+     ],
+     "marks": [
+      {
+       "text": "Plants grow from soil? ✗",
+       "color": "pink"
+      },
+      {
+       "text": "air and water",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Who gives what?",
+     "lines": [
+      "CO₂ → carbon atoms",
+      "H₂O → hydrogen + electrons",
+      "Light → energy only"
+     ],
+     "marks": [
+      {
+       "text": "carbon atoms",
+       "color": "blue"
+      },
+      {
+       "text": "energy only",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Material",
+      "right": "Energy",
+      "rows": [
+       [
+        "CO₂: carbon",
+        "Light: energy"
+       ],
+       [
+        "H₂O: hydrogen",
+        "Light: no atoms"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Following one glucose",
+     "lines": [
+      "6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂",
+      "Carbon: all 6 from CO₂",
+      "Hydrogen: from water"
+     ],
+     "marks": [
+      {
+       "text": "all 6 from CO₂",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "Where does O₂ come from?",
+     "lines": [
+      "Light reactions split water",
+      "2 H₂O → 4 H⁺ + 4 e⁻ + O₂",
+      "O₂ is a leftover from water"
+     ],
+     "marks": [
+      {
+       "text": "leftover from water",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "H₂O",
+       "split by light",
+       "electrons + H⁺",
+       "O₂ released"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's tackle a classic mistake. Many people think a plant gets its mass from the soil, or from light itself."
+    },
+    {
+     "block_id": "e401",
+     "say": "But soil supplies only small amounts of minerals. Most of a plant's dry mass is built from carbon dioxide in the air and from water."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the sorting rule. Carbon dioxide gives the carbon atoms that form the sugar's backbone. Water gives hydrogen atoms and electrons."
+    },
+    {
+     "block_id": "e402",
+     "say": "Light is different. It brings energy, not atoms. It powers the reactions, but it never becomes part of the sugar."
+    },
+    {
+     "block_id": "e403",
+     "say": "Look at one glucose, C6H12O6. All six of its carbons come from six molecules of carbon dioxide."
+    },
+    {
+     "block_id": "e403",
+     "say": "Its hydrogens ultimately come from water, delivered by electrons and hydrogen ions that the light reactions pull from it."
+    },
+    {
+     "block_id": "e404",
+     "say": "One more surprise: the oxygen gas a plant releases does not come from carbon dioxide. It comes from splitting water in the light reactions."
+    },
+    {
+     "block_id": "e404",
+     "say": "The electrons and hydrogen ions go on to make ATP and NADPH, and the oxygen is left over, so it leaves the leaf."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence picture",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The whole mechanism, in one flow",
+     "lines": [
+      "Light → chlorophyll → ATP + NADPH",
+      "H₂O splits → O₂ released",
+      "ATP + NADPH power the Calvin cycle",
+      "6 CO₂ → 1 glucose (C₆H₁₂O₆)"
+     ],
+     "marks": [
+      {
+       "text": "ATP + NADPH",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Light",
+       "ATP/NADPH",
+       "Calvin cycle",
+       "Glucose"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "Follow the atoms and the energy",
+     "lines": [
+      "Light energy → captured by chlorophyll",
+      "H₂O → splits → electrons + O₂ out",
+      "Energy stored → ATP + NADPH",
+      "CO₂ (6 carbons) + ATP/NADPH → Calvin cycle",
+      "Result → 1 glucose, 6 carbons"
+     ],
+     "marks": [
+      {
+       "text": "O₂ out",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Who supplies what?",
+     "lines": [
+      "Light = energy, not material",
+      "CO₂ = the carbon in sugar",
+      "H₂O = hydrogen + electrons, and O₂"
+     ],
+     "marks": [
+      {
+       "text": "Light = energy, not material",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Inputs",
+      "right": "Gives",
+      "rows": [
+       [
+        "Light",
+        "energy"
+       ],
+       [
+        "CO₂",
+        "carbon"
+       ],
+       [
+        "H₂O",
+        "H, electrons, O₂"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember this",
+     "lines": [
+      "Plants use light energy to turn CO₂ and water into sugar, releasing O₂."
+     ],
+     "marks": [
+      {
+       "text": "light energy",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the whole picture. Let's pull it together in one flow."
+    },
+    {
+     "block_id": "e501",
+     "say": "Chlorophyll catches light, and that energy is stored in two carriers: ATP and NADPH. Along the way, water is split, and its leftover oxygen leaves as gas."
+    },
+    {
+     "block_id": "e502",
+     "say": "Now follow it step by step. Light energy is captured, and water gives up electrons, releasing oxygen."
+    },
+    {
+     "block_id": "e502",
+     "say": "That energy sits in ATP and NADPH. Then the Calvin cycle spends them to fix carbon from six CO₂ molecules, which gives the six carbons of one glucose."
+    },
+    {
+     "block_id": "e503",
+     "say": "Keep the roles straight. Light supplies energy, not matter. Carbon dioxide supplies the carbon, and water supplies hydrogen and electrons, plus the oxygen we breathe."
+    },
+    {
+     "block_id": "e504",
+     "say": "So, in one sentence: a plant uses light energy, captured by chlorophyll and stored as ATP and NADPH, to build sugar from carbon dioxide and water, releasing oxygen as it goes."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Stage 2: building sugar",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Stage 2: spend the charge",
+     "lines": [
+      "Light reactions → ATP + NADPH",
+      "Calvin cycle uses them up",
+      "CO₂ in → sugar out"
+     ],
+     "marks": [
+      {
+       "text": "Calvin cycle uses them up",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "ATP + NADPH",
+       "Calvin cycle",
+       "sugar"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Building carbon, step by step",
+     "lines": [
+      "1 CO₂ joins a 5-carbon sugar",
+      "Splits into two 3-carbon molecules",
+      "ATP + NADPH energize these",
+      "Some 3-carbon pieces leave as sugar",
+      "The rest rebuild the 5-carbon starter"
+     ],
+     "marks": [
+      {
+       "text": "ATP + NADPH energize these",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Counting carbons for one glucose",
+     "lines": [
+      "Glucose = C₆H₁₂O₆",
+      "6 carbons needed",
+      "Each CO₂ brings 1 carbon",
+      "6 CO₂ → 1 glucose"
+     ],
+     "marks": [
+      {
+       "text": "6 CO₂ → 1 glucose",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Item",
+        "Carbons"
+       ],
+       [
+        "1 CO₂",
+        "1"
+       ],
+       [
+        "6 CO₂",
+        "6"
+       ],
+       [
+        "1 glucose",
+        "6"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "ATP and NADPH are spent here",
+      "Then they return to stage 1 to recharge"
+     ],
+     "marks": [
+      {
+       "text": "spent here",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "Light recharges",
+       "ATP + NADPH",
+       "Calvin cycle spends",
+       "ADP + NADP⁺"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's how light gets captured. Now let's see where the sugar actually gets built."
+    },
+    {
+     "block_id": "e301",
+     "say": "This stage is called the Calvin cycle. It happens in the fluid of the chloroplast, and it needs no light directly. It runs on the ATP and NADPH the first stage made, a bit like charged batteries being drained."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's the sequence. A CO₂ molecule attaches to a five-carbon sugar, and the result splits into two three-carbon molecules."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now ATP and NADPH get spent. They give energy and electrons to turn those three-carbon molecules into usable sugar building blocks."
+    },
+    {
+     "block_id": "e302",
+     "say": "Most of the pieces are recycled to remake the five-carbon starter, so the cycle can keep turning. Only a small share leaves as sugar."
+    },
+    {
+     "block_id": "e303",
+     "say": "Let's make it concrete. Glucose has six carbon atoms, and each CO₂ delivers exactly one."
+    },
+    {
+     "block_id": "e303",
+     "say": "So the cycle has to turn six times, taking in six CO₂, to supply the six carbons for one glucose. The carbons match: six in, six out."
+    },
+    {
+     "block_id": "e304",
+     "say": "Notice that the batteries don't vanish. After the Calvin cycle spends them, they return as ADP and NADP plus, ready to be recharged by light."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the two stages feed each other: light charges, the Calvin cycle spends, and carbon from CO₂ becomes sugar."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 186320,
+  "total_cost_cny": 0.836956
+ },
+ "seconds": 186.4
+}

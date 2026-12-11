@@ -1,0 +1,808 @@
+{
+ "input": {
+  "question": "Why did the Western Roman Empire fall?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 283151,
+ "first_sound": 2.7,
+ "lesson": {
+  "title": "Why the Western Roman Empire fell",
+  "goal": "You'll see that the Western Roman Empire did not collapse from one single blow, but from several long-term pressures that made it too weak to hold together.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Not one cause, but a pileup",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "The empire became harder to govern",
+    "purpose": "definition",
+    "plan": "Explain the structural weaknesses before the final collapse: political instability, civil wars, heavy taxation, and trouble raising reliable armies. Use a chain sketch like emperor changes often → civil war → taxes and damage → weaker frontier defense. Make clear these problems began well before 476."
+   },
+   {
+    "id": "b3",
+    "title": "Pressure at the borders got worse",
+    "purpose": "example",
+    "plan": "Show how outside groups increased the strain, especially after the Huns pushed peoples westward. Use concrete examples: Visigoths entered the empire, Rome was sacked in 410, Vandals took North Africa in 439, cutting off tax grain and revenue; then note these were dangerous because the empire was already weak."
+   },
+   {
+    "id": "b4",
+    "title": "Why losing North Africa mattered",
+    "purpose": "worked_example",
+    "plan": "Do one concrete causal walk-through: North Africa supplied wealth and grain to the West; when the Vandals seized it, the West lost revenue to pay troops and ships. Use step lines like 'lose province → less tax → fewer soldiers/ships → weaker defense → more losses' so the learner sees the mechanism, not just the event."
+   },
+   {
+    "id": "b5",
+    "title": "A common mistake",
+    "purpose": "mistake",
+    "plan": "Correct the oversimplification that 'barbarians destroyed Rome' all by themselves. Explain that many so-called barbarian groups served in Roman armies and politics; the deeper issue was that Rome could no longer absorb, pay, and control them effectively. Contrast 'external attack only' with 'internal weakness + external pressure'."
+   },
+   {
+    "id": "b6",
+    "title": "The short answer",
+    "purpose": "summary",
+    "plan": "Sum up in one board: repeated political crisis, shrinking tax base, reliance on unstable armies, loss of key provinces, and migrations/invasions combined to end western imperial rule in 476. End with one clear sentence: the West fell because it became too weak to govern and defend itself."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "The short answer",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "The short answer",
+     "lines": [
+      "Political crisis → civil wars",
+      "Shrinking tax base",
+      "Unstable, costly armies",
+      "Key provinces lost",
+      "Migrations + invasions"
+     ],
+     "marks": [
+      {
+       "text": "Shrinking tax base",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "crisis",
+       "less revenue",
+       "weak army",
+       "lost provinces",
+       "collapse"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "Then the shocks hit",
+     "lines": [
+      "410: Rome sacked",
+      "439: Vandals take N. Africa",
+      "Losing grain + tax revenue",
+      "Fewer soldiers and ships"
+     ],
+     "marks": [
+      {
+       "text": "439: Vandals take N. Africa",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Sack of Rome",
+       "Vandals in Africa",
+       "End of West"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "410",
+       "439",
+       "476"
+      ],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e603",
+     "kind": "callout",
+     "heading": "Remember this",
+     "lines": [
+      "Internal weakness + outside pressure",
+      "Not invaders alone",
+      "The West became too weak to govern and defend itself"
+     ],
+     "marks": [
+      {
+       "text": "too weak to govern and defend itself",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So let's pull it all together. The West did not fall from one blow."
+    },
+    {
+     "block_id": "e601",
+     "say": "First came repeated political crisis and civil wars. These drained money, and the tax base kept shrinking, so Rome struggled to pay for stable armies."
+    },
+    {
+     "block_id": "e602",
+     "say": "Next, the shocks arrived. Rome was sacked in 410, and in 439 the Vandals seized North Africa, which cut off grain and revenue the West badly needed."
+    },
+    {
+     "block_id": "e602",
+     "say": "Each loss meant less money for troops and ships, which made the next loss easier."
+    },
+    {
+     "block_id": "e603",
+     "say": "Notice that outside groups mattered, but they pressed on an empire already weakened from within. Together, these forces ended western imperial rule in 476."
+    },
+    {
+     "block_id": "e603",
+     "say": "So here's the point in one sentence: the West fell because it became too weak to govern and defend itself."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why losing North Africa mattered",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Why did North Africa matter?",
+     "lines": [
+      "Rich provinces of the West",
+      "Grain + tax money",
+      "Taxes paid soldiers and ships"
+     ],
+     "marks": [
+      {
+       "text": "Grain + tax money",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "grain",
+       "tax revenue",
+       "trade"
+      ],
+      "center": "North Africa",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "The causal walk-through",
+     "lines": [
+      "439: Vandals seize Carthage",
+      "Province lost → less tax coming in",
+      "Less money → fewer soldiers and ships",
+      "Weaker defense → more territory lost",
+      "More losses → even less tax"
+     ],
+     "marks": [
+      {
+       "text": "Less money → fewer soldiers and ships",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "A downward loop",
+     "lines": [
+      "Loss feeds the next loss"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "lose land",
+       "less tax",
+       "weaker army"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "It wasn't just a lost province.",
+      "It was the money that paid for defense."
+     ],
+     "marks": [
+      {
+       "text": "the money that paid for defense",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's walk through one case slowly, to see the mechanism and not just the event."
+    },
+    {
+     "block_id": "e401",
+     "say": "North Africa was among the richest regions left to the Western empire. It sent grain to feed Italy, and it sent tax money that paid for the army and the fleet."
+    },
+    {
+     "block_id": "e402",
+     "say": "In 439 the Vandals took Carthage, the main city of the region."
+    },
+    {
+     "block_id": "e402",
+     "say": "First, the West lost the province itself. So less tax came in. With less money, the government could pay fewer soldiers and keep fewer ships."
+    },
+    {
+     "block_id": "e402",
+     "say": "A weaker defense then made more losses likely, and each loss cut revenue again. That's the trap."
+    },
+    {
+     "block_id": "e403",
+     "say": "Notice that this is a loop, not a straight line. Every loss made the next one easier."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the real damage wasn't the land alone. It was losing the money that paid for defense, in an empire that already had little to spare."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Pressure at the borders got worse",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Who pushed whom?",
+     "lines": [
+      "Huns push peoples westward",
+      "Goths, Vandals flee into Roman land",
+      "Border now crowded, not just guarded"
+     ],
+     "marks": [
+      {
+       "text": "Huns push peoples westward",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Huns advance",
+       "Peoples flee west",
+       "Cross Roman border",
+       "Strain on Rome"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "Visigoths inside the empire",
+     "lines": [
+      "376: Goths allowed across the Danube",
+      "Hunger and mistreatment → revolt",
+      "410: Visigoths sack Rome"
+     ],
+     "marks": [
+      {
+       "text": "410: Visigoths sack Rome",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "The Vandals take Africa",
+     "lines": [
+      "Vandals crossed into Spain, then Africa",
+      "439: they seize Carthage",
+      "North Africa = grain + tax money"
+     ],
+     "marks": [
+      {
+       "text": "439: they seize Carthage",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Goths cross Danube",
+       "Rome sacked",
+       "Carthage lost"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "376",
+       "410",
+       "439"
+      ],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why so dangerous?",
+     "lines": [
+      "Same pressure, weaker empire",
+      "Strong Rome: absorb it",
+      "Weak Rome: it keeps losing ground"
+     ],
+     "marks": [
+      {
+       "text": "weaker empire",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So the empire was already shaky. Now watch what happens at the edges."
+    },
+    {
+     "block_id": "e301",
+     "say": "Around the late 300s, the Huns pushed groups like the Goths westward. These people were not only raiders. Many were refugees looking for land inside the empire."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's a concrete case. In 376, Goths were let in across the Danube, but Rome handled them badly, and they revolted."
+    },
+    {
+     "block_id": "e302",
+     "say": "By 410, the Visigoths under Alaric sacked the city of Rome itself. It shocked everyone, even though the capital had by then moved to Ravenna."
+    },
+    {
+     "block_id": "e303",
+     "say": "Next, the Vandals moved through Spain and into North Africa. In 439 they took Carthage."
+    },
+    {
+     "block_id": "e303",
+     "say": "That mattered because North Africa supplied grain and tax revenue to the West. We'll walk through exactly why on the next board."
+    },
+    {
+     "block_id": "e304",
+     "say": "Notice that none of these groups was unstoppable on its own. Earlier Rome had survived invasions."
+    },
+    {
+     "block_id": "e304",
+     "say": "The difference now was that the empire was already divided, short of money, and short of reliable troops. So each blow landed harder."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "The empire became harder to govern",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Why was it hard to govern?",
+     "lines": [
+      "Emperors changed too often",
+      "Each change → risk of civil war",
+      "War → damage + heavy taxes",
+      "Less money → weaker frontier defense"
+     ],
+     "marks": [
+      {
+       "text": "civil war",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "new emperor",
+       "civil war",
+       "taxes + damage",
+       "weak frontier"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "How one crisis feeds the next",
+     "lines": [
+      "1. Emperor killed or overthrown",
+      "2. Rivals fight for the throne",
+      "3. Farms and towns are damaged",
+      "4. Taxes rise to pay armies",
+      "5. Less money left for border defense"
+     ],
+     "marks": [
+      {
+       "text": "Taxes rise",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Reliable armies were a problem",
+     "lines": [
+      "Soldiers loyal to generals, not Rome",
+      "Hard to recruit and pay enough troops",
+      "Armies fought each other, not invaders"
+     ],
+     "marks": [
+      {
+       "text": "loyal to generals",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "These problems began long before 476",
+      "Rome was already weakened by the 200s"
+     ],
+     "marks": [
+      {
+       "text": "long before 476",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Crisis of 3rd century",
+       "Final collapse"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "235–284",
+       "476"
+      ],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the big picture. Now let's look at why the empire became so hard to run from the inside."
+    },
+    {
+     "block_id": "e201",
+     "say": "Start with the top. Emperors changed very often, and many took power by force. Each change could spark a civil war."
+    },
+    {
+     "block_id": "e202",
+     "say": "Walk through it step by step. An emperor is overthrown, and rivals fight over the throne."
+    },
+    {
+     "block_id": "e202",
+     "say": "Those wars damage farms and towns, so there is less to tax. Yet the state still needs to pay its soldiers, so taxes go up. That leaves less for guarding the borders."
+    },
+    {
+     "block_id": "e203",
+     "say": "Armies were a problem too. Soldiers often followed their own commanders, who could use them to grab power."
+    },
+    {
+     "block_id": "e203",
+     "say": "And when armies fought each other in civil wars, fewer were left to face outside threats."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here's the key point: none of this started in 476. The deep crisis of the third century, around 235 to 284, already showed these cracks."
+    },
+    {
+     "block_id": "e204",
+     "say": "So by the time outside pressure grew, the empire was already hard to govern."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "A common mistake",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "The tempting story",
+     "lines": [
+      "\"Barbarians destroyed Rome\"",
+      "Outside attack = the whole cause"
+     ],
+     "marks": [
+      {
+       "text": "\"Barbarians destroyed Rome\"",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Who were the \"barbarians\"?",
+     "lines": [
+      "Many served in Roman armies",
+      "Some became generals and officials",
+      "Often settled inside by treaty",
+      "Goths, Franks, Vandals: Roman allies and rivals"
+     ],
+     "marks": [
+      {
+       "text": "served in Roman armies",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "The deeper problem",
+     "lines": [
+      "Rome couldn't absorb them",
+      "Couldn't pay them reliably",
+      "Couldn't control them",
+      "Unpaid, unhappy troops → shifting loyalties"
+     ],
+     "marks": [
+      {
+       "text": "absorb",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "need soldiers",
+       "can't pay well",
+       "loyalty weakens",
+       "revolt or bargain"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "note",
+     "heading": "Two ways to explain it",
+     "lines": [
+      "Which explanation fits the evidence?"
+     ],
+     "marks": [
+      {
+       "text": "Which explanation fits the evidence?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Attack only",
+      "right": "Weakness + pressure",
+      "rows": [
+       [
+        "strong Rome falls",
+        "weak Rome strained"
+       ],
+       [
+        "one blow",
+        "many causes, long time"
+       ],
+       [
+        "ignores Roman role",
+        "includes Roman choices"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's look at a very common mistake. Many people picture Rome as a strong empire that was simply smashed by outside invaders."
+    },
+    {
+     "block_id": "e501",
+     "say": "It makes a dramatic story, but it leaves out most of what actually happened."
+    },
+    {
+     "block_id": "e502",
+     "say": "First, notice that many of these groups were not just outsiders at the gate. Many served in Roman armies, and some rose to be top generals and officials."
+    },
+    {
+     "block_id": "e502",
+     "say": "Others were settled inside the empire by treaty. So they were part of Roman politics, sometimes as allies and sometimes as rivals."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the real issue was not that groups existed outside Rome. It was that Rome could no longer absorb, pay, and control them."
+    },
+    {
+     "block_id": "e503",
+     "say": "When pay is shaky and the government is unstable, loyalty weakens. Then these groups bargain for land and power, or take it."
+    },
+    {
+     "block_id": "e504",
+     "say": "Here's the contrast. The attack-only view says a strong Rome fell to one blow."
+    },
+    {
+     "block_id": "e504",
+     "say": "The better view is internal weakness plus external pressure. Outside forces mattered a lot, but they pushed on an empire that was already struggling to hold itself together."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 219081,
+  "total_cost_cny": 1.051809
+ },
+ "seconds": 219.1
+}

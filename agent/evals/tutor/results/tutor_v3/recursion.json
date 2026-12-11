@@ -1,0 +1,614 @@
+{
+ "input": {
+  "question": "What is recursion in programming?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 203156,
+ "first_sound": 4.9,
+ "lesson": {
+  "title": "What recursion means in programming",
+  "goal": "You'll understand recursion as a function solving a problem by calling itself on a smaller version, and why it must have a stopping point.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The core idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A tiny code example",
+    "purpose": "worked_example",
+    "plan": "Use factorial as the example: n! = n × (n-1)! with 1! = 1. Show short Python code for fact(n), then trace fact(4): fact(4) → 4×fact(3) → 4×3×fact(2) → 4×3×2×fact(1) → 24."
+   },
+   {
+    "id": "b3",
+    "title": "Why it works",
+    "purpose": "definition",
+    "plan": "Explain the two pieces in the factorial example: base case fact(1)=1, recursive case fact(n)=n×fact(n-1). Emphasize that each call reduces n by 1, so it must reach 1."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get stuck",
+    "purpose": "mistake",
+    "plan": "Show the classic mistake of missing or unreachable base case, like calling count(n-1) forever. Mention result: infinite recursion or stack overflow. Contrast with a correct shrinking input."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Wrap up with one sentence: recursion is solving a problem by solving a smaller version of itself until a base case stops the process. Briefly mention it's common for trees, nested structures, and divide-and-conquer problems."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Recursion in one sentence",
+     "lines": [
+      "Solve a problem by solving a smaller version of itself",
+      "Keep shrinking until a base case stops it"
+     ],
+     "marks": [
+      {
+       "text": "smaller version of itself",
+       "color": "yellow"
+      },
+      {
+       "text": "base case",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "big problem",
+       "smaller problem",
+       "tiny problem",
+       "base case"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Our factorial, in short",
+     "lines": [
+      "fact(n) = n × fact(n-1)",
+      "fact(1) = 1 → stop",
+      "fact(4) → 4 × 3 × 2 × 1 = 24"
+     ],
+     "marks": [
+      {
+       "text": "fact(1) = 1 → stop",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n-1)",
+      "language": "python",
+      "focus": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Where you'll see it",
+     "lines": [
+      "Trees and folders",
+      "Nested lists and structures",
+      "Divide and conquer"
+     ],
+     "marks": [
+      {
+       "text": "Divide and conquer",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "trees",
+       "nested data",
+       "divide & conquer"
+      ],
+      "center": "Recursion",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So let's pull it all together. Recursion means solving a problem by solving a smaller version of the same problem."
+    },
+    {
+     "block_id": "e501",
+     "say": "And you keep shrinking it, step by step, until you hit a base case that stops the process."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember factorial: each call hands a smaller number to the next call, and the base case, fact of 1 equals 1, finally ends the chain."
+    },
+    {
+     "block_id": "e502",
+     "say": "Then the answers multiply back up, and fact of 4 gives us 24."
+    },
+    {
+     "block_id": "e503",
+     "say": "You'll meet recursion all the time with trees, nested structures like folders inside folders, and divide-and-conquer problems."
+    },
+    {
+     "block_id": "e503",
+     "say": "Whenever a problem contains a smaller copy of itself, recursion is a natural fit. Just always make sure the input shrinks toward a base case."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why it works",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Two pieces make it work",
+     "lines": [
+      "Base case → stops the calls",
+      "Recursive case → shrinks the problem"
+     ],
+     "marks": [
+      {
+       "text": "Base case",
+       "color": "blue"
+      },
+      {
+       "text": "Recursive case",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Base case",
+       "Recursive case"
+      ],
+      "center": "fact(n)",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Factorial's two pieces",
+     "lines": [
+      "Base case: fact(1) = 1",
+      "Recursive case: fact(n) = n × fact(n-1)",
+      "fact(4) = 4 × fact(3)",
+      "fact(3) = 3 × fact(2)",
+      "fact(2) = 2 × fact(1) = 2 × 1"
+     ],
+     "marks": [
+      {
+       "text": "fact(1) = 1",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "Why it must stop",
+     "lines": [
+      "Each call: n → n-1",
+      "4 → 3 → 2 → 1 ✓",
+      "Reaching 1 = base case hit"
+     ],
+     "marks": [
+      {
+       "text": "n → n-1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "4",
+       "3",
+       "2",
+       "1"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's the trace. Now let's see why it actually works. Every recursive function needs exactly two pieces."
+    },
+    {
+     "block_id": "e301",
+     "say": "The first is the base case, the answer we already know, so no more calls are needed. The second is the recursive case, where the function calls itself on a smaller problem."
+    },
+    {
+     "block_id": "e302",
+     "say": "In our example, the base case is fact of 1 equals 1. We don't compute anything, we just know it."
+    },
+    {
+     "block_id": "e302",
+     "say": "The recursive case says fact of n equals n times fact of n minus 1. So fact of 4 hands the job to fact of 3, which hands it to fact of 2, and fact of 2 finally reaches fact of 1."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here's the key point. Each call reduces n by 1, so the input keeps shrinking: 4, 3, 2, 1."
+    },
+    {
+     "block_id": "e303",
+     "say": "Because it always moves toward 1, it is guaranteed to hit the base case. That is why the process stops, and then the answers multiply back up to 24."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A tiny code example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Factorial: a recursive recipe",
+     "lines": [
+      "n! = n × (n-1)!",
+      "1! = 1",
+      "Big problem → smaller problem"
+     ],
+     "marks": [
+      {
+       "text": "n! = n × (n-1)!",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "n! = n \\times (n-1)!",
+      "parts": [
+       {
+        "symbol": "n!",
+        "meaning": "n × all smaller numbers"
+       },
+       {
+        "symbol": "(n-1)!",
+        "meaning": "same problem, smaller"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "The code",
+     "lines": [
+      "Function calls itself",
+      "Stops when n is 1"
+     ],
+     "marks": [
+      {
+       "text": "Stops when n is 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)",
+      "language": "python",
+      "focus": [
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Trace fact(4)",
+     "lines": [
+      "fact(4) → 4 × fact(3)",
+      "fact(3) → 3 × fact(2)",
+      "fact(2) → 2 × fact(1)",
+      "fact(1) → 1",
+      "Back up: 2×1 = 2",
+      "3×2 = 6",
+      "4×6 = 24"
+     ],
+     "marks": [
+      {
+       "text": "fact(1) → 1",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's make this concrete with factorial. Four factorial means 4 times 3 times 2 times 1."
+    },
+    {
+     "block_id": "e201",
+     "say": "Notice that 4 factorial is just 4 times 3 factorial. The answer to the big problem is built from a smaller version of itself."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's the same idea in Python. If n is 1, we just return 1. That's the stopping point."
+    },
+    {
+     "block_id": "e202",
+     "say": "Otherwise, we return n times fact of n minus 1. The function calls itself with a smaller number."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now let's follow fact of 4. It asks for fact of 3, which asks for fact of 2, which asks for fact of 1."
+    },
+    {
+     "block_id": "e203",
+     "say": "Fact of 1 answers right away: 1. Now the answers flow back up. 2 times 1 is 2, then 3 times 2 is 6, and 4 times 6 gives 24."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get stuck",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "The classic mistake",
+     "lines": [
+      "no base case → never stops",
+      "each call makes another call",
+      "stack fills up → crash"
+     ],
+     "marks": [
+      {
+       "text": "no base case",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def count(n):\n    print(n)\n    count(n-1)\n\ncount(3)",
+      "language": "python",
+      "focus": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "What happens when it runs",
+     "lines": [
+      "count(3) → prints 3, calls count(2)",
+      "count(2) → prints 2, calls count(1)",
+      "count(1) → prints 1, calls count(0)",
+      "count(0) → prints 0, calls count(-1)",
+      "… never reaches an end"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "The result",
+     "lines": [
+      "infinite recursion",
+      "stack overflow error",
+      "program crashes"
+     ],
+     "marks": [
+      {
+       "text": "stack overflow error",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "The fix: shrink toward a stop",
+     "lines": [
+      "add a base case: if n == 0, stop",
+      "n shrinks: 3 → 2 → 1 → 0",
+      "reaches the base case → stops"
+     ],
+     "marks": [
+      {
+       "text": "if n == 0, stop",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def count(n):\n    if n == 0:\n        return\n    print(n)\n    count(n-1)",
+      "language": "python",
+      "focus": [
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Here's where people most often get stuck. Look at this function: it prints n, then calls count with n minus one. But nothing ever tells it to stop."
+    },
+    {
+     "block_id": "e401",
+     "say": "So count 3 calls count 2, then count 1, then count 0, then count negative one, and it just keeps going."
+    },
+    {
+     "block_id": "e402",
+     "say": "Let's trace it. Each call waits for the next one to finish, so the calls pile up in memory, one on top of another."
+    },
+    {
+     "block_id": "e402",
+     "say": "Because there's no stopping point, the pile never finishes growing."
+    },
+    {
+     "block_id": "e403",
+     "say": "Eventually the computer runs out of room for these waiting calls. That's called a stack overflow, and the program crashes with an error."
+    },
+    {
+     "block_id": "e403",
+     "say": "The same thing happens if a base case exists but can never be reached, for example if the input grows instead of shrinking."
+    },
+    {
+     "block_id": "e404",
+     "say": "Now compare the fixed version. First we check: if n is zero, we stop. That's the base case."
+    },
+    {
+     "block_id": "e404",
+     "say": "And since n shrinks by one each time, three, two, one, zero, it is guaranteed to reach that stop. Two questions to always ask: is there a base case, and does every call move closer to it?"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 196047,
+  "total_cost_cny": 0.77742
+ },
+ "seconds": 196.1
+}

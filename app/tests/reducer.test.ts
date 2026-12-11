@@ -105,4 +105,36 @@ describe("panel reducer", () => {
     expect(reducePanel(scripted, { event: "local_followup_started", question: null }).script).toEqual([]);
     expect(reducePanel(scripted, { event: "local_request_started" }).script).toEqual([]);
   });
+  it("keeps board 1 when the whole lesson plan arrives after it", () => {
+    const outline = (id: string) => ({ id, title: `Board ${id}`, purpose: "intuition" as const });
+    const plan = (ids: string[]): PanelAction =>
+      ({
+        event: "lesson_plan",
+        request_id: "r",
+        lesson_id: "L",
+        title: "T",
+        goal: "G",
+        language: "en",
+        boards: ids.map(outline),
+      }) as PanelAction;
+    const board = {
+      event: "lesson_board",
+      request_id: "r",
+      lesson_id: "L",
+      index: 0,
+      complete: true,
+      board: {
+        id: "b1",
+        title: "Board b1",
+        purpose: "intuition",
+        blocks: [{ id: "e101", kind: "text", lines: ["x"] }],
+        beats: [{ say: "x" }],
+      },
+    } as unknown as PanelAction;
+    const state = [plan(["b1"]), board, plan(["b1", "b2", "b3"])].reduce(reducePanel, initialPanelState);
+    expect(state.lesson?.outline).toHaveLength(3);
+    expect(state.lesson?.boards[0]?.id).toBe("b1");
+    expect(state.lesson?.complete).toEqual([true, false, false]);
+    expect(state.lesson?.boards.slice(1)).toEqual([null, null]);
+  });
 });

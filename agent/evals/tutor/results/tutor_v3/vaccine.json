@@ -1,0 +1,778 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 268360,
+ "first_sound": 4.1,
+ "lesson": {
+  "title": "How vaccines train your immune system",
+  "goal": "You'll see how a vaccine gives your immune system a safe practice run, so it can respond faster and stronger to the real germ.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A safe practice run",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What the vaccine shows your body",
+    "purpose": "definition",
+    "plan": "Explain that vaccines present an antigen: a weakened germ, an inactivated germ, a purified piece like a protein, or instructions such as mRNA to make one protein briefly. Show that the body reacts to the antigen, not to the whole dangerous infection."
+   },
+   {
+    "id": "b3",
+    "title": "How training becomes memory",
+    "purpose": "visual",
+    "plan": "Use a simple sequence: antigen enters → immune cells recognize it → B cells make antibodies, T cells help or kill infected cells → memory B and T cells remain. Emphasize that memory cells are the reason the second response is much faster."
+   },
+   {
+    "id": "b4",
+    "title": "What happens in a real infection later",
+    "purpose": "example",
+    "plan": "Compare first-time infection versus after vaccination side by side. In the vaccinated case, memory cells and antibodies act sooner, so the germ is stopped earlier, making severe illness less likely even if infection still happens."
+   },
+   {
+    "id": "b5",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two classic confusions: vaccines do not usually give perfect force-field protection, and mild fever or soreness after vaccination is a sign the immune system is practicing, not the disease itself. Keep it concise and practical."
+   },
+   {
+    "id": "b6",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with a short summary sentence: a vaccine safely exposes your immune system to a germ's target so it can build memory and respond faster and stronger later."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "Putting it all together",
+     "lines": [
+      "Vaccine = safe look at a germ's target",
+      "Immune system practices → builds memory",
+      "Real germ later → faster, stronger response"
+     ],
+     "marks": [
+      {
+       "text": "builds memory",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Safe antigen",
+       "Practice run",
+       "Memory cells",
+       "Fast response"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "callout",
+     "heading": "The one-sentence takeaway",
+     "lines": [
+      "A vaccine safely exposes your immune system to a germ's target,",
+      "so it builds memory and responds faster and stronger later."
+     ],
+     "marks": [
+      {
+       "text": "faster and stronger",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So that's the whole story in one picture. The vaccine shows your body a safe version of the germ's target, and your immune system practices on it."
+    },
+    {
+     "block_id": "e601",
+     "say": "That practice leaves behind memory cells, so when the real germ shows up, your body already knows what to do and acts much sooner."
+    },
+    {
+     "block_id": "e602",
+     "say": "If you remember just one sentence, make it this one: a vaccine safely exposes your immune system to a germ's target, so it can build memory and respond faster and stronger later."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Confusion #1: a force field?",
+     "lines": [
+      "Vaccine ≠ perfect shield",
+      "Infection can still happen",
+      "Goal: stop it early, keep it mild"
+     ],
+     "marks": [
+      {
+       "text": "≠ perfect shield",
+       "color": "pink"
+      },
+      {
+       "text": "keep it mild",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Myth",
+      "right": "Reality",
+      "rows": [
+       [
+        "total block",
+        "faster response"
+       ],
+       [
+        "never sick",
+        "milder illness"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "example",
+     "heading": "Why not perfect?",
+     "lines": [
+      "Immune systems vary",
+      "Germs can change",
+      "Protection can fade over time"
+     ],
+     "marks": [
+      {
+       "text": "Germs can change",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Confusion #2: sore arm, fever",
+     "lines": [
+      "Soreness, mild fever, tiredness",
+      "= immune system practicing",
+      "Not the disease itself"
+     ],
+     "marks": [
+      {
+       "text": "immune system practicing",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "vaccine",
+       "immune cells react",
+       "inflammation",
+       "sore arm, mild fever"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Not a force field: a head start.",
+      "Side effects = practice, not illness."
+     ],
+     "marks": [
+      {
+       "text": "a head start",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So now let's clear up two common confusions. The first is thinking a vaccine builds a perfect force field."
+    },
+    {
+     "block_id": "e501",
+     "say": "In reality, it trains your body to react sooner and stronger. You might still catch the germ, but your body stops it earlier, so you're far less likely to get seriously ill."
+    },
+    {
+     "block_id": "e502",
+     "say": "Why isn't it perfect? Every person's immune system responds a little differently, germs can mutate, and memory can fade over time. That's why some vaccines need boosters."
+    },
+    {
+     "block_id": "e503",
+     "say": "The second confusion: feeling sore or a bit feverish after a shot. People sometimes think the vaccine gave them the disease."
+    },
+    {
+     "block_id": "e503",
+     "say": "It didn't. Your immune cells are reacting, and that causes inflammation. It's a sign the practice run is working, and it usually fades in a day or two."
+    },
+    {
+     "block_id": "e504",
+     "say": "So remember: a vaccine is a head start, not a force field, and a sore arm means your body is training."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What the vaccine shows your body",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "The antigen: a target to recognize",
+     "lines": [
+      "Vaccine shows an antigen, not the whole germ",
+      "Antigen = a piece your body can recognize",
+      "Body reacts to the target, not the infection"
+     ],
+     "marks": [
+      {
+       "text": "antigen",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Weakened germ",
+       "Inactivated germ",
+       "Purified piece",
+       "mRNA recipe"
+      ],
+      "center": "Vaccine",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Four ways to deliver it",
+     "lines": [
+      "Weakened: live germ, too feeble to cause illness",
+      "Inactivated: killed germ, can't multiply",
+      "Purified piece: just one protein",
+      "mRNA: instructions to make one protein briefly"
+     ],
+     "marks": [
+      {
+       "text": "one protein",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "Real infection vs vaccine",
+     "lines": [
+      "Real germ: many parts, multiplies, causes damage",
+      "Vaccine: one target, no real infection"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Real infection",
+      "right": "Vaccine",
+      "rows": [
+       [
+        "whole germ",
+        "antigen only"
+       ],
+       [
+        "multiplies",
+        "can't cause disease"
+       ],
+       [
+        "causes damage",
+        "safe practice"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Same target, no danger: that's what makes practice safe"
+     ],
+     "marks": [
+      {
+       "text": "no danger",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So what does the vaccine actually show your body? The key word is antigen. An antigen is a recognizable piece of a germ, like a name tag your immune system can read."
+    },
+    {
+     "block_id": "e201",
+     "say": "A vaccine delivers that name tag without delivering the dangerous infection."
+    },
+    {
+     "block_id": "e202",
+     "say": "There are a few ways to do this. A weakened germ is alive but too feeble to make you sick. An inactivated germ is killed, so it can't multiply."
+    },
+    {
+     "block_id": "e202",
+     "say": "A purified piece is just one protein from the germ. And mRNA vaccines carry instructions that let your cells make one protein for a short time, then the instructions break down."
+    },
+    {
+     "block_id": "e203",
+     "say": "Compare the two. A real infection brings the whole germ, which multiplies and causes damage. A vaccine brings only the target."
+    },
+    {
+     "block_id": "e203",
+     "say": "Your immune system can study that target calmly, without a fight for your health."
+    },
+    {
+     "block_id": "e204",
+     "say": "That's the trick. The body learns to recognize the target, and next we'll see how that recognition turns into memory."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How training becomes memory",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The training sequence",
+     "lines": [
+      "1. Antigen enters the body",
+      "2. Immune cells recognize it",
+      "3. Cells respond: antibodies, helpers, killers",
+      "4. Memory cells stay behind"
+     ],
+     "marks": [
+      {
+       "text": "Memory cells stay behind",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Antigen",
+       "Recognize",
+       "Respond",
+       "Memory"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "B cells: the antibody makers",
+     "lines": [
+      "B cell meets antigen",
+      "→ makes antibodies",
+      "Antibodies stick to the antigen",
+      "→ germ gets blocked or tagged"
+     ],
+     "marks": [
+      {
+       "text": "makes antibodies",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "antibodies",
+       "memory B cells"
+      ],
+      "center": "B cell",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "T cells: helpers and killers",
+     "lines": [
+      "Helper T cells → coordinate the response",
+      "Killer T cells → destroy infected cells",
+      "Both learn the antigen"
+     ],
+     "marks": [
+      {
+       "text": "coordinate",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Helper T",
+      "right": "Killer T",
+      "rows": [
+       [
+        "boost B cells",
+        "kill infected cells"
+       ],
+       [
+        "send signals",
+        "find hidden germs"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why memory matters",
+     "lines": [
+      "Memory B + T cells last months to years",
+      "They recognize the antigen quickly",
+      "Second response: faster and stronger"
+     ],
+     "marks": [
+      {
+       "text": "faster and stronger",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's what the vaccine shows your body. Now let's follow what your immune system does with it, step by step."
+    },
+    {
+     "block_id": "e301",
+     "say": "First the antigen enters, and immune cells that fit it recognize it as foreign. Then they respond, and in the end some of them stay behind as memory."
+    },
+    {
+     "block_id": "e302",
+     "say": "Notice the first group of workers: B cells. When a B cell recognizes the antigen, it starts making antibodies, which are small proteins that stick to the germ."
+    },
+    {
+     "block_id": "e302",
+     "say": "Antibodies can block the germ from entering cells, or tag it so other immune cells can clear it away."
+    },
+    {
+     "block_id": "e303",
+     "say": "Next, T cells. Helper T cells act like team leaders: they send signals that boost B cells and other defenders."
+    },
+    {
+     "block_id": "e303",
+     "say": "Killer T cells do something different. They find and destroy cells that are already infected, which antibodies alone can't reach."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here's the trick that makes it all worthwhile. After the practice run, the fighting cells fade, but memory B and T cells remain."
+    },
+    {
+     "block_id": "e304",
+     "say": "So when the real germ shows up, your body doesn't start from scratch. Those memory cells spot it right away and multiply quickly, and that's why the second response is so much faster."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What happens in a real infection later",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Same germ, two meetings",
+     "lines": [
+      "First infection: body meets germ cold",
+      "Vaccinated: body already has a head start"
+     ],
+     "marks": [
+      {
+       "text": "head start",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "No vaccine",
+      "right": "Vaccinated",
+      "rows": [
+       [
+        "Germ unknown",
+        "Germ recognized"
+       ],
+       [
+        "Slow start",
+        "Fast start"
+       ],
+       [
+        "Germ multiplies",
+        "Germ stopped early"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "First infection, no vaccine",
+     "lines": [
+      "Day 0: germ enters, starts multiplying",
+      "Days 1–5: immune cells learn the germ",
+      "Days 5–7: antibodies finally ramp up",
+      "Meanwhile: germ spreads, symptoms build"
+     ],
+     "marks": [
+      {
+       "text": "Days 5–7",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "After vaccination",
+     "lines": [
+      "Day 0: germ enters",
+      "Hours to 2 days: memory cells wake up",
+      "Antibodies already waiting, more made fast",
+      "Germ stopped while still few"
+     ],
+     "marks": [
+      {
+       "text": "memory cells wake up",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "What this means",
+     "lines": [
+      "Earlier response → less damage",
+      "Infection can still happen, but severe illness is less likely"
+     ],
+     "marks": [
+      {
+       "text": "severe illness is less likely",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Memory cells",
+       "Fast antibodies",
+       "Germ stopped early",
+       "Milder illness"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's the practice run. Now let's see what it changes when the real germ shows up."
+    },
+    {
+     "block_id": "e401",
+     "say": "Here are the two cases side by side. Without a vaccine, your body meets the germ for the first time and has to figure it out from scratch. With a vaccine, it has already seen the target, so it starts with a head start."
+    },
+    {
+     "block_id": "e402",
+     "say": "Without a vaccine, the first few days are a race the germ is winning. Your body needs time to find the right B cells and T cells and make enough antibodies."
+    },
+    {
+     "block_id": "e402",
+     "say": "By the time the response is strong, the germ has already multiplied a lot, and that is when people get really sick."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now the vaccinated case. Memory B and T cells recognize the germ right away, and some antibodies are often already in your blood."
+    },
+    {
+     "block_id": "e403",
+     "say": "So the response starts in hours to a couple of days, not a week. The germ is stopped while there are still few of them."
+    },
+    {
+     "block_id": "e404",
+     "say": "That's the payoff. Because everything starts sooner, the germ gets less time to spread."
+    },
+    {
+     "block_id": "e404",
+     "say": "You might still catch it, but the illness is usually milder and much less likely to become severe."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 219497,
+  "total_cost_cny": 1.012803
+ },
+ "seconds": 219.5
+}

@@ -1,0 +1,658 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 205270,
+ "first_sound": 2.5,
+ "lesson": {
+  "title": "Why a² + b² = c²",
+  "goal": "You'll understand what the Pythagorean theorem says for right triangles and see a simple reason it must be true.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the theorem says",
+    "purpose": "definition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why squares appear",
+    "purpose": "intuition",
+    "plan": "Show three squares built on the sides of the same right triangle: areas a², b², c². The point is that the theorem compares area, and the visual idea is that the two smaller squares exactly match the big one when rearranged."
+   },
+   {
+    "id": "b3",
+    "title": "A simple rearrangement proof",
+    "purpose": "visual",
+    "plan": "Use one large square of side a + b containing four identical right triangles. Show it two ways: first leaving a central square of side c, so area is 4×(ab/2) + c²; second rearranged to leave two squares a² and b², so area is 4×(ab/2) + a² + b². Since the outer square is the same, conclude c² = a² + b²."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Clear the classic confusion that the theorem works only for right triangles, and that c must be the side opposite the right angle. Use a tiny compare: right triangle yes, non-right triangle no; also note it is about square areas, not a + b = c."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "Restate the idea plainly: in any right triangle, the area of the square on the longest side equals the combined areas of the squares on the other two sides. Tie back to 3-4-5 as the concrete example."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "The point in one sentence",
+     "lines": [
+      "Right triangle: big square = two small squares",
+      "a² + b² = c²",
+      "c = side opposite the right angle"
+     ],
+     "marks": [
+      {
+       "text": "big square = two small squares",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "Check with 3-4-5",
+     "lines": [
+      "a = 3 → a² = 9",
+      "b = 4 → b² = 16",
+      "a² + b² = 9 + 16 = 25",
+      "c = 5 → c² = 25",
+      "25 = 25 ✓"
+     ],
+     "marks": [
+      {
+       "text": "25 = 25 ✓",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Remember",
+     "lines": [
+      "Only right triangles",
+      "c sits opposite the right angle",
+      "Add the squares, not the sides"
+     ],
+     "marks": [
+      {
+       "text": "Only right triangles",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "a^2 + b^2 = c^2",
+      "parts": [
+       {
+        "symbol": "a",
+        "meaning": "short side"
+       },
+       {
+        "symbol": "b",
+        "meaning": "other short side"
+       },
+       {
+        "symbol": "c",
+        "meaning": "longest side"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So here's the whole idea in one sentence. In any right triangle, the area of the square on the longest side equals the combined areas of the squares on the other two sides."
+    },
+    {
+     "block_id": "e501",
+     "say": "Notice that it's about areas of squares, not about adding lengths."
+    },
+    {
+     "block_id": "e502",
+     "say": "Let's tie it back to the 3-4-5 triangle. The short sides are 3 and 4, so their squares have areas 9 and 16."
+    },
+    {
+     "block_id": "e502",
+     "say": "Add them and you get 25. The longest side is 5, and 5 squared is also 25. The areas match exactly, just as the rearrangement proof promised."
+    },
+    {
+     "block_id": "e503",
+     "say": "So when you see a right angle, think squares on the sides. The two smaller squares together fill the big one."
+    },
+    {
+     "block_id": "e503",
+     "say": "That's the Pythagorean theorem: a squared plus b squared equals c squared, and it holds for every right triangle."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why squares appear",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Squares on the sides",
+     "lines": [
+      "Take any right triangle",
+      "Legs: a and b",
+      "Longest side: c (opposite the right angle)",
+      "Build a square on each side"
+     ],
+     "marks": [
+      {
+       "text": "opposite the right angle",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "square a²",
+       "square b²",
+       "square c²"
+      ],
+      "center": "Right triangle",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "The 3-4-5 triangle",
+     "lines": [
+      "a = 3 → square area 9",
+      "b = 4 → square area 16",
+      "c = 5 → square area 25",
+      "9 + 16 = 25"
+     ],
+     "marks": [
+      {
+       "text": "9 + 16 = 25",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Why areas?",
+     "lines": [
+      "Area grows with the square of length",
+      "So compare areas, not lengths",
+      "a² + b² = c²",
+      "NOT a + b = c"
+     ],
+     "marks": [
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      },
+      {
+       "text": "NOT a + b = c",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "a^2 + b^2 = c^2",
+      "parts": [
+       {
+        "symbol": "a",
+        "meaning": "short side"
+       },
+       {
+        "symbol": "b",
+        "meaning": "short side"
+       },
+       {
+        "symbol": "c",
+        "meaning": "longest side"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the key picture: take a right triangle with short sides a and b, and the longest side c, the one facing the right angle."
+    },
+    {
+     "block_id": "e201",
+     "say": "Now build a square on each of its three sides. The theorem is really about the areas of these squares."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let's test it with numbers. Sides 3 and 4 give squares of area 9 and 16."
+    },
+    {
+     "block_id": "e202",
+     "say": "The longest side is 5, and its square has area 25. And 9 plus 16 is exactly 25. The two small squares add up to the big one."
+    },
+    {
+     "block_id": "e203",
+     "say": "Why squares? Because area depends on length times length, so squares are the natural way to compare."
+    },
+    {
+     "block_id": "e203",
+     "say": "The two small squares, if you cut them up and rearrange them, fill the big square exactly. Notice it's the areas that add, not the lengths: 3 plus 4 is 7, not 5. Next, we'll see a rearrangement that shows why."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Mistake 1: any triangle?",
+     "lines": [
+      "Only RIGHT triangles",
+      "One angle must be exactly 90°"
+     ],
+     "marks": [
+      {
+       "text": "RIGHT triangles",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Which side is c?",
+     "lines": [
+      "c = side opposite the right angle",
+      "c is always the longest side",
+      "a and b = the two legs"
+     ],
+     "marks": [
+      {
+       "text": "opposite the right angle",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "right angle",
+       "faces",
+       "c"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Test it: right vs not",
+     "lines": [
+      "Right: 3, 4, 5 → 9 + 16 = 25 ✓",
+      "Not right: 3, 4, 6 → 9 + 16 = 25 ≠ 36 ✗"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Right triangle",
+      "right": "Non-right",
+      "rows": [
+       [
+        "3, 4, 5",
+        "3, 4, 6"
+       ],
+       [
+        "9 + 16 = 25",
+        "9 + 16 ≠ 36"
+       ],
+       [
+        "works",
+        "fails"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Mistake 3: it's areas",
+     "lines": [
+      "a² + b² = c², NOT a + b = c",
+      "3 + 4 = 7, but c = 5",
+      "Squares = areas of squares"
+     ],
+     "marks": [
+      {
+       "text": "NOT a + b = c",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's the proof. Now let's clear up where people usually go wrong."
+    },
+    {
+     "block_id": "e401",
+     "say": "The first trap: the theorem only works for right triangles, meaning one angle is exactly ninety degrees."
+    },
+    {
+     "block_id": "e402",
+     "say": "Second trap: c is not just any side. It is the one facing the right angle, and that makes it the longest."
+    },
+    {
+     "block_id": "e402",
+     "say": "If you put a different side in the c spot, the equation breaks."
+    },
+    {
+     "block_id": "e403",
+     "say": "Try it with numbers. Sides three, four, five make a right triangle, and nine plus sixteen is twenty-five, which matches five squared."
+    },
+    {
+     "block_id": "e403",
+     "say": "But sides three, four, six give twenty-five on one side and thirty-six on the other. No right angle, no match."
+    },
+    {
+     "block_id": "e404",
+     "say": "Last trap: the theorem adds areas of squares, not side lengths."
+    },
+    {
+     "block_id": "e404",
+     "say": "Three plus four is seven, but the longest side is five. It's nine plus sixteen that equals twenty-five."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A simple rearrangement proof",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "One big square, side a + b",
+     "lines": [
+      "Take 4 identical right triangles",
+      "Legs a and b, longest side c",
+      "Place them inside a square of side a + b",
+      "Outer area = (a + b)²"
+     ],
+     "marks": [
+      {
+       "text": "side a + b",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "4 triangles",
+       "fit in corners",
+       "square a + b"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Arrangement 1: tilted square",
+     "lines": [
+      "Triangles point inward at the corners",
+      "Gap in the middle: a square",
+      "Its side is c",
+      "Area = 4 × (ab/2) + c²"
+     ],
+     "marks": [
+      {
+       "text": "c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "(a+b)^2 = 4\\cdot\\tfrac{ab}{2} + c^2",
+      "parts": [
+       {
+        "symbol": "c",
+        "meaning": "longest side"
+       },
+       {
+        "symbol": "a",
+        "meaning": "short side"
+       },
+       {
+        "symbol": "b",
+        "meaning": "short side"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Arrangement 2: slide them",
+     "lines": [
+      "Same 4 triangles, moved around",
+      "Same outer square, side a + b",
+      "Gap splits into two squares: a² and b²",
+      "Area = 4 × (ab/2) + a² + b²"
+     ],
+     "marks": [
+      {
+       "text": "a² and b²",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Layout 1",
+      "right": "Layout 2",
+      "rows": [
+       [
+        "4 triangles",
+        "4 triangles"
+       ],
+       [
+        "gap: c²",
+        "gaps: a² + b²"
+       ],
+       [
+        "outer: (a+b)²",
+        "outer: (a+b)²"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Same square, same triangles",
+     "lines": [
+      "4 × (ab/2) + c² = 4 × (ab/2) + a² + b²",
+      "Cancel the triangles",
+      "c² = a² + b²"
+     ],
+     "marks": [
+      {
+       "text": "c² = a² + b²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Here's the trick. Take four identical right triangles, each with short sides a and b, and longest side c."
+    },
+    {
+     "block_id": "e301",
+     "say": "Now build one big square whose side is a plus b, and place the four triangles inside it, one in each corner."
+    },
+    {
+     "block_id": "e302",
+     "say": "In the first arrangement, the triangles leave a tilted square in the middle. Each of its sides is the longest side of a triangle, so its side is c."
+    },
+    {
+     "block_id": "e302",
+     "say": "So the big square's area is four triangles, each ab over two, plus c squared."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now slide the same four triangles into a different layout, still inside the same big square. The leftover space becomes two squares: one with side a, one with side b."
+    },
+    {
+     "block_id": "e303",
+     "say": "So the area is again four triangles, plus a squared plus b squared."
+    },
+    {
+     "block_id": "e304",
+     "say": "Both layouts fill the exact same big square, and both use the same four triangles."
+    },
+    {
+     "block_id": "e304",
+     "say": "So take away the triangles from each side, and what's left must match: c squared equals a squared plus b squared. That's the theorem."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 160752,
+  "total_cost_cny": 0.812883
+ },
+ "seconds": 160.8
+}

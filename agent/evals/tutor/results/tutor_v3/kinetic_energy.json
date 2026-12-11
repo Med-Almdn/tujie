@@ -1,0 +1,663 @@
+{
+ "input": {
+  "selected_text": "The kinetic energy of an object is E = 1/2 m v^2, where m is the mass and v is the velocity. Doubling the velocity quadruples the energy.",
+  "question": "Why does speed matter so much more than mass?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 211833,
+ "first_sound": 2.5,
+ "lesson": {
+  "title": "Why speed matters more than mass",
+  "goal": "You'll see why increasing speed changes kinetic energy much more dramatically than increasing mass.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Mass adds, speed explodes",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A concrete numbers example",
+    "purpose": "worked_example",
+    "plan": "Use one object with mass 1000 kg. First compare 1000 kg at 10 m/s and 2000 kg at 10 m/s: 50 kJ vs 100 kJ. Then compare 1000 kg at 10 m/s and 1000 kg at 20 m/s: 50 kJ vs 200 kJ. Make the contrast explicit: doubling mass doubles energy, doubling speed quadruples it."
+   },
+   {
+    "id": "b3",
+    "title": "Why the square appears",
+    "purpose": "intuition",
+    "plan": "Explain that kinetic energy is the work needed to bring the object from rest up to speed. Use the idea that a faster object keeps moving farther while the force acts, so the work grows with both force-change in motion and distance, leading to a square dependence on speed. Keep it conceptual, not calculus-heavy."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Address the classic confusion that a heavy truck is always more dangerous than a fast small car. Clarify that mass absolutely matters, but equal percentage changes in speed have a bigger effect because mass is linear while speed is squared. Use a simple comparison like 2× mass versus 2× speed."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "End with the punchline from the earlier boards: mass changes kinetic energy proportionally, but speed changes it quadratically, so small increases in speed create big increases in energy."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The punchline",
+     "lines": [
+      "mass × 2 → energy × 2",
+      "speed × 2 → energy × 4",
+      "speed is squared, mass is not"
+     ],
+     "marks": [
+      {
+       "text": "speed × 2 → energy × 4",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "E_k = \\tfrac{1}{2} m v^2",
+      "parts": [
+       {
+        "symbol": "m",
+        "meaning": "mass (linear)"
+       },
+       {
+        "symbol": "v",
+        "meaning": "speed (squared)"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "Check with 1000 kg",
+     "lines": [
+      "10 m/s: ½ × 1000 × 100 = 50 kJ",
+      "2× mass: ½ × 2000 × 100 = 100 kJ",
+      "2× speed: ½ × 1000 × 400 = 200 kJ"
+     ],
+     "marks": [
+      {
+       "text": "2× speed: ½ × 1000 × 400 = 200 kJ",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Start",
+       "2× mass",
+       "2× speed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50.0,
+       100.0,
+       200.0
+      ],
+      "unit": "kJ",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Keep this",
+     "lines": [
+      "Mass: proportional",
+      "Speed: quadratic",
+      "small speed gain → big energy gain"
+     ],
+     "marks": [
+      {
+       "text": "small speed gain → big energy gain",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the whole story in one line. Look at the formula: mass appears once, but speed is squared."
+    },
+    {
+     "block_id": "e501",
+     "say": "That single difference is why the two behave so differently."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember our numbers. Start at 50 kilojoules. Double the mass and you get 100. Double the speed and you get 200."
+    },
+    {
+     "block_id": "e502",
+     "say": "Same doubling, but speed gives four times the energy, mass only two."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here's the sentence to keep: mass changes kinetic energy proportionally, but speed changes it quadratically."
+    },
+    {
+     "block_id": "e503",
+     "say": "So even a small increase in speed creates a big increase in energy."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A concrete numbers example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "example",
+     "heading": "One object: a 1000 kg car",
+     "lines": [
+      "mass m = 1000 kg",
+      "speed v = 10 m/s",
+      "E = ½ × 1000 × 10² = 50 000 J = 50 kJ"
+     ],
+     "marks": [
+      {
+       "text": "50 kJ",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Double the mass",
+     "lines": [
+      "m: 1000 → 2000 kg, v stays 10 m/s",
+      "v² = 10² = 100",
+      "E = ½ × 2000 × 100",
+      "E = 100 000 J = 100 kJ",
+      "50 kJ → 100 kJ: ×2"
+     ],
+     "marks": [
+      {
+       "text": "×2",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Double the speed instead",
+     "lines": [
+      "m stays 1000 kg, v: 10 → 20 m/s",
+      "v² = 20² = 400",
+      "E = ½ × 1000 × 400",
+      "E = 200 000 J = 200 kJ",
+      "50 kJ → 200 kJ: ×4"
+     ],
+     "marks": [
+      {
+       "text": "×4",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "Side by side",
+     "lines": [
+      "double mass → ×2 energy",
+      "double speed → ×4 energy"
+     ],
+     "marks": [
+      {
+       "text": "double speed → ×4 energy",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Start",
+       "2× mass",
+       "2× speed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50.0,
+       100.0,
+       200.0
+      ],
+      "unit": "kJ",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. Take one car, mass 1000 kilograms, moving at 10 meters per second."
+    },
+    {
+     "block_id": "e201",
+     "say": "Its kinetic energy is one half times 1000 times 10 squared. That's one half times 1000 times 100, which is 50 000 joules, or 50 kilojoules. This is our baseline."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, double the mass. Same speed, 10 meters per second, but now 2000 kilograms."
+    },
+    {
+     "block_id": "e202",
+     "say": "One half times 2000 times 100 gives 100 kilojoules. So we went from 50 to 100: exactly twice the energy. Mass is simple. Double it, and the energy doubles."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now go back to the original car and double the speed instead. 20 meters per second."
+    },
+    {
+     "block_id": "e203",
+     "say": "Twenty squared is 400, which is four times bigger than 100. One half times 1000 times 400 is 200 kilojoules. From 50 to 200: four times the energy, from the very same doubling."
+    },
+    {
+     "block_id": "e204",
+     "say": "Look at the bars. Doubling the mass lifts the bar to 100. Doubling the speed lifts it to 200."
+    },
+    {
+     "block_id": "e204",
+     "say": "Same doubling, very different result, because speed gets squared and mass does not."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "The classic confusion",
+     "lines": [
+      "Heavy truck = always scarier?",
+      "Fast small car = harmless?"
+     ],
+     "marks": [
+      {
+       "text": "always scarier",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Mass is linear, speed is squared",
+     "lines": [
+      "2× mass → 2× energy",
+      "2× speed → 4× energy",
+      "Same doubling, different payoff"
+     ],
+     "marks": [
+      {
+       "text": "2× mass → 2× energy",
+       "color": "blue"
+      },
+      {
+       "text": "2× speed → 4× energy",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Double mass",
+      "right": "Double speed",
+      "rows": [
+       [
+        "m → 2m",
+        "v → 2v"
+       ],
+       [
+        "E × 2",
+        "E × 4"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Try it: car vs truck",
+     "lines": [
+      "Car: 1000 kg at 20 m/s → 200 kJ",
+      "Truck: 2000 kg at 10 m/s → 100 kJ"
+     ],
+     "marks": [
+      {
+       "text": "200 kJ",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Truck 10 m/s",
+       "Car 20 m/s"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       100.0,
+       200.0
+      ],
+      "unit": "kJ",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Fix the idea",
+     "lines": [
+      "Mass matters, but speed counts more",
+      "Equal % change: speed wins"
+     ],
+     "marks": [
+      {
+       "text": "speed counts more",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now here's where people often go wrong. They think a heavy truck must always carry more energy than a fast small car."
+    },
+    {
+     "block_id": "e401",
+     "say": "Mass absolutely matters. But the question is how much each change counts."
+    },
+    {
+     "block_id": "e402",
+     "say": "Look at the two doublings side by side. Double the mass, and the energy doubles, because mass appears just once in the formula."
+    },
+    {
+     "block_id": "e402",
+     "say": "Double the speed, and the energy quadruples, because speed gets squared. Same percentage change, much bigger effect."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here's a concrete case. The truck has twice the car's mass, but it moves at half the speed."
+    },
+    {
+     "block_id": "e403",
+     "say": "The truck's energy is half times 2000 times 100, which is 100 kilojoules. The car's is half times 1000 times 400, which is 200 kilojoules. The faster, lighter car wins."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the truck isn't harmless, and mass still matters. But when you compare equal percentage changes, speed has the bigger effect, because mass is linear while speed is squared."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why the square appears",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Energy = work done",
+     "lines": [
+      "KE = work to go from rest to speed v",
+      "work = force × distance",
+      "faster → more distance covered"
+     ],
+     "marks": [
+      {
+       "text": "work to go from rest to speed v",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "push",
+       "speed up",
+       "distance",
+       "work"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Two things grow together",
+     "lines": [
+      "higher v → needs more push time",
+      "higher v → covers more ground",
+      "both grow with v → v × v"
+     ],
+     "marks": [
+      {
+       "text": "both grow with v → v × v",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "force-change",
+       "distance"
+      ],
+      "center": "Work",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Same push, twice the speed",
+     "lines": [
+      "speed 10 m/s: push for time t",
+      "speed 20 m/s: push for time 2t",
+      "distance also doubles: 2× ground",
+      "work = 2 × 2 = 4× bigger"
+     ],
+     "marks": [
+      {
+       "text": "work = 2 × 2 = 4× bigger",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "The takeaway",
+     "lines": [
+      "mass: counted once → linear",
+      "speed: counted twice → squared"
+     ],
+     "marks": [
+      {
+       "text": "counted twice → squared",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "E_k = \\tfrac{1}{2} m v^2",
+      "parts": [
+       {
+        "symbol": "m",
+        "meaning": "counted once"
+       },
+       {
+        "symbol": "v",
+        "meaning": "counted twice"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Here's the idea behind the square. Kinetic energy is the work needed to bring an object from rest up to its speed."
+    },
+    {
+     "block_id": "e301",
+     "say": "And work is force times distance, so we need to ask how far the object travels while we push."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now notice, a faster final speed means two things at once. The object has to change its motion more, and it also travels farther while we keep pushing."
+    },
+    {
+     "block_id": "e302",
+     "say": "Each of those grows with speed. When two things both grow with v, the product grows like v times v. That's the square."
+    },
+    {
+     "block_id": "e303",
+     "say": "Let's see it with a steady push. To reach double the speed, you push twice as long."
+    },
+    {
+     "block_id": "e303",
+     "say": "And because the object is also moving faster, it covers about twice as much ground in that time, per unit of time. Twice the change, twice the distance: four times the work."
+    },
+    {
+     "block_id": "e303",
+     "say": "Mass only enters once, as the amount of stuff you push. That's why it just doubles."
+    },
+    {
+     "block_id": "e304",
+     "say": "So in the formula, mass appears once and speed appears twice."
+    },
+    {
+     "block_id": "e304",
+     "say": "That's the whole reason: speed shows up in both the force-change and the distance, so its effect is squared."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 160796,
+  "total_cost_cny": 0.826958
+ },
+ "seconds": 160.8
+}

@@ -1,0 +1,759 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 245447,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "Four turning points in neural networks",
+  "goal": "You'll see how these four dates mark big jumps in what neural networks could learn and why each one mattered.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The big picture",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "1958 to 1986: from one layer to many",
+    "purpose": "definition",
+    "plan": "Explain that a perceptron can draw one linear boundary, so it handles simple separations but not problems like XOR. Then show backpropagation as the method that sends error backward through layers so hidden layers can learn useful internal features."
+   },
+   {
+    "id": "b3",
+    "title": "2012: why AlexNet was a turning point",
+    "purpose": "example",
+    "plan": "Use image classification as the concrete case: edges in early layers, object parts in deeper layers. Emphasize that AlexNet combined deep convolutional nets, large labeled ImageNet data, GPUs, and tricks like ReLU/dropout to beat older vision methods convincingly."
+   },
+   {
+    "id": "b4",
+    "title": "2017: what Transformers changed",
+    "purpose": "analogy",
+    "plan": "Use a sentence example like 'The animal didn’t cross the street because it was too tired' to show the need to connect distant words. Contrast recurrence with attention: instead of reading one token at a time and compressing memory, attention lets each word look directly at the relevant others, which scales better."
+   },
+   {
+    "id": "b5",
+    "title": "Why these four dates stick",
+    "purpose": "summary",
+    "plan": "Summarize as four bottlenecks removed in order: simple classifier, hard-to-train depth, not enough scale, weak handling of long-range context. End with one sentence: neural network history is a story of removing training and scaling limits."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "2012: why AlexNet was a turning point",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Seeing a picture, layer by layer",
+     "lines": [
+      "photo → pixels",
+      "early layers: edges",
+      "middle layers: textures, parts",
+      "deep layers: whole objects"
+     ],
+     "marks": [
+      {
+       "text": "edges",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "pixels",
+       "edges",
+       "parts",
+       "object"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "The 2012 ImageNet contest",
+     "lines": [
+      "task: label photos, 1000 classes",
+      "data: over 1 million labeled images",
+      "AlexNet: deep convolutional net"
+     ],
+     "marks": [
+      {
+       "text": "deep convolutional net",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Four ingredients together",
+     "lines": [
+      "1. deep convolutional layers",
+      "2. big labeled data (ImageNet)",
+      "3. GPUs for fast training",
+      "4. tricks: ReLU, dropout"
+     ],
+     "marks": [
+      {
+       "text": "GPUs",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "Deep CNN",
+       "ImageNet",
+       "GPUs",
+       "ReLU + dropout"
+      ],
+      "center": "AlexNet",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why it mattered",
+     "lines": [
+      "Depth + data + compute = big jump",
+      "Scale started to pay off"
+     ],
+     "marks": [
+      {
+       "text": "Depth + data + compute",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's the feel for depth. Now let's see it in a real case: telling a cat from a car in a photo."
+    },
+    {
+     "block_id": "e301",
+     "say": "Early layers only notice simple things, like edges and corners. Middle layers combine those into parts, like ears or wheels. Deep layers combine parts into a whole object."
+    },
+    {
+     "block_id": "e302",
+     "say": "In 2012, the ImageNet contest asked programs to label photos from a thousand categories."
+    },
+    {
+     "block_id": "e302",
+     "say": "AlexNet, a deep convolutional network, entered, and it beat the older hand-designed vision methods by a wide margin. That gap is why people call it a turning point."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here's the trick: no single piece was new or enough alone. Convolutional nets already existed."
+    },
+    {
+     "block_id": "e303",
+     "say": "What changed was combining them with a huge labeled dataset and GPUs, which made training a big network practical. ReLU made learning faster, and dropout reduced overfitting."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that's why 2012 stuck. It showed that when you give a deep network enough data and compute, it can learn its own features and win convincingly."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "1958 to 1986: from one layer to many",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "1958: the perceptron",
+     "lines": [
+      "inputs × weights → add up",
+      "sum > threshold → yes, else no",
+      "one straight line splits the two groups"
+     ],
+     "marks": [
+      {
+       "text": "one straight line",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "inputs",
+       "weights",
+       "sum",
+       "yes / no"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Where one line fails: XOR",
+     "lines": [
+      "XOR: output 1 only if inputs differ",
+      "(0,0) → 0   (1,1) → 0",
+      "(0,1) → 1   (1,0) → 1",
+      "no single line separates 0s from 1s"
+     ],
+     "marks": [
+      {
+       "text": "no single line separates 0s from 1s",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "A",
+        "B",
+        "XOR"
+       ],
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "The fix: more layers",
+     "lines": [
+      "hidden layer = learns its own features",
+      "but how do we train the hidden weights?",
+      "we only see the error at the output"
+     ],
+     "marks": [
+      {
+       "text": "hidden layer",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "input",
+       "hidden",
+       "output"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "1986: backpropagation",
+     "lines": [
+      "1. forward: compute the answer",
+      "2. compare with target → error",
+      "3. send error backward, layer by layer",
+      "4. nudge each weight to shrink error"
+     ],
+     "marks": [
+      {
+       "text": "send error backward",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Perceptron",
+       "Backprop"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "1958",
+       "1986"
+      ],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the key question: what could the very first neural network actually do? A perceptron takes some inputs, multiplies each by a weight, adds them up, and answers yes or no."
+    },
+    {
+     "block_id": "e201",
+     "say": "Geometrically, that means it draws one straight line. Everything on one side is a yes, everything on the other side is a no."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice a simple problem it can't handle, called XOR. The answer is one only when the two inputs are different."
+    },
+    {
+     "block_id": "e202",
+     "say": "Put those four points on a grid. The two ones sit on opposite corners, and so do the two zeros. No single straight line can separate them, so one layer is not enough."
+    },
+    {
+     "block_id": "e203",
+     "say": "The fix is to stack layers. A hidden layer in the middle can build its own useful features, and the next layer can combine them to bend the boundary."
+    },
+    {
+     "block_id": "e203",
+     "say": "But that raises a new problem. We only see the error at the output, so how do we know how to adjust the weights in the middle?"
+    },
+    {
+     "block_id": "e204",
+     "say": "That's what backpropagation solves. First, run the input forward and get an answer. Then measure the error against the target."
+    },
+    {
+     "block_id": "e204",
+     "say": "Now the trick: pass that error backward, layer by layer, so every weight learns how much it contributed. Each one gets nudged to shrink the error, and that's how hidden layers learn useful features."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Why these four dates stick",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Four bottlenecks, four fixes",
+     "lines": [
+      "1958: too simple → one boundary",
+      "1986: depth hard to train → backprop",
+      "2012: not enough scale → data + GPUs",
+      "2017: long-range context → attention"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Perceptron",
+       "Backprop",
+       "AlexNet",
+       "Transformer"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "1958",
+       "1986",
+       "2012",
+       "2017"
+      ],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Walls 1 and 2: shallow and untrainable",
+     "lines": [
+      "Perceptron: one straight line only",
+      "Fails on XOR",
+      "Backprop: error flows backward",
+      "Hidden layers learn features"
+     ],
+     "marks": [
+      {
+       "text": "one straight line only",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Simple classifier",
+       "Depth",
+       "Backprop",
+       "Hidden features"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Walls 3 and 4: scale and context",
+     "lines": [
+      "AlexNet: deep nets + ImageNet + GPUs",
+      "Scale made depth pay off",
+      "Transformer: words look at each other",
+      "No one-token-at-a-time memory squeeze"
+     ],
+     "marks": [
+      {
+       "text": "Scale made depth pay off",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Before",
+      "right": "After",
+      "rows": [
+       [
+        "small data",
+        "ImageNet + GPUs"
+       ],
+       [
+        "read one word at a time",
+        "attention to all words"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember this",
+     "lines": [
+      "Neural network history = removing training and scaling limits"
+     ],
+     "marks": [
+      {
+       "text": "removing training and scaling limits",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the feel for the whole story. Each date is not just a new model, it is a wall that got knocked down."
+    },
+    {
+     "block_id": "e501",
+     "say": "Let's walk through them in order, and name the wall each time."
+    },
+    {
+     "block_id": "e502",
+     "say": "First, the perceptron could only draw one straight boundary, so something like XOR was out of reach."
+    },
+    {
+     "block_id": "e502",
+     "say": "Then backpropagation fixed the training problem. It sends error backward through the layers, so hidden layers can learn useful features on their own."
+    },
+    {
+     "block_id": "e503",
+     "say": "Next, depth alone was not enough. AlexNet showed that with big labeled data and GPUs, deep networks could beat older vision methods."
+    },
+    {
+     "block_id": "e503",
+     "say": "Then Transformers removed the context wall. Instead of squeezing everything through a running memory, each word can look directly at the relevant others, and that scales much better."
+    },
+    {
+     "block_id": "e504",
+     "say": "So here is the point in one sentence: neural network history is a story of removing training and scaling limits, one bottleneck at a time."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "2017: what Transformers changed",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "example",
+     "heading": "Which word is \"it\"?",
+     "lines": [
+      "The animal didn't cross the street",
+      "because it was too tired",
+      "it = animal, not street",
+      "\"it\" sits far from \"animal\""
+     ],
+     "marks": [
+      {
+       "text": "it = animal, not street",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Before 2017: recurrence",
+     "lines": [
+      "Read one word at a time",
+      "Squeeze memory into one state",
+      "Far words fade away",
+      "Must go in order, so slow"
+     ],
+     "marks": [
+      {
+       "text": "Far words fade away",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "The",
+       "animal",
+       "...",
+       "it"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "2017: attention",
+     "lines": [
+      "Each word looks at all others",
+      "\"it\" focuses on \"animal\"",
+      "No fading with distance",
+      "All words processed together"
+     ],
+     "marks": [
+      {
+       "text": "\"it\" focuses on \"animal\"",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Recurrence",
+      "right": "Attention",
+      "rows": [
+       [
+        "one at a time",
+        "all at once"
+       ],
+       [
+        "memory squeezed",
+        "direct look"
+       ],
+       [
+        "slow to scale",
+        "scales well"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Attention = direct links between words",
+      "Better context, and it scales"
+     ],
+     "marks": [
+      {
+       "text": "direct links between words",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's how deep nets learned to see. Now let's look at language, where the problem is different."
+    },
+    {
+     "block_id": "e401",
+     "say": "Read this sentence: the animal didn't cross the street because it was too tired. You know instantly that \"it\" means the animal, not the street. A model has to connect words that sit far apart to get that right."
+    },
+    {
+     "block_id": "e402",
+     "say": "Older models used recurrence. They read one token at a time and kept a single running memory of everything so far."
+    },
+    {
+     "block_id": "e402",
+     "say": "By the time they reach \"it\", the word \"animal\" has been squeezed and blurred. And because each step waits for the last, you can't easily run it in parallel."
+    },
+    {
+     "block_id": "e403",
+     "say": "The Transformer changed this with attention. Instead of passing memory along a line, every word looks directly at the other words and decides which ones matter."
+    },
+    {
+     "block_id": "e403",
+     "say": "So \"it\" can link straight to \"animal\", however far away. And since all words are handled together, GPUs can train on huge amounts of text."
+    },
+    {
+     "block_id": "e404",
+     "say": "Think of it like this: recurrence is passing a message down a line of people, while attention is letting everyone talk to everyone at once. That's why Transformers took over."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 180733,
+  "total_cost_cny": 0.866416
+ },
+ "seconds": 180.8
+}

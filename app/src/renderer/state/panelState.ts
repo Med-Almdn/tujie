@@ -133,7 +133,11 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
       };
     case "script":
       return { ...state, script: action.segments };
-    case "lesson_plan":
+    case "lesson_plan": {
+      // The same lesson comes again once its whole outline is known (board 1 came first, alone):
+      // boards already written keep what they have, so the learner stays where they are.
+      const same = state.lesson?.id === action.lesson_id ? state.lesson : null;
+      const kept = (id: string) => (same ? same.outline.findIndex((b) => b.id === id) : -1);
       return {
         ...state,
         status: "drawing",
@@ -145,10 +149,11 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
           title: action.title,
           goal: action.goal,
           outline: action.boards,
-          boards: action.boards.map(() => null),
-          complete: action.boards.map(() => false),
+          boards: action.boards.map((b) => (kept(b.id) >= 0 ? same!.boards[kept(b.id)]! : null)),
+          complete: action.boards.map((b) => (kept(b.id) >= 0 ? same!.complete[kept(b.id)]! : false)),
         },
       };
+    }
     case "lesson_board": {
       const lesson = state.lesson;
       if (!lesson || lesson.id !== action.lesson_id || action.index >= lesson.outline.length) return state;

@@ -1,0 +1,787 @@
+{
+ "input": {
+  "selected_text": "A neural network is made of layers of neurons. Each neuron applies weights and an activation function. Training adjusts the weights using gradient descent to minimise a loss function."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 285311,
+ "first_sound": 2.3,
+ "lesson": {
+  "title": "How a neural network actually learns",
+  "goal": "You'll understand how layers, weights, activation, loss, and gradient descent fit together to turn guesses into better guesses.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From inputs to a guess",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why activation matters",
+    "purpose": "definition",
+    "plan": "Explain that without activation, stacked layers collapse into one big linear rule, so depth would add little power. Use a simple contrast: with no activation, outputs are just scaled sums; with activation, the network can model bends, thresholds, and more complex patterns."
+   },
+   {
+    "id": "b3",
+    "title": "How training knows it is wrong",
+    "purpose": "worked_example",
+    "plan": "Use a tiny numeric example: network predicts 0.8 for 'cat', true answer is 1.0, so loss is small; if it predicts 0.2, loss is much larger. Show that the loss function turns 'how bad was the guess?' into a number the network can minimize."
+   },
+   {
+    "id": "b4",
+    "title": "Gradient descent: changing weights in the right direction",
+    "purpose": "analogy",
+    "plan": "Use the hill analogy: loss is height, weights are your position, gradient tells steepest uphill, so step in the opposite direction to go downhill. Mention that each update is small on purpose, to avoid overshooting, and connect back to the weights from board 1."
+   },
+   {
+    "id": "b5",
+    "title": "One learning cycle",
+    "purpose": "visual",
+    "plan": "Draw a loop: input → prediction → loss → gradients → weight update → better prediction. Emphasize that training repeats this many times across many examples, so the weights gradually encode useful patterns."
+   },
+   {
+    "id": "b6",
+    "title": "Common confusion",
+    "purpose": "mistake",
+    "plan": "Clear up the classic mistake that the network 'changes the neurons' or 'stores examples directly.' Explain that training mostly changes numerical weights, and the same network structure can learn different tasks if its weights are different."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One learning cycle",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "One learning cycle",
+     "lines": [
+      "input → prediction",
+      "prediction vs truth → loss",
+      "loss → gradients",
+      "gradients → weight update"
+     ],
+     "marks": [
+      {
+       "text": "weight update",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "input",
+       "prediction",
+       "loss",
+       "gradients",
+       "weight update"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "One lap, tiny numbers",
+     "lines": [
+      "input: photo of a cat, true answer = 1.0",
+      "prediction = 0.2",
+      "loss is large (far from 1.0)",
+      "gradients: raise the weights that pushed toward 'cat'",
+      "small update → next prediction ≈ 0.3"
+     ],
+     "marks": [
+      {
+       "text": "next prediction ≈ 0.3",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Why repeat?",
+     "lines": [
+      "one lap = tiny improvement",
+      "repeat over many examples, many times",
+      "weights slowly encode useful patterns"
+     ],
+     "marks": [
+      {
+       "text": "many examples, many times",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So far we've seen each piece on its own. Now let's connect them into one loop."
+    },
+    {
+     "block_id": "e501",
+     "say": "First, an example goes in and the network makes a prediction. Then the loss turns how wrong it was into a number. Gradients tell us which way to nudge each weight, and the update makes that small nudge."
+    },
+    {
+     "block_id": "e502",
+     "say": "Let's walk one lap with a cat photo. The true answer is one, but the network guesses zero point two, so the loss is large."
+    },
+    {
+     "block_id": "e502",
+     "say": "The gradients point out which weights to change, and we nudge them a little. The next guess might be around zero point three. Better, but not done."
+    },
+    {
+     "block_id": "e503",
+     "say": "One lap barely changes anything, and that's on purpose. Training runs this loop thousands or millions of times, across many different examples."
+    },
+    {
+     "block_id": "e503",
+     "say": "Little by little, the weights settle into values that capture the patterns, and the guesses keep getting better."
+    }
+   ]
+  },
+  "5": {
+   "id": "b6",
+   "title": "Common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "callout",
+     "heading": "The classic mix-up",
+     "lines": [
+      "Training ≠ rewiring neurons",
+      "Training ≠ storing examples"
+     ],
+     "marks": [
+      {
+       "text": "Training ≠ storing examples",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "What actually changes?",
+     "lines": [
+      "Structure: fixed (layers, neurons)",
+      "Weights: numbers that get nudged",
+      "Each update: tiny change to weights"
+     ],
+     "marks": [
+      {
+       "text": "Weights: numbers that get nudged",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Stays the same",
+      "right": "Changes",
+      "rows": [
+       [
+        "layers",
+        "weights"
+       ],
+       [
+        "neurons",
+        "values like 0.7 → 0.73"
+       ],
+       [
+        "activation",
+        "nothing else"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e603",
+     "kind": "example",
+     "heading": "Same network, different task",
+     "lines": [
+      "Same 3 layers, 100 neurons",
+      "Weights A → recognises cats",
+      "Weights B → recognises digits"
+     ],
+     "marks": [
+      {
+       "text": "Same 3 layers, 100 neurons",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e604",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Patterns live in the weights",
+      "Not in the neurons, not in saved examples"
+     ],
+     "marks": [
+      {
+       "text": "Patterns live in the weights",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So that's one full learning cycle. Now let's clear up the most common confusion about it."
+    },
+    {
+     "block_id": "e601",
+     "say": "Many people think training changes the neurons themselves, or that the network keeps a copy of every example it saw. Neither is what happens."
+    },
+    {
+     "block_id": "e602",
+     "say": "Here's what really happens. The layout of the network, its layers, its neurons, and its activation function, stays fixed while it trains."
+    },
+    {
+     "block_id": "e602",
+     "say": "What moves are the weights. Each one is just a number, say 0.7, and gradient descent nudges it to 0.73, then a bit more, over and over."
+    },
+    {
+     "block_id": "e603",
+     "say": "This is why one network design can learn very different jobs. Take the same three layers and the same hundred neurons."
+    },
+    {
+     "block_id": "e603",
+     "say": "With one set of weights it spots cats. Train it with different data, and you end up with different weights that read handwritten digits."
+    },
+    {
+     "block_id": "e604",
+     "say": "So the network doesn't memorise a list of examples. It squeezes what it learned into its weights, as general patterns."
+    },
+    {
+     "block_id": "e604",
+     "say": "That's the whole story: a fixed structure, weights nudged downhill by gradient descent, until the guesses get better."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why activation matters",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Without activation?",
+     "lines": [
+      "layer 1: y = 2x",
+      "layer 2: z = 3y",
+      "stacked: z = 3(2x) = 6x",
+      "still ONE straight rule"
+     ],
+     "marks": [
+      {
+       "text": "still ONE straight rule",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "x",
+       "× 2",
+       "× 3",
+       "= × 6"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "The problem",
+     "lines": [
+      "no activation → depth adds nothing",
+      "100 layers = 1 linear rule"
+     ],
+     "marks": [
+      {
+       "text": "depth adds nothing",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "What activation adds",
+     "lines": [
+      "bends and thresholds",
+      "e.g. ReLU: negative → 0, else keep",
+      "each layer can reshape the rule"
+     ],
+     "marks": [
+      {
+       "text": "bends and thresholds",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "No activation",
+      "right": "With activation",
+      "rows": [
+       [
+        "scaled sums",
+        "bends"
+       ],
+       [
+        "straight line",
+        "thresholds"
+       ],
+       [
+        "depth wasted",
+        "depth useful"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "activation = the bend that makes depth worth it"
+     ],
+     "marks": [
+      {
+       "text": "the bend",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's how inputs become a guess. Now a question: why does each neuron also apply an activation function?"
+    },
+    {
+     "block_id": "e201",
+     "say": "Imagine we skip it. Layer one doubles the input, layer two triples that. Stack them and you just get multiply by six. Two layers collapsed into one."
+    },
+    {
+     "block_id": "e202",
+     "say": "This is the key point. Without activation, every extra layer is wasted. A hundred stacked layers would still be one scaled sum, so the network could only draw straight-line patterns."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now add an activation. A simple one, called ReLU, turns any negative number into zero and keeps positive ones. That small kink is a bend."
+    },
+    {
+     "block_id": "e203",
+     "say": "Because of that bend, layers can no longer be merged into one rule. Each layer reshapes the pattern, so the network can model thresholds, curves, and much more complex things."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the point in one line: activation is the bend that stops layers from collapsing, and that is what makes depth powerful."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How training knows it is wrong",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "A guess vs. the truth",
+     "lines": [
+      "Photo of a cat → true answer = 1.0",
+      "Network A guesses 0.8",
+      "Network B guesses 0.2"
+     ],
+     "marks": [
+      {
+       "text": "true answer = 1.0",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "True",
+       "A: 0.8",
+       "B: 0.2"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1.0,
+       0.8,
+       0.2
+      ],
+      "unit": "",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Measuring the miss",
+     "lines": [
+      "Error = true − guess",
+      "A: 1.0 − 0.8 = 0.2",
+      "B: 1.0 − 0.2 = 0.8",
+      "Square it, so sign doesn't matter",
+      "A: 0.2² = 0.04",
+      "B: 0.8² = 0.64"
+     ],
+     "marks": [
+      {
+       "text": "A: 0.2² = 0.04",
+       "color": "green"
+      },
+      {
+       "text": "B: 0.8² = 0.64",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "What a loss function does",
+     "lines": [
+      "Loss = one number for 'how wrong'",
+      "Small loss → good guess",
+      "Big loss → bad guess"
+     ],
+     "marks": [
+      {
+       "text": "one number",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "note",
+     "heading": "Why this matters",
+     "lines": [
+      "Training goal: make the loss smaller"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "guess",
+       "loss",
+       "adjust weights",
+       "smaller loss"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Here's the key question: how does the network know its guess is wrong? Picture showing it a cat photo, where the true answer is 1.0, meaning 'definitely a cat'."
+    },
+    {
+     "block_id": "e301",
+     "say": "Network A guesses 0.8, which is close. Network B guesses 0.2, which is far off."
+    },
+    {
+     "block_id": "e302",
+     "say": "Let's turn 'how bad was the guess' into a number. First, subtract the guess from the true answer. A misses by 0.2, and B misses by 0.8."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now we square each miss. A's loss is 0.04, B's loss is 0.64. Squaring makes big misses count far more, so B is sixteen times worse, not just four times."
+    },
+    {
+     "block_id": "e303",
+     "say": "That's what a loss function does. It squeezes the question 'how bad was this guess?' into a single number."
+    },
+    {
+     "block_id": "e303",
+     "say": "And a single number is something the network can try to make smaller."
+    },
+    {
+     "block_id": "e304",
+     "say": "So training has a clear target: push the loss down. Next, we'll see how the network decides which way to change its weights to do that."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Gradient descent: changing weights in the right direction",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Loss as a hill",
+     "lines": [
+      "loss = height",
+      "weights = where you stand",
+      "goal: reach the valley (low loss)"
+     ],
+     "marks": [
+      {
+       "text": "loss = height",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "weights",
+       "position",
+       "height = loss"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Which way is down?",
+     "lines": [
+      "gradient = slope at your feet",
+      "points steepest UPHILL",
+      "so step the opposite way"
+     ],
+     "marks": [
+      {
+       "text": "steepest UPHILL",
+       "color": "orange"
+      },
+      {
+       "text": "step the opposite way",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "cross",
+      "items": [],
+      "center": null,
+      "up": "Uphill: gradient",
+      "down": "Downhill: step",
+      "left": "Weight 1",
+      "right": "Weight 2",
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "One tiny update",
+     "lines": [
+      "weight = 0.50, gradient = +2",
+      "step size 0.1",
+      "new weight = 0.50 − 0.1 × 2 = 0.30"
+     ],
+     "marks": [
+      {
+       "text": "new weight = 0.50 − 0.1 × 2 = 0.30",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Why small steps?",
+     "lines": [
+      "big step → overshoot the valley",
+      "small steps → steady descent",
+      "repeat many times"
+     ],
+     "marks": [
+      {
+       "text": "overshoot the valley",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Huge step",
+      "right": "Small step",
+      "rows": [
+       [
+        "jumps past valley",
+        "slides down"
+       ],
+       [
+        "loss may rise",
+        "loss falls"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So the network has a loss number telling it how wrong it is. Now, how does it make that number smaller?"
+    },
+    {
+     "block_id": "e401",
+     "say": "Picture yourself standing on a foggy hill. Your position is the current set of weights, from board one, and the height under your feet is the loss. You want to walk down to the valley, where the guesses are best."
+    },
+    {
+     "block_id": "e402",
+     "say": "In fog you can't see the valley, but you can feel the slope under your feet. That slope is the gradient. It tells you which direction climbs fastest."
+    },
+    {
+     "block_id": "e402",
+     "say": "So the trick is simple: go the opposite way. Each weight gets nudged in the direction that lowers the loss."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here's a tiny case. A weight is point five, and its gradient is plus two, meaning raising it would raise the loss."
+    },
+    {
+     "block_id": "e403",
+     "say": "We multiply the gradient by a small step size, point one, and subtract. The weight moves from point five to point three, which should lower the loss."
+    },
+    {
+     "block_id": "e404",
+     "say": "Why not take one giant leap? Because the slope only tells you about the ground right under your feet. A huge step could carry you over the valley and up the other side."
+    },
+    {
+     "block_id": "e404",
+     "say": "So each update is small on purpose. Many small steps, repeated, walk the weights steadily downhill."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 212322,
+  "total_cost_cny": 1.019474
+ },
+ "seconds": 212.4
+}

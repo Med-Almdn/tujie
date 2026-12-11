@@ -1,0 +1,882 @@
+{
+ "input": {
+  "question": "What is a derivative, intuitively?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 264917,
+ "first_sound": 2.9,
+ "lesson": {
+  "title": "What a derivative is really measuring",
+  "goal": "You'll see that a derivative is the instantaneous rate of change: the slope of a curve at one point.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From average change to change right now",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why not just use two points?",
+    "purpose": "analogy",
+    "plan": "Show a curved road or curved graph idea: one secant line through two nearby points gives an average slope, but as the points get closer, that line approaches the tangent line. Emphasize that the derivative is what you get in the limit: the best 'local' slope."
+   },
+   {
+    "id": "b3",
+    "title": "A tiny concrete example",
+    "purpose": "worked_example",
+    "plan": "Use y = x² at x = 3. Compare average slopes from x=3 to 4: (16-9)/(4-3)=7, then 3 to 3.1: (9.61-9)/0.1=6.1, then 3 to 3.01: (9.0601? no, correct to 9.0601 for 3.01²? Actually use 3.01²=9.0601, so slope 6.01). Show the numbers approaching 6, so the derivative at x=3 is 6."
+   },
+   {
+    "id": "b4",
+    "title": "What the sign tells you",
+    "purpose": "example",
+    "plan": "Use a simple hill-shaped graph description. On the way up, derivative positive; at the top, derivative 0; on the way down, derivative negative. Connect this to increasing, flat, decreasing."
+   },
+   {
+    "id": "b5",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Address the classic confusion that a derivative is not the function's height, but how fast the height is changing. Contrast 'high value but zero derivative' at the top of a hill with 'value near zero but large derivative' on a steep crossing."
+   },
+   {
+    "id": "b6",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Close with one sentence: a derivative tells the instantaneous rate of change, or equivalently the slope of the tangent line at a point."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "What the sign tells you",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Reading a hill",
+     "lines": [
+      "Imagine walking over a hill, left to right",
+      "Derivative = slope where you stand",
+      "Up → flat → down"
+     ],
+     "marks": [
+      {
+       "text": "slope where you stand",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "uphill",
+       "top",
+       "downhill"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "On the way up",
+     "lines": [
+      "Height is rising as x grows",
+      "Slope is positive",
+      "f′(x) > 0 → increasing"
+     ],
+     "marks": [
+      {
+       "text": "f′(x) > 0",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "At the very top",
+     "lines": [
+      "Ground is level for an instant",
+      "Slope is 0",
+      "f′(x) = 0 → flat"
+     ],
+     "marks": [
+      {
+       "text": "f′(x) = 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "example",
+     "heading": "On the way down",
+     "lines": [
+      "Height is dropping as x grows",
+      "Slope is negative",
+      "f′(x) < 0 → decreasing"
+     ],
+     "marks": [
+      {
+       "text": "f′(x) < 0",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e405",
+     "kind": "callout",
+     "heading": "The sign is a summary",
+     "lines": [
+      "+ → going up",
+      "0 → flat",
+      "− → going down"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "f′(x)",
+        "Graph"
+       ],
+       [
+        "positive",
+        "rising"
+       ],
+       [
+        "zero",
+        "flat"
+       ],
+       [
+        "negative",
+        "falling"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Picture yourself walking over a hill from left to right. The derivative is just the slope of the ground right under your feet at that moment."
+    },
+    {
+     "block_id": "e401",
+     "say": "And the sign of that slope tells you which way the height is heading."
+    },
+    {
+     "block_id": "e402",
+     "say": "On the way up, the ground tilts upward as you move right. The tangent line leans up, so the slope is positive."
+    },
+    {
+     "block_id": "e402",
+     "say": "Positive derivative means the function is increasing."
+    },
+    {
+     "block_id": "e403",
+     "say": "Right at the peak, the ground is level for just a moment. The tangent line is horizontal, so the slope is zero."
+    },
+    {
+     "block_id": "e403",
+     "say": "The function has stopped rising but hasn't started falling yet."
+    },
+    {
+     "block_id": "e404",
+     "say": "Past the top, the ground tilts downward, so the slope is negative."
+    },
+    {
+     "block_id": "e404",
+     "say": "Negative derivative means the function is decreasing."
+    },
+    {
+     "block_id": "e405",
+     "say": "So just by checking the sign of the derivative, you know whether the function is rising, flat, or falling at that point."
+    },
+    {
+     "block_id": "e405",
+     "say": "That's a lot of information from one number."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "The classic mix-up",
+     "lines": [
+      "derivative ≠ height of the curve",
+      "derivative = how fast the height changes"
+     ],
+     "marks": [
+      {
+       "text": "how fast the height changes",
+       "color": "yellow"
+      },
+      {
+       "text": "derivative ≠ height of the curve",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "example",
+     "heading": "Top of a hill",
+     "lines": [
+      "Height: very high, say 100 m",
+      "Ground is flat right there",
+      "Slope = 0, so derivative = 0"
+     ],
+     "marks": [
+      {
+       "text": "derivative = 0",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "climbing",
+       "top: flat",
+       "descending"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "A steep crossing",
+     "lines": [
+      "Height: near 0, at ground level",
+      "Curve rising sharply through it",
+      "Slope large, so derivative large"
+     ],
+     "marks": [
+      {
+       "text": "derivative large",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "note",
+     "heading": "Value vs derivative",
+     "lines": [
+      "Ask two separate questions"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Value",
+      "right": "Derivative",
+      "rows": [
+       [
+        "how high?",
+        "how steep?"
+       ],
+       [
+        "hill top: large",
+        "hill top: zero"
+       ],
+       [
+        "crossing: near 0",
+        "crossing: large"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the slope idea. Now let's clear up the most common mix-up."
+    },
+    {
+     "block_id": "e501",
+     "say": "Many people think the derivative tells you how high the graph is. It doesn't. The height is the function's value. The derivative tells you how fast that height is changing."
+    },
+    {
+     "block_id": "e502",
+     "say": "Picture standing at the very top of a hill. You are as high as you will ever get, but for a moment the ground is flat."
+    },
+    {
+     "block_id": "e502",
+     "say": "So the value is big, yet the derivative is zero. High does not mean fast-changing."
+    },
+    {
+     "block_id": "e503",
+     "say": "Now flip it. Imagine a curve crossing the zero line very steeply, like a steep ramp passing ground level."
+    },
+    {
+     "block_id": "e503",
+     "say": "The value there is close to zero, but the derivative is large, because the height is changing quickly."
+    },
+    {
+     "block_id": "e504",
+     "say": "So keep two questions apart. The value asks, how high am I? The derivative asks, how steeply is the height changing right here?"
+    },
+    {
+     "block_id": "e504",
+     "say": "Those can disagree completely, and that is exactly why the derivative is its own idea."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why not just use two points?",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Two points give an average",
+     "lines": [
+      "pick two points on a curve",
+      "draw a line through both: secant",
+      "its slope = average rate of change",
+      "rise ÷ run between the points"
+     ],
+     "marks": [
+      {
+       "text": "average rate of change",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "two points",
+       "secant line",
+       "average slope"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "The problem",
+     "lines": [
+      "average hides what happens in between",
+      "steep part and flat part get blended",
+      "we want steepness at ONE spot"
+     ],
+     "marks": [
+      {
+       "text": "at ONE spot",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Slide the points together",
+     "lines": [
+      "keep one point fixed",
+      "move the other closer and closer",
+      "secant line → tangent line",
+      "tangent: just touches the curve"
+     ],
+     "marks": [
+      {
+       "text": "secant line → tangent line",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "far apart",
+       "closer",
+       "almost touching",
+       "tangent"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "The derivative",
+     "lines": [
+      "derivative = slope in the limit",
+      "best local slope at one point",
+      "as the gap → 0"
+     ],
+     "marks": [
+      {
+       "text": "best local slope",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the feel for it. Now let's ask why we can't just use two points."
+    },
+    {
+     "block_id": "e201",
+     "say": "Take any curve, like a winding road. Pick two points on it and draw a straight line through both. That line is called a secant, and its slope is the average steepness between those two points."
+    },
+    {
+     "block_id": "e202",
+     "say": "But an average can fool you. If part of the road is steep and part is flat, the average blends them together."
+    },
+    {
+     "block_id": "e202",
+     "say": "What we really want is the steepness at one single spot, right here, right now."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the trick. Keep one point fixed and slide the other toward it."
+    },
+    {
+     "block_id": "e203",
+     "say": "As the gap shrinks, the secant line tilts and settles into one special line that just touches the curve at that spot. That's the tangent line."
+    },
+    {
+     "block_id": "e204",
+     "say": "The derivative is exactly that: the slope of the secant as the gap shrinks toward zero. We never quite use zero distance, but we see what slope the lines are heading toward. That is the best local slope at that point."
+    }
+   ]
+  },
+  "5": {
+   "id": "b6",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "The whole idea, in one line",
+     "lines": [
+      "average change → change right now",
+      "two points → one point",
+      "secant slope → tangent slope"
+     ],
+     "marks": [
+      {
+       "text": "change right now",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "two points",
+       "closer",
+       "one point"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "callout",
+     "heading": "Takeaway",
+     "lines": [
+      "Derivative = instantaneous rate of change",
+      "= slope of the tangent line at a point"
+     ],
+     "marks": [
+      {
+       "text": "instantaneous rate of change",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e603",
+     "kind": "note",
+     "heading": "Check it with x² at x = 3",
+     "lines": [
+      "average slope 3→4: 7",
+      "3→3.1: 6.1",
+      "3→3.01: 6.01",
+      "squeeze in → 6"
+     ],
+     "marks": [
+      {
+       "text": "squeeze in → 6",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Interval",
+        "Slope"
+       ],
+       [
+        "3 to 4",
+        "7"
+       ],
+       [
+        "3 to 3.1",
+        "6.1"
+       ],
+       [
+        "3 to 3.01",
+        "6.01"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e604",
+     "kind": "callout",
+     "heading": "Don't mix these up",
+     "lines": [
+      "derivative ≠ height",
+      "derivative = how fast height changes",
+      "top of hill: high value, derivative 0"
+     ],
+     "marks": [
+      {
+       "text": "derivative ≠ height",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So we've seen that a derivative starts as an ordinary average slope between two points."
+    },
+    {
+     "block_id": "e601",
+     "say": "Then we squeeze those points together until they become one point. What's left is the slope right there, at that single spot."
+    },
+    {
+     "block_id": "e602",
+     "say": "Here's the sentence to remember: a derivative is the instantaneous rate of change."
+    },
+    {
+     "block_id": "e602",
+     "say": "Or, said as a picture, it's the slope of the tangent line at that point."
+    },
+    {
+     "block_id": "e603",
+     "say": "Remember our example: as the second point slides toward 3, the slopes go 7, 6.1, 6.01."
+    },
+    {
+     "block_id": "e603",
+     "say": "They settle on 6, and that number is the derivative of x squared at 3."
+    },
+    {
+     "block_id": "e604",
+     "say": "One last warning: the derivative is not how high the graph is. It's how fast the height is changing."
+    },
+    {
+     "block_id": "e604",
+     "say": "At the top of a hill the height is large, but the slope is zero. So whenever you see a derivative, think speed of change, not size."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A tiny concrete example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Our test case: y = x² at x = 3",
+     "lines": [
+      "Height at x = 3: y = 9",
+      "Question: how steep is it right here?",
+      "Squeeze a second point toward x = 3"
+     ],
+     "marks": [
+      {
+       "text": "how steep is it right here?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "x = 3, y = 9",
+       "pick nearby point",
+       "find slope",
+       "shrink the gap"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Average slope = rise ÷ run",
+     "lines": [
+      "3 → 4: (16 − 9) ÷ 1 = 7",
+      "3 → 3.1: (9.61 − 9) ÷ 0.1 = 6.1",
+      "3 → 3.01: (9.0601 − 9) ÷ 0.01 = 6.01"
+     ],
+     "marks": [
+      {
+       "text": "= 6.01",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Watch the pattern",
+     "lines": [
+      "Gap shrinks → slope settles down",
+      "The numbers head toward 6"
+     ],
+     "marks": [
+      {
+       "text": "The numbers head toward 6",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Gap",
+        "Average slope"
+       ],
+       [
+        "1",
+        "7"
+       ],
+       [
+        "0.1",
+        "6.1"
+       ],
+       [
+        "0.01",
+        "6.01"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Conclusion",
+     "lines": [
+      "Derivative of x² at x = 3 is 6",
+      "Slope of the tangent line there = 6",
+      "Meaning: y rises about 6 per 1 step in x"
+     ],
+     "marks": [
+      {
+       "text": "is 6",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's put numbers on this, using y equals x squared at x equals 3. At that spot the height is 9."
+    },
+    {
+     "block_id": "e301",
+     "say": "Our question is how steep the curve is right here, so we'll pick a second point and keep moving it closer."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, go from x equals 3 to 4. The height goes from 9 to 16, a rise of 7 over a run of 1, so the slope is 7."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now shrink the gap to 3.1. Squared, that's 9.61, so the rise is 0.61 over a run of 0.1, which gives 6.1."
+    },
+    {
+     "block_id": "e302",
+     "say": "Closer still, to 3.01. Squared, that's 9.0601, so the rise is 0.0601 over 0.01, giving 6.01."
+    },
+    {
+     "block_id": "e303",
+     "say": "Look at the table. As the gap goes from 1 to 0.1 to 0.01, the slope goes 7, 6.1, 6.01."
+    },
+    {
+     "block_id": "e303",
+     "say": "Each time it creeps closer to 6, and it never needs to jump anywhere else."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the derivative of x squared at x equals 3 is 6. That's the value the average slopes are closing in on."
+    },
+    {
+     "block_id": "e304",
+     "say": "In plain words: right at that point, the curve is climbing about 6 units for every 1 unit you move to the right."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 229923,
+  "total_cost_cny": 1.028563
+ },
+ "seconds": 230.0
+}

@@ -1,0 +1,665 @@
+{
+ "input": {
+  "question": "What does Big-O notation mean?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 226146,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "What Big-O really tells you",
+  "goal": "You'll understand that Big-O describes how an algorithm's running time or memory grows as the input gets bigger, focusing on the dominant trend.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The big idea: growth, not exact time",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Common Big-O shapes",
+    "purpose": "definition",
+    "plan": "Define n as input size, then show a side-by-side comparison of O(1), O(log n), O(n), and O(n²). Use tiny concrete examples: one array lookup for O(1), binary search for O(log n), full scan for O(n), and checking all pairs for O(n²)."
+   },
+   {
+    "id": "b3",
+    "title": "One example with numbers",
+    "purpose": "worked_example",
+    "plan": "Work through linear search in a list of numbers. Show n = 5 gives up to 5 checks, n = 100 gives up to 100, and explain why this is O(n): worst-case work grows roughly with n."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear two classic confusions: Big-O is not exact time, and it does not mean 'the algorithm always does n steps'. Use 3n + 2 as the example that becomes O(n), and mention that Big-O is usually an upper bound used to describe scaling."
+   },
+   {
+    "id": "b5",
+    "title": "The takeaway",
+    "purpose": "summary",
+    "plan": "End with one sentence: Big-O tells how runtime or memory scales with input size, using the dominant term. Briefly restate the examples O(1), O(n), O(n²) as tiny mental anchors."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Confusion #1: exact time?",
+     "lines": [
+      "Big-O ≠ exact seconds",
+      "It describes growth, not speed",
+      "Slow laptop, fast laptop: same O(n)"
+     ],
+     "marks": [
+      {
+       "text": "Big-O ≠ exact seconds",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Why 3n + 2 becomes O(n)",
+     "lines": [
+      "Work = 3n + 2 steps",
+      "n = 10 → 3×10 + 2 = 32",
+      "n = 1000 → 3×1000 + 2 = 3002",
+      "The + 2 is tiny next to 3000",
+      "The 3× is just a constant factor",
+      "Drop both → O(n)"
+     ],
+     "marks": [
+      {
+       "text": "Drop both → O(n)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Two ideas that get mixed up",
+     "lines": [
+      "Big-O = upper bound on growth",
+      "It describes scaling, not a promise"
+     ],
+     "marks": [
+      {
+       "text": "Big-O = upper bound on growth",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Wrong idea",
+      "right": "Right idea",
+      "rows": [
+       [
+        "always n steps",
+        "at most ~n growth"
+       ],
+       [
+        "exact runtime",
+        "how it scales"
+       ],
+       [
+        "3n+2 ≠ n",
+        "3n+2 is O(n)"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So far we've seen how Big-O describes growth. Now let's clear up two classic mix-ups."
+    },
+    {
+     "block_id": "e401",
+     "say": "First: Big-O does not tell you how many seconds a program takes. A slow laptop and a fast laptop run the same O of n algorithm at different speeds, but the way the work grows is identical."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's an example. Say an algorithm does three n plus two steps."
+    },
+    {
+     "block_id": "e402",
+     "say": "With n equal to ten, that's thirty-two steps. With n equal to a thousand, it's three thousand and two. Notice the plus two barely matters, and the three is only a fixed multiplier."
+    },
+    {
+     "block_id": "e402",
+     "say": "What matters is that doubling n roughly doubles the work. So we drop the constants and write O of n."
+    },
+    {
+     "block_id": "e403",
+     "say": "Second confusion: O of n does not mean the algorithm always does exactly n steps. A search might find its target on the first try."
+    },
+    {
+     "block_id": "e403",
+     "say": "Big-O is usually an upper bound. It says the work grows no faster than this trend as the input gets large. That's why it's a tool for describing scaling, not for predicting exact steps."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "One example with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Find 42 in a list",
+     "lines": [
+      "list: [7, 3, 42, 9, 15]",
+      "check each item, left to right",
+      "stop when we find it"
+     ],
+     "marks": [
+      {
+       "text": "check each item",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def find(xs, target):\n    for x in xs:\n        if x == target:\n            return True\n    return False",
+      "language": "python",
+      "focus": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Count the checks (worst case)",
+     "lines": [
+      "n = 5 → up to 5 checks",
+      "n = 100 → up to 100 checks",
+      "n = 1 000 → up to 1 000 checks",
+      "worst case: target is last or missing"
+     ],
+     "marks": [
+      {
+       "text": "worst case",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Growth is the story",
+     "lines": [
+      "n × 20 → checks × 20",
+      "work grows in step with n",
+      "straight-line growth"
+     ],
+     "marks": [
+      {
+       "text": "work grows in step with n",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "n = 5",
+       "n = 100"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       5.0,
+       100.0
+      ],
+      "unit": "checks",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "So we say O(n)",
+     "lines": [
+      "worst-case work ≈ n",
+      "grows roughly with n → O(n)"
+     ],
+     "marks": [
+      {
+       "text": "O(n)",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's put numbers on it with linear search. We have a list and we look for one value by checking each item, left to right."
+    },
+    {
+     "block_id": "e301",
+     "say": "Each pass through the loop is one check, and that's the work we're going to count."
+    },
+    {
+     "block_id": "e302",
+     "say": "With five items, the worst case is five checks. That happens when the target is last, or isn't there at all."
+    },
+    {
+     "block_id": "e302",
+     "say": "With a hundred items, it's up to a hundred checks. With a thousand, up to a thousand."
+    },
+    {
+     "block_id": "e302",
+     "say": "Notice the pattern: the number of checks grows right along with n."
+    },
+    {
+     "block_id": "e303",
+     "say": "Going from five items to a hundred makes the list twenty times bigger, and the worst-case work is twenty times bigger too."
+    },
+    {
+     "block_id": "e303",
+     "say": "That steady, proportional growth is exactly what we mean by linear."
+    },
+    {
+     "block_id": "e304",
+     "say": "So linear search is O of n. We don't care whether it's exactly n checks or a few more steps around them. What matters is that the worst-case work scales with the size of the list."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "The one-sentence idea",
+     "lines": [
+      "Big-O = how work grows as n grows",
+      "Keep only the dominant term",
+      "Drop constants: 3n + 2 → O(n)"
+     ],
+     "marks": [
+      {
+       "text": "how work grows as n grows",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "input n grows",
+       "work grows",
+       "keep the trend"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Four anchors to remember",
+     "lines": [
+      "O(1): one array lookup",
+      "O(n): scan the whole list",
+      "O(n²): check all pairs"
+     ],
+     "marks": [
+      {
+       "text": "O(1): one array lookup",
+       "color": "green"
+      },
+      {
+       "text": "O(n²): check all pairs",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Big-O",
+        "Input 10 → 100"
+       ],
+       [
+        "O(1)",
+        "same work"
+       ],
+       [
+        "O(n)",
+        "10× more work"
+       ],
+       [
+        "O(n²)",
+        "100× more work"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Big-O describes scaling, not exact seconds",
+      "Usually an upper bound on growth",
+      "Flat → steady → explosive: O(1), O(n), O(n²)"
+     ],
+     "marks": [
+      {
+       "text": "Big-O describes scaling, not exact seconds",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the whole point in one sentence. Big-O tells you how an algorithm's running time or memory scales as the input size n gets bigger."
+    },
+    {
+     "block_id": "e501",
+     "say": "It looks only at the dominant term and ignores constants, so 3n plus 2 simply becomes O of n."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here are tiny mental anchors. O of 1 is a single array lookup: the work doesn't change no matter how big the list is."
+    },
+    {
+     "block_id": "e502",
+     "say": "O of n is a full scan: ten times the input means ten times the work. And O of n squared, like checking every pair, means ten times the input costs a hundred times the work."
+    },
+    {
+     "block_id": "e503",
+     "say": "So when you see Big-O, don't think exact seconds. Think: if my input gets much bigger, how badly does the work grow?"
+    },
+    {
+     "block_id": "e503",
+     "say": "Flat, steady, or explosive: that's O of 1, O of n, and O of n squared."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Common Big-O shapes",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "What is n?",
+     "lines": [
+      "n = size of the input",
+      "list of 10 items → n = 10",
+      "Big-O: how work grows as n grows"
+     ],
+     "marks": [
+      {
+       "text": "n = size of the input",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "input size n",
+       "steps needed",
+       "growth shape"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Four shapes, four examples",
+     "lines": [
+      "O(1): one array lookup",
+      "O(log n): binary search",
+      "O(n): scan every item",
+      "O(n²): check all pairs"
+     ],
+     "marks": [
+      {
+       "text": "O(1): one array lookup",
+       "color": "green"
+      },
+      {
+       "text": "O(n²): check all pairs",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Shape",
+        "Example"
+       ],
+       [
+        "O(1)",
+        "a[5]"
+       ],
+       [
+        "O(log n)",
+        "binary search"
+       ],
+       [
+        "O(n)",
+        "full scan"
+       ],
+       [
+        "O(n²)",
+        "all pairs"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "What happens when n doubles?",
+     "lines": [
+      "n = 10 → 20",
+      "O(1): same work",
+      "O(n): 2× work",
+      "O(n²): 4× work"
+     ],
+     "marks": [
+      {
+       "text": "O(n²): 4× work",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "O(1)",
+       "O(log n)",
+       "O(n)",
+       "O(n²)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1.0,
+       1.0,
+       2.0,
+       4.0
+      ],
+      "unit": "× work when n doubles",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Order of growth",
+     "lines": [
+      "O(1) < O(log n) < O(n) < O(n²)",
+      "left = scales better"
+     ],
+     "marks": [
+      {
+       "text": "O(1) < O(log n) < O(n) < O(n²)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the feel for it. Now let's name the common shapes. First, we call the size of the input n. If you have a list of ten items, n is ten."
+    },
+    {
+     "block_id": "e201",
+     "say": "Big-O describes how the number of steps grows as n grows."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here are four shapes you'll meet again and again. O(1) means constant: grabbing one item from an array by its position takes the same effort no matter how big the array is."
+    },
+    {
+     "block_id": "e202",
+     "say": "O(log n) is binary search: each step cuts the remaining items in half. O(n) is a full scan, touching every item once. And O(n²) is checking every pair, which is where things get slow fast."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice what happens if the input doubles. Constant work stays the same, and a log n algorithm adds just one extra step. A linear one does twice the work."
+    },
+    {
+     "block_id": "e203",
+     "say": "But a quadratic one does four times the work, because there are four times as many pairs. That's why the shape matters more than the exact speed."
+    },
+    {
+     "block_id": "e204",
+     "say": "So here's the trick: read these from left to right as best to worst scaling. Next, we'll put real numbers on one of them."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 174180,
+  "total_cost_cny": 0.815454
+ },
+ "seconds": 174.2
+}

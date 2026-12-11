@@ -1,0 +1,466 @@
+{
+ "input": {
+  "selected_text": "Model\tAccuracy\tParams\nBERT\t91.2\t110M\nGPT-2\t89.7\t117M\nRoBERTa\t92.8\t125M",
+  "question": "What should I conclude from this table?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 181325,
+ "first_sound": 2.6,
+ "lesson": {
+  "title": "Reading the model table",
+  "goal": "You'll see the main takeaway: RoBERTa has the best accuracy here, but only by using slightly more parameters, so this table suggests a trade-off rather than 'bigger always wins.'",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the table is really comparing",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Put the differences in perspective",
+    "purpose": "example",
+    "plan": "Show the actual gaps: RoBERTa vs BERT is 92.8 - 91.2 = 1.6 accuracy points, and 125M - 110M = 15M more params. Also show GPT-2 vs BERT: worse accuracy by 1.5 points despite 7M more params. Emphasize that the gains and costs are modest, not huge."
+   },
+   {
+    "id": "b3",
+    "title": "What you should not conclude",
+    "purpose": "mistake",
+    "plan": "Warn that this table alone does not prove RoBERTa is universally better or that more parameters cause better accuracy. Point out missing context: dataset, task, evaluation setup, speed, memory, and whether 1.6 points matters in practice."
+   },
+   {
+    "id": "b4",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with a short summary: on this specific benchmark, RoBERTa is the most accurate, BERT is the most efficient-looking choice among these three, and GPT-2 is dominated in this comparison."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "What you should not conclude",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "callout",
+     "heading": "Careful: what this table can't say",
+     "lines": [
+      "3 models, 1 table, 1 snapshot",
+      "Not proof RoBERTa always wins",
+      "More params ≠ better accuracy"
+     ],
+     "marks": [
+      {
+       "text": "Not proof RoBERTa always wins",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "Params don't explain it",
+     "lines": [
+      "GPT-2: 117M params → 89.7",
+      "BERT: 110M params → 91.2",
+      "BERT is smaller AND more accurate"
+     ],
+     "marks": [
+      {
+       "text": "BERT is smaller AND more accurate",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "BERT 110M",
+       "GPT-2 117M",
+       "RoBERTa 125M"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       91.2,
+       89.7,
+       92.8
+      ],
+      "unit": "acc",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "What's missing?",
+     "lines": [
+      "Which dataset and task?",
+      "How was it evaluated?",
+      "Speed and memory cost?",
+      "Is 1.6 points worth it?"
+     ],
+     "marks": [
+      {
+       "text": "Is 1.6 points worth it?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "dataset",
+       "setup",
+       "cost",
+       "real need"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's the gap and the cost in numbers. Now let's talk about what you should not conclude from them."
+    },
+    {
+     "block_id": "e301",
+     "say": "This table is one snapshot of three models. It can't prove that RoBERTa is better everywhere, and it can't prove that more parameters cause better accuracy."
+    },
+    {
+     "block_id": "e302",
+     "say": "Look at GPT-2 and BERT. GPT-2 has more parameters, yet it scores lower."
+    },
+    {
+     "block_id": "e302",
+     "say": "So size alone can't be the reason. Training method, architecture and data all matter too, and this table shows none of them."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here's what you'd want to know before trusting the ranking. What task and dataset produced these scores, and how was the evaluation run?"
+    },
+    {
+     "block_id": "e303",
+     "say": "Also, how fast and memory-hungry is each model? And honestly, does a 1.6 point gain matter for your use? That depends on your situation, not on the table."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Three models, one benchmark",
+     "lines": [
+      "RoBERTa: 92.8 acc, 125M params",
+      "BERT: 91.2 acc, 110M params",
+      "GPT-2: 89.7 acc, 117M params"
+     ],
+     "marks": [
+      {
+       "text": "RoBERTa: 92.8 acc, 125M params",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "GPT-2",
+       "BERT",
+       "RoBERTa"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       89.7,
+       91.2,
+       92.8
+      ],
+      "unit": "acc",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "callout",
+     "heading": "What each model is best at",
+     "lines": [
+      "Most accurate: RoBERTa",
+      "Smallest, still strong: BERT",
+      "GPT-2: bigger than BERT, less accurate"
+     ],
+     "marks": [
+      {
+       "text": "GPT-2: bigger than BERT, less accurate",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "The one-sentence takeaway",
+     "lines": [
+      "RoBERTa = best accuracy here",
+      "BERT = best size-for-score here",
+      "More params ≠ automatically better"
+     ],
+     "marks": [
+      {
+       "text": "More params ≠ automatically better",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "More params",
+       "Not always",
+       "Better accuracy"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Here's the takeaway in one look. On this benchmark, RoBERTa scores highest at 92.8, BERT is next at 91.2, and GPT-2 is last at 89.7."
+    },
+    {
+     "block_id": "e401",
+     "say": "Notice the sizes are all close, between 110 and 125 million parameters, so none of them is a giant compared with the others."
+    },
+    {
+     "block_id": "e402",
+     "say": "So if accuracy is all you care about, pick RoBERTa. If you want a smaller model that still does well, BERT looks like the efficient choice."
+    },
+    {
+     "block_id": "e402",
+     "say": "GPT-2 is the odd one out. It has more parameters than BERT but lower accuracy, so in this comparison it's beaten on both counts by RoBERTa and, on accuracy, by BERT."
+    },
+    {
+     "block_id": "e403",
+     "say": "So here's the point in one sentence: on this benchmark, RoBERTa is the most accurate, BERT is the most efficient-looking, and GPT-2 is outperformed, which shows a trade-off rather than bigger always winning."
+    },
+    {
+     "block_id": "e403",
+     "say": "Keep it modest, though. This is one table, so treat it as a useful hint, not a final verdict."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Put the differences in perspective",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "steps",
+     "heading": "Gaps vs BERT",
+     "lines": [
+      "RoBERTa: 92.8 − 91.2 = +1.6 points",
+      "RoBERTa params: 125M − 110M = +15M",
+      "GPT-2: 89.7 − 91.2 = −1.5 points",
+      "GPT-2 params: 117M − 110M = +7M"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Accuracy gaps, side by side",
+     "lines": [
+      "Gains and costs are small",
+      "GPT-2 is the odd one out"
+     ],
+     "marks": [
+      {
+       "text": "Gains and costs are small",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "GPT-2",
+       "BERT",
+       "RoBERTa"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       89.7,
+       91.2,
+       92.8
+      ],
+      "unit": "acc",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Params: what the extra buys",
+     "lines": [
+      "RoBERTa: +15M ≈ 14% more than BERT",
+      "→ +1.6 accuracy points",
+      "GPT-2: +7M ≈ 6% more than BERT",
+      "→ −1.5 accuracy points"
+     ],
+     "marks": [
+      {
+       "text": "+15M ≈ 14% more than BERT",
+       "color": "orange"
+      },
+      {
+       "text": "−1.5 accuracy points",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "RoBERTa",
+      "right": "GPT-2",
+      "rows": [
+       [
+        "+15M params",
+        "+7M params"
+       ],
+       [
+        "+1.6 acc",
+        "−1.5 acc"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Takeaway",
+     "lines": [
+      "Modest gain for modest cost",
+      "Not a huge win either way"
+     ],
+     "marks": [
+      {
+       "text": "Modest gain for modest cost",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the feel for it. Now let's put actual numbers on it, using BERT as our baseline."
+    },
+    {
+     "block_id": "e201",
+     "say": "RoBERTa scores 92.8 against BERT's 91.2, so it gains 1.6 accuracy points, and it costs 15 million extra parameters. GPT-2 goes the other way: 89.7 is 1.5 points lower than BERT, even though it has 7 million more parameters."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice how close these bars are. The whole spread from lowest to highest is only 3.1 points, from 89.7 to 92.8."
+    },
+    {
+     "block_id": "e202",
+     "say": "The differences are real, but modest, not dramatic."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the trick: compare the cost to the gain. Fifteen million is about 14 percent more parameters than BERT's 110 million, and it buys 1.6 points."
+    },
+    {
+     "block_id": "e203",
+     "say": "GPT-2 adds about 6 percent more parameters and still loses 1.5 points. So extra parameters didn't guarantee extra accuracy."
+    },
+    {
+     "block_id": "e204",
+     "say": "So that's why this table suggests a trade-off, not a landslide. RoBERTa's gain is small and its extra size is small too."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 140013,
+  "total_cost_cny": 0.638208
+ },
+ "seconds": 140.0
+}

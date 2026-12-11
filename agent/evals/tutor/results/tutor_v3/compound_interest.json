@@ -1,0 +1,801 @@
+{
+ "input": {
+  "question": "How does compound interest work?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 266190,
+ "first_sound": 3.3,
+ "lesson": {
+  "title": "How compound interest builds money",
+  "goal": "You'll see why compound interest means earning interest on both your original money and past interest, so growth speeds up over time.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The core idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "The formula, in plain English",
+    "purpose": "definition",
+    "plan": "Show A = P(1 + r/n)^(nt) for general compounding, but keep the focus on meaning: P is starting money, r is annual rate, n is times compounded per year, t is years. Also mention the simpler yearly version A = P(1 + r)^t since board 1 used yearly compounding."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work one through",
+    "purpose": "worked_example",
+    "plan": "Use a concrete example: $1000 at 5% compounded yearly for 3 years. Show step by step: year 1 = 1000×1.05 = 1050, year 2 = 1050×1.05 = 1102.50, year 3 = 1102.50×1.05 = 1157.625 ≈ 1157.63. Emphasize that each year's interest is a bit larger because the balance is larger."
+   },
+   {
+    "id": "b4",
+    "title": "What makes it grow faster or slower?",
+    "purpose": "intuition",
+    "plan": "Explain the three main levers: higher rate, more time, and more frequent compounding. Use one quick comparison: $1000 at 5% for 10 years grows much more than for 1 year, and note that monthly compounding beats yearly by a little because interest gets added sooner."
+   },
+   {
+    "id": "b5",
+    "title": "A common misunderstanding",
+    "purpose": "mistake",
+    "plan": "Clear up the idea that compound interest means the rate itself is increasing. It usually does not; the rate can stay fixed while the amount of interest rises because the balance rises. Use the $100 example: 10% stays 10%, but the interest goes from $10 to $11."
+   },
+   {
+    "id": "b6",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with a short summary: compound interest is repeated percentage growth on an ever-growing balance, which is why time matters so much."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "callout",
+     "heading": "The big idea",
+     "lines": [
+      "Compound interest = percentage growth on a growing balance",
+      "Earn interest on interest",
+      "Time is the secret ingredient"
+     ],
+     "marks": [
+      {
+       "text": "percentage growth on a growing balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e602",
+     "kind": "steps",
+     "heading": "Our $1000 at 5% example",
+     "lines": [
+      "Year 0: $1000.00",
+      "Year 1: 1000 × 1.05 = $1050.00",
+      "Year 2: 1050 × 1.05 = $1102.50",
+      "Year 3: 1102.50 × 1.05 ≈ $1157.63"
+     ],
+     "marks": [
+      {
+       "text": "Year 3: 1102.50 × 1.05 ≈ $1157.63",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e603",
+     "kind": "note",
+     "heading": "Why time matters so much",
+     "lines": [
+      "Rate stays 5%",
+      "Balance rises → interest rises",
+      "More years → more growth",
+      "Start early"
+     ],
+     "marks": [
+      {
+       "text": "Start early",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Balance grows",
+       "Interest grows",
+       "Balance grows more"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e604",
+     "kind": "callout",
+     "heading": "Remember this",
+     "lines": [
+      "Compound interest is repeated percentage growth on an ever-growing balance, so time is its superpower."
+     ],
+     "marks": [
+      {
+       "text": "time is its superpower",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "So here's the whole lesson in one idea. Compound interest means you keep earning a percentage on a balance that keeps getting bigger."
+    },
+    {
+     "block_id": "e601",
+     "say": "Each round of interest joins your money, and then it starts earning interest too."
+    },
+    {
+     "block_id": "e602",
+     "say": "Remember our example. We start with a thousand dollars at five percent a year."
+    },
+    {
+     "block_id": "e602",
+     "say": "Each year we multiply by one point oh five. The interest grows from fifty dollars, to fifty-two fifty, to about fifty-five eighty-eight, because the balance underneath keeps rising."
+    },
+    {
+     "block_id": "e603",
+     "say": "Notice the loop. A bigger balance earns more interest, and that extra interest makes the balance bigger still."
+    },
+    {
+     "block_id": "e603",
+     "say": "That's why time matters so much. The longer the loop runs, the more it speeds up, so starting early is a powerful advantage."
+    },
+    {
+     "block_id": "e604",
+     "say": "So here's the takeaway in one sentence: compound interest is repeated percentage growth on an ever-growing balance, which is exactly why time matters so much."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "The formula, in plain English",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "The formula, in plain English",
+     "lines": [
+      "A = P(1 + r/n)^(nt)",
+      "A = money you end up with",
+      "P = starting money"
+     ],
+     "marks": [
+      {
+       "text": "A = P(1 + r/n)^(nt)",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P\\left(1 + \\tfrac{r}{n}\\right)^{nt}",
+      "parts": [
+       {
+        "symbol": "P",
+        "meaning": "starting money"
+       },
+       {
+        "symbol": "r",
+        "meaning": "annual rate"
+       },
+       {
+        "symbol": "n",
+        "meaning": "times per year"
+       },
+       {
+        "symbol": "t",
+        "meaning": "years"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "What each letter means",
+     "lines": [
+      "r = yearly rate, as a decimal (5% → 0.05)",
+      "n = times interest is added per year",
+      "t = number of years"
+     ],
+     "marks": [
+      {
+       "text": "r = yearly rate, as a decimal (5% → 0.05)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Why the exponent?",
+     "lines": [
+      "Each period: balance × (1 + r/n)",
+      "Repeat nt times → power of nt"
+     ],
+     "marks": [
+      {
+       "text": "Repeat nt times → power of nt",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "P",
+       "× (1 + r/n)",
+       "× (1 + r/n)",
+       "A"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "The simple yearly version",
+     "lines": [
+      "Compounded once a year: n = 1",
+      "A = P(1 + r)^t",
+      "Same as board 1: × 1.05 each year"
+     ],
+     "marks": [
+      {
+       "text": "A = P(1 + r)^t",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the feel for it. Now let's capture it in one formula. Here A is the money you end up with, and P is the money you start with."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, r is the yearly rate written as a decimal, so five percent becomes zero point zero five. The letter n is how many times per year the interest gets added, and t is the number of years."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the trick: each time interest is added, you multiply the balance by one plus r over n. Do that n times a year for t years, which is n times t multiplications, and that is exactly the exponent."
+    },
+    {
+     "block_id": "e204",
+     "say": "Now, if interest is added just once a year, n is one, and the formula shrinks to A equals P times one plus r, to the power t. That's the same yearly multiplying we saw on the first board, just written compactly."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's work one through",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Our example",
+     "lines": [
+      "Start: $1000",
+      "Rate: 5% per year",
+      "Compounded yearly",
+      "Time: 3 years"
+     ],
+     "marks": [
+      {
+       "text": "5% per year",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P(1 + r)^t",
+      "parts": [
+       {
+        "symbol": "P",
+        "meaning": "start"
+       },
+       {
+        "symbol": "r",
+        "meaning": "rate"
+       },
+       {
+        "symbol": "t",
+        "meaning": "years"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Year by year",
+     "lines": [
+      "Year 1: 1000 × 1.05 = 1050",
+      "Year 2: 1050 × 1.05 = 1102.50",
+      "Year 3: 1102.50 × 1.05 = 1157.625",
+      "Final ≈ $1157.63"
+     ],
+     "marks": [
+      {
+       "text": "Final ≈ $1157.63",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Interest each year",
+     "lines": [
+      "Year 1: +$50.00",
+      "Year 2: +$52.50",
+      "Year 3: +$55.13",
+      "Bigger balance → bigger interest"
+     ],
+     "marks": [
+      {
+       "text": "Bigger balance → bigger interest",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Year 1",
+       "Year 2",
+       "Year 3"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50.0,
+       52.5,
+       55.13
+      ],
+      "unit": "$",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's the formula. Now let's put real numbers into it."
+    },
+    {
+     "block_id": "e301",
+     "say": "Say we put one thousand dollars in an account that pays five percent a year, compounded yearly, and we leave it for three years."
+    },
+    {
+     "block_id": "e302",
+     "say": "Each year, we multiply the balance by one point oh five. That adds five percent."
+    },
+    {
+     "block_id": "e302",
+     "say": "Year one: a thousand times one point oh five is one thousand fifty."
+    },
+    {
+     "block_id": "e302",
+     "say": "Year two: we start from fifty-one hundred, I mean one thousand fifty, and multiply again to get one thousand one hundred two dollars fifty."
+    },
+    {
+     "block_id": "e302",
+     "say": "Year three gives one thousand one hundred fifty-seven point six two five, which rounds to one thousand one hundred fifty-seven dollars and sixty-three cents."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now notice the interest earned each year."
+    },
+    {
+     "block_id": "e303",
+     "say": "The first year earns fifty dollars. The second earns fifty-two fifty, because the balance is now bigger. The third earns about fifty-five thirteen."
+    },
+    {
+     "block_id": "e303",
+     "say": "The rate never changed. The balance grew, so five percent of it grew too. That's compounding at work."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "A common misunderstanding",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "A common mix-up",
+     "lines": [
+      "Compound interest ≠ the rate going up",
+      "The rate stays fixed",
+      "The interest amount grows"
+     ],
+     "marks": [
+      {
+       "text": "The rate stays fixed",
+       "color": "pink"
+      },
+      {
+       "text": "The interest amount grows",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "example",
+     "heading": "$100 at 10% a year",
+     "lines": [
+      "Year 1: 10% of $100 = $10",
+      "Balance → $110",
+      "Year 2: 10% of $110 = $11",
+      "Balance → $121"
+     ],
+     "marks": [
+      {
+       "text": "10% of $110 = $11",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Rate vs. interest",
+     "lines": [
+      "Rate: 10% → 10%",
+      "Interest: $10 → $11",
+      "Why? Bigger balance, same rate"
+     ],
+     "marks": [
+      {
+       "text": "Bigger balance, same rate",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Rate",
+      "right": "Interest paid",
+      "rows": [
+       [
+        "Year 1: 10%",
+        "Year 1: $10"
+       ],
+       [
+        "Year 2: 10%",
+        "Year 2: $11"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Same percentage × larger balance = more dollars"
+     ],
+     "marks": [
+      {
+       "text": "larger balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Here's a mix-up many people have. They hear compound interest and think the rate itself keeps climbing."
+    },
+    {
+     "block_id": "e501",
+     "say": "It usually doesn't. The rate stays the same, and what changes is the money that rate is applied to."
+    },
+    {
+     "block_id": "e502",
+     "say": "Let's see it with $100 at 10 percent."
+    },
+    {
+     "block_id": "e502",
+     "say": "In year one, 10 percent of 100 dollars is 10 dollars, so you have 110."
+    },
+    {
+     "block_id": "e502",
+     "say": "In year two, it's still 10 percent, but now of 110. That's 11 dollars, and your balance becomes 121."
+    },
+    {
+     "block_id": "e503",
+     "say": "Look at the two columns. The rate is 10 percent both years, it never moved."
+    },
+    {
+     "block_id": "e503",
+     "say": "But the interest paid rose from 10 dollars to 11, simply because the balance it was calculated on got bigger."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the growth you see comes from the balance getting larger, not from the rate changing. That's the heart of compounding, and it's why time matters so much."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What makes it grow faster or slower?",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Three levers",
+     "lines": [
+      "1. Higher rate",
+      "2. More time",
+      "3. More frequent compounding"
+     ],
+     "marks": [
+      {
+       "text": "More time",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "rate ↑",
+       "time ↑",
+       "frequency ↑",
+       "more money"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Time matters most",
+     "lines": [
+      "$1000 at 5%, yearly",
+      "1 year → $1050",
+      "10 years → about $1628.89"
+     ],
+     "marks": [
+      {
+       "text": "about $1628.89",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "1 year",
+       "10 years"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1050.0,
+       1628.89
+      ],
+      "unit": "$",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Compounding more often",
+     "lines": [
+      "Yearly: interest added once a year",
+      "Monthly: added 12 times a year",
+      "Monthly beats yearly, by a little"
+     ],
+     "marks": [
+      {
+       "text": "by a little",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Yearly",
+      "right": "Monthly",
+      "rows": [
+       [
+        "added once",
+        "added 12 times"
+       ],
+       [
+        "$1628.89 in 10 yrs",
+        "about $1647.01 in 10 yrs"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Rate, time, frequency all help",
+      "Time usually helps most"
+     ],
+     "marks": [
+      {
+       "text": "Time usually helps most",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's how the formula works. Now let's ask what makes the money grow faster or slower."
+    },
+    {
+     "block_id": "e401",
+     "say": "There are three levers: the interest rate, the amount of time, and how often interest gets added to the balance."
+    },
+    {
+     "block_id": "e402",
+     "say": "Let's compare. Put $1000 at 5 percent, compounded yearly. After one year you have $1050."
+    },
+    {
+     "block_id": "e402",
+     "say": "After ten years you have about $1628.89. That's $628.89 of interest, far more than ten times the first year's $50, because each year's interest earns interest too."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now the third lever. If interest is added monthly instead of yearly, it starts earning interest sooner."
+    },
+    {
+     "block_id": "e403",
+     "say": "For our example, ten years of monthly compounding gives about $1647.01, versus $1628.89 yearly. It's better, but only by a little. The rate and the time matter much more."
+    },
+    {
+     "block_id": "e404",
+     "say": "So higher rates, more time, and more frequent compounding all speed up growth. Of the three, time is usually the biggest, which is why starting early matters so much."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 262517,
+  "total_cost_cny": 1.026296
+ },
+ "seconds": 262.6
+}

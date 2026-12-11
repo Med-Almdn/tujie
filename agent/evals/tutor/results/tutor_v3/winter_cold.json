@@ -1,0 +1,662 @@
+{
+ "input": {
+  "question": "为什么冬天比夏天冷？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 246001,
+ "first_sound": 3.5,
+ "lesson": {
+  "title": "为什么冬天比夏天冷",
+  "goal": "你会明白：冬天更冷，主要不是因为离太阳更远，而是因为太阳照得更斜、白天更短，所以同一块地得到的能量更少。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住真正原因",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "那为什么太阳会照得更斜？",
+    "purpose": "definition",
+    "plan": "解释地球自转轴有倾斜，不是直着绕太阳转。画出地球、倾斜的地轴、太阳光，说明某个半球倾向太阳时是夏天，背离太阳时是冬天；避免展开过多天文细节。"
+   },
+   {
+    "id": "b3",
+    "title": "用一个手电筒画面想象",
+    "purpose": "analogy",
+    "plan": "用手电筒照桌面的类比：正着照是一个小而亮的圆斑，斜着照变成大而暗的椭圆斑。点明“光没变少，但分散了”，把类比直接连回冬夏。"
+   },
+   {
+    "id": "b4",
+    "title": "最常见的误解",
+    "purpose": "mistake",
+    "plan": "专门澄清“冬天是因为地球离太阳更远”这个误解。指出地球轨道虽有远近变化，但影响比季节小得多，而且北半球冬季前后地球其实接近近日点，所以主因一定不是远近。"
+   },
+   {
+    "id": "b5",
+    "title": "一句话记住",
+    "purpose": "summary",
+    "plan": "总结前面三点：地轴倾斜→冬天太阳更低、白天更短→单位面积和整天收到的太阳能都更少→所以更冷。结尾给出一句可复述的话。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "那为什么太阳会照得更斜？",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "关键:地轴是斜的",
+     "lines": [
+      "地球自转轴倾斜约 23.5°",
+      "绕太阳转时,倾斜方向基本不变",
+      "所以太阳光照得有时直、有时斜"
+     ],
+     "marks": [
+      {
+       "text": "倾斜约 23.5°",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "地轴倾斜",
+       "太阳照射角度变",
+       "冬夏不同"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "地球绕太阳转",
+     "lines": [
+      "地轴始终指向同一方向",
+      "半球有时朝向太阳,有时背向太阳"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "北半球倾向太阳",
+      "right": "北半球背离太阳",
+      "rows": [
+       [
+        "太阳较高",
+        "太阳较低"
+       ],
+       [
+        "白天长",
+        "白天短"
+       ],
+       [
+        "夏天",
+        "冬天"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "注意",
+     "lines": [
+      "北半球冬天 = 南半球夏天",
+      "两个半球季节正好相反"
+     ],
+     "marks": [
+      {
+       "text": "季节正好相反",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "上一块我们说,冬天冷是因为太阳照得更斜。那太阳为什么会照得更斜呢?"
+    },
+    {
+     "block_id": "e201",
+     "say": "答案在地球自己身上:地球的自转轴不是竖直的,而是歪着的,大约倾斜二十三点五度。"
+    },
+    {
+     "block_id": "e202",
+     "say": "地球绕着太阳转一圈,是一年。这一路上,地轴一直指着差不多同一个方向。"
+    },
+    {
+     "block_id": "e202",
+     "say": "所以有半年,北半球朝着太阳,太阳升得高,白天长,就是夏天。另外半年,北半球背着太阳,太阳升得低,白天短,就是冬天。"
+    },
+    {
+     "block_id": "e203",
+     "say": "还有一个有趣的证据:北半球是冬天的时候,南半球却是夏天。"
+    },
+    {
+     "block_id": "e203",
+     "say": "如果季节是由离太阳远近决定的,全球应该同时冷、同时热。季节相反,恰好说明原因是地轴倾斜。"
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "最常见的误解",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "最常见的误解",
+     "lines": [
+      "❌ 冬天冷 = 地球离太阳更远",
+      "✅ 冬天冷 = 阳光更斜、白天更短"
+     ],
+     "marks": [
+      {
+       "text": "❌ 冬天冷 = 地球离太阳更远",
+       "color": "pink"
+      },
+      {
+       "text": "阳光更斜、白天更短",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "地球到太阳的距离",
+     "lines": [
+      "轨道是接近圆的椭圆",
+      "最近 ≈ 1.47 亿 km",
+      "最远 ≈ 1.52 亿 km",
+      "相差只有约 3%"
+     ],
+     "marks": [
+      {
+       "text": "相差只有约 3%",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "最近",
+       "最远"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       147.0,
+       152.0
+      ],
+      "unit": "百万 km",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "决定性的证据",
+     "lines": [
+      "1月初：地球最接近太阳",
+      "此时北半球正是冬天",
+      "7月初：地球最远",
+      "此时北半球正是夏天"
+     ],
+     "marks": [
+      {
+       "text": "1月初：地球最接近太阳",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "南北半球一起看",
+     "lines": [
+      "北半球冬天 → 南半球夏天",
+      "同一时刻，离太阳一样远",
+      "差别来自：倾斜 → 阳光角度"
+     ],
+     "marks": [
+      {
+       "text": "差别来自：倾斜 → 阳光角度",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "北半球",
+      "right": "南半球",
+      "rows": [
+       [
+        "冬天",
+        "夏天"
+       ],
+       [
+        "阳光斜",
+        "阳光直"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "说到这里，很多人会冒出一个很自然的想法：冬天冷，是不是因为地球离太阳更远了？"
+    },
+    {
+     "block_id": "e401",
+     "say": "这是最常见的误解，我们来看看为什么它站不住脚。"
+    },
+    {
+     "block_id": "e402",
+     "say": "地球绕太阳的轨道确实不是正圆，所以远近会有变化。"
+    },
+    {
+     "block_id": "e402",
+     "say": "但你看，最近大约一亿四千七百万公里，最远大约一亿五千二百万公里，只差百分之三左右。"
+    },
+    {
+     "block_id": "e402",
+     "say": "这点差别太小，造不出冬夏那么大的温度差。"
+    },
+    {
+     "block_id": "e403",
+     "say": "更关键的是这一点：每年一月初，地球正好最靠近太阳，可是北半球却是冬天。"
+    },
+    {
+     "block_id": "e403",
+     "say": "七月初地球最远，北半球反而是夏天。"
+    },
+    {
+     "block_id": "e403",
+     "say": "如果远近是主因，情况就该反过来，所以它一定不是主因。"
+    },
+    {
+     "block_id": "e404",
+     "say": "再想一想，北半球是冬天的时候，南半球正是夏天。"
+    },
+    {
+     "block_id": "e404",
+     "say": "两个半球离太阳的距离是一样的，温度却完全不同。"
+    },
+    {
+     "block_id": "e404",
+     "say": "所以真正起作用的，是地轴倾斜带来的阳光角度和白天长短，而不是远近。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "用一个手电筒画面想象",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "手电筒照桌面",
+     "lines": [
+      "正着照 → 小圆斑,很亮",
+      "斜着照 → 大椭圆斑,变暗",
+      "手电筒的光,总量没变"
+     ],
+     "marks": [
+      {
+       "text": "总量没变",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "正着照",
+      "right": "斜着照",
+      "rows": [
+       [
+        "小圆斑",
+        "大椭圆斑"
+       ],
+       [
+        "很亮",
+        "较暗"
+       ],
+       [
+        "集中",
+        "分散"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "关键一句",
+     "lines": [
+      "光没变少,但被分散了"
+     ],
+     "marks": [
+      {
+       "text": "分散",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "连回冬夏",
+     "lines": [
+      "夏天:太阳高 → 光接近正着照",
+      "冬天:太阳低 → 光斜着照",
+      "同一块地:冬天分到的能量更少"
+     ],
+     "marks": [
+      {
+       "text": "冬天分到的能量更少",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "note",
+     "heading": "类比对应",
+     "lines": [
+      "手电筒 = 太阳",
+      "桌面 = 地面",
+      "斜着照 = 冬天"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "太阳斜照",
+       "光被摊开",
+       "单位面积能量少",
+       "更冷"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "想象你拿着一支手电筒照桌面。正着照的时候,光落在一个小小的圆斑里,又集中又亮。"
+    },
+    {
+     "block_id": "e301",
+     "say": "现在把手电筒斜过来照。光斑被拉成一个大大的椭圆,而且明显变暗了。"
+    },
+    {
+     "block_id": "e302",
+     "say": "注意,手电筒发出的光并没有变少。只是同样多的光,被摊到了更大的面积上,所以每一小块桌面分到的就少了。"
+    },
+    {
+     "block_id": "e303",
+     "say": "把桌面换成地面,手电筒换成太阳,道理完全一样。夏天太阳挂得高,阳光近乎正着照,一块地得到的热量多。"
+    },
+    {
+     "block_id": "e303",
+     "say": "冬天太阳低,阳光斜着照,同样大小的一块地只能分到一小部分,所以就更冷。"
+    },
+    {
+     "block_id": "e304",
+     "say": "我们把整个逻辑串起来:太阳照得斜,光被摊开,每一块地得到的能量变少,天气自然就冷了。"
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "一句话记住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "回顾:三步因果",
+     "lines": [
+      "地轴倾斜 23.5°",
+      "冬天:太阳更低、照得更斜",
+      "冬天:白天更短",
+      "能量少 → 更冷"
+     ],
+     "marks": [
+      {
+       "text": "地轴倾斜 23.5°",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "地轴倾斜",
+       "太阳更低",
+       "白天更短",
+       "能量更少"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "两个原因,一起起作用",
+     "lines": [
+      "斜照 → 同样的光,铺在更大面积",
+      "白天短 → 加热的时间更少",
+      "单位面积 + 整天,收到的能量都少"
+     ],
+     "marks": [
+      {
+       "text": "单位面积 + 整天,收到的能量都少",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "夏天",
+      "right": "冬天",
+      "rows": [
+       [
+        "太阳较高",
+        "太阳较低"
+       ],
+       [
+        "光集中",
+        "光分散"
+       ],
+       [
+        "白天长",
+        "白天短"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "别忘了",
+     "lines": [
+      "不是因为离太阳更远",
+      "北半球冬天,地球反而更近太阳"
+     ],
+     "marks": [
+      {
+       "text": "不是因为离太阳更远",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "一句话记住",
+     "lines": [
+      "地轴倾斜,冬天太阳又低又短,得到的热量少,所以冷。"
+     ],
+     "marks": [
+      {
+       "text": "得到的热量少",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "有了前面的几块内容,我们把它们串成一条线。"
+    },
+    {
+     "block_id": "e501",
+     "say": "源头是地轴倾斜。地球不是直着绕太阳转,所以到了冬天,我们这个半球背离太阳。"
+    },
+    {
+     "block_id": "e501",
+     "say": "结果是太阳在天上更低,光线照得更斜,白天也更短。"
+    },
+    {
+     "block_id": "e502",
+     "say": "注意,这里有两个原因叠在一起。"
+    },
+    {
+     "block_id": "e502",
+     "say": "第一,光斜着照,同样多的光要铺在更大的地面上,每一小块得到的就少。"
+    },
+    {
+     "block_id": "e502",
+     "say": "第二,白天更短,太阳加热大地的时间也更少。两件事加起来,冬天收到的热量就明显更少。"
+    },
+    {
+     "block_id": "e503",
+     "say": "还要提醒一句:冬天冷,不是因为离太阳远。北半球的冬天,地球其实正接近离太阳最近的位置。"
+    },
+    {
+     "block_id": "e504",
+     "say": "最后,用一句话记住:因为地轴倾斜,冬天太阳照得又斜又短,地面得到的热量少,所以更冷。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 209180,
+  "total_cost_cny": 0.804457
+ },
+ "seconds": 209.2
+}

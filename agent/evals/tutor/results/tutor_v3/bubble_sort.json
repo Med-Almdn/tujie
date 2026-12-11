@@ -1,0 +1,645 @@
+{
+ "input": {
+  "selected_text": "Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest remaining element moves to the end."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 203721,
+ "first_sound": 2.6,
+ "lesson": {
+  "title": "Why bubble sort pushes the biggest item rightward",
+  "goal": "You'll see why repeated adjacent swaps make the largest unsorted value end up at the end after each pass.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Watch one pass happen",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the largest must end there",
+    "purpose": "definition",
+    "plan": "Explain a pass as checking pairs (1,2), then (2,3), then (3,4), and state the invariant: after one full pass, the last position holds the maximum of the original unsorted part. Use a short 3-item example like 3,1,2 to show the maximum survives every comparison and moves right when needed."
+   },
+   {
+    "id": "b3",
+    "title": "Then the sorted part grows",
+    "purpose": "example",
+    "plan": "Show two passes on 4,2,5,1: after pass 1 get 2,4,1,5, then after pass 2 get 2,1,4,5. Visually mark the rightmost end as 'fixed' after each pass so the learner sees why the algorithm can ignore that part next time."
+   },
+   {
+    "id": "b4",
+    "title": "A common misunderstanding",
+    "purpose": "mistake",
+    "plan": "Clear up that one pass does not sort the whole list; it only guarantees the largest remaining element is in the correct final spot. Contrast 'largest is fixed' with 'everything is sorted' using 2,4,1,5, where the middle is still unsorted."
+   },
+   {
+    "id": "b5",
+    "title": "The whole point",
+    "purpose": "summary",
+    "plan": "Summarize in one sentence: local neighbor swaps create a global effect, because the largest unsorted element keeps bubbling right until it reaches its final position. Keep it short and tie back to the phrase 'after each pass' from board 1."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The whole point",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The whole point",
+     "lines": [
+      "neighbor swaps → global effect",
+      "largest unsorted keeps moving right",
+      "stops at its final spot"
+     ],
+     "marks": [
+      {
+       "text": "largest unsorted keeps moving right",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "swap neighbors",
+       "max moves right",
+       "max fixed at end"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "example",
+     "heading": "Tie it back",
+     "lines": [
+      "4, 2, 5, 1 → after pass 1 → 2, 4, 1, 5",
+      "5 bubbled right, now fixed"
+     ],
+     "marks": [
+      {
+       "text": "5 bubbled right, now fixed",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Local swaps, global result:",
+      "after each pass, the biggest remaining is home."
+     ],
+     "marks": [
+      {
+       "text": "the biggest remaining is home",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the whole idea in one sentence. Each swap only looks at two neighbors, but together they carry the largest unsorted value all the way to the right."
+    },
+    {
+     "block_id": "e501",
+     "say": "Notice the chain: swap neighbors, the biggest keeps moving right, and it lands in its final spot."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember the phrase, after each pass. After pass one on four, two, five, one, the five has bubbled to the end and stays there."
+    },
+    {
+     "block_id": "e502",
+     "say": "Every pass fixes one more value, and that's why the sorted part keeps growing from the right."
+    },
+    {
+     "block_id": "e503",
+     "say": "So remember this: small local swaps give a global result. After each pass, the largest remaining element is home."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "A common misunderstanding",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "A common trap",
+     "lines": [
+      "One pass ≠ sorted list",
+      "One pass fixes only the largest"
+     ],
+     "marks": [
+      {
+       "text": "One pass ≠ sorted list",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Look at the result of pass 1",
+     "lines": [
+      "Start: 4, 2, 5, 1",
+      "After pass 1: 2, 4, 1, 5",
+      "5 is fixed at the end",
+      "2, 4, 1 still mixed up"
+     ],
+     "marks": [
+      {
+       "text": "5 is fixed at the end",
+       "color": "green"
+      },
+      {
+       "text": "2, 4, 1 still mixed up",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Position",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "Value",
+        "2",
+        "4",
+        "1",
+        "5"
+       ],
+       [
+        "Status",
+        "?",
+        "?",
+        "?",
+        "fixed"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Two different claims",
+     "lines": [
+      "Only one of these is true after a pass"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Largest is fixed",
+      "right": "Everything sorted",
+      "rows": [
+       [
+        "True after 1 pass",
+        "False in general"
+       ],
+       [
+        "Last spot is final",
+        "Middle still unsorted"
+       ],
+       [
+        "Safe to ignore it",
+        "Need more passes"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Here's a mistake almost everyone makes at first. After one pass, it's tempting to think the whole list is now sorted."
+    },
+    {
+     "block_id": "e401",
+     "say": "It isn't. One pass only promises one thing: the largest remaining element has landed in its final spot."
+    },
+    {
+     "block_id": "e402",
+     "say": "Take our list 4, 2, 5, 1. After the first pass we get 2, 4, 1, 5."
+    },
+    {
+     "block_id": "e402",
+     "say": "The 5 is exactly where it belongs, so that spot is fixed."
+    },
+    {
+     "block_id": "e402",
+     "say": "But look at the first three numbers: 2, 4, 1. The 4 is still sitting before the 1, so that part is not in order."
+    },
+    {
+     "block_id": "e403",
+     "say": "So keep these two claims apart. 'The largest is fixed' is true after every pass."
+    },
+    {
+     "block_id": "e403",
+     "say": "'Everything is sorted' is not true in general, because the middle can still be out of order."
+    },
+    {
+     "block_id": "e403",
+     "say": "That's why bubble sort needs more passes, each one working on the shorter, unsorted part."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Then the sorted part grows",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Pass 1 on 4, 2, 5, 1",
+     "lines": [
+      "compare 4,2 → swap → 2,4,5,1",
+      "compare 4,5 → fine → no swap",
+      "compare 5,1 → swap → 2,4,1,5"
+     ],
+     "marks": [
+      {
+       "text": "2,4,1,5",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "4 2 5 1",
+       "2 4 5 1",
+       "2 4 5 1",
+       "2 4 1 5"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "After pass 1",
+     "lines": [
+      "5 is the largest",
+      "5 sits at the far right",
+      "Fixed: never touch it again"
+     ],
+     "marks": [
+      {
+       "text": "Fixed: never touch it again",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Pass 2 on 2, 4, 1 (5 fixed)",
+     "lines": [
+      "compare 2,4 → fine → 2,4,1",
+      "compare 4,1 → swap → 2,1,4",
+      "4 is the largest of 2,4,1",
+      "Result: 2,1,4 | 5 fixed"
+     ],
+     "marks": [
+      {
+       "text": "Result: 2,1,4 | 5 fixed",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "example",
+     "heading": "The sorted part grows",
+     "lines": [
+      "Start: 4 2 5 1",
+      "After pass 1: 2 4 1 | 5",
+      "After pass 2: 2 1 | 4 5",
+      "Each pass fixes one more item"
+     ],
+     "marks": [
+      {
+       "text": "Each pass fixes one more item",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Pass",
+        "Unsorted",
+        "Fixed"
+       ],
+       [
+        "1",
+        "2 4 1",
+        "5"
+       ],
+       [
+        "2",
+        "2 1",
+        "4 5"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's the feel for one pass. Now let's follow a real list, 4, 2, 5, 1, through a full pass."
+    },
+    {
+     "block_id": "e301",
+     "say": "First we compare 4 and 2. They're out of order, so we swap. Then 4 and 5 are fine, so nothing happens. Finally 5 and 1 are out of order, so 5 moves to the end, and we get 2, 4, 1, 5."
+    },
+    {
+     "block_id": "e302",
+     "say": "Notice where the 5 ended up: the very last spot, which is exactly where it belongs in a sorted list."
+    },
+    {
+     "block_id": "e302",
+     "say": "So we mark that position as fixed. The next pass can ignore it completely."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now pass two, only on the first three items. We compare 2 and 4, which are fine, so no swap."
+    },
+    {
+     "block_id": "e303",
+     "say": "Then we compare 4 and 1. Out of order, so 4 moves right, and the list becomes 2, 1, 4, 5."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now both 4 and 5 are fixed at the end."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here's the pattern. After each pass, the fixed block on the right grows by one, and the unsorted part on the left shrinks by one."
+    },
+    {
+     "block_id": "e304",
+     "say": "That's why the algorithm can safely skip the fixed part next time: those items are already in their final spots."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why the largest must end there",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "What is one pass?",
+     "lines": [
+      "Check pairs: (1,2) → (2,3) → (3,4)",
+      "Each check: bigger one goes right",
+      "Left to right, one sweep = one pass"
+     ],
+     "marks": [
+      {
+       "text": "bigger one goes right",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "(1,2)",
+       "(2,3)",
+       "(3,4)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Pass on 3, 1, 2",
+     "lines": [
+      "Start: 3 1 2",
+      "Pair (1,2): 3 > 1 → swap → 1 3 2",
+      "Pair (2,3): 3 > 2 → swap → 1 2 3",
+      "End: 3 is in the last spot"
+     ],
+     "marks": [
+      {
+       "text": "3 is in the last spot",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "The invariant",
+     "lines": [
+      "After one pass, the last spot holds the maximum",
+      "The max never loses a comparison",
+      "So it keeps moving right until the end"
+     ],
+     "marks": [
+      {
+       "text": "The max never loses a comparison",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "Why it can't get stuck",
+     "lines": [
+      "Max meets a smaller neighbor → swaps right",
+      "Max meets an equal value → either way, the end holds a max",
+      "Reaches the end, nothing to its right"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Step",
+        "List"
+       ],
+       [
+        "Start",
+        "3 1 2"
+       ],
+       [
+        "After (1,2)",
+        "1 3 2"
+       ],
+       [
+        "After (2,3)",
+        "1 2 3"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So that's the feel for it. Now let's see why the largest value must land at the end."
+    },
+    {
+     "block_id": "e201",
+     "say": "A pass is just one sweep from left to right. We check the first two items, then the next two, then the next two. Each time, the bigger one is pushed to the right."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let's try it with three, one, two. The largest is three."
+    },
+    {
+     "block_id": "e202",
+     "say": "First pair: three and one. Three is bigger, so we swap, and we get one, three, two. Next pair: three and two. Three is bigger again, so we swap, and we get one, two, three."
+    },
+    {
+     "block_id": "e202",
+     "say": "Notice that three was carried along the whole way."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the trick. The largest value can never lose a comparison, because nothing is bigger than it."
+    },
+    {
+     "block_id": "e203",
+     "say": "So whenever it's one of the pair, it gets swapped to the right. Once it moves, it is the left item of the next pair, so it keeps going until the last position."
+    },
+    {
+     "block_id": "e204",
+     "say": "The table shows the same pass step by step. The three moves right at every comparison until there is no neighbor left."
+    },
+    {
+     "block_id": "e204",
+     "say": "So after one full pass, the last position always holds the maximum of the part we were sorting."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 153814,
+  "total_cost_cny": 0.807581
+ },
+ "seconds": 153.8
+}

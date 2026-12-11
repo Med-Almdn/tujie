@@ -1,0 +1,631 @@
+{
+ "input": {
+  "selected_text": "Attention weights are computed by taking the dot product of the query with each key, scaling the result by the square root of the key dimension, and applying a softmax function. The weights are then used to compute a weighted sum of the values."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 222331,
+ "first_sound": 4.0,
+ "lesson": {
+  "title": "How attention turns similarity into weights",
+  "goal": "You'll see how a query picks relevant information by scoring keys, turning scores into probabilities, and mixing the matching values.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From matching to focus",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How the scores become weights",
+    "purpose": "definition",
+    "plan": "Show the formula score = q·k / √d_k, then softmax(score). Explain that the dot product is a similarity measure, and dividing by √d_k keeps scores from getting too large when the key dimension grows, so softmax does not become too peaky."
+   },
+   {
+    "id": "b3",
+    "title": "Work one through with numbers",
+    "purpose": "worked_example",
+    "plan": "Use one query and three keys with dot-product scores 8, 4, 0 and key dimension 4, so scaled scores are 4, 2, 0. Then show softmax gives approximate weights 0.87, 0.12, 0.02. Use three simple 1D values like 10, 6, 2 and compute the weighted sum ≈ 9.4. Emphasize: best match influences the output most."
+   },
+   {
+    "id": "b4",
+    "title": "Why values are separate from keys",
+    "purpose": "mistake",
+    "plan": "Address the common confusion 'why not weight the keys directly?'. Explain that keys are for matching, values are the content to retrieve. Use a library analogy: catalog card for lookup versus book content for reading. Mention that a strong key match can retrieve a value carrying different information."
+   },
+   {
+    "id": "b5",
+    "title": "The whole picture in one pass",
+    "purpose": "summary",
+    "plan": "Summarize the pipeline in one left-to-right visual: query compares with keys → scaled scores → softmax weights → weighted sum of values. End with one sentence: attention is a differentiable relevance-based lookup."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Why values are separate from keys",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Why not weight the keys?",
+     "lines": [
+      "Keys are for matching",
+      "Values are what you retrieve"
+     ],
+     "marks": [
+      {
+       "text": "Keys are for matching",
+       "color": "blue"
+      },
+      {
+       "text": "Values are what you retrieve",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Library analogy",
+     "lines": [
+      "Key = catalog card",
+      "Value = the book's content",
+      "Card helps you find the book",
+      "You read the book, not the card"
+     ],
+     "marks": [
+      {
+       "text": "Key = catalog card",
+       "color": "blue"
+      },
+      {
+       "text": "Value = the book's content",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Key",
+      "right": "Value",
+      "rows": [
+       [
+        "catalog card",
+        "book content"
+       ],
+       [
+        "used to look up",
+        "used to read"
+       ],
+       [
+        "scored by query",
+        "mixed into output"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "A strong match can bring different info",
+     "lines": [
+      "Key says: 'looks like a verb'",
+      "Value carries: meaning of that word",
+      "Match ≠ content"
+     ],
+     "marks": [
+      {
+       "text": "Match ≠ content",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "query",
+       "key match",
+       "weight",
+       "value"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's how the weights get made. Now a natural question: why do we mix values at the end, and not the keys themselves?"
+    },
+    {
+     "block_id": "e401",
+     "say": "Here's the idea to hold onto: keys are for matching, and values are what you actually retrieve."
+    },
+    {
+     "block_id": "e402",
+     "say": "Think of a library. The catalog card tells you whether a book is relevant. But the card is not what you came for."
+    },
+    {
+     "block_id": "e402",
+     "say": "You follow the match to the book, and the book's content is what you read. Keys are the cards, values are the books."
+    },
+    {
+     "block_id": "e403",
+     "say": "This separation is powerful. A key can describe what something looks like, such as its role in a sentence, while the value carries completely different information, such as its meaning."
+    },
+    {
+     "block_id": "e403",
+     "say": "If we mixed keys directly, we could only retrieve the matching signal itself. Keeping values separate lets a strong match fetch whatever content is useful."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "How the scores become weights",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Step 1: score each key",
+     "lines": [
+      "score = q·k ÷ √d_k",
+      "q·k = dot product = similarity",
+      "bigger dot product → better match"
+     ],
+     "marks": [
+      {
+       "text": "dot product = similarity",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{score} = \\frac{q \\cdot k}{\\sqrt{d_k}}",
+      "parts": [
+       {
+        "symbol": "q",
+        "meaning": "query"
+       },
+       {
+        "symbol": "k",
+        "meaning": "key"
+       },
+       {
+        "symbol": "d_k",
+        "meaning": "key size"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "Why divide by √d_k?",
+     "lines": [
+      "d_k grows → dot products grow",
+      "huge scores → softmax too peaky",
+      "÷ √d_k keeps scores moderate"
+     ],
+     "marks": [
+      {
+       "text": "softmax too peaky",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Step 2: softmax",
+     "lines": [
+      "softmax turns scores into weights",
+      "all weights ≥ 0",
+      "weights add up to 1"
+     ],
+     "marks": [
+      {
+       "text": "weights add up to 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "scores",
+       "softmax",
+       "weights"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Let's see how a query actually scores its keys. First, we take the dot product of the query with a key."
+    },
+    {
+     "block_id": "e201",
+     "say": "The dot product is a similarity measure: the more the two vectors point the same way, the bigger the number. So a bigger score means a better match."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice the division by the square root of d k. When keys have many dimensions, dot products tend to get very large."
+    },
+    {
+     "block_id": "e202",
+     "say": "Large scores would make softmax extremely peaky, with almost all the weight on one key. Dividing by the square root of d k keeps the scores in a calmer range."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the second step. Softmax takes all the scaled scores and turns them into weights."
+    },
+    {
+     "block_id": "e203",
+     "say": "Every weight is positive, and together they add up to one, so you can read them like shares of attention. The highest score gets the biggest share."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work one through with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": "Setup: one query, three keys",
+     "lines": [
+      "dot-product scores: 8, 4, 0",
+      "key dimension d_k = 4",
+      "√d_k = 2",
+      "scaled scores: 8÷2, 4÷2, 0÷2",
+      "scaled = 4, 2, 0"
+     ],
+     "marks": [
+      {
+       "text": "scaled = 4, 2, 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Softmax: scores → weights",
+     "lines": [
+      "e⁴ ≈ 54.6, e² ≈ 7.39, e⁰ = 1",
+      "sum ≈ 54.6 + 7.39 + 1 = 63.0",
+      "54.6 ÷ 63.0 ≈ 0.87",
+      "7.39 ÷ 63.0 ≈ 0.12",
+      "1 ÷ 63.0 ≈ 0.02"
+     ],
+     "marks": [
+      {
+       "text": "54.6 ÷ 63.0 ≈ 0.87",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "key 1",
+       "key 2",
+       "key 3"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.87,
+       0.12,
+       0.02
+      ],
+      "unit": "weight",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Mix the values",
+     "lines": [
+      "values: 10, 6, 2",
+      "0.87 × 10 = 8.7",
+      "0.12 × 6 = 0.72",
+      "0.02 × 2 = 0.04",
+      "sum ≈ 9.46 ≈ 9.4"
+     ],
+     "marks": [
+      {
+       "text": "sum ≈ 9.46 ≈ 9.4",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "The takeaway",
+     "lines": [
+      "best match → biggest weight",
+      "output ≈ 9.4, close to 10"
+     ],
+     "marks": [
+      {
+       "text": "best match → biggest weight",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's put numbers on it. Say our query has already been compared with three keys, and the raw dot-product scores are 8, 4, and 0."
+    },
+    {
+     "block_id": "e301",
+     "say": "The key dimension is 4, so the square root of d k is 2. We divide each score by 2, and the scaled scores become 4, 2, and 0."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now softmax. We raise e to each scaled score: about 54.6, 7.4, and 1. Add them up and we get about 63."
+    },
+    {
+     "block_id": "e302",
+     "say": "Divide each by 63, and the weights are roughly 0.87, 0.12, and 0.02. Notice they add up to 1, so they behave like probabilities."
+    },
+    {
+     "block_id": "e303",
+     "say": "Each key has a value attached: 10, 6, and 2. We multiply each value by its weight: 8.7, about 0.72, and about 0.04."
+    },
+    {
+     "block_id": "e303",
+     "say": "Add those and we get roughly 9.4, which matches the plan's rounded figure, since the weights themselves are rounded."
+    },
+    {
+     "block_id": "e304",
+     "say": "See what happened? The first key matched best, so it got most of the weight, and the output landed close to its value of 10."
+    },
+    {
+     "block_id": "e304",
+     "say": "The weaker matches still contributed a little, but the best match influences the result the most."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The whole picture in one pass",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The pipeline, left to right",
+     "lines": [
+      "query q asks a question",
+      "compare q with every key k",
+      "scale, then softmax",
+      "mix the values"
+     ],
+     "marks": [
+      {
+       "text": "mix the values",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "q vs keys",
+       "scaled scores",
+       "softmax",
+       "weighted values"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "Our numbers, start to finish",
+     "lines": [
+      "scores: 8, 4, 0",
+      "÷ √4 = ÷ 2 → 4, 2, 0",
+      "softmax → 0.87, 0.12, 0.02",
+      "values: 10, 6, 2",
+      "0.87×10 + 0.12×6 + 0.02×2 ≈ 9.4"
+     ],
+     "marks": [
+      {
+       "text": "≈ 9.4",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "What each stage does",
+     "lines": [
+      "dot product → how similar",
+      "÷ √d_k → keeps scores tame",
+      "softmax → weights sum to 1",
+      "values → the content we read"
+     ],
+     "marks": [
+      {
+       "text": "weights sum to 1",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{out}=\\text{softmax}\\!\\left(\\tfrac{q\\cdot k}{\\sqrt{d_k}}\\right)v",
+      "parts": [
+       {
+        "symbol": "q",
+        "meaning": "query"
+       },
+       {
+        "symbol": "k",
+        "meaning": "keys"
+       },
+       {
+        "symbol": "v",
+        "meaning": "values"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Attention is a differentiable, relevance-based lookup."
+     ],
+     "marks": [
+      {
+       "text": "differentiable, relevance-based lookup",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's every piece. Now let's put them together in one pass, from left to right."
+    },
+    {
+     "block_id": "e501",
+     "say": "The query is a question. It gets compared with every key, and each comparison gives one score."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here are our numbers again. The raw scores 8, 4 and 0 are divided by root d k, which is 2, giving 4, 2 and 0."
+    },
+    {
+     "block_id": "e502",
+     "say": "Softmax turns those into weights of about 0.87, 0.12 and 0.02. They add up to one."
+    },
+    {
+     "block_id": "e502",
+     "say": "Then we mix the values 10, 6 and 2 using those weights, and get about 9.4. The best match pulls the answer toward its value."
+    },
+    {
+     "block_id": "e503",
+     "say": "Each stage has one job. Similarity first, then scaling so softmax doesn't get too peaky, then weights that sum to one, and finally the values we actually read."
+    },
+    {
+     "block_id": "e504",
+     "say": "So here's the point in one sentence: attention is a differentiable, relevance-based lookup, where the best-matching keys decide how much of each value you take."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 173776,
+  "total_cost_cny": 0.823473
+ },
+ "seconds": 173.9
+}

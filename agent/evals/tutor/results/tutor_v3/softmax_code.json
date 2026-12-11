@@ -1,0 +1,598 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 222111,
+ "first_sound": 2.7,
+ "lesson": {
+  "title": "Why softmax subtracts the max",
+  "goal": "You'll see how this code turns scores into probabilities, and why subtracting x.max() keeps the computation safe without changing the answer.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What softmax is trying to do",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why subtract the maximum?",
+    "purpose": "definition",
+    "plan": "Explain that softmax(x) equals softmax(x - c) for any constant c, so subtracting the same number from every entry does not change the final probabilities. Use a short algebra idea with exp(x_i - c) = exp(x_i)/exp(c), and point out that choosing c = max score makes the largest shifted value 0."
+   },
+   {
+    "id": "b3",
+    "title": "Work it through with numbers",
+    "purpose": "worked_example",
+    "plan": "Use x = [1000, 999, 998]. First show the problem: exp(1000), exp(999), exp(998) are astronomically large and may overflow. Then shift by max to get [0, -1, -2], compute exp as [1, 0.368, 0.135], sum ≈ 1.503, and probabilities ≈ [0.665, 0.245, 0.090]. Emphasize that these are the same probabilities we wanted, just computed safely."
+   },
+   {
+    "id": "b4",
+    "title": "A common confusion",
+    "purpose": "mistake",
+    "plan": "Address the misconception that subtracting x.max() changes the model's prediction or makes the top class exactly 1. Clarify that it only shifts all scores equally, so relative differences stay the same; the largest becomes 0 before exp, not probability 1 after normalization."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "Wrap up: softmax is exp then normalize, and subtracting the maximum is a numerical stability trick that prevents overflow while leaving the probabilities unchanged."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Why subtract the maximum?",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Shifting every score by the same number",
+     "lines": [
+      "softmax(x) = softmax(x − c)",
+      "c = any constant",
+      "same shift for every entry",
+      "probabilities stay identical"
+     ],
+     "marks": [
+      {
+       "text": "probabilities stay identical",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\frac{e^{x_i - c}}{\\sum_j e^{x_j - c}} = \\frac{e^{x_i}}{\\sum_j e^{x_j}}",
+      "parts": [
+       {
+        "symbol": "x_i",
+        "meaning": "score i"
+       },
+       {
+        "symbol": "c",
+        "meaning": "any constant"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Why the shift cancels",
+     "lines": [
+      "e^(x_i − c) = e^(x_i) / e^c",
+      "top: e^(x_i) / e^c",
+      "bottom: Σ e^(x_j) / e^c = (Σ e^(x_j)) / e^c",
+      "e^c is on top and bottom",
+      "divide: e^c cancels → original softmax"
+     ],
+     "marks": [
+      {
+       "text": "e^c cancels",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "Which c do we pick?",
+     "lines": [
+      "c = x.max()",
+      "largest shifted value = 0",
+      "e⁰ = 1, all others ≤ 1"
+     ],
+     "marks": [
+      {
+       "text": "largest shifted value = 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Here's the key idea: if you subtract the same number c from every score, softmax gives exactly the same probabilities."
+    },
+    {
+     "block_id": "e201",
+     "say": "That's why the code is allowed to change the scores before it does anything else."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let's see why. A subtraction in the exponent becomes a division: e to the x minus c equals e to the x, divided by e to the c."
+    },
+    {
+     "block_id": "e202",
+     "say": "Every term in the top and in the sum underneath gets divided by the very same e to the c."
+    },
+    {
+     "block_id": "e202",
+     "say": "So that factor appears on top and bottom, and it cancels. Nothing about the final probabilities changes."
+    },
+    {
+     "block_id": "e203",
+     "say": "Since any c works, we choose the best one: the maximum score."
+    },
+    {
+     "block_id": "e203",
+     "say": "Then the biggest entry becomes exactly zero, and every other entry is zero or negative."
+    },
+    {
+     "block_id": "e203",
+     "say": "That means every exponential is at most one, so nothing can blow up."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work it through with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "The problem: big scores",
+     "lines": [
+      "x = [1000, 999, 998]",
+      "exp(1000), exp(999), exp(998)",
+      "each is astronomically huge",
+      "float64 overflows → inf",
+      "inf / inf = nan"
+     ],
+     "marks": [
+      {
+       "text": "float64 overflows → inf",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Shift by the max",
+     "lines": [
+      "max = 1000",
+      "shifted = [1000−1000, 999−1000, 998−1000]",
+      "shifted = [0, −1, −2]",
+      "exp → [1, 0.368, 0.135]",
+      "sum = 1 + 0.368 + 0.135 ≈ 1.503"
+     ],
+     "marks": [
+      {
+       "text": "shifted = [0, −1, −2]",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Divide by the sum",
+     "lines": [
+      "1 ÷ 1.503 ≈ 0.665",
+      "0.368 ÷ 1.503 ≈ 0.245",
+      "0.135 ÷ 1.503 ≈ 0.090",
+      "total ≈ 1.000"
+     ],
+     "marks": [
+      {
+       "text": "total ≈ 1.000",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "x₁",
+       "x₂",
+       "x₃"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.665,
+       0.245,
+       0.09
+      ],
+      "unit": "prob",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Same answer, computed safely",
+     "lines": [
+      "Same probabilities as the true softmax",
+      "Shifting only avoids overflow"
+     ],
+     "marks": [
+      {
+       "text": "avoids overflow",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Let's try the raw scores x equals 1000, 999, 998. If we compute exp of each one directly, we get numbers so enormous that the computer can't store them."
+    },
+    {
+     "block_id": "e301",
+     "say": "They overflow to infinity, and infinity divided by infinity gives nan. So the plain formula breaks, even though the answer we want is perfectly reasonable."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now we subtract the max, which is 1000, from every entry. That gives 0, minus 1, minus 2."
+    },
+    {
+     "block_id": "e302",
+     "say": "Taking exp of those is easy and safe: 1, about 0.368, and about 0.135. Adding them up gives roughly 1.503."
+    },
+    {
+     "block_id": "e303",
+     "say": "Finally we divide each value by 1.503. We get about 0.665, 0.245, and 0.090, and these add up to one, as probabilities should."
+    },
+    {
+     "block_id": "e303",
+     "say": "Notice the first score is only a little ahead, so it gets 66 percent, not 100 percent."
+    },
+    {
+     "block_id": "e304",
+     "say": "These are exactly the probabilities the original formula would give if the computer could handle the huge numbers. We just got there safely, by making the biggest exponent zero."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Softmax in two moves",
+     "lines": [
+      "1. exp: scores → positive numbers",
+      "2. divide by the sum → probabilities",
+      "Subtract max first = safety step"
+     ],
+     "marks": [
+      {
+       "text": "safety step",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "x - max",
+       "exp",
+       "divide by sum"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": "What the shift does",
+     "lines": [
+      "Shift changes the numbers, not the answer",
+      "Overflow risk gone",
+      "Probabilities identical"
+     ],
+     "marks": [
+      {
+       "text": "not the answer",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "Quick check",
+     "lines": [
+      "x = [1000, 999, 998]",
+      "shifted = [0, -1, -2]",
+      "probs ≈ [0.665, 0.245, 0.090]"
+     ],
+     "marks": [
+      {
+       "text": "[0.665, 0.245, 0.090]",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "1000",
+       "999",
+       "998"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.665,
+       0.245,
+       0.09
+      ],
+      "unit": "prob",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "The point in one sentence",
+     "lines": [
+      "Softmax = exp, then normalize.",
+      "Subtract max = same probabilities, no overflow."
+     ],
+     "marks": [
+      {
+       "text": "no overflow",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the whole function. Softmax is just two moves: raise e to each score, then divide by the total so everything adds up to one."
+    },
+    {
+     "block_id": "e501",
+     "say": "The line that subtracts the max is a safety step placed in front of those two moves."
+    },
+    {
+     "block_id": "e502",
+     "say": "Why is it safe? Because subtracting the same number from every score cancels out in the division. The top and the bottom both shrink by the same factor."
+    },
+    {
+     "block_id": "e502",
+     "say": "But the computer no longer has to handle gigantic numbers, so overflow disappears."
+    },
+    {
+     "block_id": "e503",
+     "say": "Remember our example: raw scores near a thousand would blow up, but after the shift they are tiny, friendly numbers."
+    },
+    {
+     "block_id": "e503",
+     "say": "The probabilities come out as roughly sixty-six, twenty-five, and nine percent, exactly what we wanted."
+    },
+    {
+     "block_id": "e504",
+     "say": "So here's the point in one sentence: softmax is exponentiate then normalize, and subtracting the maximum is just a numerical stability trick that prevents overflow while leaving the probabilities unchanged."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "A common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Two tempting wrong ideas",
+     "lines": [
+      "✗ shifting changes the prediction",
+      "✗ top class becomes exactly 1"
+     ],
+     "marks": [
+      {
+       "text": "✗ shifting changes the prediction",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "What the shift really does",
+     "lines": [
+      "subtract the same c from every score",
+      "gaps between scores stay the same",
+      "only the zero point moves"
+     ],
+     "marks": [
+      {
+       "text": "gaps between scores stay the same",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "before",
+      "right": "after shift",
+      "rows": [
+       [
+        "[5, 3, 1]",
+        "[0, -2, -4]"
+       ],
+       [
+        "gap 5→3: 2",
+        "gap 0→-2: 2"
+       ],
+       [
+        "gap 3→1: 2",
+        "gap -2→-4: 2"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "Is the top class now 1?",
+     "lines": [
+      "x = [2, 2] → shifted [0, 0]",
+      "exp → [1, 1]",
+      "sum = 2",
+      "probs = [0.5, 0.5]",
+      "the top value is 0 before exp, not 1 after"
+     ],
+     "marks": [
+      {
+       "text": "probs = [0.5, 0.5]",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "shift: same amount for every score",
+      "prediction and probabilities unchanged"
+     ],
+     "marks": [
+      {
+       "text": "unchanged",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Here's a confusion worth clearing up. Some people see x minus x dot max and worry it changes what the model predicts."
+    },
+    {
+     "block_id": "e401",
+     "say": "Others think it forces the top class to come out as exactly one. Neither is true, and here's why."
+    },
+    {
+     "block_id": "e402",
+     "say": "Look at the two lists. We subtracted five from every score, so the whole list slid down together."
+    },
+    {
+     "block_id": "e402",
+     "say": "The gaps between neighbors are still two and two. Softmax only cares about those gaps, so the ranking and the ratios between probabilities don't change."
+    },
+    {
+     "block_id": "e403",
+     "say": "Try two equal scores. After the shift both are zero, and exp of zero is one for each."
+    },
+    {
+     "block_id": "e403",
+     "say": "But then we divide by the sum, which is two, so each probability is one half."
+    },
+    {
+     "block_id": "e403",
+     "say": "The largest score becomes zero before exp. It does not become probability one after normalizing."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the shift is just a safe change of zero point. The model's answer stays exactly the same, and the numbers simply stay small enough to compute."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 163564,
+  "total_cost_cny": 0.833265
+ },
+ "seconds": 163.6
+}

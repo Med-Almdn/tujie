@@ -1,0 +1,473 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 169340,
+ "first_sound": 2.7,
+ "lesson": {
+  "title": "Why TCP needs three messages to start",
+  "goal": "You'll understand what each step in the TCP three-way handshake proves, and why two messages are not enough.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the three messages are really checking",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why not just two messages?",
+    "purpose": "analogy",
+    "plan": "Use a phone-call analogy: 'Hi' / 'I hear you' / 'Great, I hear you too.' Make the point that after only two messages, one side still cannot be sure its reply arrived."
+   },
+   {
+    "id": "b3",
+    "title": "A tiny timeline",
+    "purpose": "visual",
+    "plan": "Show client and server side by side with arrows: SYN to server, SYN-ACK back, ACK to server. Label what is learned at each arrow: client can send, server can reply, client received reply."
+   },
+   {
+    "id": "b4",
+    "title": "The common confusion",
+    "purpose": "mistake",
+    "plan": "Address the misconception that the third ACK is redundant. Explain that without it, the server may wait in a half-open state, unsure whether the client got the SYN-ACK."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "A tiny timeline",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Three arrows, side by side",
+     "lines": [
+      "Client on the left, server on the right",
+      "Time flows downward",
+      "Each arrow = one message"
+     ],
+     "marks": [
+      {
+       "text": "Time flows downward",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Client",
+      "right": "Server",
+      "rows": [
+       [
+        "SYN →",
+        "receives SYN"
+       ],
+       [
+        "receives SYN-ACK",
+        "← SYN-ACK"
+       ],
+       [
+        "ACK →",
+        "receives ACK"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "What each arrow teaches",
+     "lines": [
+      "1. Client → SYN: \"I want to talk\"",
+      "2. Server → SYN-ACK: \"Got it, I'm ready too\"",
+      "3. Client → ACK: \"Got your reply\""
+     ],
+     "marks": [
+      {
+       "text": "Got your reply",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Who knows what, and when?",
+     "lines": [
+      "After SYN-ACK: client knows both ways work",
+      "After ACK: server knows it too",
+      "Only then are both sides sure"
+     ],
+     "marks": [
+      {
+       "text": "server knows it too",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Step",
+        "Learned"
+       ],
+       [
+        "SYN",
+        "Client can send"
+       ],
+       [
+        "SYN-ACK",
+        "Server can reply"
+       ],
+       [
+        "ACK",
+        "Client received reply"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's why the order matters. Let's draw it as a tiny timeline, with the client on the left and the server on the right."
+    },
+    {
+     "block_id": "e301",
+     "say": "Time flows downward, and every arrow is one message crossing the network."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, the client sends SYN. That is just a request: I'd like to open a connection."
+    },
+    {
+     "block_id": "e302",
+     "say": "Second, the server answers with SYN-ACK. Now the client knows the server can hear it and can reply."
+    },
+    {
+     "block_id": "e302",
+     "say": "Third, the client sends ACK. This is the moment the server learns that its reply actually arrived."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now notice who learns what. After the SYN-ACK, the client is already sure the path works in both directions."
+    },
+    {
+     "block_id": "e303",
+     "say": "The server, though, is still guessing until the final ACK comes back. That third arrow closes the gap, and then both sides can trust the connection."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why not just two messages?",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Phone call, step 1",
+     "lines": [
+      "You: \"Hi, can you hear me?\"",
+      "Friend: \"Yes, I hear you!\""
+     ],
+     "marks": [
+      {
+       "text": "I hear you",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Hi?",
+       "I hear you"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "After only two messages",
+     "lines": [
+      "You know: friend hears me ✓",
+      "Friend knows: I sent \"Hi\" ✓",
+      "Friend does NOT know: did I hear back?"
+     ],
+     "marks": [
+      {
+       "text": "did I hear back?",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "The third message",
+     "lines": [
+      "You: \"Great, I hear you too.\"",
+      "Now both sides have proof",
+      "Each heard the other ✓✓"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Hi?",
+       "I hear you",
+       "I hear you too"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "The takeaway",
+     "lines": [
+      "Two messages: one side still guesses",
+      "Three messages: both sides sure"
+     ],
+     "marks": [
+      {
+       "text": "both sides sure",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Picture starting a phone call. You say, \"Hi, can you hear me?\" and your friend answers, \"Yes, I hear you.\""
+    },
+    {
+     "block_id": "e201",
+     "say": "That's two messages, and it feels like enough. But look closely at what each person actually knows."
+    },
+    {
+     "block_id": "e202",
+     "say": "You heard the reply, so you know the line works in both directions."
+    },
+    {
+     "block_id": "e202",
+     "say": "Your friend, though, has only sent a reply into the dark. Maybe it reached you, maybe it didn't. They can't be sure."
+    },
+    {
+     "block_id": "e202",
+     "say": "One side is still guessing, and that's the gap."
+    },
+    {
+     "block_id": "e203",
+     "say": "So you add one more line: \"Great, I hear you too.\""
+    },
+    {
+     "block_id": "e203",
+     "say": "Now your friend knows their reply arrived, because you responded to it. Both directions are confirmed, and both people are certain."
+    },
+    {
+     "block_id": "e204",
+     "say": "That's the whole idea behind the handshake. Two messages leave one side unsure its reply got through, and the third closes that gap."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "The common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Bridge: what if we stop at two?",
+     "lines": [
+      "Common belief: 3rd ACK is redundant",
+      "Truth: it is the server's only proof",
+      "Without it → server is guessing"
+     ],
+     "marks": [
+      {
+       "text": "server's only proof",
+       "color": "yellow"
+      },
+      {
+       "text": "3rd ACK is redundant",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Server's view after sending SYN-ACK",
+     "lines": [
+      "Server sent SYN-ACK",
+      "Did it arrive? Server can't tell",
+      "Waits... connection half-open"
+     ],
+     "marks": [
+      {
+       "text": "half-open",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "What the third ACK fixes",
+     "lines": [
+      "ACK arrives → server knows client heard it",
+      "Both directions now confirmed",
+      "Safe to start sending data"
+     ],
+     "marks": [
+      {
+       "text": "Both directions now confirmed",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "SYN-ACK sent",
+       "Client receives",
+       "ACK returns",
+       "Server sure"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "No final ACK → server stays unsure",
+      "Each side must hear proof of its own message"
+     ],
+     "marks": [
+      {
+       "text": "hear proof",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "So that's the picture of the whole handshake. Now let's tackle the most common confusion about it."
+    },
+    {
+     "block_id": "e401",
+     "say": "Many people think the final ACK is redundant, since the connection already seems set up after the SYN-ACK. But look at it from the server's side, and you'll see why it isn't."
+    },
+    {
+     "block_id": "e402",
+     "say": "Imagine you're the server. You've just sent your SYN-ACK into the network."
+    },
+    {
+     "block_id": "e402",
+     "say": "Did it arrive? You have no idea. The network could have dropped it. Until something comes back, you're stuck in a half-open state, holding resources for a client that may never have heard you."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now the third message arrives. It's the client saying, I got your SYN-ACK."
+    },
+    {
+     "block_id": "e403",
+     "say": "That's the missing proof. The server now knows its messages reach the client, and the client already knew its own reach the server. Both directions work."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the point in one sentence: the last ACK isn't a courtesy, it's the server's only confirmation that its reply got through, and that's why TCP needs three messages, not two."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 130784,
+  "total_cost_cny": 0.598445
+ },
+ "seconds": 130.8
+}

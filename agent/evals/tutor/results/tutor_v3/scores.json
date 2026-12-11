@@ -1,0 +1,202 @@
+{
+ "attention": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Adding a visual of vectors aligning would better illustrate the dot product similarity mentioned in the narration."
+ },
+ "bubble_sort": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Using numbers like (1,2) to represent positions in the first board could confuse learners when the very next example uses 1 and 2 as actual values to be sorted."
+ },
+ "kinetic_energy": {
+  "depth": 4,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 4,
+  "weakest": "Fix the physics error in board 2: with a constant force, pushing for twice the time quadruples the total distance (it doesn't double it), which is why the work quadruples."
+ },
+ "ml_history": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The narration tells the learner to look at four points on a grid to understand why a straight line fails for XOR, but the visual only shows a truth table."
+ },
+ "neural_network": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals mostly arrange text into boxes and chains; drawing an actual curve for the loss hill or a diagram of the network would make the geometry of the concepts much clearer."
+ },
+ "results_table": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The narration starts with 'So that's the feel for it', which makes it sound like the beginning of the audio was cut off."
+ },
+ "softmax_code": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the visuals are helpful, adding a graph of the exponential curve to visually contrast exploding values with values capped at 1 would make the overflow concept even clearer."
+ },
+ "tcp_handshake": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The third board slightly repeats the core insight already established by the analogy and timeline, making the overall explanation a bit longer than necessary."
+ },
+ "tcp_vs_udp": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The opening narration says 'So that's the idea in the abstract', which sounds like it is continuing a previous thought rather than starting a new explanation."
+ },
+ "sky_blue": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text and abstract chains; a spatial diagram showing sunlight hitting the atmosphere and scattering blue light in all directions while red passes through would make the explanation much clearer."
+ },
+ "derivative": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 1,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals are entirely text-based chains and tables; explaining derivatives intuitively requires actual graphs showing a curve, secant lines, and a tangent line."
+ },
+ "compound_interest": {
+  "depth": 4,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 3,
+  "pace": 3,
+  "weakest": "The lesson starts abruptly with a complex formula and a missing introduction ('So that's the feel for it'), and the narration later contradicts the board's math by saying $55.88 instead of $55.13."
+ },
+ "recursion": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "To make the visuals even stronger, draw an actual call stack diagram for the stack overflow and the factorial trace instead of just listing the steps in text."
+ },
+ "winter_cold": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely entirely on text boxes and tables for highly spatial concepts like Earth's tilt and light angles, missing the opportunity to actually draw the geometry."
+ },
+ "photosynthesis": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text-based flowcharts and tables; adding spatial diagrams of the chloroplast and its structures would make the visual explanation much stronger."
+ },
+ "big_o": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 4,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 5,
+  "weakest": "Remove the out-of-context opening sentence ('So that's the feel for it') and fix the first bar chart, which incorrectly shows O(log n) taking 1.0x work when n doubles."
+ },
+ "conditional_probability": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Adding a Venn diagram to show the intersection of A and B relative to B would make the formula's visual explanation even more intuitive."
+ },
+ "rome": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 5,
+  "weakest": "The very first sentence of the narration ('So that's the big picture') refers to an introduction that hasn't been given, which is a confusing way to start."
+ },
+ "pythagoras": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 1,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The rearrangement proof relies entirely on text boxes instead of actual geometric diagrams, making a highly visual concept impossible to actually see."
+ },
+ "vaccine": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text arranged in flowcharts and tables; adding simple drawings of cells, antigens, and antibodies would make the biological mechanisms clearer."
+ }
+}

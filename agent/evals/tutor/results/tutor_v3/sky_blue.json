@@ -1,0 +1,587 @@
+{
+ "input": {
+  "question": "Why is the sky blue?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 204471,
+ "first_sound": 3.0,
+ "lesson": {
+  "title": "Why the sky looks blue",
+  "goal": "You'll see that the sky is blue because air scatters short-wavelength sunlight much more strongly than long-wavelength light.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Sunlight gets sorted by the air",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why wavelength changes the scattering",
+    "purpose": "definition",
+    "plan": "Explain Rayleigh scattering at a simple level: molecules are much smaller than the wavelength of visible light, so shorter wavelengths are scattered far more strongly, roughly like 1 over wavelength to the fourth power. Use a small formula sketch with blue around 450 nm and red around 650 nm, and emphasize this means blue is scattered several times more than red."
+   },
+   {
+    "id": "b3",
+    "title": "A concrete picture: looking away from the Sun",
+    "purpose": "analogy",
+    "plan": "Use the picture of standing outside at noon: if you look directly at the Sun, you see mostly direct sunlight; if you look to the side, you see sunlight that has been scattered into your eyes by the atmosphere. Show a chain or simple side-view sketch with Sun → atmosphere → your eye from the side."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two common confusions: first, the sky is not blue because the oceans reflect into it; second, violet scatters even more than blue, but we see less violet because the Sun emits less of it, some is absorbed high in the atmosphere, and human eyes are less sensitive to violet. Keep it concrete and brief."
+   },
+   {
+    "id": "b5",
+    "title": "The whole point in one sentence",
+    "purpose": "summary",
+    "plan": "Sum up the cause-and-effect chain in one clean sentence: white sunlight enters air, short wavelengths are scattered much more, and the scattered light reaching us from all directions makes the sky look blue."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "A concrete picture: looking away from the Sun",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "Standing outside at noon",
+     "lines": [
+      "Look straight at the Sun → direct sunlight",
+      "Look to the side → blue sky",
+      "Same sunlight, different path to your eye"
+     ],
+     "marks": [
+      {
+       "text": "blue sky",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Where does that side light come from?",
+     "lines": [
+      "Sunlight enters the atmosphere",
+      "Air molecules bounce it in all directions",
+      "Blue is bounced the most",
+      "Some of it heads into your eye"
+     ],
+     "marks": [
+      {
+       "text": "Blue is bounced the most",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Sun",
+       "Atmosphere",
+       "Your eye"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "Key picture",
+     "lines": [
+      "Side view: you see scattered light",
+      "Not the Sun itself",
+      "Scattered light is mostly blue"
+     ],
+     "marks": [
+      {
+       "text": "Not the Sun itself",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "So that's the feel for the sorting. Now let's make it concrete. Picture yourself standing outside at noon."
+    },
+    {
+     "block_id": "e301",
+     "say": "If you look toward the Sun, which you shouldn't do for long, you receive light that came straight at you. But if you look off to the side, there's no Sun there, and yet the sky isn't dark. It's blue."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's what's happening. Sunlight travels into the atmosphere, and air molecules scatter it, sending bits of it off in every direction."
+    },
+    {
+     "block_id": "e302",
+     "say": "Blue light gets scattered the most, so when you look away from the Sun, some of that scattered blue light is heading right into your eye."
+    },
+    {
+     "block_id": "e303",
+     "say": "Notice the key point: what you see in the side sky is not the Sun's light coming straight at you. It's light that was knocked sideways by the air and happened to land in your eye."
+    },
+    {
+     "block_id": "e303",
+     "say": "Since that scattered light is mostly blue, the whole sky overhead glows blue, in every direction you look."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Myth 1: the oceans?",
+     "lines": [
+      "Sky blue ≠ ocean reflection",
+      "Air itself scatters the blue",
+      "Ocean is blue for its own reasons"
+     ],
+     "marks": [
+      {
+       "text": "Air itself scatters the blue",
+       "color": "yellow"
+      },
+      {
+       "text": "Sky blue ≠ ocean reflection",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Wrong idea",
+      "right": "Real cause",
+      "rows": [
+       [
+        "ocean reflects",
+        "air scatters"
+       ],
+       [
+        "needs water",
+        "works over land"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Myth 2: why not violet?",
+     "lines": [
+      "Violet scatters even more than blue",
+      "But we still see blue"
+     ],
+     "marks": [
+      {
+       "text": "Violet scatters even more than blue",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Color",
+        "Wavelength"
+       ],
+       [
+        "Violet",
+        "~400 nm"
+       ],
+       [
+        "Blue",
+        "~450 nm"
+       ],
+       [
+        "Red",
+        "~650 nm"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "Three reasons violet loses",
+     "lines": [
+      "1. Sun emits less violet",
+      "2. Some violet absorbed high up",
+      "3. Our eyes respond weakly to violet",
+      "Mix of all → we see blue"
+     ],
+     "marks": [
+      {
+       "text": "Mix of all → we see blue",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now, two things trip people up. First, many people think the sky is blue because it reflects the ocean."
+    },
+    {
+     "block_id": "e401",
+     "say": "But the sky is just as blue over deserts and mountains, far from any sea. The blue comes from the air itself scattering sunlight."
+    },
+    {
+     "block_id": "e402",
+     "say": "Second puzzle. Violet has an even shorter wavelength than blue, so it scatters even more. So why isn't the sky violet?"
+    },
+    {
+     "block_id": "e402",
+     "say": "Let's look at the reasons, one by one."
+    },
+    {
+     "block_id": "e403",
+     "say": "First, the Sun simply puts out less violet light than blue. Second, some of that violet gets absorbed high in the atmosphere before it reaches us."
+    },
+    {
+     "block_id": "e403",
+     "say": "Third, our eyes are much less sensitive to violet than to blue. Put it all together, and the mix our eyes receive looks blue."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The whole point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The whole chain",
+     "lines": [
+      "white sunlight → air",
+      "short waves scattered much more",
+      "scattered light comes from all directions"
+     ],
+     "marks": [
+      {
+       "text": "short waves scattered much more",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "white sunlight",
+       "air scatters",
+       "blue everywhere",
+       "blue sky"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why blue wins",
+     "lines": [
+      "scattering ∝ 1 / wavelength⁴",
+      "blue 450 nm vs red 650 nm",
+      "blue scattered about 4× more"
+     ],
+     "marks": [
+      {
+       "text": "about 4× more",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{scattering} \\propto \\frac{1}{\\lambda^4}",
+      "parts": [
+       {
+        "symbol": "\\lambda",
+        "meaning": "wavelength"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "One sentence to keep",
+     "lines": [
+      "Air scatters blue light all over the sky, so wherever you look, you see blue."
+     ],
+     "marks": [
+      {
+       "text": "scatters blue light all over the sky",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "So that's the whole story, and it fits in one chain. Sunlight enters the air looking white, because it holds all the colors mixed together."
+    },
+    {
+     "block_id": "e501",
+     "say": "Then the air molecules scatter the short wavelengths, the blue end, far more than the long ones. That scattered light is sent off in every direction."
+    },
+    {
+     "block_id": "e502",
+     "say": "The reason blue wins is wavelength. Scattering goes as one over wavelength to the fourth power."
+    },
+    {
+     "block_id": "e502",
+     "say": "Blue at about 450 nanometers gets scattered roughly four times more than red at 650. So the light that reaches your eye from the sides is mostly blue."
+    },
+    {
+     "block_id": "e503",
+     "say": "So here is the point in one sentence: white sunlight enters the air, short wavelengths are scattered much more, and that scattered light reaching us from every direction is what makes the sky look blue."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why wavelength changes the scattering",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Why does wavelength matter?",
+     "lines": [
+      "air molecules ≪ wavelength of light",
+      "tiny particles scatter short waves more",
+      "blue ≈ 450 nm, red ≈ 650 nm"
+     ],
+     "marks": [
+      {
+       "text": "tiny particles scatter short waves more",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "The rule (Rayleigh scattering)",
+     "lines": [
+      "scattering ∝ 1 / λ⁴",
+      "λ = wavelength",
+      "shorter λ → much more scattering"
+     ],
+     "marks": [
+      {
+       "text": "scattering ∝ 1 / λ⁴",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "I_{scattered} \\propto \\frac{1}{\\lambda^4}",
+      "parts": [
+       {
+        "symbol": "I_{scattered}",
+        "meaning": "scattered light"
+       },
+       {
+        "symbol": "\\lambda",
+        "meaning": "wavelength"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Blue vs red",
+     "lines": [
+      "ratio of wavelengths: 650 / 450 ≈ 1.44",
+      "raise to 4th power: 1.44⁴ ≈ 4.3",
+      "blue scatters ≈ 4× more than red"
+     ],
+     "marks": [
+      {
+       "text": "blue scatters ≈ 4× more than red",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "red 650 nm",
+       "blue 450 nm"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1.0,
+       4.3
+      ],
+      "unit": "× scattering",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "short wavelength → strong scattering",
+      "long wavelength → passes more directly"
+     ],
+     "marks": [
+      {
+       "text": "short wavelength → strong scattering",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "So sunlight gets sorted by the air. But why does color change how much light is scattered?"
+    },
+    {
+     "block_id": "e201",
+     "say": "The molecules in air are far smaller than the wavelength of visible light. For particles that tiny, shorter waves get knocked sideways much more strongly than longer ones."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here's the rule, called Rayleigh scattering. The amount of scattering is proportional to one over wavelength to the fourth power."
+    },
+    {
+     "block_id": "e202",
+     "say": "The fourth power is the key. A small change in wavelength makes a big change in scattering."
+    },
+    {
+     "block_id": "e203",
+     "say": "Let's put numbers on it. Red is about 650 nanometers and blue about 450. Divide to get a ratio of roughly 1.44."
+    },
+    {
+     "block_id": "e203",
+     "say": "Raise that to the fourth power and you get about 4.3. So blue light is scattered more than four times as strongly as red."
+    },
+    {
+     "block_id": "e203",
+     "say": "That's why scattered skylight is dominated by blue."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the sorting isn't magic. It comes straight from the 1 over wavelength to the fourth rule: short waves scatter strongly, long waves mostly travel straight on."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 155439,
+  "total_cost_cny": 0.810013
+ },
+ "seconds": 155.5
+}

@@ -1,0 +1,626 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 243099,
+ "first_sound": 2.6,
+ "lesson": {
+  "title": "什么是条件概率",
+  "goal": "你会明白“在已知一个条件已经发生时，概率为什么要重新缩小样本范围”，并能用一个具体例子算出来。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住核心意思",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "用一个抽牌例子",
+    "purpose": "worked_example",
+    "plan": "用一副52张扑克牌举例：先问“抽到红桃A的概率”是1/52；再问“已知抽到的是红牌，抽到红桃A的概率”是1/26。突出：因为样本空间从52张缩到26张红牌。板书按步骤写：全部52张→红桃A 1张；已知红牌26张→红桃A仍是1张，所以条件概率是1/26。"
+   },
+   {
+    "id": "b3",
+    "title": "公式其实在说同一件事",
+    "purpose": "definition",
+    "plan": "给出标准定义 P(A|B)=P(A且B)/P(B)，并把它和刚才的扑克牌例子对应起来。解释分子是“同时满足目标和条件”，分母是“条件那一小块”；强调 B 的概率不能是0。用公式草图标出 A、B、A且B。"
+   },
+   {
+    "id": "b4",
+    "title": "哪里最容易混淆",
+    "purpose": "mistake",
+    "plan": "澄清条件概率和普通概率、以及 P(A|B) 与 P(B|A) 不一样。继续用牌例：P(红桃A|红牌)=1/26，但 P(红牌|红桃A)=1，因为抽到红桃A一定是红牌。让 learner 看出“条件放在后面竖线右边，它决定新的范围”。"
+   },
+   {
+    "id": "b5",
+    "title": "一句话收住",
+    "purpose": "summary",
+    "plan": "用一句总结收尾：条件概率就是‘已知 B 发生后，在 B 这块范围里，A 占多少’。可补一个很短的口头提问：已知是红牌后，黑桃A的条件概率是多少？答案 0，帮助巩固“范围缩小后，有些事件甚至不可能”。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "哪里最容易混淆",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "最容易搞反的一点",
+     "lines": [
+      "P(A|B) ≠ P(B|A)",
+      "竖线右边 = 已知的条件",
+      "条件决定新的范围"
+     ],
+     "marks": [
+      {
+       "text": "P(A|B) ≠ P(B|A)",
+       "color": "pink"
+      },
+      {
+       "text": "条件决定新的范围",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "P(A|B)",
+      "right": "P(B|A)",
+      "rows": [
+       [
+        "已知 B 发生",
+        "已知 A 发生"
+       ],
+       [
+        "范围是 B",
+        "范围是 A"
+       ],
+       [
+        "看 A 占多少",
+        "看 B 占多少"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "用扑克牌来对比",
+     "lines": [
+      "P(红桃A | 红牌):范围 = 26 张红牌",
+      "红桃A 在其中 1 张 → 1/26",
+      "P(红牌 | 红桃A):范围 = 1 张红桃A",
+      "这张牌一定是红的 → 1/1 = 1"
+     ],
+     "marks": [
+      {
+       "text": "1/26",
+       "color": "yellow"
+      },
+      {
+       "text": "1/1 = 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "一句话提醒",
+     "lines": [
+      "先看竖线右边:它是新的样本范围",
+      "1/26 和 1 差得很远,方向不能换"
+     ],
+     "marks": [
+      {
+       "text": "它是新的样本范围",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "有了公式,最容易出错的地方就是把两个方向搞反。P(A|B) 和 P(B|A) 看起来只是换了个顺序,其实是两个完全不同的问题。"
+    },
+    {
+     "block_id": "e401",
+     "say": "记住一个办法:竖线右边是已知的条件,它决定了我们现在站在哪一块范围里。"
+    },
+    {
+     "block_id": "e402",
+     "say": "还是那副牌。先问:已知抽到红牌,是红桃A的概率是多少?范围是26张红牌,红桃A只有1张,所以是26分之1。"
+    },
+    {
+     "block_id": "e402",
+     "say": "反过来问:已知抽到的是红桃A,它是红牌的概率呢?范围只剩这一张红桃A,它当然是红的,所以概率是1。"
+    },
+    {
+     "block_id": "e403",
+     "say": "你看,同样两个事件,方向一换,答案从26分之1变成了1。所以做题时,先看竖线右边,把那一块范围圈出来,再问目标占多少。"
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "一句话收住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "一句话收住",
+     "lines": [
+      "条件概率 = 已知 B 后,看 A 在 B 里占多少",
+      "P(A|B) = A且B ÷ B"
+     ],
+     "marks": [
+      {
+       "text": "已知 B 后,看 A 在 B 里占多少",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "A\\cap B",
+        "meaning": "同时发生"
+       },
+       {
+        "symbol": "P(B)",
+        "meaning": "条件范围"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "回到扑克牌",
+     "lines": [
+      "全部 52 张 → 红桃A 占 1 张 → 1/52",
+      "已知红牌 → 范围缩到 26 张",
+      "红桃A 仍是 1 张 → 1/26"
+     ],
+     "marks": [
+      {
+       "text": "范围缩到 26 张",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "小问题:已知红牌,黑桃A呢?",
+     "lines": [
+      "黑桃A 是黑牌",
+      "红牌范围里一张都没有",
+      "P(黑桃A | 红牌) = 0"
+     ],
+     "marks": [
+      {
+       "text": "P(黑桃A | 红牌) = 0",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "已知红牌",
+       "范围 26 张",
+       "黑桃A 不在内",
+       "概率 0"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "好,我们把前面的内容收一收。条件概率其实就一句话:已知 B 已经发生,我们只在 B 这块范围里看,A 占了多少。"
+    },
+    {
+     "block_id": "e501",
+     "say": "分母是 B 这一小块,分子是 A 和 B 同时成立的部分。"
+    },
+    {
+     "block_id": "e502",
+     "say": "还是那副牌。一开始有52张,红桃A只有1张,概率是52分之1。"
+    },
+    {
+     "block_id": "e502",
+     "say": "但一旦知道抽到的是红牌,范围就缩到26张,红桃A还是1张,所以条件概率是26分之1。"
+    },
+    {
+     "block_id": "e503",
+     "say": "来,想一想:已知是红牌,抽到黑桃A的概率是多少?"
+    },
+    {
+     "block_id": "e503",
+     "say": "答案是0。因为黑桃A是黑牌,根本不在这26张红牌里。你看,范围一缩小,有些事件就变得不可能了。"
+    },
+    {
+     "block_id": "e503",
+     "say": "所以记住:条件概率,就是已知 B 之后,在 B 这块范围里,看 A 占多少。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "公式其实在说同一件事",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "公式长什么样?",
+     "lines": [
+      "P(A|B) = P(A且B) ÷ P(B)",
+      "竖线右边 B = 已知的条件",
+      "竖线左边 A = 我们想要的目标"
+     ],
+     "marks": [
+      {
+       "text": "P(A且B) ÷ P(B)",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "P(A\\cap B)",
+        "meaning": "A、B同时发生"
+       },
+       {
+        "symbol": "P(B)",
+        "meaning": "条件B发生"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "分子和分母各是什么?",
+     "lines": [
+      "分母 P(B):条件那一小块",
+      "分子 P(A且B):小块里满足目标的部分",
+      "条件概率 = 目标占小块的比例"
+     ],
+     "marks": [
+      {
+       "text": "条件那一小块",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "分子:A且B",
+       "分母:B"
+      ],
+      "center": "P(A|B)",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "对应扑克牌例子",
+     "lines": [
+      "A = 抽到红桃A,B = 抽到红牌",
+      "P(B) = 26/52 = 1/2",
+      "P(A且B) = 1/52(红桃A本身就是红牌)",
+      "P(A|B) = (1/52) ÷ (1/2)",
+      "= 1/52 × 2 = 1/26"
+     ],
+     "marks": [
+      {
+       "text": "= 1/52 × 2 = 1/26",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "注意一个前提",
+     "lines": [
+      "P(B) 不能是 0",
+      "B 根本不会发生,就没法“已知B发生”",
+      "分母为 0,公式没有意义"
+     ],
+     "marks": [
+      {
+       "text": "P(B) 不能是 0",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "有了前面扑克牌的直觉,我们来看公式。条件概率的标准写法是:P(A|B)等于P(A且B)除以P(B)。"
+    },
+    {
+     "block_id": "e301",
+     "say": "竖线右边的B是已知条件,左边的A是我们想求的目标。"
+    },
+    {
+     "block_id": "e302",
+     "say": "分母是P(B),也就是条件那一小块,它就是缩小后的新范围。"
+    },
+    {
+     "block_id": "e302",
+     "say": "分子是P(A且B),意思是既满足条件、又满足目标的部分。两者一比,就是在这块新范围里,目标占了多少。"
+    },
+    {
+     "block_id": "e303",
+     "say": "我们把刚才的牌代进去。A是抽到红桃A,B是抽到红牌。"
+    },
+    {
+     "block_id": "e303",
+     "say": "红牌有26张,所以P(B)是二分之一。红桃A只有一张,而且它本身就是红牌,所以P(A且B)是五十二分之一。"
+    },
+    {
+     "block_id": "e303",
+     "say": "相除就是五十二分之一乘以2,得到二十六分之一,和刚才直接数出来的答案一样。"
+    },
+    {
+     "block_id": "e304",
+     "say": "最后提醒一点:P(B)不能是零。"
+    },
+    {
+     "block_id": "e304",
+     "say": "因为分母是零就不能除了;从意思上说,如果B根本不可能发生,也就谈不上“已知B发生了”。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "用一个抽牌例子",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "先问一个简单的问题",
+     "lines": [
+      "一副牌：52张",
+      "红桃A：只有1张",
+      "P(红桃A) = 1/52"
+     ],
+     "marks": [
+      {
+       "text": "P(红桃A) = 1/52",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "52张牌",
+       "随手抽一张",
+       "抽到红桃A"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "callout",
+     "heading": "现在加上一个条件",
+     "lines": [
+      "已知：抽到的是红牌",
+      "求：这张是红桃A的概率"
+     ],
+     "marks": [
+      {
+       "text": "已知：抽到的是红牌",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "一步一步算",
+     "lines": [
+      "全部牌：52张，红桃A 1张 → 1/52",
+      "已知红牌：红桃26 + 方块26？不对，只有26张红牌",
+      "红牌：红桃13 + 方块13 = 26张",
+      "红桃A 仍然只有1张，且它在红牌里",
+      "条件概率 = 1/26"
+     ],
+     "marks": [
+      {
+       "text": "条件概率 = 1/26",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "关键在哪里",
+     "lines": [
+      "红桃A 的张数没变：1张",
+      "变的是范围：52 → 26",
+      "范围缩小 → 概率变大：1/52 → 1/26"
+     ],
+     "marks": [
+      {
+       "text": "范围：52 → 26",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "没条件",
+       "已知红牌"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       52.0,
+       26.0
+      ],
+      "unit": "张",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "有了刚才的直觉，我们用一副扑克牌来算一算。"
+    },
+    {
+     "block_id": "e201",
+     "say": "先看最普通的问题：从52张牌里随手抽一张，抽到红桃A的概率是多少？整副牌里红桃A只有1张，所以是52分之1。"
+    },
+    {
+     "block_id": "e202",
+     "say": "现在有人偷偷看了一眼，告诉你：这张牌是红色的。"
+    },
+    {
+     "block_id": "e202",
+     "say": "注意，这个信息改变了你的判断。黑牌已经被排除了，所以你不用再在52张里找，只需要在红牌里找。"
+    },
+    {
+     "block_id": "e203",
+     "say": "我们一步一步写。没有条件时，样本空间是52张，红桃A占1张，所以是52分之1。"
+    },
+    {
+     "block_id": "e203",
+     "say": "有了红牌这个条件，样本空间缩小了：红桃13张加方块13张，一共26张。"
+    },
+    {
+     "block_id": "e203",
+     "say": "红桃A还是1张，而且它确实在这26张里面。所以概率变成26分之1。"
+    },
+    {
+     "block_id": "e204",
+     "say": "你看，分子没有变，红桃A始终是1张；变的是分母，也就是我们考虑的范围，从52张缩到了26张。"
+    },
+    {
+     "block_id": "e204",
+     "say": "所以条件概率的核心就是：已知一个条件之后，重新在缩小后的范围里数。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 212100,
+  "total_cost_cny": 0.830617
+ },
+ "seconds": 212.1
+}

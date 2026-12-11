@@ -4,6 +4,7 @@ import asyncio
 import base64
 import binascii
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 
 from tujie_agent.anchors.normalize import normalize
 from tujie_agent.contracts import Region, RegionKind, Source
@@ -132,10 +133,14 @@ class IngestStep:
         if self._ocr is None:
             raise OcrEmptyError("no clipboard text, and local OCR is not installed")
         dx, dy = rect[0], rect[1]
-        lines = [line.shifted(dx, dy) for line in self._ocr.read_lines(image)]
+        # The layout model (~2-3 s) runs beside OCR (~1 s), not after it: both are native code.
+        layout = self._layout
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            found = pool.submit(layout.detect, image) if layout else None
+            lines = [line.shifted(dx, dy) for line in self._ocr.read_lines(image)]
+            blocks: list[LayoutBlock] = found.result() if found else []
         full: BoxT = (0, 0, rect[2] - rect[0], rect[3] - rect[1])
 
-        blocks: list[LayoutBlock] = self._layout.detect(image) if self._layout else []
         if not blocks:
             # No layout model: one region, its kind guessed from the text (code, table, ...).
             kind = _classify_lines(lines) if lines else "text"
