@@ -61,6 +61,15 @@
           ],
           "default": null,
           "description": "Window title, used to group selections by document."
+        },
+        "earlier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EarlierLesson"
+          },
+          "maxItems": 6,
+          "default": [],
+          "description": "Earlier lessons in this conversation (the Study window's thread), oldest first."
         }
       }
     },
@@ -207,6 +216,48 @@
           "items": {
             "$ref": "spec.json#/$defs/GlossaryEntry"
           }
+        }
+      }
+    },
+    "EarlierLesson": {
+      "title": "EarlierLesson",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "description": "A lesson the learner already had in this conversation: the new one builds on it.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "question": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "default": null
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12,
+          "default": [],
+          "description": "Its boards' titles, in order."
+        },
+        "takeaway": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 600,
+          "default": null,
+          "description": "What it ended on: its last board's last words."
         }
       }
     }

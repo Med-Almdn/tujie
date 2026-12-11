@@ -252,3 +252,30 @@ def test_a_plan_shown_again_keeps_the_answer_boards_where_they_were_asked() -> N
         "b3",
     ]
     assert with_asides(plan("b1"), None).boards == plan("b1").boards
+
+
+async def test_a_follow_up_in_a_thread_is_planned_and_written_knowing_the_earlier_lessons() -> None:
+    from tujie_agent.generated.api import EarlierLesson
+
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    plan = json.loads(PLAN)
+    plan["first_board"] = json.loads(_board("A"))
+    replies = _replies(settings, planner=[json.dumps(plan)], filler=[_board("B")])
+    container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+    earlier = EarlierLesson(
+        title="Kinetic energy", question="Why squared?", boards=["Work", "Numbers"], takeaway="v²."
+    )
+
+    await _run(container, _request(earlier=[earlier]))
+
+    for role in ("planner", "filler"):
+        payload = json.loads(clients[role_model(settings, role)].calls[0][-1].content)
+        assert payload["earlier_lessons"] == [
+            {
+                "title": "Kinetic energy",
+                "question": "Why squared?",
+                "boards": ["Work", "Numbers"],
+                "takeaway": "v².",
+            }
+        ]
+    assert "earlier_lessons" in clients[role_model(settings, "planner")].calls[0][0].content

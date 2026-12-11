@@ -1,6 +1,6 @@
 // Every IPC channel between the Electron main process and the renderers is declared here, once.
 // Main, preloads and renderers import these names and types; nobody uses raw channel strings.
-import type { ScriptSegment, Source, Spec, StreamEvent } from "../contracts";
+import type { EarlierLesson, ScriptSegment, Source, Spec, StreamEvent } from "../contracts";
 import type { GlassScene, GlassSceneDraw } from "../glass";
 import type { LessonRecord } from "../lessonRecord";
 
@@ -11,7 +11,7 @@ export type Box = [number, number, number, number];
 export type UiLanguage = "zh" | "en";
 
 /** Which TuJie window a renderer is; the preload exposes only that window's bridge. */
-export type WindowKind = "panel" | "overlay" | "highlighter" | "home";
+export type WindowKind = "panel" | "overlay" | "highlighter" | "home" | "export";
 
 /** default: the models in the agent's config. cloud: the user's own API key. local: a model on
  * this computer (Ollama, LM Studio), text only. */
@@ -75,6 +75,17 @@ export interface HistoryEntry {
   excerpt: string;
   /** A lesson: its boards can be shown again (see `readLesson`). */
   lesson: boolean;
+  /** A lesson's own id, and its thread's (the first lesson's id) when it is a follow-up. */
+  lessonId: string | null;
+  thread: string | null;
+}
+
+/** A follow-up asked in the Study window, sent to the panel to teach. */
+export interface StudyQuestion {
+  question: string;
+  /** The thread it continues: the first lesson's id. */
+  thread: string;
+  earlier: EarlierLesson[];
 }
 
 export interface SelectionCaptured {
@@ -161,6 +172,11 @@ export const Channels = {
   historySave: "history:save", // panel → main (a finished explanation)
   lessonSave: "history:save-lesson", // panel → main (a finished lesson, LessonRecord)
   lessonRead: "history:read-lesson", // home → main (invoke: a saved lesson's boards)
+  studyAsk: "study:ask", // home → main (a follow-up to a saved lesson: its file and the question)
+  studyQuestion: "study:question", // main → panel (StudyQuestion: teach it)
+  lessonExport: "history:export", // home → main (invoke: save a board as PNG or the lesson as PDF)
+  exportShow: "export:show", // main → export window (draw this board of this lesson)
+  exportReady: "export:ready", // export window → main (drawn: capture it now)
   // drawing on the board
   drawSet: "draw:set", // panel → main ({ on, doneLabel })
   drawChanged: "draw:changed", // main → panel (boolean)
@@ -207,6 +223,8 @@ export interface PanelBridge {
   onBoardGo(callback: (index: number) => void): () => void;
   /** The board's pause / play button was clicked. */
   onBoardToggle(callback: () => void): () => void;
+  /** A follow-up asked in the Study window. */
+  onStudyQuestion(callback: (question: StudyQuestion) => void): () => void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */
@@ -220,6 +238,13 @@ export interface PanelBridge {
 
 export type HomeSection = "history" | "settings";
 
+/** `window.tujieExport` in the hidden window that draws boards for export. */
+export interface ExportBridge {
+  onShow(callback: (job: { record: LessonRecord; index: number }) => void): () => void;
+  /** The board is drawn, fonts loaded: main can capture the page. */
+  ready(): void;
+}
+
 /** `window.tujieHome` in the settings and history window. */
 export interface HomeBridge {
   getSettings(): Promise<Settings>;
@@ -231,6 +256,11 @@ export interface HomeBridge {
   readHistory(file: string): Promise<string | null>;
   /** A saved lesson's boards, for the Study page; null when the file has none. */
   readLesson(file: string): Promise<LessonRecord | null>;
+  /** Asks a follow-up to the saved lesson `file`: taught on the screen, knowing its thread. */
+  askInThread(file: string, question: string): void;
+  /** Saves board `index` of the saved lesson as a PNG, or the whole lesson as a PDF, where the
+   * user picks; the path saved to, or null (cancelled or failed). */
+  exportLesson(file: string, format: "png" | "pdf", index: number): Promise<string | null>;
   deleteHistory(file: string): Promise<boolean>;
   openHistoryFolder(): void;
   chooseHistoryDir(): Promise<Settings>;

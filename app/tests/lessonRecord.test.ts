@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LessonBoard } from "@shared/contracts";
-import { lessonMarkdown, parseLessonRecord, type LessonRecord } from "@shared/lessonRecord";
+import { earlierLessons, lessonMarkdown, parseLessonRecord, type LessonRecord } from "@shared/lessonRecord";
 import { lessonRecord, lessonSaveKey } from "@renderer/state/lessonSave";
 import { initialPanelState, type PanelState } from "@renderer/state/panelState";
 
@@ -40,6 +40,7 @@ const record: LessonRecord = {
   source: null,
   date: "2026-12-11T10:00:00.000Z",
   boards: [board("1"), board("101", "answer")],
+  thread: null,
 };
 
 describe("a saved lesson", () => {
@@ -61,6 +62,26 @@ describe("a saved lesson", () => {
     expect(parseLessonRecord({ ...record, boards: [] })).toBeNull();
     expect(parseLessonRecord({ ...record, boards: [{ id: "b1" }] })).toBeNull();
     expect(parseLessonRecord("nope")).toBeNull();
+  });
+});
+
+describe("a follow-up in a thread", () => {
+  it("is told of the earlier lessons: titles, questions, boards and where each ended", () => {
+    expect(earlierLessons([record])).toEqual([
+      {
+        title: "Kinetic energy",
+        question: "Why squared?",
+        boards: ["Board 1", "Board 101"],
+        takeaway: "Think of a desk.",
+      },
+    ]);
+    const many = Array.from({ length: 9 }, (_, i) => ({ ...record, id: `L${i}`, title: `T${i}` }));
+    expect(earlierLessons(many).map((e) => e.title)).toEqual(["T3", "T4", "T5", "T6", "T7", "T8"]);
+  });
+  it("keeps its thread in its file", () => {
+    const followUp = { ...record, id: "L2", thread: "L1" };
+    expect(lessonMarkdown(followUp)).toContain(['lesson_id: "L2"', 'thread: "L1"'].join("\n"));
+    expect(parseLessonRecord(JSON.parse(JSON.stringify(followUp)))?.thread).toBe("L1");
   });
 });
 
@@ -94,5 +115,20 @@ describe("when a lesson is saved", () => {
     expect(saved?.question).toBe("Why squared?");
     expect(saved?.date).toBe(record.date);
     expect(saved?.boards.map((b) => b.id)).toEqual(["1", "2"]);
+  });
+});
+
+describe("a lesson printed as a PDF", () => {
+  it("has each board's picture and what was said, safely escaped, one board a page", async () => {
+    const { lessonPrintHtml } = await import("@shared/lessonPrint");
+    const html = lessonPrintHtml({ ...record, title: "a < b" }, [
+      "data:image/png;base64,AA",
+      "data:image/png;base64,BB",
+    ]);
+    expect(html).toContain("<h1>a &lt; b</h1>");
+    expect(html.match(/<section>/g)).toHaveLength(2);
+    expect(html).toContain('<img src="data:image/png;base64,BB"');
+    expect(html).toContain('<p class="said">First, work. Think of a desk.</p>');
+    expect(html).toContain("default-src 'none'");
   });
 });

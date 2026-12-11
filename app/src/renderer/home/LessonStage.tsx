@@ -22,9 +22,9 @@ export function lessonStateOf(record: LessonRecord): LessonState {
 }
 
 /** The board is laid out on a screen of this size (as on the glass), then scaled to the stage. */
-const SCREEN = { width: 1600, height: 900 };
+export const SCREEN = { width: 1600, height: 900 };
 
-export function LessonStage(props: { record: LessonRecord; language: UiLanguage }) {
+export function LessonStage(props: { record: LessonRecord; language: UiLanguage; onIndex?: (index: number) => void }) {
   const { record } = props;
   const zh = props.language === "zh";
   const [index, setIndex] = useState(0);
@@ -35,6 +35,8 @@ export function LessonStage(props: { record: LessonRecord; language: UiLanguage 
   const go = (to: number) => setIndex(Math.min(Math.max(to, 0), count - 1));
 
   useEffect(() => setIndex(0), [record]);
+  const { onIndex } = props;
+  useEffect(() => onIndex?.(index), [index, onIndex]);
 
   useEffect(() => {
     const el = stage.current;

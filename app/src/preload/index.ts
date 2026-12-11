@@ -5,6 +5,7 @@ import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
 import {
   Channels,
   type DemoReplay,
+  type ExportBridge,
   type HighlightDraw,
   type HighlighterBridge,
   type HomeBridge,
@@ -15,6 +16,7 @@ import {
   type PanelBridge,
   type SelectionCaptured,
   type Settings,
+  type StudyQuestion,
   type WindowKind,
 } from "@shared/ipc/channels";
 
@@ -40,6 +42,7 @@ const panel: PanelBridge = {
   onDrawingChanged: (callback) => subscribe<boolean>(Channels.drawChanged, callback),
   onBoardGo: (callback) => subscribe<number>(Channels.boardGo, callback),
   onBoardToggle: (callback) => subscribe<void>(Channels.boardToggle, () => callback()),
+  onStudyQuestion: (callback) => subscribe<StudyQuestion>(Channels.studyQuestion, callback),
   resize: (height) => ipcRenderer.send(Channels.panelResize, height),
   onSelection: (callback) => subscribe<SelectionCaptured>(Channels.selectionCaptured, callback),
   onVoiceToggle: (callback) => subscribe<void>(Channels.voiceToggle, () => callback()),
@@ -71,6 +74,8 @@ const home: HomeBridge = {
   listHistory: () => ipcRenderer.invoke(Channels.historyList),
   readHistory: (file) => ipcRenderer.invoke(Channels.historyRead, file),
   readLesson: (file) => ipcRenderer.invoke(Channels.lessonRead, file),
+  exportLesson: (file, format, index) => ipcRenderer.invoke(Channels.lessonExport, file, format, index),
+  askInThread: (file, question) => ipcRenderer.send(Channels.studyAsk, file, question),
   deleteHistory: (file) => ipcRenderer.invoke(Channels.historyDelete, file),
   openHistoryFolder: () => ipcRenderer.send(Channels.historyFolder),
   chooseHistoryDir: () => ipcRenderer.invoke(Channels.historyChooseDir),
@@ -83,7 +88,13 @@ const home: HomeBridge = {
 
 const kind = process.argv.find((arg) => arg.startsWith("--tujie-window="))?.split("=")[1] as WindowKind | undefined;
 
+const exporter: ExportBridge = {
+  onShow: (callback) => subscribe(Channels.exportShow, callback),
+  ready: () => ipcRenderer.send(Channels.exportReady),
+};
+
 if (kind === "panel") contextBridge.exposeInMainWorld("tujie", panel);
 else if (kind === "overlay") contextBridge.exposeInMainWorld("tujieOverlay", overlay);
 else if (kind === "highlighter") contextBridge.exposeInMainWorld("tujieHighlighter", highlighter);
 else if (kind === "home") contextBridge.exposeInMainWorld("tujieHome", home);
+else if (kind === "export") contextBridge.exposeInMainWorld("tujieExport", exporter);

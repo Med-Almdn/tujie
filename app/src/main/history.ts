@@ -64,6 +64,8 @@ export function listHistory(dir: string): HistoryEntry[] {
           question: meta.question || null,
           excerpt: excerptOf(text),
           lesson: existsSync(sidecar(full)),
+          lessonId: meta.lesson_id || null,
+          thread: meta.thread || null,
         });
       } catch {
         // An unreadable file is skipped, not fatal.
@@ -89,6 +91,19 @@ export function deleteHistory(dir: string, file: string): boolean {
 /** Where a lesson's boards are kept, beside its Markdown file. */
 function sidecar(markdownPath: string): string {
   return markdownPath.replace(/\.md$/i, LESSON_SUFFIX);
+}
+
+/** The lessons of `file`'s thread up to and including it, oldest first: what a follow-up asked
+ * on it builds on. */
+export function threadUpTo(dir: string, file: string): LessonRecord[] {
+  const own = readLesson(dir, file);
+  if (!own) return [];
+  const thread = own.thread ?? own.id;
+  const others = listHistory(dir)
+    .filter((e) => e.lesson && e.file !== file && (e.lessonId === thread || e.thread === thread))
+    .map((e) => readLesson(dir, e.file))
+    .filter((r): r is LessonRecord => r !== null && r.date <= own.date);
+  return [...others, own].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function readLesson(dir: string, file: string): LessonRecord | null {

@@ -145,3 +145,18 @@ export function createHighlighterWindow(display: Display): BrowserWindow {
   void loadPage(win, "highlighter");
   return win;
 }
+
+/** A hidden window that draws a lesson's boards one by one at 1600×900, for export. */
+export function createExportWindow(): BrowserWindow {
+  const win = new BrowserWindow({
+    width: 1600,
+    height: 900,
+    useContentSize: true,
+    show: false,
+    paintWhenInitiallyHidden: true,
+    backgroundColor: "#0B0F1A",
+    webPreferences: { ...secure("export"), backgroundThrottling: false },
+  });
+  void loadPage(win, "home");
+  return win;
+}

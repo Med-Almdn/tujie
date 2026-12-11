@@ -1,7 +1,7 @@
 // A finished lesson as it is kept in History: `<name>.md` to read anywhere, and beside it
 // `<name>.lesson.json` (this record) so the Study window can show its boards again. Pure, so
 // tested; `parseLessonRecord` checks a file the user may have edited.
-import type { Language, LessonBoard } from "./contracts";
+import type { EarlierLesson, Language, LessonBoard } from "./contracts";
 import { quoteYaml, sketchMarkdown } from "./historyMarkdown";
 
 export interface LessonRecord {
@@ -18,6 +18,28 @@ export interface LessonRecord {
   date: string;
   /** The boards in lesson order, answers to questions included. */
   boards: LessonBoard[];
+  /** The id of the first lesson of its thread (follow-ups asked in the Study window); null for
+   * a lesson that starts one. */
+  thread: string | null;
+}
+
+/** At most this many earlier lessons go with a follow-up (the latest ones). */
+export const EARLIER_MAX = 6;
+
+/** What a follow-up is told of the thread's lessons so far (oldest first), so it builds on them. */
+export function earlierLessons(records: LessonRecord[]): EarlierLesson[] {
+  const cut = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+  return records.slice(-EARLIER_MAX).map((r) => {
+    const last = r.boards[r.boards.length - 1];
+    const takeaway = last?.beats[last.beats.length - 1]?.say.trim();
+    return {
+      title: cut(r.title, 200),
+      question: r.question ? cut(r.question, 500) : null,
+      // The generated type spells "at most 12" as tuples: the slice keeps to it.
+      boards: r.boards.slice(0, 12).map((b) => cut(b.title, 200)) as EarlierLesson["boards"],
+      takeaway: takeaway ? cut(takeaway, 600) : null,
+    };
+  });
 }
 
 export const LESSON_SUFFIX = ".lesson.json";
@@ -49,6 +71,8 @@ export function lessonMarkdown(record: LessonRecord): string {
     "type: lesson",
   ];
   if (record.question) out.push(`question: ${quoteYaml(record.question)}`);
+  out.push(`lesson_id: ${quoteYaml(record.id)}`);
+  if (record.thread) out.push(`thread: ${quoteYaml(record.thread)}`);
   out.push("---", "", `# ${record.title}`, "");
   if (record.question) out.push(`> **${L.q}:** ${record.question}`, "");
   if (record.goal) out.push(`*${L.goal}:* ${record.goal}`, "");
@@ -113,5 +137,6 @@ export function parseLessonRecord(value: unknown): LessonRecord | null {
     source: isText(r.source) ? r.source : null,
     date: r.date,
     boards: r.boards,
+    thread: isText(r.thread) ? r.thread : null,
   };
 }

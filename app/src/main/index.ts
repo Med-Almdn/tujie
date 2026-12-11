@@ -1,6 +1,6 @@
 // Composition root of the main process: builds the windows and services, then wires hotkeys,
 // tray and IPC to them. The explain flow itself lives in explainFlow.ts.
-import { existsSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { app, dialog, globalShortcut, ipcMain, screen, session, shell, type BrowserWindow } from "electron";
 import { config as loadEnv } from "dotenv";
@@ -12,6 +12,7 @@ import {
   type AgentInfo,
   type HighlightRequest,
   type HistorySave,
+  type StudyQuestion,
   type HomeSection,
   type ModelCheck,
   type Settings,
@@ -24,10 +25,11 @@ import {
   listHistory,
   readHistory,
   readLesson,
+  threadUpTo,
   writeHistory,
   writeLesson,
 } from "./history";
-import { lessonMarkdown, parseLessonRecord } from "@shared/lessonRecord";
+import { earlierLessons, lessonMarkdown, parseLessonRecord } from "@shared/lessonRecord";
 import { allowAgentCors } from "./agentCors";
 import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
@@ -36,6 +38,7 @@ import { ExplainFlow } from "./explainFlow";
 import { Highlighter } from "./highlighter";
 import { registerHotkeys } from "./hotkeys";
 import { SettingsStore } from "./settings";
+import { boardImages, lessonPdf } from "./lessonExport";
 import { createTray } from "./tray";
 import { WindowsHelper } from "./windowsHelper";
 import { createHomeWindow, createPanelWindow } from "./windows";
@@ -161,6 +164,40 @@ void app.whenReady().then(() => {
   ipcMain.handle(Channels.lessonRead, (event, file: string) =>
     fromHome(event) && typeof file === "string" ? readLesson(historyDir(), file) : null,
   );
+  // A board as a PNG, or the lesson as a PDF, saved where the user picks.
+  ipcMain.handle(Channels.lessonExport, async (event, file: unknown, format: unknown, index: unknown) => {
+    if (!fromHome(event) || !home || typeof file !== "string" || (format !== "png" && format !== "pdf")) return null;
+    const record = readLesson(historyDir(), file);
+    if (!record) return null;
+    const at = typeof index === "number" && index >= 0 && index < record.boards.length ? Math.floor(index) : 0;
+    const name = fileNameFor(record.title, new Date(record.date)).replace(/^\d{4} /, "");
+    const picked = await dialog.showSaveDialog(home, {
+      defaultPath: join(app.getPath("documents"), format === "png" ? `${name} - ${at + 1}.png` : `${name}.pdf`),
+      filters: [format === "png" ? { name: "PNG", extensions: ["png"] } : { name: "PDF", extensions: ["pdf"] }],
+    });
+    if (picked.canceled || !picked.filePath) return null;
+    try {
+      const data = format === "png" ? (await boardImages(record, [at]))[0]!.toPNG() : await lessonPdf(record);
+      writeFileSync(picked.filePath, data);
+      return picked.filePath;
+    } catch (error) {
+      console.warn("[export] failed:", error);
+      return null;
+    }
+  });
+  // A follow-up asked on a saved lesson: the panel teaches it on the screen, told of the thread.
+  ipcMain.on(Channels.studyAsk, (event, file: unknown, question: unknown) => {
+    if (!fromHome(event) || typeof file !== "string" || typeof question !== "string" || !question.trim()) return;
+    const lessons = threadUpTo(historyDir(), file);
+    if (lessons.length === 0) return;
+    const study: StudyQuestion = {
+      question: question.trim().slice(0, 500),
+      thread: lessons[0]!.thread ?? lessons[0]!.id,
+      earlier: earlierLessons(lessons),
+    };
+    if (!panel.isVisible()) showPanel();
+    panel.webContents.send(Channels.studyQuestion, study);
+  });
   // Each lesson's file, by lesson id: saved again (an answer board was added) in the same file.
   const lessonFiles = new Map<string, string>();
   ipcMain.on(Channels.lessonSave, (event, value: unknown) => {

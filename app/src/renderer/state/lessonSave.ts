@@ -14,7 +14,7 @@ export function lessonSaveKey(state: Pick<PanelState, "status" | "lesson" | "req
 
 export function lessonRecord(
   state: Pick<PanelState, "lesson" | "language" | "source">,
-  first: { date: Date; question: string | null },
+  first: { date: Date; question: string | null; thread?: string | null },
 ): LessonRecord | null {
   const lesson = state.lesson;
   if (!lesson) return null;
@@ -30,5 +30,6 @@ export function lessonRecord(
     source: state.source?.text.trim() || null,
     date: first.date.toISOString(),
     boards,
+    thread: first.thread ?? null,
   };
 }

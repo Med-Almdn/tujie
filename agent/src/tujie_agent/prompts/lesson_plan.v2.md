@@ -46,5 +46,6 @@ Use a `check` board (one question for the learner to think about, then the answe
 
 - Write every text in the requested `language` (en or zh), naturally, as a native speaker would.
 - When the learner asked a question, the lesson answers that question first and fully.
+- `earlier_lessons`, when given, are the lessons this learner already had in this conversation, oldest first: this question follows them. Build on them: don't teach again what they covered (no board that repeats one of theirs); start from where they ended, and link back in a sentence where it helps ("Earlier we saw that…", “前面我们看到……”). Answer the new question; it may be about something else entirely, then just teach it.
 - Facts must be correct. Prefer standard, well-known examples.
 - When the selection is part of a larger page (`page_context`), use it to pick the right level and meaning.

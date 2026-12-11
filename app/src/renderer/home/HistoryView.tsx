@@ -6,6 +6,7 @@ import { marked } from "marked";
 import type { HistoryEntry, UiLanguage } from "@shared/ipc/channels";
 import { t } from "../i18n";
 import type { LessonRecord } from "@shared/lessonRecord";
+import { threadOrder } from "./threads";
 import { LessonStage } from "./LessonStage";
 import { Button, ui } from "./ui";
 
@@ -61,8 +62,34 @@ export function HistoryView(props: { language: UiLanguage }) {
   // A lesson opens on its boards; "Text" shows its Markdown like any other explanation.
   const [lesson, setLesson] = useState<LessonRecord | null>(null);
   const [asText, setAsText] = useState(false);
+  const [boardIndex, setBoardIndex] = useState(0);
+  const [exporting, setExporting] = useState<string | null>(null);
+  const save = async (format: "png" | "pdf") => {
+    if (!open) return;
+    setExporting(lang === "zh" ? "正在保存…" : "Saving…");
+    const path = await bridge.exportLesson(open, format, boardIndex);
+    setExporting(path ? (lang === "zh" ? `已保存：${path}` : `Saved: ${path}`) : null);
+  };
+  // A follow-up asked here: taught on the screen, then opened here once it is saved.
+  const [ask, setAsk] = useState("");
+  const [waiting, setWaiting] = useState<{ thread: string; since: string } | null>(null);
 
   const load = () => void bridge.listHistory().then(setEntries);
+  useEffect(() => {
+    if (!waiting || !entries) return;
+    const done = entries.find((e) => e.thread === waiting.thread && e.date > waiting.since);
+    if (done) {
+      setWaiting(null);
+      setOpen(done.file);
+    }
+  }, [entries, waiting]);
+  const send = () => {
+    const question = ask.trim();
+    if (!open || !lesson || !question) return;
+    bridge.askInThread(open, question);
+    setWaiting({ thread: lesson.thread ?? lesson.id, since: new Date().toISOString() });
+    setAsk("");
+  };
   useEffect(() => {
     load();
     return bridge.onHistoryChanged(load);
@@ -77,6 +104,7 @@ export function HistoryView(props: { language: UiLanguage }) {
     setMarkdown(null);
     setLesson(null);
     setAsText(false);
+    setExporting(null);
     if (!open) return;
     void bridge.readHistory(open).then(setMarkdown);
     if (entries?.find((e) => e.file === open)?.lesson) void bridge.readLesson(open).then(setLesson);
@@ -86,8 +114,10 @@ export function HistoryView(props: { language: UiLanguage }) {
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!entries) return [];
-    if (!q) return entries;
-    return entries.filter((e) => `${e.title} ${e.question ?? ""} ${e.excerpt}`.toLowerCase().includes(q));
+    const found = q
+      ? entries.filter((e) => `${e.title} ${e.question ?? ""} ${e.excerpt}`.toLowerCase().includes(q))
+      : entries;
+    return threadOrder(found);
   }, [entries, query]);
 
   const html = useMemo(() => {
@@ -154,8 +184,8 @@ export function HistoryView(props: { language: UiLanguage }) {
           />
         </div>
         <div style={{ overflowY: "auto", flex: 1, padding: "0 8px 12px" }}>
-          {shown.map((entry) => {
-            const day = dayLabel(entry.date, lang);
+          {shown.map(({ entry, followUp, latest }) => {
+            const day = dayLabel(latest, lang);
             const header = day !== lastDay ? day : null;
             lastDay = day;
             const active = entry.file === open;
@@ -183,7 +213,7 @@ export function HistoryView(props: { language: UiLanguage }) {
                     display: "block",
                     width: "100%",
                     textAlign: "left",
-                    padding: "10px 10px",
+                    padding: followUp ? "8px 10px 8px 26px" : "10px 10px",
                     borderRadius: 10,
                     border: "none",
                     cursor: "pointer",
@@ -204,6 +234,7 @@ export function HistoryView(props: { language: UiLanguage }) {
                         whiteSpace: "nowrap",
                       }}
                     >
+                      {followUp ? <span style={{ color: ui.faint }}>↳ </span> : null}
                       {entry.title}
                     </span>
                     <span style={{ color: ui.faint, fontSize: 11.5 }}>{time(entry.date)}</span>
@@ -230,6 +261,14 @@ export function HistoryView(props: { language: UiLanguage }) {
         {open && markdown ? (
           <div className="h-fade" key={open}>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 6 }}>
+              {lesson && !asText ? (
+                <>
+                  <Button onClick={() => void save("png")}>
+                    {lang === "zh" ? "保存此黑板 (PNG)" : "Board as PNG"}
+                  </Button>
+                  <Button onClick={() => void save("pdf")}>{lang === "zh" ? "保存整课 (PDF)" : "Lesson as PDF"}</Button>
+                </>
+              ) : null}
               {lesson ? (
                 <Button onClick={() => setAsText((v) => !v)}>
                   {asText ? (lang === "zh" ? "黑板" : "Boards") : lang === "zh" ? "文字" : "Text"}
@@ -243,7 +282,51 @@ export function HistoryView(props: { language: UiLanguage }) {
             {lesson && !asText ? (
               <>
                 <h1 style={{ fontSize: 24, fontWeight: 600, margin: "0 0 6px", color: ui.ink }}>{lesson.title}</h1>
-                <LessonStage record={lesson} language={lang} />
+                {exporting ? (
+                  <div style={{ color: ui.muted, fontSize: 12.5, margin: "0 0 8px", textAlign: "right" }}>
+                    {exporting}
+                  </div>
+                ) : null}
+                <LessonStage record={lesson} language={lang} onIndex={setBoardIndex} />
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    send();
+                  }}
+                  style={{ display: "flex", gap: 8, maxWidth: 760, margin: "22px auto 0" }}
+                >
+                  <input
+                    className="h-input"
+                    value={ask}
+                    maxLength={500}
+                    placeholder={
+                      lang === "zh"
+                        ? "接着问：例如“那如果速度变成三倍呢？”"
+                        : "Ask a follow-up: “What if the speed triples?”"
+                    }
+                    onChange={(event) => setAsk(event.target.value)}
+                    style={{
+                      flex: 1,
+                      height: 40,
+                      padding: "0 14px",
+                      borderRadius: 12,
+                      border: `1px solid ${ui.line}`,
+                      background: ui.raised,
+                      color: ui.ink,
+                      font: `400 14px ${ui.font}`,
+                    }}
+                  />
+                  <Button primary onClick={send}>
+                    {lang === "zh" ? "提问" : "Ask"}
+                  </Button>
+                </form>
+                {waiting ? (
+                  <div style={{ maxWidth: 760, margin: "8px auto 0", color: ui.muted, fontSize: 12.5 }}>
+                    {lang === "zh"
+                      ? "正在屏幕上讲解，讲完后会在这里打开。"
+                      : "Teaching it on your screen; it opens here when it's done."}
+                  </div>
+                ) : null}
               </>
             ) : (
               /* Sanitised by DOMPurify above. */

@@ -399,6 +399,9 @@ class LessonStep:
         payload["can_point_at_screen"] = bool(
             self._layout and ctx.request.crop_png_base64 and ctx.ocr_lines
         )
+        earlier = ctx.root.request.earlier or []
+        if earlier:
+            payload["earlier_lessons"] = [e.model_dump(exclude_none=True) for e in earlier]
         return payload
 
     def plan_messages(self, ctx: RequestContext) -> list[Message]:

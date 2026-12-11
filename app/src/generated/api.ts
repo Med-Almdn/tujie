@@ -33,6 +33,52 @@ export interface ExplainRequest {
    * Window title, used to group selections by document.
    */
   document_hint?: string | null;
+  /**
+   * Earlier lessons in this conversation (the Study window's thread), oldest first.
+   *
+   * @maxItems 6
+   */
+  earlier?:
+    | []
+    | [EarlierLesson]
+    | [EarlierLesson, EarlierLesson]
+    | [EarlierLesson, EarlierLesson, EarlierLesson]
+    | [EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson]
+    | [EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson]
+    | [EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson];
+}
+/**
+ * A lesson the learner already had in this conversation: the new one builds on it.
+ *
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "EarlierLesson".
+ */
+export interface EarlierLesson {
+  title: string;
+  question?: string | null;
+  /**
+   * Its boards' titles, in order.
+   *
+   * @maxItems 12
+   */
+  boards?:
+    | []
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string]
+    | [string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string, string];
+  /**
+   * What it ended on: its last board's last words.
+   */
+  takeaway?: string | null;
 }
 /**
  * This interface was referenced by `Api`'s JSON-Schema

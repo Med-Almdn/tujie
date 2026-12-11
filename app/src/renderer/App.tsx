@@ -1,10 +1,10 @@
 // The toolbar's controller: connects the bridge (main process), the agent client, the audio queue
 // and the recorder to the reducer state, and hands plain props to <Toolbar>.
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import type { FollowupRequest, StreamEvent } from "@shared/contracts";
+import type { ExplainRequest, FollowupRequest, StreamEvent } from "@shared/contracts";
 import { appConfig } from "@shared/appConfig";
 import type { GlassScene } from "@shared/glass";
-import type { SelectionCaptured, Settings, UiLanguage } from "@shared/ipc/channels";
+import type { SelectionCaptured, Settings, StudyQuestion, UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
 import { AgentClient, NotSupportedError } from "./services/AgentClient";
@@ -144,12 +144,16 @@ export function App() {
     };
   }, []);
 
+  // The thread of the question being taught, when it was asked in the Study window.
+  const threadRef = useRef<string | null>(null);
+
   /** Explains the waiting selection: the question when there is one, else a plain explanation.
    * The answer is in the selected text's language, or the question's. */
   const explainPending = useCallback(
     (question: string | null) => {
       const selection = pending;
       if (!selection) return;
+      threadRef.current = null;
       setPending(null);
       setBoardHidden(false);
       dispatch({ event: "local_request_started" });
@@ -174,7 +178,8 @@ export function App() {
   /** A question with nothing selected: answered on its own, the board in the upper middle of
    * the screen (physical pixels, like a selection's rectangle). */
   const askAlone = useCallback(
-    (question: string) => {
+    (question: string, study?: StudyQuestion) => {
+      threadRef.current = study ? study.thread : null;
       const scale = window.devicePixelRatio || 1;
       const w = window.screen.width * scale;
       const h = window.screen.height * scale;
@@ -191,6 +196,7 @@ export function App() {
             document_hint: null,
             question,
             language_override: null,
+            earlier: (study?.earlier ?? []) as ExplainRequest["earlier"],
           },
           onEvent,
         ),
@@ -198,6 +204,8 @@ export function App() {
     },
     [runStream],
   );
+  // A follow-up asked in the Study window (History): taught here, as part of its thread.
+  useEffect(() => window.tujie.onStudyQuestion((study) => askAlone(study.question, study)), [askAlone]);
 
   // A recorded demo's clips come with it (blob URLs); a live run's are fetched from the agent.
   const demoClipsRef = useRef<string[]>([]);
@@ -251,11 +259,14 @@ export function App() {
   // A lesson is saved once all its boards are written, and again after each answer board. Its
   // first question and date are taken when it starts: a later question is an answer's, not its own.
   const lessonId = state.lesson?.id ?? null;
-  const lessonStartRef = useRef<{ id: string; date: Date; question: string | null } | null>(null);
+  const lessonStartRef = useRef<{ id: string; date: Date; question: string | null; thread: string | null } | null>(
+    null,
+  );
   useEffect(() => {
     if (!lessonId || lessonStartRef.current?.id === lessonId) return;
     const s = stateRef.current;
-    lessonStartRef.current = { id: lessonId, date: new Date(), question: s.question ?? s.source?.question ?? null };
+    const question = s.question ?? s.source?.question ?? null;
+    lessonStartRef.current = { id: lessonId, date: new Date(), question, thread: threadRef.current };
   }, [lessonId]);
   const lessonSavedRef = useRef<string | null>(null);
   const lessonKey = lessonSaveKey(state);
