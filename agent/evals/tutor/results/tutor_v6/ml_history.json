@@ -1,0 +1,930 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 281563,
+ "first_sound": 2.7,
+ "lesson": {
+  "title": "The milestones behind modern AI",
+  "goal": "You'll see how these four dates mark big shifts in what neural networks could learn and why each one mattered.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Four dates, four leaps",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the perceptron was exciting",
+    "purpose": "definition",
+    "plan": "Explain the perceptron as a neuron-like model that computes weighted sum then yes/no output. Use a concrete 2-feature example, like study hours and attendance leading to pass/fail, and show that it can draw one straight-line boundary but not more complex patterns."
+   },
+   {
+    "id": "b3",
+    "title": "What backpropagation unlocked",
+    "purpose": "analogy",
+    "plan": "Show a small 3-layer network and explain backprop as sending error information backward so each weight knows how to change. Use the analogy of blaming the right parts of a recipe when a cake tastes wrong, and connect it to training hidden layers, which board 1 named as the crucial leap."
+   },
+   {
+    "id": "b4",
+    "title": "Why 2012 and 2017 were turning points",
+    "purpose": "example",
+    "plan": "Compare AlexNet and Transformers side by side. For AlexNet, mention ImageNet-scale image classification and that GPUs plus large labeled datasets made deep CNNs succeed. For Transformers, explain attention with a short sentence like 'The animal didn't cross the street because it was too tired' and show that 'it' links to 'animal' by looking across the sentence."
+   },
+   {
+    "id": "b5",
+    "title": "The whole arc in one line",
+    "purpose": "summary",
+    "plan": "Summarize the progression: perceptron showed learning, backprop enabled depth, AlexNet proved deep learning at scale, Transformer generalized attention-based sequence modeling. End with one sentence: each milestone removed a major limit of the previous era."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The whole arc in one line",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Four dates, four limits removed",
+     "lines": [
+      "1958: perceptron → can learn",
+      "1986: backprop → train depth",
+      "2012: AlexNet → scale works",
+      "2017: Transformer → attention for sequences"
+     ],
+     "marks": [
+      {
+       "text": "1986: backprop → train depth",
+       "color": "yellow"
+      },
+      {
+       "text": "2017: Transformer → attention for sequences",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Perceptron",
+       "Backprop",
+       "AlexNet",
+       "Transformer"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "1958",
+       "1986",
+       "2012",
+       "2017"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What changed each time?",
+     "lines": [
+      "learn one boundary",
+      "learn hidden layers",
+      "win with big data + GPUs",
+      "track long-range meaning"
+     ],
+     "marks": [
+      {
+       "text": "win with big data + GPUs",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "simple learning",
+       "deep training",
+       "scale success",
+       "attention"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "One-line summary",
+     "lines": [
+      "Perceptron showed learning.",
+      "Backprop enabled depth.",
+      "AlexNet proved scale.",
+      "Transformer generalized attention.",
+      "Each milestone removed a major limit"
+     ],
+     "marks": [
+      {
+       "text": "Each milestone removed a major limit",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole story into four jumps. Each date matters because it removed a different bottleneck in what neural networks could do."
+    },
+    {
+     "block_id": "e501",
+     "say": "First, the perceptron showed that a machine could adjust weights from data. Then backprop made multi-layer networks trainable, not just single-layer ones."
+    },
+    {
+     "block_id": "e502",
+     "say": "Notice the pattern: the capability keeps widening. We go from a simple decision boundary, to hidden layers, to deep learning that actually wins at scale, and then to models that connect information across a whole sequence."
+    },
+    {
+     "block_id": "e502",
+     "say": "So these are not just famous dates. They mark real expansions in what could be learned."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here is the arc in one line. Perceptron showed learning, backprop enabled depth, AlexNet proved deep learning at scale, and the Transformer generalized attention-based sequence modeling."
+    },
+    {
+     "block_id": "e503",
+     "say": "Each milestone removed a major limit of the previous era."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why the perceptron was exciting",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Perceptron = simple decision neuron",
+     "lines": [
+      "inputs: study, attendance",
+      "weighted sum: w1x1 + w2x2 + b",
+      "sum above threshold → Yes",
+      "below threshold → No"
+     ],
+     "marks": [
+      {
+       "text": "weighted sum: w1x1 + w2x2 + b",
+       "color": "blue"
+      },
+      {
+       "text": "sum above threshold → Yes",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "y = \\begin{cases}1,& w_1x_1 + w_2x_2 + b > 0\\\\0,& \\text{otherwise}\\end{cases}",
+      "parts": [
+       {
+        "symbol": "x_1",
+        "meaning": "study"
+       },
+       {
+        "symbol": "x_2",
+        "meaning": "attendance"
+       },
+       {
+        "symbol": "y",
+        "meaning": "pass?"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "2-feature example: pass or fail",
+     "lines": [
+      "study = 4, attendance = 8",
+      "score = 2×4 + 1×8 - 12",
+      "score = 8 + 8 - 12 = 4",
+      "4 > 0 → predict Pass",
+      "study = 2, attendance = 5",
+      "score = 2×2 + 1×5 - 12 = -3",
+      "-3 < 0 → predict Fail"
+     ],
+     "marks": [
+      {
+       "text": "4 > 0 → predict Pass",
+       "color": "green"
+      },
+      {
+       "text": "-3 < 0 → predict Fail",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "What boundary does it learn?",
+     "lines": [
+      "2 inputs → one line",
+      "one side: Pass",
+      "other side: Fail",
+      "linear separator"
+     ],
+     "marks": [
+      {
+       "text": "2 inputs → one line",
+       "color": "yellow"
+      },
+      {
+       "text": "linear separator",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 12.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 6.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "P",
+        "x": 5.0,
+        "y": 6.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 2.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "boundary",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Why exciting — and limited",
+     "lines": [
+      "great for simple split",
+      "cannot bend boundary",
+      "one line misses complex patterns"
+     ],
+     "marks": [
+      {
+       "text": "great for simple split",
+       "color": "green"
+      },
+      {
+       "text": "cannot bend boundary",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's make that first milestone concrete. A perceptron acts like a tiny decision neuron: it takes inputs, gives each one a weight, adds them up, and then makes a yes-or-no choice."
+    },
+    {
+     "block_id": "e201",
+     "say": "The exciting part was that the rule is learned from examples, so the machine is not hand-coded for every case."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, plug in actual numbers. If study hours count double, and attendance also helps, the perceptron combines both into one score."
+    },
+    {
+     "block_id": "e202",
+     "say": "A positive score means pass, and a negative score means fail. So one simple calculation turns two features into one decision."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the geometry. With two inputs, the perceptron draws one straight-line boundary in the study-attendance plane."
+    },
+    {
+     "block_id": "e203",
+     "say": "Points on one side are labeled pass, and points on the other side are labeled fail. That is why we call it a linear separator."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the perceptron was exciting because it showed a machine could learn a decision boundary from data. But it was limited, because one straight line cannot capture patterns that need curves or multiple pieces."
+    },
+    {
+     "block_id": "e204",
+     "say": "That limit is exactly why later methods had to go beyond a single perceptron."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What backpropagation unlocked",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Backpropagation: error goes backward",
+     "lines": [
+      "3 layers: input → hidden → output",
+      "prediction compared with answer",
+      "error sent backward",
+      "each weight gets an update signal"
+     ],
+     "marks": [
+      {
+       "text": "error sent backward",
+       "color": "yellow"
+      },
+      {
+       "text": "each weight gets an update signal",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "I1",
+        "x": 0.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "I2",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "H1",
+        "x": 3.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "H2",
+        "x": 3.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "O",
+        "x": 6.0,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "I1",
+        "to": "H1",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "I1",
+        "to": "H2",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "I2",
+        "to": "H1",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "I2",
+        "to": "H2",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "H1",
+        "to": "O",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "H2",
+        "to": "O",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "O",
+        "to": "H1",
+        "label": "error",
+        "style": "arrow"
+       },
+       {
+        "from": "O",
+        "to": "H2",
+        "label": null,
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "Recipe analogy",
+     "lines": [
+      "cake tastes too salty",
+      "not every ingredient is equally guilty",
+      "check salt, butter, sugar amounts",
+      "adjust each part by its share"
+     ],
+     "marks": [
+      {
+       "text": "adjust each part by its share",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "salt",
+       "sugar",
+       "butter"
+      ],
+      "center": "bad cake",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Tiny network update",
+     "lines": [
+      "target = 1, prediction = 0.4",
+      "error = 1 - 0.4 = 0.6",
+      "output-side weight: change a lot",
+      "hidden-side weight: change via output",
+      "farther back still gets a signal"
+     ],
+     "marks": [
+      {
+       "text": "error = 1 - 0.4 = 0.6",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "What it unlocked",
+     "lines": [
+      "not just output learning",
+      "hidden layers can learn useful features",
+      "depth became trainable",
+      "that was the crucial leap"
+     ],
+     "marks": [
+      {
+       "text": "hidden layers can learn useful features",
+       "color": "yellow"
+      },
+      {
+       "text": "depth became trainable",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we can see the big 1986 idea. A network makes a prediction first, then the mistake is pushed backward through the layers so every connection gets feedback."
+    },
+    {
+     "block_id": "e301",
+     "say": "That matters because hidden layers are not directly tied to the final answer. Backprop tells those hidden weights how they helped the error, so they can change in the right direction."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here’s the trick: think of a cake that tastes wrong. You do not blame every ingredient equally; you ask which part likely caused how much of the problem."
+    },
+    {
+     "block_id": "e302",
+     "say": "Backprop does the same job in a network. It assigns responsibility for the error, then adjusts each weight by its share of the blame."
+    },
+    {
+     "block_id": "e303",
+     "say": "Suppose the correct answer is one, but the network predicts zero point four. The error is zero point six, so the model needs to push its output upward."
+    },
+    {
+     "block_id": "e303",
+     "say": "First, weights near the output get a clear correction. Then that correction is passed backward, scaled by each connection, so even earlier hidden-layer weights know how to move."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that is why backpropagation was such a turning point. It made deep networks trainable, because the inner layers could finally learn useful intermediate features instead of staying blind."
+    },
+    {
+     "block_id": "e304",
+     "say": "In one sentence: backprop unlocked learning inside the hidden layers."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why 2012 and 2017 were turning points",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "2012 vs 2017",
+     "lines": [
+      "AlexNet: images at huge scale",
+      "Transformer: sequences with attention",
+      "Two different bottlenecks removed"
+     ],
+     "marks": [
+      {
+       "text": "AlexNet: images at huge scale",
+       "color": "blue"
+      },
+      {
+       "text": "Transformer: sequences with attention",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "AlexNet",
+      "right": "Transformer",
+      "rows": [
+       [
+        "images",
+        "text"
+       ],
+       [
+        "CNN",
+        "attention"
+       ],
+       [
+        "2012",
+        "2017"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "AlexNet: why 2012 mattered",
+     "lines": [
+      "ImageNet: millions of labeled images",
+      "Deep CNN learns visual patterns",
+      "GPUs made training fast enough",
+      "Big data + compute + depth"
+     ],
+     "marks": [
+      {
+       "text": "GPUs made training fast enough",
+       "color": "yellow"
+      },
+      {
+       "text": "Big data + compute + depth",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "images",
+       "CNN",
+       "labels"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Transformer: why 2017 mattered",
+     "lines": [
+      "Sentence: animal ... it ... tired",
+      "Attention asks: what does 'it' mean?",
+      "'it' → animal, not street",
+      "Model can look across the sentence"
+     ],
+     "marks": [
+      {
+       "text": "'it' → animal, not street",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "animal",
+       "it",
+       "tired"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "What changed",
+     "lines": [
+      "AlexNet proved deep learning at scale",
+      "Transformer generalized long-range attention",
+      "Each opened new kinds of tasks"
+     ],
+     "marks": [
+      {
+       "text": "AlexNet proved deep learning at scale",
+       "color": "green"
+      },
+      {
+       "text": "Transformer generalized long-range attention",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now we can compare the next two turning points side by side. They mattered because each solved a different practical limit that had been holding neural networks back."
+    },
+    {
+     "block_id": "e401",
+     "say": "AlexNet showed deep learning could win on massive image tasks. Transformers showed a model could look across an entire sequence and pick the relevant parts."
+    },
+    {
+     "block_id": "e402",
+     "say": "First, think of ImageNet as a giant image recognition challenge with a huge labeled dataset. That scale mattered, because deep convolutional networks need many examples to learn useful visual features."
+    },
+    {
+     "block_id": "e402",
+     "say": "The key change was not just a clever model. GPUs gave enough computing power to train a deep network in a realistic time, so data, compute, and depth finally worked together."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now take the sentence, 'The animal didn't cross the street because it was too tired.' To understand 'it', the model must connect that word back to 'animal', not 'street'."
+    },
+    {
+     "block_id": "e403",
+     "say": "Attention lets the model compare words directly, even when they are far apart. So instead of reading with a narrow local view, it can focus on the most relevant earlier word."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the 2012 leap was scale for perception, especially images. The 2017 leap was flexible attention for sequences like language."
+    },
+    {
+     "block_id": "e404",
+     "say": "That is why these dates feel so important: each one made neural networks useful in a much wider range of real problems."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 238871,
+  "total_cost_cny": 0.660755
+ },
+ "seconds": 238.9
+}

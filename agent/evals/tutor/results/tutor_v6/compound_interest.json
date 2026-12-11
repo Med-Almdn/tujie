@@ -1,0 +1,603 @@
+{
+ "input": {
+  "question": "How does compound interest work?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 229611,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "How compound interest builds money",
+  "goal": "You'll see why compound interest means earning interest on past interest, so growth speeds up over time.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The core idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "One example step by step",
+    "purpose": "worked_example",
+    "plan": "Work through $100 at 10% per year for 3 years in steps: year 1 add $10 to get $110, year 2 add $11 to get $121, year 3 add $12.10 to get $133.10. Emphasize that each year's interest is 10% of the current balance, not the original $100."
+   },
+   {
+    "id": "b3",
+    "title": "The formula behind it",
+    "purpose": "definition",
+    "plan": "Introduce A = P(1 + r)^n with a formula sketch. Define P as starting amount, r as rate per period, n as number of periods, A as final amount; connect the exponent to repeating the same multiply-by-(1+r) step."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Contrast 5% per year for 2 years on $100: simple interest gives $110, compound gives $110.25. Use a small compare sketch and point out the common mistake of multiplying rate by years when the question means compounding."
+   },
+   {
+    "id": "b5",
+    "title": "The whole point",
+    "purpose": "summary",
+    "plan": "Summarize in one board: compounding means interest is reinvested into the balance, so time matters a lot. Use a short takeaway and mention that more periods and more time make the effect stronger."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The whole point",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Takeaway",
+     "lines": [
+      "Compound interest =",
+      "interest joins the balance",
+      "next interest grows on more"
+     ],
+     "marks": [
+      {
+       "text": "interest joins the balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why time matters",
+     "lines": [
+      "early growth: small",
+      "later growth: faster",
+      "same rate, bigger balance"
+     ],
+     "marks": [
+      {
+       "text": "later growth: faster",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "What makes compounding stronger",
+     "lines": [
+      "more time → more growth",
+      "more periods → more compounding",
+      "higher rate → stronger effect"
+     ],
+     "marks": [
+      {
+       "text": "more periods → more compounding",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "interest added",
+       "balance grows",
+       "next interest larger"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "One sentence summary",
+     "lines": [
+      "Money grows on",
+      "the money it already grew."
+     ],
+     "marks": [
+      {
+       "text": "the money it already grew.",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "The whole idea is this: the interest does not sit separately. It gets added into the balance, so the next round of interest is earned on a bigger amount."
+    },
+    {
+     "block_id": "e502",
+     "say": "Now notice why time matters so much. Even if the rate stays the same, the dollars earned each period get larger because the balance has already grown."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here’s the pattern to remember: add interest, the balance grows, then the next interest is larger. So more time and more compounding periods make the effect stronger."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the point of compound interest is simple: money grows on the money it already grew. That is why starting early can matter so much."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Common mix-up",
+     "lines": [
+      "$100, 5% per year, 2 years",
+      "simple: add same $5 each year",
+      "compound: 5% of new balance"
+     ],
+     "marks": [
+      {
+       "text": "compound: 5% of new balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Simple interest",
+     "lines": [
+      "year 1: $100 → $105",
+      "year 2: +$5 → $110",
+      "same interest each year"
+     ],
+     "marks": [
+      {
+       "text": "same interest each year",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Compound interest",
+     "lines": [
+      "year 1: $100 → $105",
+      "year 2: 5% of $105",
+      "+$5.25 → $110.25"
+     ],
+     "marks": [
+      {
+       "text": "+$5.25 → $110.25",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Don't do this",
+     "lines": [
+      "wrong: 5% × 2 = 10%",
+      "that gives simple interest",
+      "if it says compound, rebalance each period"
+     ],
+     "marks": [
+      {
+       "text": "wrong: 5% × 2 = 10%",
+       "color": "pink"
+      },
+      {
+       "text": "if it says compound, rebalance each period",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "simple",
+      "right": "compound",
+      "rows": [
+       [
+        "$110",
+        "$110.25"
+       ],
+       [
+        "same +$5",
+        "new base"
+       ],
+       [
+        "original $100",
+        "current balance"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up the most common confusion. People often treat compound interest like simple interest, but the key difference is what the 5 percent is taken from each year."
+    },
+    {
+     "block_id": "e402",
+     "say": "With simple interest, the interest stays the same because it is always based on the original 100 dollars. So you add 5 dollars in year one, and another 5 dollars in year two, ending at 110 dollars."
+    },
+    {
+     "block_id": "e403",
+     "say": "With compound interest, year two is different. Now the balance is 105 dollars, so 5 percent of that is 5 dollars 25 cents, which gives 110 dollars 25 cents."
+    },
+    {
+     "block_id": "e404",
+     "say": "Here's the mistake to avoid: just multiplying the rate by the number of years. That shortcut gives simple interest, not compound interest, because compounding recalculates from the current balance each period."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the small extra 25 cents is the whole idea: interest starts earning interest."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "One example step by step",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "$100 at 10% each year",
+     "lines": [
+      "start: $100",
+      "rate = 10% per year",
+      "interest uses current balance"
+     ],
+     "marks": [
+      {
+       "text": "current balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "$100",
+       "10% added",
+       "new balance"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Year by year",
+     "lines": [
+      "year 1: 10% of $100 = $10",
+      "$100 + $10 = $110",
+      "year 2: 10% of $110 = $11",
+      "$110 + $11 = $121",
+      "year 3: 10% of $121 = $12.10",
+      "$121 + $12.10 = $133.10"
+     ],
+     "marks": [
+      {
+       "text": "10% of $110 = $11",
+       "color": "green"
+      },
+      {
+       "text": "10% of $121 = $12.10",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "Why it grows faster",
+     "lines": [
+      "$10, then $11, then $12.10",
+      "interest earns interest",
+      "not always 10% of $100"
+     ],
+     "marks": [
+      {
+       "text": "interest earns interest",
+       "color": "yellow"
+      },
+      {
+       "text": "not always 10% of $100",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. We are not taking ten percent of the original hundred forever."
+    },
+    {
+     "block_id": "e201",
+     "say": "The key rule is this: each year, the bank uses the balance you have at that moment."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, year one is simple: ten percent of one hundred dollars is ten dollars, so the balance becomes one hundred ten."
+    },
+    {
+     "block_id": "e202",
+     "say": "Then year two is bigger, because ten percent is now taken from one hundred ten, not one hundred. That gives eleven dollars, so the balance becomes one hundred twenty-one."
+    },
+    {
+     "block_id": "e202",
+     "say": "Year three grows again: ten percent of one hundred twenty-one is twelve dollars ten, giving a final balance of one hundred thirty-three dollars ten."
+    },
+    {
+     "block_id": "e203",
+     "say": "Notice the interest amounts themselves keep increasing: ten, then eleven, then twelve ten."
+    },
+    {
+     "block_id": "e203",
+     "say": "So compound interest means your past interest stays in the account and starts earning more interest too."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "The formula behind it",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The formula",
+     "lines": [
+      "A = P(1 + r)^n",
+      "same multiplier, repeated",
+      "(1 + r) each period"
+     ],
+     "marks": [
+      {
+       "text": "A = P(1 + r)^n",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P(1 + r)^n",
+      "parts": [
+       {
+        "symbol": "P",
+        "meaning": "start"
+       },
+       {
+        "symbol": "r",
+        "meaning": "rate"
+       },
+       {
+        "symbol": "n",
+        "meaning": "periods"
+       },
+       {
+        "symbol": "A",
+        "meaning": "final"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "What each letter means",
+     "lines": [
+      "P = starting amount",
+      "r = rate per period",
+      "n = number of periods",
+      "A = amount at end"
+     ],
+     "marks": [
+      {
+       "text": "r = rate per period",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Connect it to $100 at 10%",
+     "lines": [
+      "P = 100",
+      "r = 0.10",
+      "n = 3",
+      "A = 100(1.10)^3 = 133.10"
+     ],
+     "marks": [
+      {
+       "text": "A = 100(1.10)^3 = 133.10",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why the exponent?",
+     "lines": [
+      "(1 + r)^n = repeated growth",
+      "n = how many times",
+      "you apply the multiplier"
+     ],
+     "marks": [
+      {
+       "text": "repeated growth",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's generalize the pattern we just saw. Instead of adding by hand each year, we can write the whole process in one line: final amount equals starting amount times open parenthesis one plus rate close parenthesis, raised to the number of periods."
+    },
+    {
+     "block_id": "e301",
+     "say": "Here's the trick: compound interest is not repeated addition. It is repeated multiplying by the same growth factor, one plus r, each period."
+    },
+    {
+     "block_id": "e302",
+     "say": "Each letter has a job. P is your initial money, r is the interest rate for one period, n counts how many periods pass, and A is the balance at the end."
+    },
+    {
+     "block_id": "e302",
+     "say": "That phrase per period matters. If the rate is yearly, n counts years; if the rate is monthly, n counts months."
+    },
+    {
+     "block_id": "e303",
+     "say": "Using the example, we start with 100 dollars, the rate is 0.10, and three years means n equals 3. So we multiply by 1.10 three times, and that gives 133 dollars and 10 cents."
+    },
+    {
+     "block_id": "e303",
+     "say": "So that exponent, the 3, is really a shortcut for doing the same multiply-by-1.10 step again and again."
+    },
+    {
+     "block_id": "e304",
+     "say": "Now notice why the power appears. The exponent is there because compounding repeats the same growth step over and over."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the formula is just a compact way to say: start with P, then apply the multiplier one plus r, n times."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 185877,
+  "total_cost_cny": 0.572223
+ },
+ "seconds": 185.9
+}

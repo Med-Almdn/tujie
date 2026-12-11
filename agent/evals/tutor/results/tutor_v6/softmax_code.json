@@ -1,0 +1,609 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 240080,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "Why softmax subtracts the max",
+  "goal": "You'll see how this code turns scores into probabilities, and why subtracting the largest score keeps the math safe without changing the answer.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What softmax is doing",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the shift does not change softmax",
+    "purpose": "worked_example",
+    "plan": "Use x = [2, 1, 0] and subtract max 2 to get [0, -1, -2]. Compute exp values 1, 0.37, 0.14 approximately, then normalize to get the same probabilities as board 1. Make the point that subtracting the same constant from every score changes numerator and denominator by the same factor, so the ratios stay the same."
+   },
+   {
+    "id": "b3",
+    "title": "The real reason: numerical stability",
+    "purpose": "mistake",
+    "plan": "Show a dangerous input like [1000, 999, 998]. Without shifting, exp(1000) overflows; with shifting, scores become [0, -1, -2], whose exponentials are safe. Contrast 'same math answer' with 'very different computer behavior'."
+   },
+   {
+    "id": "b4",
+    "title": "Reading the code line by line",
+    "purpose": "definition",
+    "plan": "Map each line to its job: line 2 shift for stability, line 3 exponentiate, line 4 divide by sum to normalize. Mention that the largest shifted value becomes 0, so the biggest exponential is 1, and all others are at most 1."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to remember",
+    "purpose": "summary",
+    "plan": "End with the key idea in one sentence: softmax turns scores into probabilities, and subtracting the maximum keeps exponentials in a safe range without changing the final probabilities."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Why the shift does not change softmax",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "example",
+     "heading": "Same scores, shifted scores",
+     "lines": [
+      "x = [2, 1, 0]",
+      "max = 2",
+      "x - 2 = [0, -1, -2]"
+     ],
+     "marks": [
+      {
+       "text": "x - 2 = [0, -1, -2]",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Exponentiate and normalize",
+     "lines": [
+      "exp([2,1,0]) ≈ [7.39, 2.72, 1]",
+      "sum ≈ 11.11",
+      "probs ≈ [0.67, 0.24, 0.09]",
+      "exp([0,-1,-2]) ≈ [1, 0.37, 0.14]",
+      "sum ≈ 1.51",
+      "probs ≈ [0.67, 0.24, 0.09]"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Why the answer stays the same",
+     "lines": [
+      "subtract c from every score",
+      "exp(x - c) = exp(x) / exp(c)",
+      "top and bottom scale same",
+      "ratios stay unchanged"
+     ],
+     "marks": [
+      {
+       "text": "ratios stay unchanged",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "subtract c",
+       "all exp ÷ exp(c)",
+       "same ratios"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Key point",
+     "lines": [
+      "same math answer",
+      "different score origin does not matter",
+      "only relative gaps matter"
+     ],
+     "marks": [
+      {
+       "text": "only relative gaps matter",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. Start with scores 2, 1, and 0, and subtract the same value, 2, from every entry."
+    },
+    {
+     "block_id": "e201",
+     "say": "That gives 0, minus 1, and minus 2. The ranking stays the same, because we moved all three scores down together."
+    },
+    {
+     "block_id": "e202",
+     "say": "First use the original scores. Their exponentials are about 7.39, 2.72, and 1, and dividing by the total 11.11 gives probabilities about 0.67, 0.24, and 0.09."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now do the shifted version. The exponentials become 1, 0.37, and 0.14, and after dividing by 1.51, you get the same probabilities."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here's the trick: subtracting a constant c means every exponential is divided by the same factor, exp of c."
+    },
+    {
+     "block_id": "e203",
+     "say": "So both the numerator and the denominator shrink by that same factor. When both sides scale together, the final ratios do not change."
+    },
+    {
+     "block_id": "e204",
+     "say": "So that's why shifting is allowed. Softmax does not care where the scores start; it cares about the gaps between them."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "The real reason: numerical stability",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "Dangerous scores",
+     "lines": [
+      "x = [1000, 999, 998]",
+      "softmax needs exp(x)",
+      "problem: numbers too large"
+     ],
+     "marks": [
+      {
+       "text": "x = [1000, 999, 998]",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Without shifting",
+     "lines": [
+      "exp(1000) → overflow",
+      "exp(999), exp(998) huge too",
+      "math idea OK, computer fails"
+     ],
+     "marks": [
+      {
+       "text": "exp(1000) → overflow",
+       "color": "pink"
+      },
+      {
+       "text": "computer fails",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Shift by max = 1000",
+     "lines": [
+      "[1000, 999, 998] - 1000",
+      "→ [0, -1, -2]",
+      "exp → [1, 0.37, 0.14]",
+      "all safe to store"
+     ],
+     "marks": [
+      {
+       "text": "→ [0, -1, -2]",
+       "color": "blue"
+      },
+      {
+       "text": "all safe to store",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Key contrast",
+     "lines": [
+      "same softmax probabilities",
+      "very different computer behavior",
+      "shift = numerical stability"
+     ],
+     "marks": [
+      {
+       "text": "same softmax probabilities",
+       "color": "yellow"
+      },
+      {
+       "text": "shift = numerical stability",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "No shift",
+      "right": "Shifted",
+      "rows": [
+       [
+        "overflow",
+        "safe"
+       ],
+       [
+        "huge exp",
+        "exp ≤ 1"
+       ],
+       [
+        "same ratios",
+        "same ratios"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we can see the real reason for that subtraction. If the scores are very large, like one thousand, nine hundred ninety-nine, and nine hundred ninety-eight, softmax has to exponentiate them, and that is where computers get into trouble."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, without any shift, the code tries to compute e to the one thousandth. Mathematically that is a real number, but in ordinary floating-point arithmetic it is too huge to store, so you get overflow."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now subtract the largest score, which is one thousand, from every entry. That gives zero, minus one, and minus two, and their exponentials are about one, zero point three seven, and zero point one four, which are completely safe numbers."
+    },
+    {
+     "block_id": "e304",
+     "say": "Here is the key contrast: the mathematical ratios stay the same, but the computer behavior is completely different. So that subtraction is not changing the answer you want; it is making the calculation stable enough to actually happen."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One sentence to remember",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Softmax: the one sentence",
+     "lines": [
+      "scores → probabilities",
+      "subtract max → safe exp range",
+      "final probabilities unchanged"
+     ],
+     "marks": [
+      {
+       "text": "subtract max → safe exp range",
+       "color": "yellow"
+      },
+      {
+       "text": "final probabilities unchanged",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why this works",
+     "lines": [
+      "same shift on every score",
+      "all exp terms scale together",
+      "normalizing cancels that scale"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "shift by c",
+       "all exp × exp(-c)",
+       "ratios same"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Why max specifically",
+     "lines": [
+      "largest shifted score = 0",
+      "biggest exp = 1",
+      "all other exp values ≤ 1"
+     ],
+     "marks": [
+      {
+       "text": "biggest exp = 1",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole idea into one memory sentence."
+    },
+    {
+     "block_id": "e501",
+     "say": "Softmax converts raw scores into probabilities, and subtracting the largest score keeps the exponentials numerically safe without changing the final probabilities."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here's the trick underneath. When you subtract the same constant from every score, every exponential gets multiplied by the same factor."
+    },
+    {
+     "block_id": "e502",
+     "say": "Then the division by the total cancels that factor, so the ratios stay exactly the same."
+    },
+    {
+     "block_id": "e503",
+     "say": "Choosing the maximum is especially useful because the biggest shifted score becomes zero."
+    },
+    {
+     "block_id": "e503",
+     "say": "That makes the largest exponential exactly one, and every other exponential no bigger than one, which is a very safe range for a computer."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Reading the code line by line",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Code → job",
+     "lines": [
+      "line 2: subtract x.max()",
+      "line 3: exp each shifted score",
+      "line 4: divide by total",
+      "result: probabilities sum to 1"
+     ],
+     "marks": [
+      {
+       "text": "line 2: subtract x.max()",
+       "color": "blue"
+      },
+      {
+       "text": "result: probabilities sum to 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "What line 2 guarantees",
+     "lines": [
+      "largest score → shifted 0",
+      "others become negative",
+      "so exp(0) = 1",
+      "all other exp values ≤ 1"
+     ],
+     "marks": [
+      {
+       "text": "largest score → shifted 0",
+       "color": "green"
+      },
+      {
+       "text": "all other exp values ≤ 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "0",
+       "-1",
+       "-2"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1.0,
+       0.37,
+       0.14
+      ],
+      "unit": "exp",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "Read the flow",
+     "lines": [
+      "scores: [a, b, c]",
+      "shifted: [a-m, b-m, c-m]",
+      "e: [exp(a-m), exp(b-m), exp(c-m)]",
+      "sum s = e1 + e2 + e3",
+      "return: [e1/s, e2/s, e3/s]"
+     ],
+     "marks": [
+      {
+       "text": "return: [e1/s, e2/s, e3/s]",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Key reading",
+     "lines": [
+      "line 2: same math answer",
+      "line 2: safer computer numbers",
+      "line 3 + 4: softmax itself"
+     ],
+     "marks": [
+      {
+       "text": "line 2: safer computer numbers",
+       "color": "orange"
+      },
+      {
+       "text": "line 3 + 4: softmax itself",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's connect each code line to its job. Softmax has two main tasks: make scores positive with exponentials, then scale them so they add up to one."
+    },
+    {
+     "block_id": "e401",
+     "say": "Line 2 is the safety step, line 3 creates positive weights, and line 4 turns those weights into probabilities."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the trick in line 2. When you subtract the maximum score, the biggest shifted value becomes zero exactly."
+    },
+    {
+     "block_id": "e402",
+     "say": "That means its exponential is one, and every other shifted score is zero or below, so their exponentials are at most one. This keeps the numbers in a safe range."
+    },
+    {
+     "block_id": "e403",
+     "say": "Read it as a pipeline. Start with raw scores, subtract the same maximum m, then exponentiate each one."
+    },
+    {
+     "block_id": "e403",
+     "say": "Finally, divide each exponential by their sum. That last step is what normalizes them, so the outputs add to one and can be read as probabilities."
+    },
+    {
+     "block_id": "e404",
+     "say": "So line 2 does not change which probability should come out in theory. It changes the numbers into a form the computer can handle safely."
+    },
+    {
+     "block_id": "e404",
+     "say": "Then lines 3 and 4 do the actual softmax: positive weights first, normalized probabilities second."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 210044,
+  "total_cost_cny": 0.618416
+ },
+ "seconds": 210.1
+}

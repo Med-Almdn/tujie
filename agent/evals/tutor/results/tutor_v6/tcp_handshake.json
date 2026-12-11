@@ -1,0 +1,709 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 204061,
+ "first_sound": 2.3,
+ "lesson": {
+  "title": "Why TCP needs three handshakes",
+  "goal": "You'll see what each SYN, SYN-ACK, and ACK does, and why TCP uses three messages instead of two.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What problem is TCP solving?",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What each message means",
+    "purpose": "definition",
+    "plan": "Show the three segments in order with a simple client/server diagram: SYN = 'I want to start, here is my starting sequence number'; SYN-ACK = 'I heard you, and here is mine'; ACK = 'I heard yours too'. Emphasize that SYN-ACK does two jobs at once."
+   },
+   {
+    "id": "b3",
+    "title": "Walk through one concrete exchange",
+    "purpose": "worked_example",
+    "plan": "Use real sequence numbers: client sends SYN seq=100, server replies SYN-ACK seq=500 ack=101, client sends ACK ack=501. Explain why the ack is one more than the SYN: SYN consumes one sequence number even though it carries no data."
+   },
+   {
+    "id": "b4",
+    "title": "Why not just two messages?",
+    "purpose": "mistake",
+    "plan": "Address the classic confusion directly: after SYN and SYN-ACK, the server still does not know whether the client received the server's reply. Use a delayed-packet scenario: if the SYN-ACK is lost, the server might think the connection exists while the client does not. The third ACK removes that uncertainty."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "Summarize with a compact compare-style recap: 1st message proves request, 2nd proves reply and readiness, 3rd proves the reply was received. End with the sentence: TCP uses a three-way handshake so both sides know a fresh connection is established in both directions."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Three messages, three proofs",
+     "lines": [
+      "1) SYN → request to start",
+      "2) SYN-ACK → reply + ready",
+      "3) ACK → reply received"
+     ],
+     "marks": [
+      {
+       "text": "2) SYN-ACK → reply + ready",
+       "color": "yellow"
+      },
+      {
+       "text": "3) ACK → reply received",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why two is not enough",
+     "lines": [
+      "After 2 messages: server unsure",
+      "Did client get SYN-ACK?",
+      "After 3 messages: both know"
+     ],
+     "marks": [
+      {
+       "text": "server unsure",
+       "color": "orange"
+      },
+      {
+       "text": "both know",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Sentence to remember",
+     "lines": [
+      "TCP uses a three-way handshake",
+      "so both sides know",
+      "a fresh connection is established",
+      "in both directions."
+     ],
+     "marks": [
+      {
+       "text": "three-way handshake",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole idea into three checks. Each message removes one uncertainty about whether this new connection is really established."
+    },
+    {
+     "block_id": "e501",
+     "say": "First, the client asks to start. Second, the server both answers that request and shows it is ready. Third, the client proves it actually received the server's answer."
+    },
+    {
+     "block_id": "e502",
+     "say": "The key gap after only two messages is on the server's side. It has sent its reply, but it still cannot tell whether that reply reached the client."
+    },
+    {
+     "block_id": "e502",
+     "say": "That last ACK closes the loop, so neither side is guessing anymore."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the point is this: TCP uses a three-way handshake so both sides know a fresh connection is established in both directions."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why not just two messages?",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Why two messages are not enough",
+     "lines": [
+      "After SYN + SYN-ACK:",
+      "server sent reply",
+      "but client may not have it",
+      "uncertainty remains"
+     ],
+     "marks": [
+      {
+       "text": "uncertainty remains",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "C",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 6.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "P1",
+        "x": 1.5,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "P2",
+        "x": 4.5,
+        "y": 2.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "C",
+        "to": "P1",
+        "label": "SYN",
+        "style": "arrow"
+       },
+       {
+        "from": "S",
+        "to": "P2",
+        "label": "SYN-ACK",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Lost or delayed SYN-ACK",
+     "lines": [
+      "1. client sends SYN",
+      "2. server sends SYN-ACK",
+      "3. SYN-ACK lost on network",
+      "4. client waits, not connected",
+      "5. server may think: connected"
+     ],
+     "marks": [
+      {
+       "text": "SYN-ACK lost on network",
+       "color": "pink"
+      },
+      {
+       "text": "server may think: connected",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "SYN",
+       "SYN-ACK lost",
+       "states differ"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "What the third ACK proves",
+     "lines": [
+      "ACK = I received your reply",
+      "server can trust client heard it",
+      "both sides now agree"
+     ],
+     "marks": [
+      {
+       "text": "ACK = I received your reply",
+       "color": "yellow"
+      },
+      {
+       "text": "both sides now agree",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now here's the classic confusion: once the server sends SYN-ACK, it still does not know whether that reply reached the client."
+    },
+    {
+     "block_id": "e401",
+     "say": "So with only two messages, the server has spoken, but it has no proof that the client actually heard it."
+    },
+    {
+     "block_id": "e402",
+     "say": "Picture a bad network moment: the client's SYN arrives, and the server replies, but that SYN-ACK gets lost or badly delayed."
+    },
+    {
+     "block_id": "e402",
+     "say": "Then the client is still waiting, while the server may already have started setting up the connection. Their states no longer match."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here's the trick: the third ACK is not extra chatter. It is the proof back to the server that the client received the server's SYN-ACK."
+    },
+    {
+     "block_id": "e403",
+     "say": "Only then do both sides know this fresh connection is really established from both directions."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Walk through one concrete exchange",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Concrete exchange",
+     "lines": [
+      "Client starts at seq 100",
+      "Server starts at seq 500",
+      "ACK counts next byte expected"
+     ],
+     "marks": [
+      {
+       "text": "ACK counts next byte expected",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "C",
+        "x": 0.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 8.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "C2",
+        "x": 0.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "S2",
+        "x": 8.0,
+        "y": 2.0,
+        "label": null
+       },
+       {
+        "name": "C3",
+        "x": 0.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "S3",
+        "x": 8.0,
+        "y": 1.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "C",
+        "to": "S",
+        "label": "SYN 100",
+        "style": "arrow"
+       },
+       {
+        "from": "S2",
+        "to": "C2",
+        "label": "500,101",
+        "style": "arrow"
+       },
+       {
+        "from": "C3",
+        "to": "S3",
+        "label": "ACK 501",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Step by step",
+     "lines": [
+      "1. C → S: SYN, seq=100",
+      "2. S sees 100",
+      "3. S → C: SYN-ACK, seq=500 ack=101",
+      "4. C sees 500",
+      "5. C → S: ACK, ack=501"
+     ],
+     "marks": [
+      {
+       "text": "3. S → C: SYN-ACK, seq=500 ack=101",
+       "color": "yellow"
+      },
+      {
+       "text": "5. C → S: ACK, ack=501",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "Why +1 after a SYN?",
+     "lines": [
+      "SYN uses one sequence number",
+      "No data yet, still counts",
+      "100 received → expect 101",
+      "500 received → expect 501"
+     ],
+     "marks": [
+      {
+       "text": "SYN uses one sequence number",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "example",
+     "heading": "What both sides know",
+     "lines": [
+      "Server knows client heard 500",
+      "Client knows server heard 100",
+      "Both ready for data now"
+     ],
+     "marks": [
+      {
+       "text": "Both ready for data now",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. We’ll track one client starting at sequence one hundred and one server starting at five hundred."
+    },
+    {
+     "block_id": "e301",
+     "say": "Here’s the rule that makes the numbers sensible: an ACK says the next sequence number I expect from you."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, the client sends a SYN with sequence one hundred. The server receives that and replies with its own SYN at five hundred, plus ACK one hundred one."
+    },
+    {
+     "block_id": "e302",
+     "say": "Then the client receives the server’s SYN, so it answers with ACK five hundred one. That tells the server, I got your starting number too."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here’s the small but important trick: a SYN consumes one sequence number even when there is no data payload."
+    },
+    {
+     "block_id": "e303",
+     "say": "So after receiving SYN one hundred, the other side expects one hundred one. And after receiving SYN five hundred, it expects five hundred one."
+    },
+    {
+     "block_id": "e304",
+     "say": "By the end, each side has heard the other side’s starting number, and each side knows that happened."
+    },
+    {
+     "block_id": "e304",
+     "say": "That is why the connection can now begin sending real data in order."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What each message means",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Three messages, one setup",
+     "lines": [
+      "Client                     Server",
+      "SYN  ───────────────────→",
+      "SYN-ACK  ←───────────────",
+      "ACK  ───────────────────→"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "C",
+        "x": 0.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "C2",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 8.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "S2",
+        "x": 8.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "C",
+        "to": "C2",
+        "label": "Client",
+        "style": "line"
+       },
+       {
+        "from": "S",
+        "to": "S2",
+        "label": "Server",
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "S",
+        "label": "SYN",
+        "style": "arrow"
+       },
+       {
+        "from": "S2",
+        "to": "C2",
+        "label": "SYN-ACK",
+        "style": "arrow"
+       },
+       {
+        "from": "C2",
+        "to": "S2",
+        "label": "ACK",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "1) SYN",
+     "lines": [
+      "SYN = start request",
+      "\"I want to connect\"",
+      "\"Here is my start number\""
+     ],
+     "marks": [
+      {
+       "text": "SYN = start request",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "2) SYN-ACK does two jobs",
+     "lines": [
+      "hears client's SYN",
+      "sends server's own SYN",
+      "acknowledges client too"
+     ],
+     "marks": [
+      {
+       "text": "sends server's own SYN",
+       "color": "yellow"
+      },
+      {
+       "text": "acknowledges client too",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "3) ACK",
+     "lines": [
+      "ACK = final confirmation",
+      "\"I heard your side too\"",
+      "both directions now confirmed"
+     ],
+     "marks": [
+      {
+       "text": "both directions now confirmed",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's name what each message is doing. The picture is simple: client asks to begin, server answers, then client confirms the answer arrived."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, the SYN is the client's opening request. It says, in effect, I want to start talking, and this is the sequence number I will start from."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the middle message is efficient. The server is doing two jobs at once: it says I received your SYN, and also here is my own starting sequence number."
+    },
+    {
+     "block_id": "e204",
+     "say": "Finally, the last ACK tells the server that its reply got back successfully. So that's the key idea: after this third message, both sides know the connection setup worked in both directions."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 170019,
+  "total_cost_cny": 0.589733
+ },
+ "seconds": 170.1
+}

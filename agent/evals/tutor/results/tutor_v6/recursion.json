@@ -1,0 +1,640 @@
+{
+ "input": {
+  "question": "What is recursion in programming?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 213846,
+ "first_sound": 2.5,
+ "lesson": {
+  "title": "What recursion means in programming",
+  "goal": "You'll understand recursion as a function solving a problem by calling itself on a smaller version, and why it must stop.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The core idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "See it in code",
+    "purpose": "worked_example",
+    "plan": "Use a tiny Python factorial example: fact(3) with base case n == 1. Show code and then trace the calls as fact(3) → fact(2) → fact(1), then returns 1, 2, 6. Emphasize that calls stack up, then unwind."
+   },
+   {
+    "id": "b3",
+    "title": "Why programmers use it",
+    "purpose": "analogy",
+    "plan": "Explain that recursion is useful when a problem naturally contains smaller copies of itself, like folders inside folders or a tree with branches splitting into smaller branches. Contrast briefly with a loop: loops repeat steps, recursion repeats structure."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get stuck",
+    "purpose": "mistake",
+    "plan": "Address the common confusions: thinking recursion is magic, forgetting to make progress toward the base case, and writing a base case that never gets hit. Use a bad example like recurse(n) calling recurse(n) unchanged, and show why it never stops."
+   },
+   {
+    "id": "b5",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "End with a short summary: recursion is a function calling itself on a smaller version of the same problem until a base case stops it. Include one quick reminder that every call must move closer to that stop."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people get stuck",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Three common traps",
+     "lines": [
+      "Not magic: same rules apply",
+      "Need a base case",
+      "Each call must get smaller"
+     ],
+     "marks": [
+      {
+       "text": "Need a base case",
+       "color": "yellow"
+      },
+      {
+       "text": "Each call must get smaller",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Bad example",
+     "lines": [
+      "def recurse(n):",
+      "return recurse(n)",
+      "n never changes"
+     ],
+     "marks": [
+      {
+       "text": "n never changes",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def recurse(n):\n    return recurse(n)",
+      "language": "python",
+      "focus": [
+       2
+      ],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "Why it never stops",
+     "lines": [
+      "recurse(5)",
+      "→ recurse(5)",
+      "→ recurse(5)",
+      "→ recurse(5)",
+      "... no base case reached"
+     ],
+     "marks": [
+      {
+       "text": "... no base case reached",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "What to check",
+     "lines": [
+      "1. Stop case exists",
+      "2. Smaller input each call",
+      "3. Stop case can be hit"
+     ],
+     "marks": [
+      {
+       "text": "3. Stop case can be hit",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's look at where recursion goes wrong. The big idea is that recursion is not magic at all: it is just a function call, so it still needs a clear stopping point and a clear move toward that stop."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here is a bad recursive function. It calls itself with exactly the same input, so the problem never becomes smaller."
+    },
+    {
+     "block_id": "e402",
+     "say": "That means the computer keeps making another call, and another, with no reason to stop."
+    },
+    {
+     "block_id": "e403",
+     "say": "Watch the call chain: recurse five calls recurse five again, then again, then again. Nothing changes, so the base case, if you wrote one for some smaller value, can never be reached."
+    },
+    {
+     "block_id": "e404",
+     "say": "So when recursion breaks, check these three things in order. Does a stop case exist, does each call move closer to it, and can your code actually arrive there?"
+    },
+    {
+     "block_id": "e404",
+     "say": "If any one of those fails, the recursion will run forever or crash."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why programmers use it",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Why recursion fits",
+     "lines": [
+      "same pattern, smaller size",
+      "problem contains mini copies",
+      "solve one piece, then combine"
+     ],
+     "marks": [
+      {
+       "text": "problem contains mini copies",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "big problem",
+       "smaller same",
+       "base case"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "Example pictures",
+     "lines": [
+      "folders inside folders",
+      "open folder → subfolder",
+      "tree branch → smaller branches"
+     ],
+     "marks": [
+      {
+       "text": "folders inside folders",
+       "color": "blue"
+      },
+      {
+       "text": "tree branch → smaller branches",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "file",
+       "subfolder",
+       "subfolder"
+      ],
+      "center": "Folder",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Loop vs recursion",
+     "lines": [
+      "loop = repeat steps",
+      "recursion = repeat structure",
+      "both can solve many tasks"
+     ],
+     "marks": [
+      {
+       "text": "loop = repeat steps",
+       "color": "blue"
+      },
+      {
+       "text": "recursion = repeat structure",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Loop",
+      "right": "Recursion",
+      "rows": [
+       [
+        "repeat actions",
+        "repeat shape"
+       ],
+       [
+        "one frame",
+        "many calls"
+       ],
+       [
+        "counting",
+        "nested data"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "use recursion when",
+      "the problem is self-similar"
+     ],
+     "marks": [
+      {
+       "text": "self-similar",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we can ask when recursion is a good idea. It fits problems where the whole thing contains smaller versions of the same shape."
+    },
+    {
+     "block_id": "e301",
+     "say": "The trick is that you solve a smaller copy first, then use that answer to finish the bigger one."
+    },
+    {
+     "block_id": "e302",
+     "say": "Think about folders. A folder can contain another folder, and that subfolder can contain another one again, so the structure repeats."
+    },
+    {
+     "block_id": "e302",
+     "say": "A tree is similar: one branch splits into smaller branches, and each small branch looks like a smaller version of the whole tree."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here is the contrast to remember. A loop repeats actions again and again, usually by changing a counter or condition."
+    },
+    {
+     "block_id": "e303",
+     "say": "Recursion repeats the structure of the problem itself. So programmers often choose it for nested data, branching patterns, or anything built from smaller copies of itself."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that's why recursion is popular: some problems almost describe themselves recursively. When the pattern keeps reappearing in smaller pieces, recursion can be the clearest way to express it."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Recursion, in one sentence",
+     "lines": [
+      "A function calls itself",
+      "on a smaller same-kind problem",
+      "until a base case stops it"
+     ],
+     "marks": [
+      {
+       "text": "smaller same-kind problem",
+       "color": "yellow"
+      },
+      {
+       "text": "base case stops it",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Two parts you always need",
+     "lines": [
+      "1. base case → stop",
+      "2. recursive step → smaller input",
+      "no smaller step = no finish"
+     ],
+     "marks": [
+      {
+       "text": "base case → stop",
+       "color": "green"
+      },
+      {
+       "text": "no smaller step = no finish",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "Quick reminder",
+     "lines": [
+      "fact(3) → fact(2) → fact(1)",
+      "hit base case at 1",
+      "then returns: 1, 2, 6"
+     ],
+     "marks": [
+      {
+       "text": "hit base case at 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can compress the whole idea into one sentence. Recursion is when a function solves a problem by calling itself on a smaller version of that same kind of problem, and it finally stops at a base case."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here’s the checklist programmers use. First, you need a stopping point. Second, each call must shrink the problem so the stopping point can actually be reached."
+    },
+    {
+     "block_id": "e503",
+     "say": "That factorial example showed both pieces working together: the input got smaller, then the base case was hit, and the answers unwound back up. So the takeaway is simple: every recursive call must move closer to stop."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "See it in code",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Factorial in code",
+     "lines": [
+      "fact(n):",
+      "if n == 1: return 1",
+      "else: return n × fact(n-1)",
+      "example: fact(3)"
+     ],
+     "marks": [
+      {
+       "text": "if n == 1: return 1",
+       "color": "yellow"
+      },
+      {
+       "text": "return n × fact(n-1)",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n-1)",
+      "language": "python",
+      "focus": [
+       2,
+       3,
+       4
+      ],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Calls stack up",
+     "lines": [
+      "fact(3) = 3 × fact(2)",
+      "fact(2) = 2 × fact(1)",
+      "fact(1) = 1",
+      "so waiting: 3 × (2 × 1)"
+     ],
+     "marks": [
+      {
+       "text": "fact(1) = 1",
+       "color": "yellow"
+      },
+      {
+       "text": "so waiting: 3 × (2 × 1)",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Then they unwind",
+     "lines": [
+      "fact(1) returns 1",
+      "fact(2) returns 2 × 1 = 2",
+      "fact(3) returns 3 × 2 = 6",
+      "down first, back up after"
+     ],
+     "marks": [
+      {
+       "text": "fact(3) returns 3 × 2 = 6",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Key picture",
+     "lines": [
+      "calls pile up",
+      "base case stops",
+      "returns unwind upward",
+      "not magic: wait, then finish"
+     ],
+     "marks": [
+      {
+       "text": "base case stops",
+       "color": "yellow"
+      },
+      {
+       "text": "returns unwind upward",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put this into code. The base case is when n equals 1, so the function can stop and give an answer immediately."
+    },
+    {
+     "block_id": "e201",
+     "say": "Otherwise it does a smaller version of the same job: it asks for fact of n minus 1, then multiplies by n."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, fact of 3 cannot finish yet, because it needs fact of 2. Then fact of 2 also pauses, because it needs fact of 1."
+    },
+    {
+     "block_id": "e202",
+     "say": "So the calls stack up. Each one is waiting for the smaller call below it to come back."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice the direction changes. Once fact of 1 returns 1, fact of 2 can finish and return 2."
+    },
+    {
+     "block_id": "e203",
+     "say": "Then fact of 3 finally finishes and returns 6. Recursion goes down into smaller calls, then unwinds back up with answers."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here's the trick: recursive calls do not all finish at once. They pause, pile up, reach the base case, and then complete in reverse order."
+    },
+    {
+     "block_id": "e204",
+     "say": "So that's why recursion can look mysterious at first, but it is really just a chain of waiting calls and returning values."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 182987,
+  "total_cost_cny": 0.565969
+ },
+ "seconds": 183.0
+}

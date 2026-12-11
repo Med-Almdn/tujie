@@ -1,0 +1,1019 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 219769,
+ "first_sound": 2.8,
+ "lesson": {
+  "title": "Why a right triangle obeys a² + b² = c²",
+  "goal": "You'll understand what the Pythagorean theorem says and see a simple reason the square on the longest side equals the other two combined.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the theorem is really saying",
+    "purpose": "definition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why it is true: rearranging the same area",
+    "purpose": "visual",
+    "plan": "Draw a large square of side a + b containing 4 identical right triangles and a central tilted square of side c. Then draw the same large square again with the 4 triangles rearranged so the leftover area is two squares, a² and b². Emphasize: same outer square, same 4 triangles, so the leftover areas must be equal."
+   },
+   {
+    "id": "b3",
+    "title": "Work it on 3, 4, 5",
+    "purpose": "worked_example",
+    "plan": "Use a = 3, b = 4, c = 5 in the rearrangement idea. Compute outer square area as (3 + 4)² = 49, four triangles total area as 4 × ½ × 3 × 4 = 24, leftover 49 - 24 = 25 = 5²; compare with 3² + 4² = 9 + 16 = 25."
+   },
+   {
+    "id": "b4",
+    "title": "Where people go wrong",
+    "purpose": "mistake",
+    "plan": "Clear up two classic confusions: it works only for right triangles, and c must be the side opposite the 90° angle. Show a non-right triangle note and a wrong labeling example where using the longest side incorrectly breaks the formula."
+   },
+   {
+    "id": "b5",
+    "title": "The point to keep",
+    "purpose": "summary",
+    "plan": "Summarize in one compact board: right triangle only, longest side c, and the theorem is an area relationship a² + b² = c². End with one sentence: the same area can be seen in two ways, which is why the formula is true."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Pythagorean theorem",
+     "lines": [
+      "Right triangle only",
+      "c opposite the 90° angle",
+      "a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "Right triangle only",
+       "color": "orange"
+      },
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What the squares mean",
+     "lines": [
+      "a² = square on side a",
+      "b² = square on side b",
+      "c² = square on side c"
+     ],
+     "marks": [
+      {
+       "text": "c² = square on side c",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "a",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "b",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "c",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Why it is true",
+     "lines": [
+      "same outer square",
+      "same 4 triangles",
+      "leftover areas match"
+     ],
+     "marks": [
+      {
+       "text": "leftover areas match",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we can keep just the core statement. This theorem works for a right triangle, and c is the side opposite the right angle, which is also the longest side."
+    },
+    {
+     "block_id": "e501",
+     "say": "It says the two smaller square areas together equal the square area on c."
+    },
+    {
+     "block_id": "e502",
+     "say": "Notice that this is really an area relationship. When we say a squared or c squared, we mean the area of a square built on that side."
+    },
+    {
+     "block_id": "e502",
+     "say": "So the formula is not just about lengths floating around; it compares areas attached to the triangle."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here is the reason in one idea: we arranged the same four triangles inside the same big square in two different ways."
+    },
+    {
+     "block_id": "e503",
+     "say": "Because the outside area and the triangle area stay the same, the leftover area must also stay the same. That is why a squared plus b squared equals c squared."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work it on 3, 4, 5",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "3-4-5 right triangle",
+     "lines": [
+      "a = 3, b = 4, c = 5",
+      "right angle between 3 and 4",
+      "test: a² + b² ?= c²"
+     ],
+     "marks": [
+      {
+       "text": "a = 3, b = 4, c = 5",
+       "color": "blue"
+      },
+      {
+       "text": "c = 5",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "4",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "3",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "5",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Use the rearrangement areas",
+     "lines": [
+      "outer square: (3 + 4)² = 7² = 49",
+      "one triangle: ½ × 3 × 4 = 6",
+      "4 triangles: 4 × 6 = 24",
+      "leftover area: 49 - 24 = 25"
+     ],
+     "marks": [
+      {
+       "text": "outer square: (3 + 4)² = 7² = 49",
+       "color": "green"
+      },
+      {
+       "text": "leftover area: 49 - 24 = 25",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Compare both results",
+     "lines": [
+      "middle square = c² = 5² = 25",
+      "other view: a² + b² = 3² + 4²",
+      "9 + 16 = 25",
+      "same leftover area → theorem works"
+     ],
+     "marks": [
+      {
+       "text": "middle square = c² = 5² = 25",
+       "color": "blue"
+      },
+      {
+       "text": "9 + 16 = 25",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. Here is a right triangle with sides three, four, and five."
+    },
+    {
+     "block_id": "e301",
+     "say": "The side opposite the right angle is five, so that is c. We want to check whether three squared plus four squared really matches five squared."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, the big square has side three plus four, so its area is seven squared, which is forty-nine."
+    },
+    {
+     "block_id": "e302",
+     "say": "Each right triangle has area one half times three times four, so six. Four of them make twenty-four."
+    },
+    {
+     "block_id": "e302",
+     "say": "So the area left in the middle is forty-nine minus twenty-four, which is twenty-five."
+    },
+    {
+     "block_id": "e303",
+     "say": "In the first arrangement, that leftover middle shape is the square on side five, so its area is five squared, also twenty-five."
+    },
+    {
+     "block_id": "e303",
+     "say": "In the second arrangement, the same leftover area is the two squares three squared and four squared, which are nine and sixteen."
+    },
+    {
+     "block_id": "e303",
+     "say": "They add to twenty-five, so this concrete example fits perfectly: a squared plus b squared equals c squared."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people go wrong",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Two common mistakes",
+     "lines": [
+      "Only for right triangles",
+      "c is opposite the 90° angle",
+      "So c is the longest side"
+     ],
+     "marks": [
+      {
+       "text": "Only for right triangles",
+       "color": "orange"
+      },
+      {
+       "text": "c is opposite the 90° angle",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Not a right triangle?",
+     "lines": [
+      "Example: sides 2, 3, 4",
+      "2² + 3² = 13",
+      "4² = 16",
+      "13 ≠ 16"
+     ],
+     "marks": [
+      {
+       "text": "13 ≠ 16",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 1.375,
+        "y": 1.4523687548277813,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "4",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "2",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "3",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "B",
+        "label": "not 90°",
+        "right": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Wrong side labeled c",
+     "lines": [
+      "Right triangle: 3, 4, 5",
+      "Correct: c = 5",
+      "Wrong label: c = 4",
+      "Then 3² + 5² ≠ 4²"
+     ],
+     "marks": [
+      {
+       "text": "Correct: c = 5",
+       "color": "green"
+      },
+      {
+       "text": "Wrong label: c = 4",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "4",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "3",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "5",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Quick check",
+     "lines": [
+      "Right triangle?",
+      "c opposite 90°?",
+      "Then a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "Then a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up the two mistakes that cause most confusion. First, this theorem is not for every triangle; it needs a right angle. Second, the letter c is not just any side: it must be the side across from the ninety-degree angle, which is also the longest side."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here is a triangle with sides two, three, and four. It is not a right triangle, and the numbers show the formula fails: two squared plus three squared is thirteen, but four squared is sixteen."
+    },
+    {
+     "block_id": "e403",
+     "say": "Even in a right triangle, you can break the theorem by labeling c on the wrong side. In the three-four-five triangle, c must be five, the hypotenuse; if you call four the c side, you would get three squared plus five squared equals four squared, which is clearly false."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the quick check is simple. Make sure the triangle is right, then make sure c is the side opposite the right angle; only then should you use a squared plus b squared equals c squared."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why it is true: rearranging the same area",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Same outer square",
+     "lines": [
+      "side = a + b",
+      "inside: 4 same right triangles",
+      "leftover middle = square c²"
+     ],
+     "marks": [
+      {
+       "text": "side = a + b",
+       "color": "blue"
+      },
+      {
+       "text": "leftover middle = square c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 7.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 7.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "P",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 7.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "R",
+        "x": 4.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "a+b",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "D",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "A",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "c",
+        "style": "line"
+       },
+       {
+        "from": "Q",
+        "to": "R",
+        "label": "c",
+        "style": "line"
+       },
+       {
+        "from": "R",
+        "to": "S",
+        "label": "c",
+        "style": "line"
+       },
+       {
+        "from": "S",
+        "to": "P",
+        "label": "c",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "P",
+         "Q",
+         "R",
+         "S"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Rearrange the same 4 triangles",
+     "lines": [
+      "same big square",
+      "same 4 triangles",
+      "leftover = a² and b²"
+     ],
+     "marks": [
+      {
+       "text": "same 4 triangles",
+       "color": "blue"
+      },
+      {
+       "text": "leftover = a² and b²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 7.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 7.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 3.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 7.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 3.0,
+        "y": 7.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "a+b",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "D",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "A",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "E",
+        "to": "F",
+        "label": "b²",
+        "style": "line"
+       },
+       {
+        "from": "E",
+        "to": "G",
+        "label": "a²",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "E",
+         "D"
+        ],
+        "color": "green"
+       },
+       {
+        "points": [
+         "A",
+         "B",
+         "F",
+         "E"
+        ],
+        "color": "yellow"
+       },
+       {
+        "points": [
+         "E",
+         "F",
+         "C",
+         "G"
+        ],
+        "color": "blue"
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "Key reason",
+     "lines": [
+      "same outer area",
+      "minus same 4 triangles",
+      "c² = a² + b²"
+     ],
+     "marks": [
+      {
+       "text": "c² = a² + b²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's see why the formula is true. First, draw one big square with side a plus b, then place four identical right triangles inside it."
+    },
+    {
+     "block_id": "e201",
+     "say": "Because the triangles match exactly, the middle gap is a square, and each side of that tilted square is c. So this picture leaves a leftover area of c squared."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now take those very same four triangles and slide them into a different arrangement inside an equally large square."
+    },
+    {
+     "block_id": "e202",
+     "say": "Nothing changed in the outer boundary, and nothing changed in the triangles. The only thing that changed is the shape of the empty space, which is now two squares with areas a squared and b squared."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here’s the trick: if you start with the same big area and remove the same four triangles, the leftover areas must be equal."
+    },
+    {
+     "block_id": "e203",
+     "say": "So the middle square c squared has exactly the same area as the two smaller squares together. That is why a squared plus b squared equals c squared."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 180868,
+  "total_cost_cny": 0.694575
+ },
+ "seconds": 180.9
+}

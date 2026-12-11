@@ -1,0 +1,655 @@
+{
+ "input": {
+  "selected_text": "Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest remaining element moves to the end."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 216616,
+ "first_sound": 1.9,
+ "lesson": {
+  "title": "Why bubble sort pushes the largest item rightward",
+  "goal": "You'll understand why repeated adjacent swaps make the largest remaining element end up at the end after each pass.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Watch one pass happen",
+    "purpose": "worked_example",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why this always works",
+    "purpose": "intuition",
+    "plan": "Explain the mechanism, not just the rule: when two neighbors are compared, the larger one is placed on the right. Use a short example like 3, 8, 6, 2 to show 8 can never get stuck left of a smaller neighbor during that pass, so it keeps advancing right one position at a time."
+   },
+   {
+    "id": "b3",
+    "title": "After each pass, what is finished?",
+    "purpose": "definition",
+    "plan": "State precisely that after pass 1, the last position is correct; after pass 2, the last two positions are correct, and so on. Show a small list like 5, 2, 4, 1 becoming 2, 4, 1, 5 after pass 1, then 2, 1, 4, 5 after pass 2, highlighting the sorted suffix on the right."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear the classic misunderstanding that one pass sorts the whole list. Use 5, 2, 4, 1 after one pass to show the end is correct but 2, 4, 1 is still unsorted. Also mention bubble sort swaps only adjacent elements; it does not jump a value straight to its final place."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize with the image of bubbles rising: each adjacent swap pushes the larger item one step right, so one full pass locks the largest remaining item into the end position."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Why this always works",
+   "purpose": "intuition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "callout",
+     "heading": "The mechanism",
+     "lines": [
+      "compare neighbors only",
+      "larger one goes right",
+      "so big values drift rightward"
+     ],
+     "marks": [
+      {
+       "text": "larger one goes right",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Example: 3, 8, 6, 2",
+     "lines": [
+      "3 vs 8 → 3, 8, 6, 2",
+      "8 vs 6 → 3, 6, 8, 2",
+      "8 vs 2 → 3, 6, 2, 8"
+     ],
+     "marks": [
+      {
+       "text": "8 vs 6 → 3, 6, 8, 2",
+       "color": "green"
+      },
+      {
+       "text": "8 vs 2 → 3, 6, 2, 8",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Why 8 cannot get stuck",
+     "lines": [
+      "left of smaller neighbor?",
+      "next comparison swaps it",
+      "8 moves right again"
+     ],
+     "marks": [
+      {
+       "text": "next comparison swaps it",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "example",
+     "heading": "Picture the pass",
+     "lines": [
+      "3   8   6   2",
+      "8→    8→",
+      "3   6   2   8"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "8 meets 6",
+       "swap",
+       "8 meets 2",
+       "swap"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's focus on why one pass works. Each comparison fixes a tiny local problem: if the left item is bigger, it swaps to the right."
+    },
+    {
+     "block_id": "e202",
+     "say": "Watch the 8 during this pass. First it meets 6, and because 8 is larger, it moves one place right."
+    },
+    {
+     "block_id": "e202",
+     "say": "Then it meets 2, and the same thing happens again. So 8 keeps advancing right, one neighbor at a time."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here is the key idea: if 8 is ever sitting to the left of a smaller neighbor, that exact pair will be compared next."
+    },
+    {
+     "block_id": "e203",
+     "say": "And when that pair is compared, the larger item must go right. So 8 cannot stay trapped on the left of a smaller value during that pass."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the pass is not magic. The largest remaining item just wins every neighbor comparison it reaches, and each win pushes it one step to the right."
+    },
+    {
+     "block_id": "e204",
+     "say": "That is why one full pass places that largest item at the end."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Bubble image",
+     "lines": [
+      "larger item = bubble",
+      "adjacent swap → bubble moves right",
+      "one compare = one step"
+     ],
+     "marks": [
+      {
+       "text": "adjacent swap → bubble moves right",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "compare",
+       "swap",
+       "right"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "example",
+     "heading": "Tiny picture",
+     "lines": [
+      "3, 8, 6, 2",
+      "3, 6, 8, 2",
+      "3, 6, 2, 8"
+     ],
+     "marks": [
+      {
+       "text": "3, 6, 2, 8",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "One-sentence takeaway",
+     "lines": [
+      "each swap pushes larger item right",
+      "one full pass locks largest at end"
+     ],
+     "marks": [
+      {
+       "text": "one full pass locks largest at end",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Think of the larger value as a bubble rising through the list. Each time two neighbors are checked, the larger one ends up on the right, so it moves one place rightward."
+    },
+    {
+     "block_id": "e502",
+     "say": "Watch 8 in this pass. It first beats 6 and moves right, then beats 2 and moves right again, so by the end of the pass it has reached the far end."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the whole idea is this: adjacent swaps do not sort everything at once. But one complete pass is enough to place the largest remaining item in its final position at the end."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "example",
+     "heading": "One pass ≠ fully sorted",
+     "lines": [
+      "Start: 5, 2, 4, 1",
+      "After pass 1: 2, 4, 1, 5",
+      "End position correct",
+      "Left part still unsorted"
+     ],
+     "marks": [
+      {
+       "text": "After pass 1: 2, 4, 1, 5",
+       "color": "yellow"
+      },
+      {
+       "text": "Left part still unsorted",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "What actually happens",
+     "lines": [
+      "5 vs 2 → swap → 2, 5, 4, 1",
+      "5 vs 4 → swap → 2, 4, 5, 1",
+      "5 vs 1 → swap → 2, 4, 1, 5"
+     ],
+     "marks": [
+      {
+       "text": "5 vs 1 → swap → 2, 4, 1, 5",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Important limit",
+     "lines": [
+      "Only adjacent swaps",
+      "No jumping across the list",
+      "One pass fixes the end",
+      "Not the whole list"
+     ],
+     "marks": [
+      {
+       "text": "Only adjacent swaps",
+       "color": "blue"
+      },
+      {
+       "text": "Not the whole list",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "Quick check on the left side",
+     "lines": [
+      "2, 4, 1 ?",
+      "4 > 1",
+      "still needs another pass"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "2,4",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "4,1",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up the common mistake. One full pass does not sort everything; it only guarantees the largest remaining item reaches the end."
+    },
+    {
+     "block_id": "e401",
+     "say": "In this list, after pass one we get 2, 4, 1, 5. The 5 is in the right final place, but the part on the left is still not in order."
+    },
+    {
+     "block_id": "e402",
+     "say": "Watch the comparisons one by one. Each time, only neighboring values are checked, and the larger one moves right by one position."
+    },
+    {
+     "block_id": "e402",
+     "say": "So 5 does not leap straight to the end. It gets there step by step: past 2, then past 4, then past 1."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here's the key limit: bubble sort only swaps adjacent elements. That is why progress is gradual, not instant."
+    },
+    {
+     "block_id": "e403",
+     "say": "So after one pass, trust the rightmost finished position, not the whole array."
+    },
+    {
+     "block_id": "e404",
+     "say": "You can test the left side quickly. In 2, 4, 1, the 4 is still bigger than the 1 beside it, so the list cannot be fully sorted yet."
+    },
+    {
+     "block_id": "e404",
+     "say": "That is the whole idea: one pass settles the end, and later passes clean up what remains."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "After each pass, what is finished?",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "What each pass finishes",
+     "lines": [
+      "Pass 1 → last spot correct",
+      "Pass 2 → last 2 correct",
+      "Pass k → last k correct",
+      "right side = sorted suffix"
+     ],
+     "marks": [
+      {
+       "text": "last spot correct",
+       "color": "yellow"
+      },
+      {
+       "text": "right side = sorted suffix",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "pass 1",
+       "pass 2",
+       "pass k"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Example: 5, 2, 4, 1",
+     "lines": [
+      "start: 5, 2, 4, 1",
+      "5 & 2 → swap → 2, 5, 4, 1",
+      "5 & 4 → swap → 2, 4, 5, 1",
+      "5 & 1 → swap → 2, 4, 1, 5",
+      "after pass 1: ... , 5 fixed"
+     ],
+     "marks": [
+      {
+       "text": "after pass 1: ... , 5 fixed",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Pass 2 on the unfinished part",
+     "lines": [
+      "start pass 2: 2, 4, 1, 5",
+      "2 & 4 → keep → 2, 4, 1, 5",
+      "4 & 1 → swap → 2, 1, 4, 5",
+      "stop before fixed 5",
+      "after pass 2: 4, 5 fixed"
+     ],
+     "marks": [
+      {
+       "text": "after pass 2: 4, 5 fixed",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "example",
+     "heading": "Look at the right end",
+     "lines": [
+      "2, 4, 1, 5   after pass 1",
+      "2, 1, 4, 5   after pass 2",
+      "unfinished | finished",
+      "left side   | sorted"
+     ],
+     "marks": [
+      {
+       "text": "finished",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "pass 1",
+      "right": "pass 2",
+      "rows": [
+       [
+        "2, 4, 1 | 5",
+        "2, 1 | 4, 5"
+       ],
+       [
+        "1 fixed",
+        "2 fixed"
+       ],
+       [
+        "right end sorted",
+        "right end sorted"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we can say the result precisely. After the first full pass, the very last position is correct; after the second pass, the last two positions are correct, and this finished part grows from the right."
+    },
+    {
+     "block_id": "e301",
+     "say": "That right-hand finished part is called a sorted suffix, because those items are already in order and won't need to move again."
+    },
+    {
+     "block_id": "e302",
+     "say": "Watch one whole pass with actual numbers. First, 5 and 2 swap, then 5 and 4 swap, then 5 and 1 swap, so 5 keeps moving right until it reaches the end."
+    },
+    {
+     "block_id": "e302",
+     "say": "So after pass one, the list is not fully sorted, but the last value, 5, is definitely in its final place."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now the second pass only needs to settle the largest item in the part that is still unfinished. Two and four stay as they are, then four and one swap, giving two, one, four, five."
+    },
+    {
+     "block_id": "e303",
+     "say": "Notice we do not need to touch the final 5 anymore. After pass two, the last two positions, 4 and 5, are correct."
+    },
+    {
+     "block_id": "e304",
+     "say": "The key pattern is this split: the left side may still be messy, but the right end is already settled. Each new pass adds one more correct item to that sorted right-hand side."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that's the exact meaning of progress in bubble sort: not everything is done at once, but the sorted suffix grows by one each pass."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 149756,
+  "total_cost_cny": 0.618281
+ },
+ "seconds": 149.8
+}

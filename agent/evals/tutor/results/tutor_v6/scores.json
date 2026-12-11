@@ -1,0 +1,202 @@
+{
+ "attention": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Using the exact same vector values in the first board's visual diagram and the second board's numerical example would make the explanation even more cohesive."
+ },
+ "bubble_sort": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visual representation of the array in Board 3 using geometric line segments labeled '2,4' and '4,1' is confusing; arrays are better visualized as simple lists or grids rather than coordinate geometry."
+ },
+ "kinetic_energy": {
+  "depth": 2,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 1,
+  "beyond_screen": 2,
+  "voice_human": 4,
+  "pace": 3,
+  "weakest": "The physical explanation for why velocity is squared (claiming stopping force and distance are both proportional to speed) is physically incorrect."
+ },
+ "ml_history": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the perceptron and backprop visuals are excellent, the diagrams for AlexNet and Transformer rely on simple text chains rather than illustrating how CNNs or attention mechanisms actually work."
+ },
+ "neural_network": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 2,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The loss values in the text and narration (4.0 and 3.2) contradict the y-values shown in the loss hill plot (5.2 and 3.8)."
+ },
+ "results_table": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Adding a simple scatter plot with Parameters on the x-axis and Accuracy on the y-axis would make the trade-offs and efficiency instantly visible."
+ },
+ "softmax_code": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The boards rely heavily on text split into boxes; replacing some of these text lists with actual diagrams of the values shifting or the exponential curve exploding would make the explanation much more visual."
+ },
+ "tcp_handshake": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "In the first board's sequence diagram, the SYN-ACK and ACK arrows are drawn at the exact same vertical position (y=0), making them overlap instead of showing time progression."
+ },
+ "tcp_vs_udp": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 4,
+  "weakest": "The visuals rely heavily on text tables; a timeline showing a late packet arriving after the app has already moved on would make the core concept much more visual."
+ },
+ "sky_blue": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The diagrams for noon and sunset use abstract points and arrows; adding a visual representation of the Earth and the atmosphere's thickness would make the geometric difference instantly clear."
+ },
+ "derivative": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 5,
+  "weakest": "The narration starts by referring to 'that speed idea' which was never introduced, making the opening slightly confusing."
+ },
+ "compound_interest": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 4,
+  "pace": 4,
+  "weakest": "The narration starts abruptly with 'Now let's put numbers on it' as if continuing a previous thought, and the boards rely heavily on text boxes rather than visual representations of growing money."
+ },
+ "recursion": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the text explains the call stack well, adding a visual diagram of boxes stacking up and popping off would make the unwinding concept even clearer."
+ },
+ "winter_cold": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 1,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "公转示意图将地球画在太阳的同一侧，利用近距离光源的光线发散来表现照射角度的变化，这在物理上是完全错误的，应该将地球画在太阳的两侧以展示平行的太阳光如何因地轴倾斜而产生不同直射点。"
+ },
+ "photosynthesis": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text boxes and simple word chains; adding actual diagrams of the chloroplast or the molecules would make the explanation much stronger."
+ },
+ "big_o": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 2,
+  "visual_correct": 3,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Board 1 talks about 'growth shapes' but only shows text; it desperately needs a single graph plotting O(1), O(log n), O(n), and O(n²) together so the learner can actually see the shapes."
+ },
+ "conditional_probability": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "视觉呈现较为基础，如果能用面积成比例的韦恩图或树状图来直观展示“样本空间缩小”的过程，会比纯文字和表格更有解释力。"
+ },
+ "rome": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 3,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The abstract figures using simple points and arrows (like A->B->C to show a rule ending) add little visual meaning and would be much better as maps or illustrative diagrams."
+ },
+ "pythagoras": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 1,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visual for the rearranged triangles is drawn incorrectly, showing random polygons instead of the two rectangles and two smaller squares."
+ },
+ "vaccine": {
+  "depth": 5,
+  "example": 4,
+  "visual_value": 2,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "The visuals rely heavily on text boxes and simple flowcharts instead of actually illustrating the concepts, like drawing the 'wanted poster' analogy or the immune cells."
+ }
+}

@@ -1,0 +1,776 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 304135,
+ "first_sound": 2.2,
+ "lesson": {
+  "title": "How light becomes sugar in photosynthesis",
+  "goal": "You'll see how plants use light energy to build glucose from carbon dioxide and water.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The big job photosynthesis does",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "First stage: turning light into usable energy",
+    "purpose": "definition",
+    "plan": "Explain the light reactions inside thylakoid membranes: chlorophyll absorbs photons, energizes electrons, water is split to replace those electrons, oxygen is released, and the cell makes ATP and NADPH as temporary energy carriers. Use a simple chain sketch from light to excited electrons to ATP/NADPH and note O2 as a by-product."
+   },
+   {
+    "id": "b3",
+    "title": "Second stage: using that energy to build sugar",
+    "purpose": "worked_example",
+    "plan": "Show the Calvin cycle at a simple level: CO2 molecules are attached to a carbon skeleton, then ATP and NADPH are used to reduce them into higher-energy carbon compounds, which are combined into glucose. Be concrete that glucose's carbon atoms come from CO2, and ATP/NADPH are spent like rechargeable batteries delivering energy and electrons."
+   },
+   {
+    "id": "b4",
+    "title": "Why sugar stores sunlight",
+    "purpose": "analogy",
+    "plan": "Use a building-block analogy: CO2 and H2O are low-energy pieces, and light charges the tools needed to snap them into a more energetic arrangement. Mention that glucose stores energy in its chemical bonds, which can later be released by respiration."
+   },
+   {
+    "id": "b5",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two classic misunderstandings: plants do not get most of their mass from soil, and oxygen released in photosynthesis comes from water, not CO2. Use a simple compare sketch with 'carbon source: CO2' and 'O2 source: H2O'."
+   },
+   {
+    "id": "b6",
+    "title": "One-sentence wrap-up",
+    "purpose": "summary",
+    "plan": "End with the whole story in one clean sentence: chlorophyll captures light, light reactions make ATP and NADPH, and those are used to turn CO2 into glucose while releasing O2 from water."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "One-sentence wrap-up",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "Whole story",
+     "lines": [
+      "chlorophyll captures light",
+      "light reactions → ATP + NADPH",
+      "ATP/NADPH power sugar making",
+      "CO2 → glucose, H2O → O2"
+     ],
+     "marks": [
+      {
+       "text": "light reactions → ATP + NADPH",
+       "color": "yellow"
+      },
+      {
+       "text": "CO2 → glucose, H2O → O2",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "ATP/NADPH",
+       "glucose"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "callout",
+     "heading": "One clean sentence",
+     "lines": [
+      "Light captured by chlorophyll",
+      "makes ATP and NADPH,",
+      "which turn CO2 into glucose",
+      "while H2O releases O2."
+     ],
+     "marks": [
+      {
+       "text": "which turn CO2 into glucose",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Now we can compress the whole process into one flow. First, chlorophyll catches light and converts that energy into ATP and NADPH, the cell's short-term energy carriers."
+    },
+    {
+     "block_id": "e601",
+     "say": "Then those carriers are spent to build glucose from carbon dioxide, while oxygen is released from water."
+    },
+    {
+     "block_id": "e602",
+     "say": "So the one sentence to keep is this: light captured by chlorophyll makes ATP and NADPH, and those are used to turn carbon dioxide into glucose while water gives off oxygen."
+    },
+    {
+     "block_id": "e602",
+     "say": "That is photosynthesis in one line."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "First stage: turning light into usable energy",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Light reactions: where?",
+     "lines": [
+      "In thylakoid membranes",
+      "chlorophyll catches light",
+      "light energy starts electron flow"
+     ],
+     "marks": [
+      {
+       "text": "thylakoid membranes",
+       "color": "blue"
+      },
+      {
+       "text": "chlorophyll catches light",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "What light does",
+     "lines": [
+      "photon absorbed",
+      "electron gets excited",
+      "high-energy electron leaves chlorophyll"
+     ],
+     "marks": [
+      {
+       "text": "electron gets excited",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "excited e−",
+       "ATP/NADPH"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Replacing electrons",
+     "lines": [
+      "water is split",
+      "H2O → electrons + H+ + O2",
+      "O2 released as by-product"
+     ],
+     "marks": [
+      {
+       "text": "O2 released as by-product",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "What this stage makes",
+     "lines": [
+      "ATP = energy carrier",
+      "NADPH = high-energy electrons",
+      "used next to build sugar"
+     ],
+     "marks": [
+      {
+       "text": "ATP = energy carrier",
+       "color": "yellow"
+      },
+      {
+       "text": "NADPH = high-energy electrons",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now we move to the first stage. This happens in the thylakoid membranes inside chloroplasts, where chlorophyll pigments absorb incoming light."
+    },
+    {
+     "block_id": "e201",
+     "say": "The key event is that light gives energy to electrons, so the cell can start turning raw light into a usable chemical form."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, a photon is absorbed by chlorophyll. That bumps an electron into a higher-energy state, so it can be passed along an electron transport chain."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here is the big idea: the light is not becoming sugar directly yet. It first charges electrons, and those energetic electrons help make ATP and NADPH."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice a problem: if chlorophyll loses electrons, it needs new ones. The replacement comes from splitting water."
+    },
+    {
+     "block_id": "e203",
+     "say": "That is why oxygen is released. The plant keeps the electrons and hydrogen parts for the process, and the oxygen leaves as a by-product."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the output of the light reactions is not glucose yet. It is ATP, which carries usable energy, and NADPH, which carries high-energy electrons."
+    },
+    {
+     "block_id": "e204",
+     "say": "You can think of them as temporary charged helpers. In the next stage, they will be spent to build sugar from carbon dioxide."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Second stage: using that energy to build sugar",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Calvin cycle: build the sugar",
+     "lines": [
+      "In stroma, not in light directly",
+      "CO2 + carbon skeleton → attached C",
+      "ATP, NADPH used here",
+      "goal: make sugar pieces"
+     ],
+     "marks": [
+      {
+       "text": "ATP, NADPH used here",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "CO2",
+       "attached C",
+       "sugar piece"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "Where glucose carbon comes from",
+     "lines": [
+      "6 CO2 supply 6 carbon atoms",
+      "those C atoms become glucose",
+      "glucose = C6H12O6",
+      "carbon source = air"
+     ],
+     "marks": [
+      {
+       "text": "6 CO2 supply 6 carbon atoms",
+       "color": "yellow"
+      },
+      {
+       "text": "carbon source = air",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "What ATP and NADPH do",
+     "lines": [
+      "CO2 attached to carbon skeleton",
+      "ATP spends energy",
+      "NADPH gives electrons + H",
+      "low-energy C → higher-energy C",
+      "small sugars combine → glucose"
+     ],
+     "marks": [
+      {
+       "text": "NADPH gives electrons + H",
+       "color": "blue"
+      },
+      {
+       "text": "small sugars combine → glucose",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "glucose stores light energy indirectly",
+      "CO2 gives carbon atoms",
+      "ATP/NADPH supply energy + electrons"
+     ],
+     "marks": [
+      {
+       "text": "ATP/NADPH supply energy + electrons",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we use the energy carriers made in the light reactions. This stage happens in the stroma, where carbon dioxide is brought onto an existing carbon skeleton and turned into small sugar-building pieces."
+    },
+    {
+     "block_id": "e301",
+     "say": "Notice that light is not hitting this step directly. Instead, ATP and NADPH carry in the energy and electrons from the first stage."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here is the concrete part people often miss: the six carbon atoms in one glucose molecule come from six carbon dioxide molecules. So the plant is building much of its body from carbon taken out of the air, not from making carbon out of light."
+    },
+    {
+     "block_id": "e302",
+     "say": "Light provides energy, but the actual carbon bricks come from CO2."
+    },
+    {
+     "block_id": "e303",
+     "say": "First, carbon dioxide is attached to the skeleton. Then ATP is spent to push the reaction uphill, and NADPH donates electrons and hydrogen, which reduces the carbon compounds into a more energy-rich form."
+    },
+    {
+     "block_id": "e303",
+     "say": "That is why ATP and NADPH are like rechargeable batteries: they arrive charged, deliver energy and electrons, and are left in a lower-energy form after the job. Finally, some of the small sugar molecules are combined to make glucose."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that is the heart of the Calvin cycle: carbon comes from carbon dioxide, and the energy to turn it into sugar is delivered by ATP and NADPH. Sugar is the packed form that stores that captured light energy."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Two easy mix-ups",
+     "lines": [
+      "Plant mass: mostly from air",
+      "Released O2: from H2O"
+     ],
+     "marks": [
+      {
+       "text": "mostly from air",
+       "color": "yellow"
+      },
+      {
+       "text": "from H2O",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Where the plant's mass comes from",
+     "lines": [
+      "CO2 enters through leaves",
+      "Carbon becomes glucose",
+      "Glucose builds starch, cellulose",
+      "Soil supplies minerals, not most mass"
+     ],
+     "marks": [
+      {
+       "text": "Carbon becomes glucose",
+       "color": "blue"
+      },
+      {
+       "text": "not most mass",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Where the oxygen gas comes from",
+     "lines": [
+      "Water is split in light reactions",
+      "H2O → electrons + H+ + O2",
+      "CO2 gives carbon for sugar"
+     ],
+     "marks": [
+      {
+       "text": "H2O → electrons + H+ + O2",
+       "color": "blue"
+      },
+      {
+       "text": "CO2 gives carbon for sugar",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "note",
+     "heading": "Keep these sources separate",
+     "lines": [
+      "carbon source: CO2",
+      "O2 source: H2O"
+     ],
+     "marks": [
+      {
+       "text": "carbon source: CO2",
+       "color": "yellow"
+      },
+      {
+       "text": "O2 source: H2O",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "CO2",
+      "right": "H2O",
+      "rows": [
+       [
+        "carbon source",
+        "O2 source"
+       ],
+       [
+        "builds glucose",
+        "split by light"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's clear up two very common mistakes. First, most of a plant's added mass does not come from soil, and second, the oxygen gas released in photosynthesis does not come from carbon dioxide."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here's the key reason: the carbon atoms in sugar come from carbon dioxide in the air. That sugar is then turned into starch, cellulose, and other plant material, while soil mainly provides water and small amounts of minerals."
+    },
+    {
+     "block_id": "e503",
+     "say": "Now notice the split jobs. Water is broken apart during the light reactions, and that process produces the oxygen gas that leaves the leaf. Carbon dioxide has a different job: it supplies the carbon that ends up in glucose."
+    },
+    {
+     "block_id": "e504",
+     "say": "So keep this clean picture in mind: carbon source, carbon dioxide; oxygen gas source, water. If you remember those two sources separately, the whole process stays much less confusing."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Why sugar stores sunlight",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Low-energy pieces in, charged tools help",
+     "lines": [
+      "CO2 + H2O = starting pieces",
+      "stable, low-energy molecules",
+      "light charges ATP and NADPH"
+     ],
+     "marks": [
+      {
+       "text": "CO2 + H2O = starting pieces",
+       "color": "blue"
+      },
+      {
+       "text": "light charges ATP and NADPH",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "ATP/NADPH",
+       "build"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Building-block picture",
+     "lines": [
+      "pieces: CO2, H2O",
+      "tools snap pieces together",
+      "new arrangement: glucose",
+      "harder to make, richer in energy"
+     ],
+     "marks": [
+      {
+       "text": "new arrangement: glucose",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "CO2",
+       "ATP/NADPH",
+       "glucose"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Where is the energy stored?",
+     "lines": [
+      "in glucose chemical bonds",
+      "not sunlight trapped inside",
+      "respiration can release it later"
+     ],
+     "marks": [
+      {
+       "text": "in glucose chemical bonds",
+       "color": "yellow"
+      },
+      {
+       "text": "respiration can release it later",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "note",
+     "heading": "So sugar stores sunlight because...",
+     "lines": [
+      "light → ATP/NADPH",
+      "ATP/NADPH → build glucose",
+      "glucose = energy stored in bonds"
+     ],
+     "marks": [
+      {
+       "text": "glucose = energy stored in bonds",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now we can see why sugar counts as stored sunlight. Think of carbon dioxide and water as small, low-energy building pieces, and light as the energy source that charges the cell's tools."
+    },
+    {
+     "block_id": "e401",
+     "say": "Those tools are ATP and NADPH. They carry energy and high-energy electrons to the place where the plant builds carbon compounds."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here’s the analogy: the plant is not creating matter from nothing. It is rearranging atoms into a more energy-rich pattern."
+    },
+    {
+     "block_id": "e402",
+     "say": "Making glucose is like snapping blocks into a more elaborate structure. That takes input energy, so the finished glucose holds more chemical energy than the starting materials did."
+    },
+    {
+     "block_id": "e403",
+     "say": "The key idea is that the energy ends up in glucose’s chemical bonds, not as tiny bits of light sitting inside the sugar."
+    },
+    {
+     "block_id": "e403",
+     "say": "Later, cells can break glucose down by respiration and release that stored energy for work."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that is the whole reason sugar stores sunlight: light first charges ATP and NADPH, and those are then spent to build glucose."
+    },
+    {
+     "block_id": "e404",
+     "say": "Sunlight becomes chemical energy that the plant can save and use later."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 208780,
+  "total_cost_cny": 0.704044
+ },
+ "seconds": 208.8
+}

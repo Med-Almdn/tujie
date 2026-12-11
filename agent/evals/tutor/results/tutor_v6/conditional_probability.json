@@ -1,0 +1,713 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 229979,
+ "first_sound": 3.6,
+ "lesson": {
+  "title": "什么是条件概率",
+  "goal": "你会明白“已知一个条件成立时，事件发生的概率”是什么意思，并能用一个具体例子算出来。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住这个“已知”",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "用一个具体例子来算",
+    "purpose": "worked_example",
+    "plan": "用“班里100人，40个女生；左撇子共10人，其中6个女生左撇子”这个例子。先算普通概率 P(左撇子)=10/100，再算条件概率 P(左撇子|女生)=6/40，对比 10% 和 15%，突出“已知女生后，分母变了”。"
+   },
+   {
+    "id": "b3",
+    "title": "公式为什么长这样",
+    "purpose": "definition",
+    "plan": "给出标准公式 P(A|B)=P(A且B)/P(B)。解释分子是“既满足A又满足B的人数”，分母是“已知B成立后的总人数”。沿用上一板的数字：6/40，也可写成 (6/100)/(40/100)=P(左撇子且女生)/P(女生)。"
+   },
+   {
+    "id": "b4",
+    "title": "最容易混淆的地方",
+    "purpose": "mistake",
+    "plan": "对比 P(左撇子|女生) 和 P(女生|左撇子)。继续用同一组数：前者 6/40=15%，后者 6/10=60%。强调这两个方向不同，因为“已知谁”决定了分母是谁。"
+   },
+   {
+    "id": "b5",
+    "title": "一句话收住",
+    "purpose": "summary",
+    "plan": "用一句总结：条件概率就是“已知B已经发生时，A发生的概率”，本质是把范围缩到B里再看A。可以顺带提醒：先找新范围，再找其中满足目标的部分。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "最容易混淆的地方",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "最容易混淆：方向反了",
+     "lines": [
+      "P(左撇子|女生) ≠ P(女生|左撇子)",
+      "已知谁，分母就看谁",
+      "方向不同，答案会变"
+     ],
+     "marks": [
+      {
+       "text": "P(左撇子|女生) ≠ P(女生|左撇子)",
+       "color": "pink"
+      },
+      {
+       "text": "已知谁，分母就看谁",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "同一组人数",
+     "lines": [
+      "全班100人",
+      "女生40人",
+      "左撇子10人",
+      "其中6人既是女生又左撇子"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "范围",
+        "人数"
+       ],
+       [
+        "女生",
+        "40"
+       ],
+       [
+        "左撇子",
+        "10"
+       ],
+       [
+        "女生且左撇子",
+        "6"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "两个概率分别算",
+     "lines": [
+      "P(左撇子|女生) = 6/40",
+      "= 0.15 = 15%",
+      "P(女生|左撇子) = 6/10",
+      "= 0.6 = 60%"
+     ],
+     "marks": [
+      {
+       "text": "= 0.15 = 15%",
+       "color": "blue"
+      },
+      {
+       "text": "= 0.6 = 60%",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "一定先问这句",
+     "lines": [
+      "“已知的是谁？”",
+      "已知女生 → 分母40",
+      "已知左撇子 → 分母10"
+     ],
+     "marks": [
+      {
+       "text": "“已知的是谁？”",
+       "color": "yellow"
+      },
+      {
+       "text": "已知左撇子 → 分母10",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "现在来看最容易混淆的地方：这两个条件概率，顺序一换，意思就变了。关键不在分子先写谁，而在于你先“已知”了谁。"
+    },
+    {
+     "block_id": "e402",
+     "say": "先把同一组数据放稳。我们一直用这四个数：女生四十人，左撇子十人，同时满足这两个条件的是六人。"
+    },
+    {
+     "block_id": "e403",
+     "say": "先看“左撇子在女生里占多少”，所以范围缩到女生这四十人，六除以四十，得到百分之十五。"
+    },
+    {
+     "block_id": "e403",
+     "say": "再看“女生在左撇子里占多少”，这次范围缩到左撇子这十人，六除以十，得到百分之六十。"
+    },
+    {
+     "block_id": "e404",
+     "say": "所以这两个数差很多，不是算错了，而是看的范围根本不同。记住一句话：先问已知的是谁，分母就用那个新范围。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "公式为什么长这样",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "条件概率公式",
+     "lines": [
+      "P(A|B)=P(A且B)/P(B)",
+      "前提：P(B)>0",
+      "先固定“已知B”范围"
+     ],
+     "marks": [
+      {
+       "text": "P(A|B)=P(A且B)/P(B)",
+       "color": "blue"
+      },
+      {
+       "text": "先固定“已知B”范围",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "A",
+        "meaning": "目标事件"
+       },
+       {
+        "symbol": "B",
+        "meaning": "已知条件"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "example",
+     "heading": "套进刚才的班级例子",
+     "lines": [
+      "A：左撇子",
+      "B：女生",
+      "A且B：女生左撇子",
+      "P(左撇子|女生)=6/40"
+     ],
+     "marks": [
+      {
+       "text": "P(左撇子|女生)=6/40",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 4.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 0.8,
+        "y": 0.6,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": 3.2,
+        "y": 0.6,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": 3.2,
+        "y": 2.4,
+        "label": null
+       },
+       {
+        "name": "H",
+        "x": 0.8,
+        "y": 2.4,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "D",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "A",
+        "label": null,
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "E",
+         "F",
+         "G",
+         "H"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "为什么能写成这个比值",
+     "lines": [
+      "P(A且B)=6/100",
+      "P(B)=40/100",
+      "P(A|B)=(6/100)÷(40/100)",
+      "=6/40=15%"
+     ],
+     "marks": [
+      {
+       "text": "=6/40=15%",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "有了刚才的例子，现在来看标准写法。条件概率的意思就是：在已知 B 已经成立的范围里，再看 A 发生的比例。"
+    },
+    {
+     "block_id": "e301",
+     "say": "所以分母不是全部人，而是 B 这群人；分子则是这群人里，同时也满足 A 的那一部分。"
+    },
+    {
+     "block_id": "e302",
+     "say": "把字母换成这个例子就很清楚了。A 是左撇子，B 是女生，那么 A 且 B 就是女生里的左撇子。"
+    },
+    {
+     "block_id": "e302",
+     "say": "已知女生，所以先把范围缩到四十个女生；在这四十人里，有六个左撇子，因此条件概率就是六除以四十。"
+    },
+    {
+     "block_id": "e303",
+     "say": "如果用全班一百人作基准，女生左撇子的概率是六除以一百，女生的概率是四十除以一百。"
+    },
+    {
+     "block_id": "e303",
+     "say": "把这两个一除，公共的一百就约掉了，得到六除以四十，也就是百分之十五。"
+    },
+    {
+     "block_id": "e303",
+     "say": "所以这个公式看起来像相除，本质上是在说：先锁定 B，再看其中有多少属于 A。"
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "一句话收住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "一句话记住",
+     "lines": [
+      "条件概率：已知B发生，再看A的概率",
+      "本质：先把范围缩到B里"
+     ],
+     "marks": [
+      {
+       "text": "已知B发生，再看A的概率",
+       "color": "yellow"
+      },
+      {
+       "text": "先把范围缩到B里",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "先找谁当分母",
+     "lines": [
+      "已知谁，谁就是新范围",
+      "新分母 = B里的人数",
+      "再数其中满足A的部分"
+     ],
+     "marks": [
+      {
+       "text": "已知谁，谁就是新范围",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "回到刚才的例子",
+     "lines": [
+      "已知“女生” → 范围变40人",
+      "其中左撇子 6人",
+      "所以 P(左撇子|女生)=6/40=15%"
+     ],
+     "marks": [
+      {
+       "text": "范围变40人",
+       "color": "green"
+      },
+      {
+       "text": "6/40=15%",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "最后把它收成一句话：条件概率，就是已知B已经发生时，A发生的概率。关键不是重新算一遍，而是先把观察范围缩到B里面。"
+    },
+    {
+     "block_id": "e502",
+     "say": "所以做题时先别急着套公式。先问自己，题目已经告诉了谁成立；这个对象，就决定了新的分母。"
+    },
+    {
+     "block_id": "e502",
+     "say": "然后再在这个新范围里，数出同时满足目标A的那一部分。"
+    },
+    {
+     "block_id": "e503",
+     "say": "比如刚才这题，一旦知道是女生，看的就不再是全班一百人，而是四十个女生。"
+    },
+    {
+     "block_id": "e503",
+     "say": "再看这四十人里有六个左撇子，所以条件概率是六除以四十，也就是百分之十五。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "用一个具体例子来算",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "example",
+     "heading": "班里这100人",
+     "lines": [
+      "总人数：100",
+      "女生：40",
+      "左撇子：10",
+      "其中女生左撇子：6"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "范围",
+        "人数"
+       ],
+       [
+        "全班",
+        "100"
+       ],
+       [
+        "女生",
+        "40"
+       ],
+       [
+        "女生且左撇子",
+        "6"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "先算普通概率",
+     "lines": [
+      "P(左撇子)=10/100",
+      "=0.1",
+      "=10%"
+     ],
+     "marks": [
+      {
+       "text": "P(左撇子)=10/100",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "再算条件概率",
+     "lines": [
+      "已知：这个人是女生",
+      "新范围：40个女生",
+      "其中左撇子：6",
+      "P(左撇子|女生)=6/40",
+      "=0.15=15%"
+     ],
+     "marks": [
+      {
+       "text": "新范围：40个女生",
+       "color": "yellow"
+      },
+      {
+       "text": "P(左撇子|女生)=6/40",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "对比一下",
+     "lines": [
+      "普通概率：10%",
+      "已知女生后：15%",
+      "关键：分母变了",
+      "100 → 40"
+     ],
+     "marks": [
+      {
+       "text": "关键：分母变了",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "全班看",
+       "只看女生"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       10.0,
+       15.0
+      ],
+      "unit": "%",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "有了刚才那个“已知”的感觉，我们来放进一个具体班级里看。全班有一百人，其中四十个是女生，左撇子一共十人，而这十人里有六个是女生。"
+    },
+    {
+     "block_id": "e202",
+     "say": "先别加任何条件，就问：随便从全班挑一个人，是左撇子的概率是多少。那就用左撇子十人，除以总人数一百人，所以是百分之十。"
+    },
+    {
+     "block_id": "e203",
+     "say": "现在条件来了：已知这个人是女生。这样一来，我们就不再看全班一百人了，而是只看四十个女生这个新范围。"
+    },
+    {
+     "block_id": "e203",
+     "say": "在这四十个女生里，左撇子有六个，所以条件概率是六除以四十，得到百分之十五。"
+    },
+    {
+     "block_id": "e204",
+     "say": "现在对比就很清楚了：普通概率是百分之十，已知是女生以后变成百分之十五。关键不是分子突然神奇改变，而是分母变了，从一百人缩成了四十人。"
+    },
+    {
+     "block_id": "e204",
+     "say": "所以条件概率，本质上就是先缩小观察范围，再在这个范围里算概率。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 226034,
+  "total_cost_cny": 0.642142
+ },
+ "seconds": 226.1
+}

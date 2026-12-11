@@ -1,0 +1,683 @@
+{
+ "input": {
+  "selected_text": "A neural network is made of layers of neurons. Each neuron applies weights and an activation function. Training adjusts the weights using gradient descent to minimise a loss function."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 237716,
+ "first_sound": 3.1,
+ "lesson": {
+  "title": "How a neural network actually learns",
+  "goal": "You'll understand how layers, weights, activation functions, loss, and gradient descent fit together as one learning process.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From inputs to a guess",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How training knows it's wrong",
+    "purpose": "definition",
+    "plan": "Explain loss as a score for bad guesses. Use a concrete pass/fail example: network predicts 0.9 pass for a student who actually failed, so the loss is high; if it predicts 0.1 pass for a failing student, loss is low. Emphasize that training needs a number to improve."
+   },
+   {
+    "id": "b3",
+    "title": "How gradient descent fixes weights",
+    "purpose": "worked_example",
+    "plan": "Show one weight in a tiny network being adjusted by trial direction, not blind guessing: if increasing a weight makes loss go down, move that way; if it makes loss go up, move the other way. Use a simple numeric sketch such as weight 0.5 gives loss 4.0, weight 0.6 gives loss 3.2, so step upward. Connect this to the idea of slope on a loss hill."
+   },
+   {
+    "id": "b4",
+    "title": "Where confusion usually happens",
+    "purpose": "mistake",
+    "plan": "Clear up that the activation function does not do the learning; the weights do. Also note that gradient descent does not usually find the answer in one jump—it makes many small updates across many examples."
+   },
+   {
+    "id": "b5",
+    "title": "One picture of the whole loop",
+    "purpose": "summary",
+    "plan": "Summarize the full cycle as input → weighted outputs through layers → prediction → loss → gradient descent updates weights → better prediction next time. Use a cycle sketch and end with one sentence: a neural network learns by measuring error and nudging weights to reduce it."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One picture of the whole loop",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Whole learning loop",
+     "lines": [
+      "input → layers → prediction",
+      "compare with answer → loss",
+      "use loss to update weights"
+     ],
+     "marks": [
+      {
+       "text": "compare with answer → loss",
+       "color": "yellow"
+      },
+      {
+       "text": "update weights",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "example",
+     "heading": "One concrete pass/fail case",
+     "lines": [
+      "student data in",
+      "predict: 0.9 pass",
+      "actual: failed",
+      "big mismatch → high loss"
+     ],
+     "marks": [
+      {
+       "text": "big mismatch → high loss",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "What gradient descent does",
+     "lines": [
+      "look at loss change",
+      "which way lowers it?",
+      "nudge weights that way",
+      "repeat on many examples"
+     ],
+     "marks": [
+      {
+       "text": "nudge weights that way",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Learning cycle",
+     "lines": [
+      "input → prediction → loss",
+      "loss → weight update → better next guess"
+     ],
+     "marks": [
+      {
+       "text": "loss → weight update → better next guess",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "input",
+       "prediction",
+       "loss",
+       "update weights"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's pull the whole process into one picture. The network first turns inputs into a prediction by passing numbers through weighted connections and activations."
+    },
+    {
+     "block_id": "e501",
+     "say": "Then it checks that prediction against the real answer, because learning needs a measurable error, not just a feeling of being wrong."
+    },
+    {
+     "block_id": "e502",
+     "say": "Picture the pass-fail example. If the network says ninety percent pass, but the student actually failed, that mismatch produces a high loss."
+    },
+    {
+     "block_id": "e502",
+     "say": "That big loss is the signal that something in the current weights needs to change."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here is the fixing step: gradient descent checks which direction makes the loss smaller, then nudges the weights that way."
+    },
+    {
+     "block_id": "e503",
+     "say": "Not one giant jump, but many small updates, over and over, across many examples."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the whole loop is: input, prediction, loss, and weight update, then a better prediction next time."
+    },
+    {
+     "block_id": "e504",
+     "say": "A neural network learns by measuring error and nudging weights to reduce it."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "How training knows it's wrong",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Loss = how wrong the guess is",
+     "lines": [
+      "prediction needs a score",
+      "bad guess → big loss",
+      "good guess → small loss",
+      "training improves the number"
+     ],
+     "marks": [
+      {
+       "text": "bad guess → big loss",
+       "color": "yellow"
+      },
+      {
+       "text": "training improves the number",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Pass/fail example",
+     "lines": [
+      "actual result: fail",
+      "predicts 0.9 pass",
+      "very confident, but wrong",
+      "so loss is high"
+     ],
+     "marks": [
+      {
+       "text": "so loss is high",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "Better prediction",
+     "lines": [
+      "actual result: fail",
+      "predicts 0.1 pass",
+      "close to the truth",
+      "so loss is low"
+     ],
+     "marks": [
+      {
+       "text": "so loss is low",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "loss turns error into a number",
+      "high loss = learn more",
+      "low loss = doing better"
+     ],
+     "marks": [
+      {
+       "text": "loss turns error into a number",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now we need a way to measure wrongness. Loss is that measure: a single number that says how bad the network's prediction was."
+    },
+    {
+     "block_id": "e201",
+     "say": "This matters because training cannot improve a vague idea like 'not great'. It needs a number it can push down."
+    },
+    {
+     "block_id": "e202",
+     "say": "Picture a student who actually failed. If the network says zero point nine pass, it is not just wrong, it is confidently wrong."
+    },
+    {
+     "block_id": "e202",
+     "say": "So the loss should be large, to signal that this prediction needs strong correction."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now keep the same student, still a fail, but the network predicts zero point one pass. That is much closer to reality."
+    },
+    {
+     "block_id": "e203",
+     "say": "The loss is small here, because the guess matches the true outcome much better."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here is the key idea: loss converts error into a number the network can work with."
+    },
+    {
+     "block_id": "e204",
+     "say": "That number is what the next step uses to adjust the model, so lower loss means the network is learning to make better predictions."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where confusion usually happens",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "What actually changes?",
+     "lines": [
+      "weights = values that get updated",
+      "activation = fixed rule",
+      "learning changes weights, not rule"
+     ],
+     "marks": [
+      {
+       "text": "learning changes weights, not rule",
+       "color": "yellow"
+      },
+      {
+       "text": "activation = fixed rule",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "weights",
+      "right": "activation",
+      "rows": [
+       [
+        "updated",
+        "fixed"
+       ],
+       [
+        "learned values",
+        "set rule"
+       ],
+       [
+        "reduce loss",
+        "shape output"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Tiny neuron example",
+     "lines": [
+      "output = act(w×x)",
+      "x = 2",
+      "w: 0.5 → 0.6",
+      "act stays the same"
+     ],
+     "marks": [
+      {
+       "text": "w: 0.5 → 0.6",
+       "color": "green"
+      },
+      {
+       "text": "act stays the same",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Gradient descent is gradual",
+     "lines": [
+      "not one perfect jump",
+      "many small updates",
+      "across many examples",
+      "loss usually goes down over time"
+     ],
+     "marks": [
+      {
+       "text": "many small updates",
+       "color": "yellow"
+      },
+      {
+       "text": "not one perfect jump",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "predict",
+       "measure loss",
+       "small update",
+       "predict again"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Keep this straight",
+     "lines": [
+      "activation shapes output",
+      "weights do the learning",
+      "gradient descent = repeated nudges"
+     ],
+     "marks": [
+      {
+       "text": "weights do the learning",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up the common mix-up. The activation function helps shape a neuron's output, but it is not the part that learns."
+    },
+    {
+     "block_id": "e401",
+     "say": "The weights are the numbers training keeps adjusting, because changing them can lower the loss."
+    },
+    {
+     "block_id": "e402",
+     "say": "Picture one neuron with input two. During training, the weight might move from zero point five to zero point six, while the activation rule stays exactly the same."
+    },
+    {
+     "block_id": "e402",
+     "say": "So the network learns by changing the multiplier, not by inventing a new activation each time."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here is the second confusion. Gradient descent usually does not land on the best answer in one jump."
+    },
+    {
+     "block_id": "e403",
+     "say": "Instead, it makes many small updates, checks the loss again, and repeats this across lots of training examples."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that's the clean picture to remember. Activation shapes the signal, but learning happens when repeated nudges change the weights."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How gradient descent fixes weights",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "One weight, one question",
+     "lines": [
+      "w controls one connection",
+      "try: w = 0.5 → loss 4.0",
+      "try: w = 0.6 → loss 3.2",
+      "loss went down as w went up"
+     ],
+     "marks": [
+      {
+       "text": "loss went down as w went up",
+       "color": "yellow"
+      },
+      {
+       "text": "w = 0.6 → loss 3.2",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "Direction, not blind guessing",
+     "lines": [
+      "increase w → loss down",
+      "so move w upward",
+      "if increase w → loss up",
+      "then move w downward"
+     ],
+     "marks": [
+      {
+       "text": "so move w upward",
+       "color": "yellow"
+      },
+      {
+       "text": "then move w downward",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Think of a loss hill",
+     "lines": [
+      "loss = height",
+      "weight = position",
+      "downhill = smaller loss"
+     ],
+     "marks": [
+      {
+       "text": "downhill = smaller loss",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "20*(x-0.9)^2+2",
+        "label": "loss"
+       }
+      ],
+      "x_range": [
+       0.3,
+       1.5
+      ],
+      "y_range": null,
+      "x_label": "w",
+      "y_label": "loss",
+      "points": [
+       {
+        "name": "A",
+        "x": 0.5,
+        "y": 5.2,
+        "label": "w=0.5"
+       },
+       {
+        "name": "B",
+        "x": 0.6,
+        "y": 3.8,
+        "label": "w=0.6"
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "down",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "steps",
+     "heading": "A small update",
+     "lines": [
+      "current w = 0.5",
+      "better direction: upward",
+      "take small step: w → 0.6",
+      "check loss again",
+      "repeat until loss stops falling"
+     ],
+     "marks": [
+      {
+       "text": "take small step: w → 0.6",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. Imagine a tiny network where we focus on just one weight, w, and ask what happens to the loss when we change it a little."
+    },
+    {
+     "block_id": "e301",
+     "say": "First we try w equals 0.5 and get loss 4.0. Then we try w equals 0.6 and the loss drops to 3.2, so increasing this weight helped."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's the trick: gradient descent is not random guessing. It uses the change in loss to choose a direction."
+    },
+    {
+     "block_id": "e302",
+     "say": "If a slightly bigger weight makes the loss smaller, keep moving that way. If a bigger weight makes the loss worse, turn around and move the other way."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now notice the picture behind the numbers. You can imagine loss as height on a hill, and the weight as your position along the ground."
+    },
+    {
+     "block_id": "e303",
+     "say": "From w equals 0.5 to 0.6, you went downhill, so the slope is telling you which way reduces error. That is the basic idea of gradient descent."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the update is simple: start at 0.5, notice that upward is better, and make a small move to 0.6."
+    },
+    {
+     "block_id": "e304",
+     "say": "Then you check again and repeat. Learning is many small downhill steps, not one giant jump."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 196213,
+  "total_cost_cny": 0.601114
+ },
+ "seconds": 196.2
+}

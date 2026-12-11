@@ -1,0 +1,696 @@
+{
+ "input": {
+  "question": "What does Big-O notation mean?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 222444,
+ "first_sound": 2.1,
+ "lesson": {
+  "title": "What Big-O really tells you",
+  "goal": "You'll understand Big-O as a way to describe how an algorithm's work grows as the input gets bigger.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Growth, not exact time",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Common Big-O shapes",
+    "purpose": "definition",
+    "plan": "Define O(1), O(log n), O(n), and O(n²) using one plain-language example each. Use a compare sketch with short descriptions like constant work, halving each time, one pass through all items, and nested loops over all pairs."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work through one",
+    "purpose": "worked_example",
+    "plan": "Use two concrete algorithms on the same task: checking whether a list contains 7. First, linear search on [3, 9, 7, 2, 8] with up to 5 checks, then binary search on a sorted list [2, 3, 7, 8, 9, 12, 15, 20] by cutting the range roughly in half each step. Emphasize why one is O(n) and the other is O(log n)."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Address two classic misunderstandings: Big-O is not an exact runtime, and it usually describes behavior for large n. Use examples 3n + 20 becoming O(n), and n² eventually beating 1000n when n gets large enough."
+   },
+   {
+    "id": "b5",
+    "title": "The point to remember",
+    "purpose": "summary",
+    "plan": "Summarize in one board: Big-O compares growth as input grows, helping us judge which algorithms scale better. End with one sentence: Big-O tells you how fast the cost grows, not the exact cost."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Two common mix-ups",
+     "lines": [
+      "Big-O ≠ exact runtime",
+      "Big-O usually means large n behavior"
+     ],
+     "marks": [
+      {
+       "text": "Big-O ≠ exact runtime",
+       "color": "pink"
+      },
+      {
+       "text": "large n behavior",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Not exact time",
+     "lines": [
+      "Example: 3n + 20",
+      "small n: +20 matters",
+      "large n: 3n dominates",
+      "so 3n + 20 is O(n)"
+     ],
+     "marks": [
+      {
+       "text": "3n + 20 is O(n)",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "3*x+20",
+        "label": "3n+20"
+       },
+       {
+        "expr": "3*x",
+        "label": "3n"
+       }
+      ],
+      "x_range": [
+       0.0,
+       20.0
+      ],
+      "y_range": null,
+      "x_label": "n",
+      "y_label": "cost",
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Large n changes the comparison",
+     "lines": [
+      "compare: 1000n vs n²",
+      "at n = 10: 10000 vs 100",
+      "at n = 100: 100000 vs 10000",
+      "after n = 1000, n² is larger"
+     ],
+     "marks": [
+      {
+       "text": "after n = 1000, n² is larger",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "n=10",
+       "n=100"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       100.0,
+       10000.0
+      ],
+      "unit": "n²",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "What Big-O is really doing",
+     "lines": [
+      "ignore constants",
+      "ignore lower-order terms",
+      "keep the main growth rate"
+     ],
+     "marks": [
+      {
+       "text": "main growth rate",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up two very common misunderstandings. Big-O does not give the exact time, and it usually cares about what happens when the input becomes large."
+    },
+    {
+     "block_id": "e402",
+     "say": "First, look at the cost three n plus twenty. For tiny inputs, that extra twenty can matter, but as n grows, the part that keeps growing is the n term, so we classify it as O of n."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now notice the second confusion: a worse Big-O can look smaller at first. At n equals ten, n squared is only one hundred while one thousand n is ten thousand, but after n equals one thousand, n squared becomes larger and keeps pulling away."
+    },
+    {
+     "block_id": "e404",
+     "say": "Here's the trick: Big-O throws away constants and smaller terms so we can compare scaling. So that's why it helps us judge algorithms by growth, not by an exact stopwatch reading."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The point to remember",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Big-O: what it compares",
+     "lines": [
+      "input size n grows",
+      "compare how work grows",
+      "focus: scaling, not stopwatch"
+     ],
+     "marks": [
+      {
+       "text": "compare how work grows",
+       "color": "yellow"
+      },
+      {
+       "text": "focus: scaling, not stopwatch",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "bigger n",
+       "more work",
+       "compare growth"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why it helps",
+     "lines": [
+      "small n: many methods seem fine",
+      "large n: growth dominates",
+      "slower growth = scales better"
+     ],
+     "marks": [
+      {
+       "text": "large n: growth dominates",
+       "color": "orange"
+      },
+      {
+       "text": "slower growth = scales better",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "O(n)",
+      "right": "O(log n)",
+      "rows": [
+       [
+        "one pass grows",
+        "few steps grow"
+       ],
+       [
+        "more checks",
+        "halve each time"
+       ],
+       [
+        "scales worse",
+        "scales better"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Keep this sentence",
+     "lines": [
+      "Big-O tells how fast",
+      "cost grows with n",
+      "not the exact cost"
+     ],
+     "marks": [
+      {
+       "text": "not the exact cost",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now we zoom out to the main idea. Big-O is a way to compare algorithms by asking how their work changes when the input size gets bigger."
+    },
+    {
+     "block_id": "e501",
+     "say": "So instead of caring about one exact timing on one machine, we care about how well an algorithm scales."
+    },
+    {
+     "block_id": "e502",
+     "say": "This is useful because small inputs can hide the difference. But when n becomes large, the growth pattern starts to dominate."
+    },
+    {
+     "block_id": "e502",
+     "say": "That is why an algorithm with slower-growing cost is usually the better choice for big problems."
+    },
+    {
+     "block_id": "e503",
+     "say": "So the sentence to remember is this: Big-O tells you how fast the cost grows, not the exact cost."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's work through one",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "Same task: does the list contain 7?",
+     "lines": [
+      "Linear: [3, 9, 7, 2, 8]",
+      "Sorted: [2, 3, 7, 8, 9, 12, 15, 20]",
+      "Goal: find 7 or say no"
+     ],
+     "marks": [
+      {
+       "text": "find 7",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Linear search",
+     "lines": [
+      "check 3 → not 7",
+      "check 9 → not 7",
+      "check 7 → found",
+      "Worst case: up to 5 checks",
+      "One by one through list"
+     ],
+     "marks": [
+      {
+       "text": "up to 5 checks",
+       "color": "orange"
+      },
+      {
+       "text": "One by one through list",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Binary search on sorted list",
+     "lines": [
+      "middle 8 → 7 is left",
+      "left half: [2, 3, 7]",
+      "middle 3 → 7 is right",
+      "right part: [7] → found",
+      "Cut range about in half"
+     ],
+     "marks": [
+      {
+       "text": "Cut range about in half",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why the Big-O is different",
+     "lines": [
+      "Linear: add items → add checks",
+      "Binary: add items → few extra checks",
+      "O(n) vs O(log n)"
+     ],
+     "marks": [
+      {
+       "text": "O(n) vs O(log n)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's work through one concrete job: checking whether a list contains 7."
+    },
+    {
+     "block_id": "e301",
+     "say": "We'll use two different methods on two lists, so you can see how the amount of work grows."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, linear search. You start at the front and check each item in order."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here we check 3, then 9, then 7, and we stop. But if 7 were missing or last, we might need all 5 checks."
+    },
+    {
+     "block_id": "e302",
+     "say": "That is why linear search is O of n: as the list gets longer, the work can grow in direct proportion."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now binary search uses the fact that the list is sorted."
+    },
+    {
+     "block_id": "e303",
+     "say": "We look at the middle, 8. Since 7 is smaller, we throw away the whole right half. Then we check 3, keep only the right part, and reach 7."
+    },
+    {
+     "block_id": "e303",
+     "say": "The key is that each step removes about half the remaining list, so the number of checks grows much more slowly: O of log n."
+    },
+    {
+     "block_id": "e304",
+     "say": "So notice the pattern. Linear search pays for extra items one by one, but binary search only needs a few extra steps when the list gets much bigger."
+    },
+    {
+     "block_id": "e304",
+     "say": "That's why O of log n scales better than O of n for this task."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Common Big-O shapes",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Common Big-O shapes",
+     "lines": [
+      "O(1)  constant work",
+      "O(log n)  halve the problem",
+      "O(n)  one pass through items",
+      "O(n²)  all pairs / nested loops"
+     ],
+     "marks": [
+      {
+       "text": "O(log n)  halve the problem",
+       "color": "blue"
+      },
+      {
+       "text": "O(n²)  all pairs / nested loops",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "O(1) and O(log n)",
+     "lines": [
+      "O(1): read first item",
+      "same amount of work",
+      "O(log n): binary search",
+      "cut choices about in half"
+     ],
+     "marks": [
+      {
+       "text": "same amount of work",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "O(1)",
+      "right": "O(log n)",
+      "rows": [
+       [
+        "read first item",
+        "binary search"
+       ],
+       [
+        "constant work",
+        "halve each time"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "O(n) and O(n²)",
+     "lines": [
+      "O(n): check each item once",
+      "list search, one by one",
+      "O(n²): compare every pair",
+      "nested loops over all items"
+     ],
+     "marks": [
+      {
+       "text": "O(n): check each item once",
+       "color": "green"
+      },
+      {
+       "text": "nested loops over all items",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "O(n)",
+      "right": "O(n²)",
+      "rows": [
+       [
+        "one pass",
+        "nested loops"
+       ],
+       [
+        "each item once",
+        "all pairs"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Key picture",
+     "lines": [
+      "bigger n → compare growth",
+      "slowest growth scales best",
+      "O(1), O(log n), O(n), O(n²)"
+     ],
+     "marks": [
+      {
+       "text": "slowest growth scales best",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's name the main shapes you’ll see again and again. Big-O is about how the amount of work grows when the input gets bigger, and these four patterns cover many common algorithms."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, O of one means the work stays about the same no matter how large the input is. For example, reading the first item of a list is still one quick action whether the list has ten items or ten million."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice O of log n grows very slowly, because each step throws away about half the remaining possibilities. Binary search works this way on a sorted list."
+    },
+    {
+     "block_id": "e203",
+     "say": "Next, O of n means the work grows in direct proportion to the number of items. If the list doubles, a one-by-one scan can take about twice as many checks."
+    },
+    {
+     "block_id": "e203",
+     "say": "O of n squared is much heavier. It often appears when one loop sits inside another, so each item is compared with many others."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here’s the trick: don’t treat these as fancy labels to memorize. Treat them as growth shapes, and ask which shape rises more gently as n gets large."
+    },
+    {
+     "block_id": "e204",
+     "say": "That is what lets us compare algorithms before we even measure exact running time."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 176096,
+  "total_cost_cny": 0.603825
+ },
+ "seconds": 176.1
+}

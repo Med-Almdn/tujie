@@ -1,0 +1,779 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 214082,
+ "first_sound": 2.4,
+ "lesson": {
+  "title": "How vaccines train your immune system",
+  "goal": "You'll understand how a vaccine gives your immune system a safe practice round so it can respond much faster to the real germ.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A safe practice round",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What part of the germ is shown",
+    "purpose": "definition",
+    "plan": "Explain antigen as the recognizable piece, like a photo on a wanted poster. Show that vaccines may use a weakened germ, an inactivated germ, a protein piece, or instructions such as mRNA that let cells make one harmless piece for a short time."
+   },
+   {
+    "id": "b3",
+    "title": "What happens inside your body",
+    "purpose": "example",
+    "plan": "Walk through the sequence: antigen enters, immune cells notice it, helper T cells coordinate, B cells make antibodies, some T cells kill infected cells, then memory B and T cells remain. Use a simple cause-and-effect chain rather than biochemical detail."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up two classic confusions: a vaccine cannot give you the full disease when it contains only a harmless piece or killed germ, and getting mild fever or soreness is usually a sign the immune system is reacting, not the disease itself. Also note that protection is not perfect but usually makes illness milder."
+   },
+   {
+    "id": "b5",
+    "title": "Why boosters matter",
+    "purpose": "summary",
+    "plan": "Explain that immune memory can fade and germs can change, so a booster is a reminder lesson that raises antibody levels and refreshes memory. End with one sentence: vaccines safely preview a germ so your immune system can respond faster and stronger later."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Two common mix-ups",
+     "lines": [
+      "Harmless piece ≠ full disease",
+      "Killed germ cannot multiply",
+      "mRNA = short-lived instructions"
+     ],
+     "marks": [
+      {
+       "text": "Harmless piece ≠ full disease",
+       "color": "pink"
+      },
+      {
+       "text": "Killed germ cannot multiply",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Why you may feel something",
+     "lines": [
+      "Sore arm, mild fever, tiredness",
+      "Usually immune system reacting",
+      "Not the disease itself"
+     ],
+     "marks": [
+      {
+       "text": "Usually immune system reacting",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "vaccine",
+       "immune response",
+       "fever/soreness"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "What protection really means",
+     "lines": [
+      "Protection is not perfect",
+      "Infection can still happen",
+      "But illness is often milder",
+      "Lower risk of severe disease"
+     ],
+     "marks": [
+      {
+       "text": "But illness is often milder",
+       "color": "yellow"
+      },
+      {
+       "text": "Lower risk of severe disease",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up the big confusion. A vaccine that contains only a piece of a germ, or a killed germ, does not have the full working germ needed to cause that disease."
+    },
+    {
+     "block_id": "e401",
+     "say": "And with mRNA vaccines, the shot gives short-lived instructions to make one harmless piece for a short time, not the whole virus."
+    },
+    {
+     "block_id": "e402",
+     "say": "So why do some people feel achy or get a mild fever? That's usually the immune system switching on and sending signals, which can make you feel under the weather for a short time."
+    },
+    {
+     "block_id": "e402",
+     "say": "A sore arm, tiredness, or a mild fever is different from the disease itself."
+    },
+    {
+     "block_id": "e403",
+     "say": "Here's the other mistake: vaccinated does not mean invincible. Sometimes the germ still gets in, especially if memory has faded or the germ has changed."
+    },
+    {
+     "block_id": "e403",
+     "say": "But because the immune system recognizes it faster, the illness is often milder and the risk of severe disease is much lower."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Why boosters matter",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Why boosters matter",
+     "lines": [
+      "Memory can fade over time",
+      "Some germs change",
+      "Booster = reminder lesson"
+     ],
+     "marks": [
+      {
+       "text": "Booster = reminder lesson",
+       "color": "yellow"
+      },
+      {
+       "text": "Memory can fade over time",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "time passes",
+       "memory weakens",
+       "booster reminds"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What a booster does",
+     "lines": [
+      "Antibodies rise again",
+      "Memory B cells refresh",
+      "Memory T cells refresh",
+      "Faster response next time"
+     ],
+     "marks": [
+      {
+       "text": "Antibodies rise again",
+       "color": "green"
+      },
+      {
+       "text": "Faster response next time",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "before booster",
+       "after booster"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       1.0,
+       4.0
+      ],
+      "unit": "relative level",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Big picture",
+     "lines": [
+      "Safe preview of a germ",
+      "Then faster, stronger defense later"
+     ],
+     "marks": [
+      {
+       "text": "faster, stronger defense later",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's finish the story with boosters. Immune memory is powerful, but it does not always stay equally strong forever, and some germs change enough to look a bit different."
+    },
+    {
+     "block_id": "e501",
+     "say": "So a booster acts like a reminder lesson. It shows the immune system the target again before the real germ causes trouble."
+    },
+    {
+     "block_id": "e502",
+     "say": "First, antibody levels go back up, so there is more early protection ready to work. Second, memory B and T cells are refreshed, which helps the body react more quickly and more strongly."
+    },
+    {
+     "block_id": "e502",
+     "say": "That does not mean perfect protection every time, but it usually improves your odds and can make illness milder."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here is the whole idea in one sentence: vaccines safely preview a germ so your immune system can respond faster and stronger later."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What part of the germ is shown",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Antigen = the part recognized",
+     "lines": [
+      "antigen = recognizable piece",
+      "like a wanted poster photo",
+      "immune system learns: “spot this”"
+     ],
+     "marks": [
+      {
+       "text": "antigen = recognizable piece",
+       "color": "blue"
+      },
+      {
+       "text": "wanted poster photo",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "germ",
+       "antigen",
+       "immune response"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Ways a vaccine can show it",
+     "lines": [
+      "weakened germ",
+      "killed or inactivated germ",
+      "one protein piece",
+      "mRNA instructions → make piece"
+     ],
+     "marks": [
+      {
+       "text": "mRNA instructions → make piece",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "weakened",
+       "killed",
+       "protein",
+       "mRNA"
+      ],
+      "center": "Vaccine",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "Concrete picture",
+     "lines": [
+      "real germ: many parts, can spread",
+      "vaccine: safe sample of target",
+      "enough to teach recognition"
+     ],
+     "marks": [
+      {
+       "text": "safe sample of target",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Real germ",
+      "right": "Vaccine",
+      "rows": [
+       [
+        "many parts",
+        "one target"
+       ],
+       [
+        "can spread",
+        "cannot spread fully"
+       ],
+       [
+        "causes illness",
+        "teaches recognition"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Key idea",
+     "lines": [
+      "The vaccine shows a target,",
+      "not a full dangerous attack."
+     ],
+     "marks": [
+      {
+       "text": "shows a target",
+       "color": "yellow"
+      },
+      {
+       "text": "not a full dangerous attack.",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now we zoom in on what the immune system is actually shown. An antigen is just the recognizable piece of a germ, like the face on a wanted poster."
+    },
+    {
+     "block_id": "e201",
+     "say": "The body does not need to study every detail. It mainly needs a clear target so it can learn what to spot later."
+    },
+    {
+     "block_id": "e202",
+     "say": "Vaccines can present that target in a few different ways. Some use a weakened germ, some use a killed or inactivated germ, some give only one protein piece, and some give instructions such as mRNA."
+    },
+    {
+     "block_id": "e202",
+     "say": "Those instructions do not become the whole germ. They only help your cells make one harmless piece for a short time."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here’s the key contrast. A real germ has many parts and can multiply, but a vaccine gives a safe sample of the target the immune system needs to recognize."
+    },
+    {
+     "block_id": "e203",
+     "say": "So the lesson is specific: learn this marker now, so the full response can start quickly later."
+    },
+    {
+     "block_id": "e204",
+     "say": "So that is the big idea for this board. A vaccine is showing the immune system what the germ looks like, in a much safer form than meeting the real infection first."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What happens inside your body",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Inside the body: the sequence",
+     "lines": [
+      "antigen enters body",
+      "immune cells notice it",
+      "response starts fast"
+     ],
+     "marks": [
+      {
+       "text": "antigen enters body",
+       "color": "blue"
+      },
+      {
+       "text": "immune cells notice it",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "antigen",
+       "immune cells",
+       "response"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Who organizes the response?",
+     "lines": [
+      "helper T cells coordinate",
+      "they signal other cells",
+      "B cells switch on"
+     ],
+     "marks": [
+      {
+       "text": "helper T cells coordinate",
+       "color": "yellow"
+      },
+      {
+       "text": "B cells switch on",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "noticed",
+       "helper T",
+       "B cells"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "The fighters",
+     "lines": [
+      "B cells make antibodies",
+      "some T cells kill infected cells",
+      "spread is limited"
+     ],
+     "marks": [
+      {
+       "text": "B cells make antibodies",
+       "color": "green"
+      },
+      {
+       "text": "some T cells kill infected cells",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "B cells",
+       "antibodies",
+       "block germ"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "What remains afterward",
+     "lines": [
+      "memory B cells stay",
+      "memory T cells stay",
+      "next time: faster, stronger"
+     ],
+     "marks": [
+      {
+       "text": "memory B cells stay",
+       "color": "blue"
+      },
+      {
+       "text": "next time: faster, stronger",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "first exposure",
+       "memory",
+       "quick defense"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now we can follow what happens after the vaccine goes in. First, the antigen, the recognizable piece, enters the body and nearby immune cells notice that it does not belong."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here’s the organizing step: helper T cells act like coordinators. They send signals that tell other immune cells what kind of response to build, including turning on B cells."
+    },
+    {
+     "block_id": "e303",
+     "say": "B cells then make antibodies, which stick to that antigen and help block the germ later. Some T cells also learn to destroy infected body cells, which helps stop the infection from spreading."
+    },
+    {
+     "block_id": "e304",
+     "say": "The most important result is memory. After the practice round, memory B cells and memory T cells remain, so when the real germ appears later, the body responds much faster and much more strongly."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 203039,
+  "total_cost_cny": 0.562282
+ },
+ "seconds": 203.1
+}

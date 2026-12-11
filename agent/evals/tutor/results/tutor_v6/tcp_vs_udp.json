@@ -1,0 +1,523 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 173871,
+ "first_sound": 3.0,
+ "lesson": {
+  "title": "When to choose UDP",
+  "goal": "You'll see that you pick UDP when waiting for perfect delivery hurts more than losing an occasional packet.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What trade-off are you making?",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Where UDP fits best",
+    "purpose": "example",
+    "plan": "Give 3 concrete use cases side by side: voice/video call, online gaming, and DNS lookup. For each, state why UDP helps: fresh data replaces old data, small delays hurt more than one lost packet, or the exchange is a quick request-reply."
+   },
+   {
+    "id": "b3",
+    "title": "What you give up",
+    "purpose": "mistake",
+    "plan": "Clear the common misunderstanding that UDP is 'better because faster.' Show a compare sketch: TCP gives ordering, retransmission, and flow/congestion handling; UDP gives almost none of that automatically. Mention that apps may need to add their own checks, retries, or timing logic."
+   },
+   {
+    "id": "b4",
+    "title": "A quick rule of thumb",
+    "purpose": "summary",
+    "plan": "End with a simple decision test: if you need every byte, use TCP; if old data becomes useless quickly, UDP is a strong fit. Include one contrast pair: video call vs software update, and finish with the one-sentence takeaway."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "A quick rule of thumb",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Decision test",
+     "lines": [
+      "Need every byte? → TCP",
+      "Old data expires fast? → UDP",
+      "Ask: wait, or move on?"
+     ],
+     "marks": [
+      {
+       "text": "Need every byte? → TCP",
+       "color": "blue"
+      },
+      {
+       "text": "Old data expires fast? → UDP",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Contrast pair",
+     "lines": [
+      "Video call: newest sound matters",
+      "1 late packet? skip it",
+      "Software update: every byte matters",
+      "1 missing packet? file breaks"
+     ],
+     "marks": [
+      {
+       "text": "Video call: newest sound matters",
+       "color": "green"
+      },
+      {
+       "text": "Software update: every byte matters",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Video call",
+      "right": "Update",
+      "rows": [
+       [
+        "late data useless",
+        "all bytes needed"
+       ],
+       [
+        "skip and continue",
+        "retry until complete"
+       ],
+       [
+        "UDP fit",
+        "TCP fit"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Rule of thumb",
+     "lines": [
+      "Perfect delivery needed → TCP",
+      "Freshness matters most → UDP",
+      "Pick by app goal, not speed"
+     ],
+     "marks": [
+      {
+       "text": "Pick by app goal, not speed",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now we can turn this into a quick test. If missing even one piece would break the result, choose TCP; if late data is already stale, UDP is often the better fit."
+    },
+    {
+     "block_id": "e401",
+     "say": "Here’s the real question: is it worse to wait, or worse to lose one packet and keep going?"
+    },
+    {
+     "block_id": "e402",
+     "say": "Take a video call first. If a packet arrives too late, playing it now is not helpful, so the app would rather skip it and stay in sync."
+    },
+    {
+     "block_id": "e402",
+     "say": "But for a software update, every byte has to arrive correctly. One missing chunk can corrupt the file, so waiting and retrying is the right trade-off."
+    },
+    {
+     "block_id": "e403",
+     "say": "So the rule of thumb is simple: TCP for completeness, UDP for freshness. Don’t choose UDP just because it sounds faster; choose it when old data loses value quickly."
+    },
+    {
+     "block_id": "e403",
+     "say": "That’s the takeaway: pick UDP when timeliness matters more than perfect delivery."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Where UDP fits best",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Where UDP fits best",
+     "lines": [
+      "Voice/video call",
+      "new sound/frame beats old one",
+      "late packet = useless"
+     ],
+     "marks": [
+      {
+       "text": "late packet = useless",
+       "color": "yellow"
+      },
+      {
+       "text": "Voice/video call",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Online gaming",
+     "lines": [
+      "player position updates",
+      "delay hurts aim and timing",
+      "next update replaces last"
+     ],
+     "marks": [
+      {
+       "text": "delay hurts aim and timing",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "move",
+       "send",
+       "next move"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "DNS lookup",
+     "lines": [
+      "ask: where is example.com?",
+      "one quick reply wanted",
+      "small request ↔ small response"
+     ],
+     "marks": [
+      {
+       "text": "one quick reply wanted",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "C",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "C",
+        "to": "S",
+        "label": "ask",
+        "style": "arrow"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "label": "IP",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Pattern to spot",
+     "lines": [
+      "UDP fits when speed matters most",
+      "old data expires fast",
+      "or it is quick request-reply"
+     ],
+     "marks": [
+      {
+       "text": "UDP fits when speed matters most",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put this into real situations. First, think about a voice or video call: if one packet arrives too late, the conversation has already moved on, so fresh data matters more than perfect delivery."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now notice the same pattern in online games. If your position update is delayed, the game feels laggy, and one newer update usually makes the older missing one much less important."
+    },
+    {
+     "block_id": "e203",
+     "say": "DNS is a bit different. It is usually just a short question and a short answer, so UDP works well because the exchange is quick and simple, without the overhead of setting up a full connection first."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here's the pattern: choose UDP when waiting is more damaging than losing an occasional packet. That is why it shows up in calls, games, and many quick lookups."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What you give up",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "callout",
+     "heading": "UDP is not just “better”",
+     "lines": [
+      "Faster can mean less built-in help",
+      "UDP trades features for low delay",
+      "Good fit only for some jobs"
+     ],
+     "marks": [
+      {
+       "text": "UDP trades features for low delay",
+       "color": "yellow"
+      },
+      {
+       "text": "Faster can mean less built-in help",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "What TCP gives you",
+     "lines": [
+      "ordered delivery",
+      "retransmit lost packets",
+      "flow + congestion control"
+     ],
+     "marks": [
+      {
+       "text": "ordered delivery",
+       "color": "blue"
+      },
+      {
+       "text": "retransmit lost packets",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "TCP",
+      "right": "UDP",
+      "rows": [
+       [
+        "ordered",
+        "not built in"
+       ],
+       [
+        "retries",
+        "not built in"
+       ],
+       [
+        "flow control",
+        "little"
+       ],
+       [
+        "congestion handling",
+        "little"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "What UDP apps may add",
+     "lines": [
+      "sequence numbers",
+      "timeouts or retries",
+      "jitter buffer / timing"
+     ],
+     "marks": [
+      {
+       "text": "sequence numbers",
+       "color": "blue"
+      },
+      {
+       "text": "timeouts or retries",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Decision lens",
+     "lines": [
+      "Choose UDP when delay matters most",
+      "Choose TCP when every byte matters"
+     ],
+     "marks": [
+      {
+       "text": "Choose TCP when every byte matters",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now notice the common mistake: people hear faster and assume better. UDP is faster partly because it does much less for you automatically."
+    },
+    {
+     "block_id": "e301",
+     "say": "So the real question is not which protocol wins. It is whether your application can live without those extra protections."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here is the trade-off in one glance. TCP tries to keep data in order, resend what is lost, and slow down when the network is struggling."
+    },
+    {
+     "block_id": "e302",
+     "say": "UDP gives almost none of that by itself, which is why it can stay lightweight and quick."
+    },
+    {
+     "block_id": "e303",
+     "say": "If you choose UDP, the application often has to rebuild the parts it needs. For example, it may label packets with sequence numbers, decide when to retry, or smooth arrival times with timing logic."
+    },
+    {
+     "block_id": "e303",
+     "say": "That means UDP is not free performance. You are taking more responsibility in the app."
+    },
+    {
+     "block_id": "e304",
+     "say": "So that is the key idea: UDP is useful when waiting is worse than losing a packet. If missing data would break the job, TCP is usually the safer default."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 158766,
+  "total_cost_cny": 0.448477
+ },
+ "seconds": 158.8
+}
