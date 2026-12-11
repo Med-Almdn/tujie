@@ -182,8 +182,9 @@ def board_from(outline: BoardOutline, blocks: list[tuple[LessonBlock, list[str]]
 
 
 def stand_in(outline: BoardOutline, board: int) -> LessonBoard:
-    """When a board could not be written: its title and plan, so the lesson still holds."""
-    lines = [outline.plan] if outline.plan else [outline.title]
+    """When a board could not be written: its title, so the lesson still holds. Never its plan:
+    that is an instruction to the writer ("End with ..."), not something to show the learner."""
+    lines = [outline.title]
     block = LessonBlock(id=block_id(board, 1), kind="callout", lines=lines, marks=[])
     return LessonBoard(
         id=outline.id,
@@ -224,6 +225,11 @@ class BoardWriter:
                 complete=complete,
             )
         )
+
+    @property
+    def shown(self) -> bool:
+        """True once a block of this board has been sent to the app."""
+        return bool(self._blocks)
 
     async def grow(self, data: dict[str, Any] | None) -> None:
         """The board as far as it has been written (`data` is its partial JSON)."""
@@ -342,16 +348,23 @@ class LessonStep:
             buffer.append(chunk)
             await writer.grow(parse_partial("".join(buffer)))
 
-        data: dict[str, Any] | None
-        try:
-            completion = await self._gateway.stream(
-                "filler", self.board_messages(ctx, plan, writer.index), on_text=on_text
-            )
-            ctx.record(completion)
-            data = extract_object(completion.text)
-        except (ValueError, json.JSONDecodeError, TuJieError) as error:
-            ctx.notes.append(f"board {writer.index + 1} failed: {error}")
-            data = parse_partial("".join(buffer))
+        data: dict[str, Any] | None = None
+        # A board that fails (broken JSON, every model down) is asked for once more: boards 2+
+        # are written long before the voice reaches them, so there is time.
+        for attempt in (1, 2):
+            buffer.clear()
+            try:
+                completion = await self._gateway.stream(
+                    "filler", self.board_messages(ctx, plan, writer.index), on_text=on_text
+                )
+                ctx.record(completion)
+                data = extract_object(completion.text)
+                break
+            except (ValueError, json.JSONDecodeError, TuJieError) as error:
+                ctx.notes.append(f"board {writer.index + 1} failed (try {attempt}): {error}")
+                data = parse_partial("".join(buffer))
+                if writer.shown:  # blocks already on screen and spoken: keep them, no second try
+                    break
         return await writer.finish(data)
 
     async def _speak(
@@ -377,9 +390,13 @@ class LessonStep:
             voice = opening if index == 1 and opening else self._voice(ctx, bus, writer.outline.id)
             if voice is None:
                 return
-            while (item := await writer.lines.get()) is not None:
-                voice.say(*item)
-            clip = await voice.result()
+            try:
+                while (item := await writer.lines.get()) is not None:
+                    voice.say(*item)
+                clip = await voice.result()
+            except asyncio.CancelledError:
+                await asyncio.shield(stop(voice))  # its own task would go on speaking
+                raise
             if clip is not None:
                 await self._finish(ctx, bus, writer.outline.id, clip)
 

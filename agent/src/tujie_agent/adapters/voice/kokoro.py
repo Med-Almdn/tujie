@@ -280,6 +280,9 @@ class KokoroTts:
         except TimeoutError as error:
             stop.set()
             raise ModelTimeoutError("Kokoro timed out") from error
+        except asyncio.CancelledError:
+            stop.set()  # the thread finishes its sentence, then makes no more
+            raise
         except (ModelUnavailableError, ModelTimeoutError):
             raise
         except Exception as error:

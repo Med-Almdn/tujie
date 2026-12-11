@@ -95,9 +95,9 @@ def test_blocks_get_lesson_wide_ids_and_only_complete_ones_are_taken_while_writi
     assert blocks_from(data, 2, final=False) == []  # the only block may still be growing
 
 
-def test_a_board_that_failed_stands_in_with_its_plan() -> None:
+def test_a_board_that_failed_stands_in_with_its_title_never_its_plan() -> None:
     board = stand_in(BoardOutline(id="b3", title="Recap", purpose="summary", plan="Sum up."), 3)
-    assert board.blocks[0].id == "e301" and board.blocks[0].lines == ["Sum up."]
+    assert board.blocks[0].id == "e301" and board.blocks[0].lines == ["Recap"]
     assert board.beats[0].say == "Recap"
 
 
@@ -186,3 +186,16 @@ async def test_a_lesson_that_cannot_be_planned_fails_honestly_instead_of_restati
 
     assert any(isinstance(e, ErrorEvent) for e in recorder.events)
     assert not any(isinstance(e, LessonBoardEvent) for e in recorder.events)
+
+
+async def test_a_board_whose_reply_is_broken_is_asked_for_once_more() -> None:
+    settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
+    replies = _replies(settings, planner=[PLAN], filler=["not json", _board("A"), _board("B")])
+    container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
+
+    recorder, ctx = await _run(container, _request())
+
+    final = [e.board for e in recorder.events if isinstance(e, LessonBoardEvent) and e.complete]
+    assert len(final) == 2 and all(len(b.blocks) == 2 for b in final)  # no stand-in
+    assert len(clients[role_model(settings, "filler")].calls) == 3
+    assert any("(try 1)" in note for note in ctx.notes)

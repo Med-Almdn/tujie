@@ -70,6 +70,11 @@ class RequestHub:
         return event
 
     def _launch(self, ctx: RequestContext) -> str:
+        # One learner, one answer at a time: a new request stops the ones still running (a
+        # lesson keeps writing boards and making its voice for minutes otherwise, and its CPU
+        # use slows the new one's start).
+        for running in list(self._tasks):
+            running.cancel()
         queue: asyncio.Queue[StreamEvent] = asyncio.Queue()
         self._queues[ctx.request_id] = queue
         self._remember(ctx)
