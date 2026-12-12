@@ -5,13 +5,13 @@ Judge: gemini-3.1-pro-preview. Scores 1-5 (rubric.md).
 | Criterion | Score | tutor_v9 |
 |---|---|---|
 | depth | 5.0 | 4.95 |
-| example | 4.8 | 4.8 |
-| visual_value | 4.3 | 4.3 |
-| visual_correct | 4.55 | 4.6 |
+| example | 4.85 | 4.8 |
+| visual_value | 4.55 | 4.3 |
+| visual_correct | 4.65 | 4.6 |
 | beyond_screen | 5.0 | 5.0 |
 | voice_human | 4.9 | 4.8 |
-| pace | 4.85 | 4.6 |
-| overall | 4.77 | 4.72 |
+| pace | 4.9 | 4.6 |
+| overall | 4.84 | 4.72 |
 
 | Case | depth | example | visual_value | visual_correct | beyond_screen | voice_human | pace | Weakest point |
 |---|---|---|---|---|---|---|---|---|
@@ -22,16 +22,16 @@ Judge: gemini-3.1-pro-preview. Scores 1-5 (rubric.md).
 | neural_network | 5 | 5 | 5 | 5 | 5 | 5 | 5 | The worked example simplifies the neuron by omitting the activation function mentioned in the text, which could leave the learner wondering how it affects the math. |
 | results_table | 5 | 5 | 4 | 5 | 5 | 5 | 5 | A scatter plot of parameters versus accuracy would show the lack of correlation more instantly than a sorted table. |
 | softmax_code | 5 | 5 | 5 | 5 | 5 | 5 | 5 | The 'Check your understanding' section asks a question but immediately answers it in the narration, making it a rhetorical example rather than a true interactive check. |
-| tcp_handshake | 5 | 5 | 2 | 3 | 5 | 5 | 5 | The visuals rely entirely on text tables instead of standard network sequence diagrams, and the quiz confusingly implies the server considers the connection 'ready' before receiving the final ACK, which is incorrect for TCP. |
 | tcp_vs_udp | 5 | 5 | 4 | 5 | 5 | 5 | 5 | The visuals rely heavily on text tables; adding a timeline diagram showing packets arriving, getting lost, and either stalling (TCP) or skipping (UDP) would make the core concept instantly visible. |
 | sky_blue | 5 | 2 | 5 | 5 | 5 | 5 | 5 | Include an everyday analogy, like a small boat being tossed by short ripples but riding smoothly over long swells, to make the wavelength-dependent scattering tangible. |
 | derivative | 5 | 5 | 5 | 5 | 5 | 4 | 5 | The summary refers back to a 'car' and a 'speedometer', but the earlier numerical example explicitly introduced the moving object as a 'ball', creating a minor continuity error. |
 | compound_interest | 5 | 5 | 5 | 5 | 5 | 5 | 5 | Introducing the formula for monthly compounding on the final summary board adds a bit of unnecessary complexity right as the learner is trying to consolidate the main concept. |
 | recursion | 5 | 5 | 5 | 5 | 5 | 4 | 4 | The narration starts abruptly with 'Now let's try this on factorial', missing a brief introductory sentence to frame what recursion is before diving into the example. |
-| photosynthesis | 5 | 4 | 2 | 5 | 5 | 5 | 4 | The visuals rely on text-based chains and tables; a spatial diagram of the Calvin cycle would make the dense carbon-counting math much easier to follow. |
 | conditional_probability | 5 | 5 | 4 | 5 | 5 | 5 | 5 | While the bar charts show the numerical reduction well, adding a Venn diagram would be the most intuitive way to visually show B becoming the new 'whole' and the intersection of A and B. |
 | rome | 5 | 5 | 4 | 5 | 5 | 5 | 5 | Adding a map would greatly enhance the explanation, as geographical locations like the Rhine, Danube, Carthage, and Constantinople are crucial to understanding the empire's vulnerabilities. |
 | pythagoras | 5 | 5 | 5 | 4 | 5 | 5 | 5 | In the final board, the narration explicitly mentions the large square sitting on the hypotenuse, but this polygon is missing from the drawing. |
 | vaccine | 5 | 5 | 5 | 4 | 5 | 5 | 5 | In the final summary board, the math for the 'with memory' curve asymptotes to the same maximum height (10) as the 'no memory' curve, contradicting the narration that it reaches a higher level. |
 | winter_cold | 5 | 5 | 5 | 4 | 5 | 5 | 5 | The ray diagram in the second board is missing the line segments for the slanted rays, making it impossible to visually compare the spread of light against the direct rays. |
 | big_o | 5 | 5 | 5 | 5 | 5 | 5 | 5 | The table in Board 2 shows O(1) taking exactly 1 step; it would be helpful to clarify that O(1) means a constant number of steps, not strictly one. |
+| tcp_handshake | 5 | 5 | 5 | 5 | 5 | 5 | 5 | Adding the sequence and acknowledgment numbers directly onto the arrows in the diagrams would make the visuals even more powerful. |
+| photosynthesis | 5 | 5 | 4 | 5 | 5 | 5 | 5 | While the conceptual diagrams are helpful, adding a spatial diagram of a chloroplast showing where the light reactions and Calvin cycle occur would help ground the abstract steps in a physical space. |

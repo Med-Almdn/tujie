@@ -69,16 +69,6 @@
   "pace": 5,
   "weakest": "The 'Check your understanding' section asks a question but immediately answers it in the narration, making it a rhetorical example rather than a true interactive check."
  },
- "tcp_handshake": {
-  "depth": 5,
-  "example": 5,
-  "visual_value": 2,
-  "visual_correct": 3,
-  "beyond_screen": 5,
-  "voice_human": 5,
-  "pace": 5,
-  "weakest": "The visuals rely entirely on text tables instead of standard network sequence diagrams, and the quiz confusingly implies the server considers the connection 'ready' before receiving the final ACK, which is incorrect for TCP."
- },
  "tcp_vs_udp": {
   "depth": 5,
   "example": 5,
@@ -128,16 +118,6 @@
   "voice_human": 4,
   "pace": 4,
   "weakest": "The narration starts abruptly with 'Now let's try this on factorial', missing a brief introductory sentence to frame what recursion is before diving into the example."
- },
- "photosynthesis": {
-  "depth": 5,
-  "example": 4,
-  "visual_value": 2,
-  "visual_correct": 5,
-  "beyond_screen": 5,
-  "voice_human": 5,
-  "pace": 4,
-  "weakest": "The visuals rely on text-based chains and tables; a spatial diagram of the Calvin cycle would make the dense carbon-counting math much easier to follow."
  },
  "conditional_probability": {
   "depth": 5,
@@ -198,5 +178,25 @@
   "voice_human": 5,
   "pace": 5,
   "weakest": "The table in Board 2 shows O(1) taking exactly 1 step; it would be helpful to clarify that O(1) means a constant number of steps, not strictly one."
+ },
+ "tcp_handshake": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 5,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "Adding the sequence and acknowledgment numbers directly onto the arrows in the diagrams would make the visuals even more powerful."
+ },
+ "photosynthesis": {
+  "depth": 5,
+  "example": 5,
+  "visual_value": 4,
+  "visual_correct": 5,
+  "beyond_screen": 5,
+  "voice_human": 5,
+  "pace": 5,
+  "weakest": "While the conceptual diagrams are helpful, adding a spatial diagram of a chloroplast showing where the light reactions and Calvin cycle occur would help ground the abstract steps in a physical space."
  }
 }
