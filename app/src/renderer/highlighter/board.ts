@@ -183,6 +183,9 @@ interface Built {
 }
 
 let built: Built | null = null;
+/** Lesson boards whose writing has been seen, by board (id and title): when one is drawn again
+ * (back to it, the board reopened, the app reopened) it is whole and still, not written again. */
+const seenBoards = new Set<string>();
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text = ""): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -682,6 +685,7 @@ export function drawBoard(
   viewport: { width: number; height: number },
   avoid: OverlayRect[],
   compact = false,
+  still = false,
 ): boolean {
   if (!board) {
     clearBoard(layer);
@@ -689,8 +693,13 @@ export function drawBoard(
   }
   const rect = boardRect(viewport, avoid, compact);
   compactNow = compact;
+  const seenKey = board.deck ? `${board.deck.boardId}|${board.title}` : "";
+  let isStill = still;
   if (!built || built.key !== boardKey(board, rect)) {
-    if (!built || !grow(built, board, rect)) built = build(board, rect, layer, built);
+    if (!built || !grow(built, board, rect)) {
+      built = build(board, rect, layer, built);
+      isStill ||= seenBoards.has(seenKey);
+    }
   }
   let start = 0; // blocks shown together (no voice, or a replay) start a moment apart
   for (const block of board.blocks) {
@@ -700,10 +709,13 @@ export function drawBoard(
     div.classList.toggle("past", block.shown && !block.active && board.blocks.some((b) => b.active));
     if (block.shown && !built.written.has(block.id)) {
       built.written.add(block.id);
-      write(div, start);
-      start += 350;
+      if (!isStill) {
+        write(div, start);
+        start += 350;
+      }
     }
   }
+  if (seenKey && board.blocks.some((b) => b.shown)) seenBoards.add(seenKey);
   return true;
 }
 

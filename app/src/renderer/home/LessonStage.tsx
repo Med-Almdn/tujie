@@ -149,7 +149,7 @@ export function LessonStage(props: {
     const el = layer.current;
     if (!el || scale === null) return;
     setDeckNav({ go, hover: () => undefined, toggle: () => void toggleRef.current() });
-    drawBoard(el, scene, SCREEN, []);
+    drawBoard(el, scene, SCREEN, [], false, at === null); // not played: whole and still
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `go` only reads `count`
   }, [scene, scale !== null]);
 
