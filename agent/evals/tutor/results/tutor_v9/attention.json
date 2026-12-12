@@ -1,0 +1,765 @@
+{
+ "input": {
+  "selected_text": "Attention weights are computed by taking the dot product of the query with each key, scaling the result by the square root of the key dimension, and applying a softmax function. The weights are then used to compute a weighted sum of the values."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 253683,
+ "first_sound": 4.3,
+ "lesson": {
+  "title": "How attention turns similarity into a weighted mix",
+  "goal": "You'll see how a query uses keys to decide what matters, and why the result is a weighted sum of values.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The matching idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "From scores to weights",
+    "purpose": "definition",
+    "plan": "Explain the full pipeline once: dot products make raw scores, divide by √d_k to keep them from getting too large, then softmax turns them into positive weights that add to 1. Use a formula sketch for softmax(QK^T/√d_k)V and mention that scaling helps avoid overly peaky softmax when vector size grows."
+   },
+   {
+    "id": "b3",
+    "title": "Work one through",
+    "purpose": "worked_example",
+    "plan": "Use a tiny numeric example with one query and three keys whose dot-product scores are 2, 1, 0. After scaling, keep the same numbers by choosing d_k = 1 for simplicity, then apply softmax approximately: 0.67, 0.24, 0.09. Pair these with values 10, 4, and 0, and compute the weighted sum: 0.67×10 + 0.24×4 + 0.09×0 ≈ 7.7. Emphasize that the output is a blend, not just picking one value."
+   },
+   {
+    "id": "b4",
+    "title": "What if one score doubles?",
+    "purpose": "check",
+    "plan": "Ask: if the raw scores change from [2, 1, 0] to [4, 1, 0], what happens to the weights and output? The answer: softmax becomes more concentrated on the first value, so the first weight increases and the output moves closer to 10. Contrast this with a common wrong guess that everything simply doubles."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence picture",
+    "purpose": "summary",
+    "plan": "Sum up the mechanism in one flow: query compares to keys, softmax turns similarities into attention weights, and those weights mix the values into one context-aware output. Keep it short and tie back to the note-label analogy from board 1."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "From scores to weights",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Step 1: raw scores",
+     "lines": [
+      "score = query · key, one per key",
+      "bigger dot product → better match"
+     ],
+     "marks": [
+      {
+       "text": "bigger dot product",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Step 2: scale",
+     "lines": [
+      "divide each score by √d_k",
+      "d_k = length of the key vector",
+      "longer vector → bigger scores",
+      "huge scores → one weight ≈ 1"
+     ],
+     "marks": [
+      {
+       "text": "divide each score by √d_k",
+       "color": "yellow"
+      },
+      {
+       "text": "huge scores → one weight ≈ 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Step 3: softmax",
+     "lines": [
+      "e^score → always positive",
+      "divide by the total → weights add to 1"
+     ],
+     "marks": [
+      {
+       "text": "weights add to 1",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "exp(x)",
+        "label": "e^x"
+       }
+      ],
+      "x_range": [
+       -2.0,
+       3.0
+      ],
+      "y_range": null,
+      "x_label": "score",
+      "y_label": "e^score",
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 1.0,
+        "label": "score 0 → 1"
+       },
+       {
+        "name": "B",
+        "x": 1.0,
+        "y": 2.718,
+        "label": "score 1 → 2.7"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "The whole pipeline",
+     "lines": [
+      "scores pick the weights",
+      "weights mix the values"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "\\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V",
+      "parts": [
+       {
+        "symbol": "Q",
+        "meaning": "queries"
+       },
+       {
+        "symbol": "K",
+        "meaning": "keys"
+       },
+       {
+        "symbol": "V",
+        "meaning": "values"
+       },
+       {
+        "symbol": "d_k",
+        "meaning": "key length"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's see how a match becomes a number. For each key, we take its dot product with the query."
+    },
+    {
+     "block_id": "e201",
+     "say": "A bigger dot product means that key points the same way as the query, so it is a better match."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next we divide every score by the square root of d k, the key length."
+    },
+    {
+     "block_id": "e202",
+     "say": "A longer vector adds up more terms, so raw scores grow with size. Huge scores make softmax too peaky, with one weight near 1 and the rest near 0. Dividing keeps it gentle."
+    },
+    {
+     "block_id": "e203",
+     "say": "Then softmax. It raises e to each score, so every value becomes positive, and a higher score gets a larger value."
+    },
+    {
+     "block_id": "e203",
+     "say": "Finally it divides by the total, so the weights add up to 1."
+    },
+    {
+     "block_id": "e204",
+     "say": "All together, it is one line: softmax of Q K transpose over root d k, times V."
+    },
+    {
+     "block_id": "e204",
+     "say": "The scores decide the weights, and the weights decide how much of each value goes into the output."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence picture",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The whole flow",
+     "lines": [
+      "query meets every key → scores",
+      "softmax → weights, all > 0, sum = 1",
+      "weights mix the values → output"
+     ],
+     "marks": [
+      {
+       "text": "sum = 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Query · keys",
+       "Scores",
+       "Softmax",
+       "Mixed values"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Back to the note labels",
+     "lines": [
+      "query = what I am looking for",
+      "key = the label on each note",
+      "value = what the note says"
+     ],
+     "marks": [
+      {
+       "text": "label on each note",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "Our example, one more look",
+     "lines": [
+      "scores 2, 1, 0 → weights 0.67, 0.24, 0.09",
+      "values 10, 4, 0 → output ≈ 7.7"
+     ],
+     "marks": [
+      {
+       "text": "output ≈ 7.7",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "value 10",
+       "value 4",
+       "value 0"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       67.0,
+       24.0,
+       9.0
+      ],
+      "unit": "% weight",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Query scores keys → softmax makes weights → weights blend values"
+     ],
+     "marks": [
+      {
+       "text": "weights blend values",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's fit the whole mechanism into one flow."
+    },
+    {
+     "block_id": "e501",
+     "say": "The query meets every key and gets one score per key. Softmax turns those scores into positive weights that add up to 1. Then those weights decide how much of each value goes into the output."
+    },
+    {
+     "block_id": "e502",
+     "say": "Remember the notes with labels. The query is what you're looking for, each key is a label, and each value is what's written on the note."
+    },
+    {
+     "block_id": "e502",
+     "say": "The analogy bends in one place. You wouldn't open just one note. Attention reads all of them, and takes more from the notes whose labels match best."
+    },
+    {
+     "block_id": "e503",
+     "say": "Here is the same example. The best-matching key gave 67 percent of the weight to the value 10, and the others gave less."
+    },
+    {
+     "block_id": "e503",
+     "say": "The output, about 7.7, sits between the values. It is a blend, not one pick."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the point in one sentence: attention compares a query to every key, turns those similarities into weights with softmax, and uses the weights to blend the values into one output."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Work one through",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "One query, three keys",
+     "lines": [
+      "scores (query · key): 2, 1, 0",
+      "values: 10, 4, 0",
+      "d_k = 1 → √d_k = 1"
+     ],
+     "marks": [
+      {
+       "text": "√d_k = 1",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Scores to weights",
+     "lines": [
+      "scaled scores: 2, 1, 0",
+      "e², e¹, e⁰ ≈ 7.39, 2.72, 1",
+      "sum ≈ 11.11",
+      "weights ≈ 0.67, 0.24, 0.09",
+      "check: 0.67 + 0.24 + 0.09 = 1"
+     ],
+     "marks": [
+      {
+       "text": "0.67, 0.24, 0.09",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Mix the values",
+     "lines": [
+      "0.67 × 10 = 6.7",
+      "0.24 × 4 = 0.96",
+      "0.09 × 0 = 0",
+      "6.7 + 0.96 + 0 ≈ 7.7"
+     ],
+     "marks": [
+      {
+       "text": "6.7 + 0.96 + 0 ≈ 7.7",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "10 × 0.67",
+       "4 × 0.24",
+       "0 × 0.09"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       6.7,
+       0.96,
+       0.0
+      ],
+      "unit": "in output",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "A blend, not a pick",
+     "lines": [
+      "output 7.7 ≠ 10, the top value",
+      "key 2 still adds 0.96",
+      "the best key leads, the others still count"
+     ],
+     "marks": [
+      {
+       "text": "output 7.7 ≠ 10, the top value",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's run the numbers. One query meets three keys, and the dot products give scores of 2, 1 and 0. Each key carries a value: 10, 4 and 0."
+    },
+    {
+     "block_id": "e301",
+     "say": "We pick d k equal to 1, so dividing by the square root changes nothing."
+    },
+    {
+     "block_id": "e302",
+     "say": "Softmax first raises e to each score, giving about 7.4, 2.7 and 1. Those add up to about 11.1."
+    },
+    {
+     "block_id": "e302",
+     "say": "Divide each by 11.1 and you get 0.67, 0.24 and 0.09. They add to 1, as weights should."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now weight each value. Ten times 0.67 is 6.7. Four times 0.24 is 0.96, and zero times 0.09 is zero."
+    },
+    {
+     "block_id": "e303",
+     "say": "Add them up and the output is about 7.7."
+    },
+    {
+     "block_id": "e304",
+     "say": "Notice that 7.7 is not 10. Attention did not just grab the best match."
+    },
+    {
+     "block_id": "e304",
+     "say": "The first key leads, but the second still pulls the output toward its value. The result is a blend."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "What if one score doubles?",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Your guess",
+     "lines": [
+      "Raw scores: [2, 1, 0] → [4, 1, 0]",
+      "Values stay 10, 4, 0",
+      "What happens to the weights and the output?"
+     ],
+     "marks": [
+      {
+       "text": "[4, 1, 0]",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Run softmax on [4, 1, 0]",
+     "lines": [
+      "e⁴ ≈ 54.6, e¹ ≈ 2.7, e⁰ = 1",
+      "sum ≈ 58.3",
+      "weights ≈ 0.94, 0.05, 0.02",
+      "0.94×10 + 0.05×4 + 0.02×0 ≈ 9.5"
+     ],
+     "marks": [
+      {
+       "text": "≈ 9.5",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Before and after",
+     "lines": [
+      "Bigger gap → softmax amplifies it",
+      "First weight takes almost everything"
+     ],
+     "marks": [
+      {
+       "text": "amplifies",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "",
+        "before",
+        "after"
+       ],
+       [
+        "scores",
+        "2, 1, 0",
+        "4, 1, 0"
+       ],
+       [
+        "weights",
+        "0.67, 0.24, 0.09",
+        "0.94, 0.05, 0.02"
+       ],
+       [
+        "output",
+        "≈ 7.7",
+        "≈ 9.5"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "The wrong guess",
+     "lines": [
+      "Not \"everything doubles\"",
+      "Doubling would give output ≈ 15",
+      "Weights add to 1 → output stays between 0 and 10"
+     ],
+     "marks": [
+      {
+       "text": "output stays between 0 and 10",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test your intuition. We keep the same three values, 10, 4 and 0, but the first raw score doubles from 2 to 4, while the other two stay at 1 and 0."
+    },
+    {
+     "block_id": "e401",
+     "say": "What happens to the attention weights, and what happens to the output? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: the first weight grows and the output moves closer to 10."
+    },
+    {
+     "block_id": "e402",
+     "say": "To see it, take the exponential of each score. We get about 54.6, 2.7 and 1, which add up to about 58.3."
+    },
+    {
+     "block_id": "e402",
+     "say": "Dividing each by that sum gives weights near 0.94, 0.05 and 0.02. The blend is then about 9.4 plus 0.2, so roughly 9.5."
+    },
+    {
+     "block_id": "e403",
+     "say": "Side by side, the first score doubled, but its weight went from 0.67 to 0.94. Softmax exponentiates the scores, so a larger gap gets amplified."
+    },
+    {
+     "block_id": "e403",
+     "say": "The other two weights shrink, because all three must still share a total of 1."
+    },
+    {
+     "block_id": "e404",
+     "say": "A common guess is that everything simply doubles, which would push the output to about 15. That can't happen. The weights add up to 1, so the output is a blend and can never leave the range of the values, 0 to 10."
+    },
+    {
+     "block_id": "e404",
+     "say": "What changes is the shape of the blend: one score pulls it toward its value."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 114920,
+  "total_cost_cny": 1.75585
+ },
+ "seconds": 116.0
+}

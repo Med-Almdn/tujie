@@ -1,0 +1,949 @@
+{
+ "input": {
+  "question": "Why did the Western Roman Empire fall?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 261861,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "Why the Western Roman Empire fell",
+  "goal": "You'll see that the West didn't collapse from one cause, but from a chain: weaker money and armies, more internal chaos, and outside pressure it could no longer absorb.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Not one blow, but a slow breakdown",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What weakened the West from inside",
+    "purpose": "definition",
+    "plan": "Explain the main internal problems as a connected system: shrinking tax base, reliance on big landowners, inflation and money troubles, expensive frontier defense, and repeated civil wars. Make clear that civil war uses the same soldiers and money that should defend the borders."
+   },
+   {
+    "id": "b3",
+    "title": "Pressure from outside",
+    "purpose": "example",
+    "plan": "Show specific groups and events: Goths pushed by the Huns, the sack of Rome in 410, Vandals taking North Africa in 439, and the loss of that rich province cutting tax grain and revenue. Emphasize that migrations and invasions hit harder because the West was already strained."
+   },
+   {
+    "id": "b4",
+    "title": "Check the chain",
+    "purpose": "check",
+    "plan": "Ask: which hurts the Western Empire more, and why: A) one raid on Italy, or B) losing North Africa while emperors keep fighting civil wars? Answer: B, because it removes revenue and grain and also keeps the army divided, making future attacks harder to resist."
+   },
+   {
+    "id": "b5",
+    "title": "Why the East survived longer",
+    "purpose": "mistake",
+    "plan": "Address the common misunderstanding that 'Rome fell' means the whole Roman Empire vanished at once. Compare West and East briefly: the Eastern Empire had richer cities, stronger tax collection, and a more defensible center at Constantinople, so it survived as the Byzantine Empire."
+   },
+   {
+    "id": "b6",
+    "title": "The end in 476",
+    "purpose": "summary",
+    "plan": "End with Romulus Augustulus being deposed in 476 as a symbol, not the whole story. State clearly that the West fell because long-term internal weakening and political fragmentation made external pressures decisive."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "What weakened the West from inside",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Where the money went",
+     "lines": [
+      "Big landowners → paid few taxes",
+      "Fewer taxpayers → shrinking tax base",
+      "Less silver in coins → inflation"
+     ],
+     "marks": [
+      {
+       "text": "shrinking tax base",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "The bill stayed high",
+     "lines": [
+      "Long frontier: Rhine and Danube",
+      "Army = biggest expense",
+      "Unpaid soldiers follow their generals"
+     ],
+     "marks": [
+      {
+       "text": "biggest expense",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Civil war joins it all",
+     "lines": [
+      "Rival generals fight for the throne",
+      "Same soldiers, same money"
+     ],
+     "marks": [
+      {
+       "text": "Same soldiers, same money",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "less tax money",
+       "weaker army",
+       "civil war",
+       "borders stripped"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Civil war spent the border's defense on Romans, not invaders"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's look inside the Empire, starting with money. Powerful landowners paid little tax, so the tax base shrank."
+    },
+    {
+     "block_id": "e201",
+     "say": "Emperors who were short of cash put less silver in each coin, and prices rose."
+    },
+    {
+     "block_id": "e202",
+     "say": "Meanwhile the bill did not shrink. Guarding the long Rhine and Danube frontiers meant paying a large army, and that was the state's biggest expense."
+    },
+    {
+     "block_id": "e202",
+     "say": "When pay ran late, soldiers backed their own generals instead."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now notice how these problems feed each other. Generals fought for the throne using the soldiers and money meant for the border."
+    },
+    {
+     "block_id": "e203",
+     "say": "Stripped borders lost land and taxes, which brought less money and another crisis."
+    },
+    {
+     "block_id": "e204",
+     "say": "So every civil war spent the border's soldiers and money on other Romans instead of on invaders."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Why the East survived longer",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "A common mistake",
+     "lines": [
+      "Myth: whole empire ended in 476",
+      "Fact: only the West ended in 476",
+      "The East lasted until 1453"
+     ],
+     "marks": [
+      {
+       "text": "whole empire ended in 476",
+       "color": "pink"
+      },
+      {
+       "text": "only the West",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "West ends",
+       "East ends"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "476",
+       "1453"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why the East lasted",
+     "lines": [
+      "More tax → paid army → more time"
+     ],
+     "marks": [
+      {
+       "text": "paid army",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "West",
+      "right": "East",
+      "rows": [
+       [
+        "poorer cities",
+        "rich cities"
+       ],
+       [
+        "weak tax intake",
+        "strong tax intake"
+       ],
+       [
+        "hard to defend",
+        "Constantinople's walls"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "A name to watch",
+     "lines": [
+      "East = still Rome, still Romans",
+      "\"Byzantine\" = a later label"
+     ],
+     "marks": [
+      {
+       "text": "\"Byzantine\"",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's clear up a common mistake. When people say Rome fell in 476, they often picture the whole empire vanishing at once."
+    },
+    {
+     "block_id": "e501",
+     "say": "That's wrong. Only the Western half ended then. The Eastern half, ruled from Constantinople, carried on until 1453, almost a thousand years later."
+    },
+    {
+     "block_id": "e502",
+     "say": "So why did the East last? Its cities, in places like Egypt and Syria, were richer, and its tax collection worked better. That money paid for armies, and it could even buy off attackers."
+    },
+    {
+     "block_id": "e502",
+     "say": "Constantinople also had sea on three sides and massive land walls, so it was very hard to capture."
+    },
+    {
+     "block_id": "e503",
+     "say": "One last detail. People in the East kept calling themselves Romans. Byzantine is a name historians added later, so the Roman Empire didn't vanish in 476. Half of it simply went on."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Check the chain",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Which hurts the West more?",
+     "lines": [
+      "A) One raid on Italy",
+      "B) Lose North Africa, while emperors keep fighting civil wars"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Answer: B",
+     "lines": [
+      "B hurts more",
+      "A raid ends. The loss in B repeats."
+     ],
+     "marks": [
+      {
+       "text": "B hurts more",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "A: one raid",
+      "right": "B: lose Africa",
+      "rows": [
+       [
+        "one-time loss",
+        "yearly loss"
+       ],
+       [
+        "tax base stays",
+        "grain, tax gone"
+       ],
+       [
+        "army can recover",
+        "army split"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Follow the chain",
+     "lines": [
+      "Less money → fewer paid soldiers",
+      "Civil war → army split between rivals"
+     ],
+     "marks": [
+      {
+       "text": "army split between rivals",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Africa lost",
+       "Less tax, grain",
+       "Fewer soldiers",
+       "Weak defense"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "What a guess of A misses",
+     "lines": [
+      "Ask: does the damage repeat every year?",
+      "Lasting loss + divided army = weak against the next blow"
+     ],
+     "marks": [
+      {
+       "text": "Lasting loss + divided army",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test the chain. Which hurts the Western Empire more: A, one raid on Italy, or B, losing North Africa while emperors keep fighting civil wars?"
+    },
+    {
+     "block_id": "e401",
+     "say": "Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: B."
+    },
+    {
+     "block_id": "e402",
+     "say": "A raid hurts, but it ends, and the tax system and the army are still there afterward. Losing North Africa costs Rome its grain and tax money every single year."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now follow the chain. Less money means fewer paid soldiers, and civil war splits the rest between rival emperors."
+    },
+    {
+     "block_id": "e403",
+     "say": "So the next attack meets a weak, divided defense."
+    },
+    {
+     "block_id": "e404",
+     "say": "If you picked A, you counted the visible shock."
+    },
+    {
+     "block_id": "e404",
+     "say": "The bigger harm is the one that keeps costing every year and leaves no united army to answer the next attack."
+    }
+   ]
+  },
+  "5": {
+   "id": "b6",
+   "title": "The end in 476",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "476: the date on the calendar",
+     "lines": [
+      "Romulus Augustulus: the boy emperor",
+      "Removed by the general Odoacer, 476"
+     ],
+     "marks": [
+      {
+       "text": "Removed by the general Odoacer, 476",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Goths sack Rome",
+       "Vandals take Carthage",
+       "Romulus deposed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "410",
+       "439",
+       "476"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "example",
+     "heading": "What actually happened",
+     "lines": [
+      "Soldiers demanded land in Italy",
+      "Orestes, the boy's father, refused",
+      "Army backed Odoacer instead",
+      "No new Western emperor named"
+     ],
+     "marks": [
+      {
+       "text": "No new Western emperor named",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e603",
+     "kind": "note",
+     "heading": "Why it was so easy",
+     "lines": [
+      "Money and loyalty failed first"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Weak taxes",
+       "Divided army",
+       "Unpaid soldiers",
+       "Odoacer, 476"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e604",
+     "kind": "callout",
+     "heading": "The point",
+     "lines": [
+      "476 = the last step, not the cause",
+      "Inner weakness + split politics made outside pressure decisive"
+     ],
+     "marks": [
+      {
+       "text": "Inner weakness + split politics made outside pressure decisive",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Now let's come to the date everyone remembers. In 476, a general named Odoacer removed the boy emperor Romulus Augustulus."
+    },
+    {
+     "block_id": "e601",
+     "say": "Look at where it sits: after the sack of Rome and the loss of North Africa. It is the end of a long slide."
+    },
+    {
+     "block_id": "e602",
+     "say": "The soldiers, mostly of Germanic origin, wanted land in Italy, and the state could no longer pay them. When Orestes refused, they followed Odoacer."
+    },
+    {
+     "block_id": "e602",
+     "say": "Odoacer did not even appoint a new emperor. He sent the imperial insignia to Constantinople and ruled Italy himself."
+    },
+    {
+     "block_id": "e603",
+     "say": "By then the state could not pay its army, and the army answered to its commanders, not to Rome."
+    },
+    {
+     "block_id": "e603",
+     "say": "So the push from outside only worked because the inside had already given way."
+    },
+    {
+     "block_id": "e604",
+     "say": "So here is the point: the West fell because long years of internal weakening and political fragmentation let outside pressure become decisive, and 476 is simply the date it became official."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Pressure from outside",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Pushed from the east",
+     "lines": [
+      "c. 376: Huns attack the Goths",
+      "Goths flee into Roman land",
+      "Refugees, not a planned invasion"
+     ],
+     "marks": [
+      {
+       "text": "Huns attack the Goths",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Huns advance",
+       "Goths flee",
+       "Cross Danube"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "410: Rome sacked",
+     "lines": [
+      "Alaric's Goths enter Rome",
+      "Little loot, huge shock",
+      "No enemy inside the city for about 800 years"
+     ],
+     "marks": [
+      {
+       "text": "huge shock",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "439: Vandals take Carthage",
+     "lines": [
+      "North Africa: rich grain and taxes",
+      "Lost to the Vandals",
+      "Less food, less pay for soldiers"
+     ],
+     "marks": [
+      {
+       "text": "rich grain and taxes",
+       "color": "green"
+      },
+      {
+       "text": "Less food, less pay for soldiers",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "Carthage lost",
+       "Grain stops",
+       "Revenue falls",
+       "Army unpaid"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Same blows, weaker empire",
+     "lines": [
+      "Healthy empire: absorbs the shock",
+      "Strained empire: each blow weakens the next defense"
+     ],
+     "marks": [
+      {
+       "text": "Strained empire",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Goths cross",
+       "Rome sacked",
+       "Carthage lost"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "376",
+       "410",
+       "439"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now to the pressure from outside. Around 376, the Huns drove the Goths toward Roman land."
+    },
+    {
+     "block_id": "e301",
+     "say": "They came as refugees, and a strained army could not control them."
+    },
+    {
+     "block_id": "e302",
+     "say": "In 410, the Goth leader Alaric sacked Rome itself."
+    },
+    {
+     "block_id": "e302",
+     "say": "The loot was small, but the shock was huge: the city had not fallen to an enemy in about eight hundred years."
+    },
+    {
+     "block_id": "e303",
+     "say": "Then in 439 the Vandals took Carthage."
+    },
+    {
+     "block_id": "e303",
+     "say": "North Africa sent grain to Italy and paid big taxes, so losing it cut both food and army pay."
+    },
+    {
+     "block_id": "e304",
+     "say": "The same attackers might have been absorbed by a healthy empire."
+    },
+    {
+     "block_id": "e304",
+     "say": "Against one already short of money and soldiers, each blow made the next harder to resist."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 125248,
+  "total_cost_cny": 2.162138
+ },
+ "seconds": 125.3
+}

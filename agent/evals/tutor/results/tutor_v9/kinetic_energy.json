@@ -1,0 +1,743 @@
+{
+ "input": {
+  "selected_text": "The kinetic energy of an object is E = 1/2 m v^2, where m is the mass and v is the velocity. Doubling the velocity quadruples the energy.",
+  "question": "Why does speed matter so much more than mass?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 213142,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "Why speed matters more than mass",
+  "goal": "You'll see why increasing speed changes kinetic energy much more dramatically than increasing mass.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Mass adds, speed multiplies",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "See it in the formula",
+    "purpose": "definition",
+    "plan": "Show E = ½mv² and point out that m is to the first power but v is squared. Use the simplest scaling comparison: double m with v fixed gives 2E; double v with m fixed gives 4E."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work one through",
+    "purpose": "worked_example",
+    "plan": "Use a 1000 kg car at 10 m/s and 20 m/s: ½×1000×10² = 50,000 J, and ½×1000×20² = 200,000 J. Then compare changing mass instead: 2000 kg at 10 m/s gives 100,000 J, so doubling mass only doubles energy."
+   },
+   {
+    "id": "b4",
+    "title": "Quick check",
+    "purpose": "check",
+    "plan": "Ask: which has more kinetic energy, A: 1500 kg at 10 m/s or B: 1500 kg at 20 m/s? Answer: B has 4 times as much. Then ask: what if A were 3000 kg at 10 m/s? It would still have only half of B's energy, showing speed can outweigh a large mass increase."
+   },
+   {
+    "id": "b5",
+    "title": "The point",
+    "purpose": "summary",
+    "plan": "Sum up in one sentence: mass matters, but speed matters more because energy grows with v squared, not just v. Reuse the car comparison briefly: 2× mass → 2× energy, 2× speed → 4× energy."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "Let's work one through",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": "1000 kg car at 10 m/s",
+     "lines": [
+      "E = ½ × m × v²",
+      "v² = 10² = 100",
+      "½ × 1000 × 100",
+      "= 50 000 J"
+     ],
+     "marks": [
+      {
+       "text": "= 50 000 J",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Double the speed: 20 m/s",
+     "lines": [
+      "v² = 20² = 400",
+      "½ × 1000 × 400",
+      "= 200 000 J",
+      "200 000 ÷ 50 000 = 4"
+     ],
+     "marks": [
+      {
+       "text": "200 000 ÷ 50 000 = 4",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Double the mass instead: 2000 kg",
+     "lines": [
+      "v stays 10 → v² = 100",
+      "½ × 2000 × 100",
+      "= 100 000 J",
+      "100 000 ÷ 50 000 = 2"
+     ],
+     "marks": [
+      {
+       "text": "100 000 ÷ 50 000 = 2",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Same doubling, different result",
+     "lines": [
+      "2× mass → 2× energy",
+      "2× speed → 4× energy"
+     ],
+     "marks": [
+      {
+       "text": "2× speed → 4× energy",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Start",
+       "2× mass",
+       "2× speed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50.0,
+       100.0,
+       200.0
+      ],
+      "unit": "kJ",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. Take a car of 1000 kilograms moving at 10 metres per second."
+    },
+    {
+     "block_id": "e301",
+     "say": "Square the speed first: ten squared is 100. Half of 1000 times 100 is 50,000 joules."
+    },
+    {
+     "block_id": "e302",
+     "say": "Keep the mass and double the speed to 20. Twenty squared is 400, not 200."
+    },
+    {
+     "block_id": "e302",
+     "say": "So the energy is half of 1000 times 400, which is 200,000 joules. That is four times the first answer."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now go back to 10 metres per second and double the mass to 2000 kilograms."
+    },
+    {
+     "block_id": "e303",
+     "say": "Half of 2000 times 100 is 100,000 joules. Doubling the mass only doubled the energy."
+    },
+    {
+     "block_id": "e304",
+     "say": "Side by side, the bars show it. Both changes are a doubling, but speed gives four times the energy and mass gives two."
+    },
+    {
+     "block_id": "e304",
+     "say": "The reason is that speed gets squared in the formula, and mass does not."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "The point",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Same car, two changes",
+     "lines": [
+      "1000 kg at 10 m/s → 50 000 J",
+      "2× mass → 100 000 J",
+      "2× speed → 200 000 J"
+     ],
+     "marks": [
+      {
+       "text": "2× speed → 200 000 J",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Start",
+       "2× mass",
+       "2× speed"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       50.0,
+       100.0,
+       200.0
+      ],
+      "unit": "kJ",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Why the difference?",
+     "lines": [
+      "E = ½ m v²",
+      "m: first power → 2× m = 2× E",
+      "v: squared → 2× v = 4× E"
+     ],
+     "marks": [
+      {
+       "text": "2× v = 4× E",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x",
+        "label": "mass"
+       },
+       {
+        "expr": "x^2",
+        "label": "speed"
+       }
+      ],
+      "x_range": [
+       0.0,
+       2.5
+      ],
+      "y_range": [
+       0.0,
+       6.0
+      ],
+      "x_label": "change factor",
+      "y_label": "energy factor",
+      "points": [
+       {
+        "name": "A",
+        "x": 2.0,
+        "y": 2.0,
+        "label": "2×"
+       },
+       {
+        "name": "B",
+        "x": 2.0,
+        "y": 4.0,
+        "label": "4×"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Mass matters, speed matters more",
+      "E grows with v², not just v"
+     ],
+     "marks": [
+      {
+       "text": "E grows with v², not just v",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's pull it together with our car. At 1000 kilograms and 10 meters per second, it carries 50,000 joules."
+    },
+    {
+     "block_id": "e501",
+     "say": "Double the mass and the energy doubles to 100,000. Double the speed and it jumps to 200,000."
+    },
+    {
+     "block_id": "e502",
+     "say": "The reason is in the formula. Mass appears once, so doubling it only doubles the energy."
+    },
+    {
+     "block_id": "e502",
+     "say": "Speed appears squared, so doubling it multiplies the energy by two times two, which is four. The curve for speed climbs away from the straight line for mass."
+    },
+    {
+     "block_id": "e503",
+     "say": "So mass matters, but speed matters more, because kinetic energy grows with the square of the speed, not just with the speed itself."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Quick check",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Quick check",
+     "lines": [
+      "A: 1500 kg at 10 m/s",
+      "B: 1500 kg at 20 m/s",
+      "Which has more kinetic energy?",
+      "How many times more?"
+     ],
+     "marks": [
+      {
+       "text": "Which has more kinetic energy?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "The answer",
+     "lines": [
+      "A: ½ × 1500 × 10² = 75 000 J",
+      "B: ½ × 1500 × 20² = 300 000 J",
+      "300 000 ÷ 75 000 = 4",
+      "Same mass, so only v² differs"
+     ],
+     "marks": [
+      {
+       "text": "= 4",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Now give A more mass",
+     "lines": [
+      "A: 3000 kg at 10 m/s",
+      "½ × 3000 × 10² = 150 000 J",
+      "B still has 300 000 J"
+     ],
+     "marks": [
+      {
+       "text": "150 000 J",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "A: 3000 kg",
+       "B: 1500 kg"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       150.0,
+       300.0
+      ],
+      "unit": "kJ",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "2× mass → 2× energy",
+      "2× speed → 4× energy",
+      "Speed can beat a big mass advantage"
+     ],
+     "marks": [
+      {
+       "text": "2× speed → 4× energy",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's test the idea with two objects. Both have a mass of 1500 kilograms. A moves at 10 metres per second, and B moves at 20."
+    },
+    {
+     "block_id": "e401",
+     "say": "Which one has more kinetic energy, and by how many times? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: B has four times as much energy. For A, half of 1500 times 100 is 75,000 joules. For B, half of 1500 times 400 is 300,000 joules."
+    },
+    {
+     "block_id": "e402",
+     "say": "The mass is identical, so the whole difference comes from the speed being squared. If you guessed twice as much, you counted speed once instead of squaring it."
+    },
+    {
+     "block_id": "e403",
+     "say": "Now suppose A were twice as heavy, 3000 kilograms, still at 10 metres per second. Its energy is half of 3000 times 100, which is 150,000 joules."
+    },
+    {
+     "block_id": "e403",
+     "say": "B, with half the mass, still has 300,000 joules. A has only half of B's energy."
+    },
+    {
+     "block_id": "e404",
+     "say": "So even with double the mass, A loses. Doubling the mass only doubles the energy, while doubling the speed quadruples it."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "See it in the formula",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Look at the powers",
+     "lines": [
+      "E = ½ m v²",
+      "m: power 1",
+      "v: power 2"
+     ],
+     "marks": [
+      {
+       "text": "power 2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "E_k = \\tfrac{1}{2} m v^2",
+      "parts": [
+       {
+        "symbol": "E_k",
+        "meaning": "kinetic energy"
+       },
+       {
+        "symbol": "m",
+        "meaning": "mass"
+       },
+       {
+        "symbol": "v",
+        "meaning": "speed"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Double each one",
+     "lines": [
+      "Double m, v fixed: ½ × (2m) × v²",
+      "= 2 × (½ m v²) → E becomes 2E",
+      "Double v, m fixed: ½ × m × (2v)²",
+      "(2v)² = 4v², so ½ × m × 4v²",
+      "= 4 × (½ m v²) → E becomes 4E"
+     ],
+     "marks": [
+      {
+       "text": "E becomes 4E",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Same doubling, different growth",
+     "lines": [
+      "mass: straight line",
+      "speed: curve bends up"
+     ],
+     "marks": [
+      {
+       "text": "curve bends up",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x",
+        "label": "mass"
+       },
+       {
+        "expr": "x^2",
+        "label": "speed"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.0
+      ],
+      "y_range": null,
+      "x_label": "times larger",
+      "y_label": "energy ×",
+      "points": [
+       {
+        "name": "A",
+        "x": 2.0,
+        "y": 2.0,
+        "label": "2E"
+       },
+       {
+        "name": "B",
+        "x": 2.0,
+        "y": 4.0,
+        "label": "4E"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "2× mass → 2× energy",
+      "2× speed → 4× energy"
+     ],
+     "marks": [
+      {
+       "text": "2× speed → 4× energy",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's see this in the formula. Kinetic energy is one half times mass times speed squared."
+    },
+    {
+     "block_id": "e201",
+     "say": "Look at the powers. Mass has no exponent, so it appears once. Speed has a small 2, so it appears twice."
+    },
+    {
+     "block_id": "e202",
+     "say": "Double the mass first, with speed fixed. The 2 just comes out front, so energy doubles."
+    },
+    {
+     "block_id": "e202",
+     "say": "Now double the speed instead. The 2 sits inside the square, so it becomes 2 times 2, which is 4. Energy quadruples."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here is the same story as a picture. Mass gives a straight line, speed gives a curve that bends upward."
+    },
+    {
+     "block_id": "e203",
+     "say": "At 2 times, the line reads 2 and the curve reads 4, and the gap keeps widening further out."
+    },
+    {
+     "block_id": "e204",
+     "say": "Hold on to this pair. The exponent decides how fast energy grows."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 107501,
+  "total_cost_cny": 1.687528
+ },
+ "seconds": 107.5
+}

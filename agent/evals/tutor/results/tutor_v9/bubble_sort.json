@@ -1,0 +1,438 @@
+{
+ "input": {
+  "selected_text": "Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest remaining element moves to the end."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 154384,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "How bubble sort makes the biggest item rise",
+  "goal": "You'll see why repeated neighbor swaps naturally push the largest unsorted value to the end after each pass.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Why the largest ends up at the end",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Trace one full pass",
+    "purpose": "worked_example",
+    "plan": "Walk through a concrete list such as 3, 1, 4, 2. Show each adjacent comparison and the updated list after each swap or no-swap, ending with 4 at the last position. Emphasize that only the last position is guaranteed after one pass, not the whole list."
+   },
+   {
+    "id": "b3",
+    "title": "Why repeated passes finish the job",
+    "purpose": "definition",
+    "plan": "Explain that after the first pass, the last element is fixed, so the next pass only needs to consider the remaining unsorted part. Use a shrinking range picture like [3,1,2,4] then sort only the first three items, then first two. Define 'pass' clearly as one left-to-right sweep through the unsorted section."
+   },
+   {
+    "id": "b4",
+    "title": "A common misunderstanding",
+    "purpose": "mistake",
+    "plan": "Address the classic mistake 'after one pass, the list is sorted.' Use 3, 1, 2, 4 as the counterexample: the largest is already at the end, but 3 and 1 are still out of order earlier in the list. Contrast 'one item guaranteed' with 'everything sorted'."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Trace one full pass",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "One pass on 3 1 4 2",
+     "lines": [
+      "Start: 3 1 4 2",
+      "4 items → 3 neighbor pairs",
+      "One pass = sweep left to right"
+     ],
+     "marks": [
+      {
+       "text": "3 neighbor pairs",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Compare, swap if wrong",
+     "lines": [
+      "(3, 1): 3 > 1, swap → 1 3 4 2",
+      "(3, 4): 3 < 4, keep → 1 3 4 2",
+      "(4, 2): 4 > 2, swap → 1 3 2 4",
+      "Pass over: 4 is last"
+     ],
+     "marks": [
+      {
+       "text": "4 is last",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "What one pass guarantees",
+     "lines": [
+      "After pass 1: 1 3 2 4",
+      "4 is in its final place",
+      "3 and 2 are still out of order"
+     ],
+     "marks": [
+      {
+       "text": "4 is in its final place",
+       "color": "yellow"
+      },
+      {
+       "text": "3 and 2 are still out of order",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's watch one pass on real numbers. Take the list 3, 1, 4, 2."
+    },
+    {
+     "block_id": "e201",
+     "say": "Four items make three neighbor pairs, and one pass checks each pair once, from left to right."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, compare 3 and 1. They're in the wrong order, so swap, and the list is 1, 3, 4, 2."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, 3 and 4 are already in order, so we leave them alone."
+    },
+    {
+     "block_id": "e202",
+     "say": "Last, compare 4 and 2. Wrong order, so swap, and we get 1, 3, 2, 4. The 4 was the bigger one in its last comparison, so it moved to the end."
+    },
+    {
+     "block_id": "e203",
+     "say": "Look at the result. The last position is now correct, and that's the only thing a single pass promises."
+    },
+    {
+     "block_id": "e203",
+     "say": "The front of the list is still unsorted: 3 and 2 are in the wrong order, so more passes are needed."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "A common misunderstanding",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "The mistake",
+     "lines": [
+      "Myth: one pass → list sorted"
+     ],
+     "marks": [
+      {
+       "text": "one pass → list sorted",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Try 4, 3, 2, 1",
+     "lines": [
+      "start: 4 3 2 1",
+      "4 vs 3 → swap → 3 4 2 1",
+      "4 vs 2 → swap → 3 2 4 1",
+      "4 vs 1 → swap → 3 2 1 4",
+      "4 is final; 3 2 1 still unsorted"
+     ],
+     "marks": [
+      {
+       "text": "3 2 1 still unsorted",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "What one pass promises",
+     "lines": [
+      "Only the last spot is settled"
+     ],
+     "marks": [
+      {
+       "text": "last spot",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Guaranteed",
+      "right": "Not guaranteed",
+      "rows": [
+       [
+        "max at end",
+        "front sorted"
+       ],
+       [
+        "1 item placed",
+        "all items placed"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "1 pass → 1 item surely placed",
+      "4 items → up to 3 passes"
+     ],
+     "marks": [
+      {
+       "text": "1 item surely placed",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's deal with a mistake that often comes right after tracing a pass."
+    },
+    {
+     "block_id": "e401",
+     "say": "It is tempting to think that one pass leaves the whole list sorted."
+    },
+    {
+     "block_id": "e402",
+     "say": "Take 4, 3, 2, 1. The 4 swaps with 3, then with 2, then with 1, so it rides all the way to the end."
+    },
+    {
+     "block_id": "e402",
+     "say": "But look at the front. It reads 3, 2, 1, which is still backwards."
+    },
+    {
+     "block_id": "e403",
+     "say": "So one pass guarantees one thing: the largest item sits in its final spot."
+    },
+    {
+     "block_id": "e403",
+     "say": "It says nothing about the order of everything else."
+    },
+    {
+     "block_id": "e404",
+     "say": "A lucky list like 3, 1, 2, 4 does come out sorted after one pass, which is why the myth feels true."
+    },
+    {
+     "block_id": "e404",
+     "say": "But in general, one pass places one item for sure, and the list is sorted only after all the passes are done."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why repeated passes finish the job",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "What is a pass?",
+     "lines": [
+      "Pass = one left-to-right sweep",
+      "only through the unsorted section",
+      "compare neighbors, swap if out of order"
+     ],
+     "marks": [
+      {
+       "text": "one left-to-right sweep",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "The key idea",
+     "lines": [
+      "After a pass, the largest item is locked at the end",
+      "Next pass: skip it"
+     ],
+     "marks": [
+      {
+       "text": "locked at the end",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Shrinking the range",
+     "lines": [
+      "Start: [3, 1, 2 | 4], 4 is locked",
+      "Pass on first three: compare 3, 1 → swap",
+      "[1, 3, 2 | 4]",
+      "Compare 3, 2 → swap → [1, 2, 3 | 4]",
+      "3 is now locked: [1, 2 | 3, 4]",
+      "Pass on first two: compare 1, 2 → no swap",
+      "Done: [1, 2, 3, 4]"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "note",
+     "heading": "How many passes?",
+     "lines": [
+      "Each pass locks one more item",
+      "range shrinks by 1",
+      "n items → at most n − 1 passes"
+     ],
+     "marks": [
+      {
+       "text": "at most n − 1 passes",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Pass",
+        "Range size"
+       ],
+       [
+        "1",
+        "4"
+       ],
+       [
+        "2",
+        "3"
+       ],
+       [
+        "3",
+        "2"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's see why repeating this finishes the job."
+    },
+    {
+     "block_id": "e301",
+     "say": "First, a clear definition. A pass is one left-to-right sweep through the part of the list that is still unsorted."
+    },
+    {
+     "block_id": "e302",
+     "say": "After a pass, the largest item sits in its final place. So the next pass has no reason to touch it, and it only works on what is left."
+    },
+    {
+     "block_id": "e303",
+     "say": "Take 3, 1, 2, with 4 already locked at the end. Compare 3 and 1: they are out of order, so swap. Compare 3 and 2: swap again, and now 3 is locked too."
+    },
+    {
+     "block_id": "e303",
+     "say": "The next pass covers only 1 and 2. They are already in order, so nothing swaps, and the whole list is sorted."
+    },
+    {
+     "block_id": "e304",
+     "say": "Each pass locks one more item, so the range shrinks by one. With four items, the last item has nothing left to be compared with after three passes, so three passes are enough."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 81815,
+  "total_cost_cny": 1.334807
+ },
+ "seconds": 81.8
+}

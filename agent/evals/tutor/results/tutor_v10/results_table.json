@@ -1,0 +1,536 @@
+{
+ "input": {
+  "selected_text": "Model\tAccuracy\tParams\nBERT\t91.2\t110M\nGPT-2\t89.7\t117M\nRoBERTa\t92.8\t125M",
+  "question": "What should I conclude from this table?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 161994,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "Reading the trade-off in the table",
+  "goal": "You'll see what this table really supports: which model is best here, and what it does not prove about parameter count.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the table says at a glance",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Work through the comparison",
+    "purpose": "worked_example",
+    "plan": "Use the actual numbers to compare pair by pair: BERT vs GPT-2, then BERT vs RoBERTa. Show that GPT-2 has 7M more params than BERT but 1.5 points lower accuracy, while RoBERTa has 15M more params than BERT and 1.6 points higher accuracy."
+   },
+   {
+    "id": "b3",
+    "title": "What you should and should not conclude",
+    "purpose": "mistake",
+    "plan": "Clarify the common overreach: you can conclude RoBERTa is best among these three on this benchmark, but you cannot conclude RoBERTa is always best, or that more parameters cause better accuracy. Mention missing context like dataset, training setup, and speed/cost."
+   },
+   {
+    "id": "b4",
+    "title": "Bottom line",
+    "purpose": "summary",
+    "plan": "End with one sentence: in this table, RoBERTa gives the best accuracy, GPT-2 is dominated, and parameter count alone does not explain performance. Keep it short and decisive."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "What you should and should not conclude",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "What you can conclude",
+     "lines": [
+      "Best here: RoBERTa, 92.8",
+      "Scope: these 3 models, this benchmark"
+     ],
+     "marks": [
+      {
+       "text": "RoBERTa, 92.8",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "BERT",
+       "GPT-2",
+       "RoBERTa"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       91.2,
+       89.7,
+       92.8
+      ],
+      "unit": "acc",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "Two claims that go too far",
+     "lines": [
+      "✗ RoBERTa is always best",
+      "✗ More params → better accuracy"
+     ],
+     "marks": [
+      {
+       "text": "More params → better accuracy",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Why size is not the cause",
+     "lines": [
+      "GPT-2: 117M > BERT: 110M",
+      "but accuracy 89.7 < 91.2",
+      "3 rows can show a pattern, not a cause"
+     ],
+     "marks": [
+      {
+       "text": "89.7 < 91.2",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "note",
+     "heading": "What the table leaves out",
+     "lines": [
+      "A fair verdict needs more context"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "dataset",
+       "training setup",
+       "speed",
+       "cost"
+      ],
+      "center": "Not in table",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's separate what the table supports from what it doesn't. Among these three models, RoBERTa has the highest accuracy, 92.8, so it is the best one here, on this benchmark."
+    },
+    {
+     "block_id": "e302",
+     "say": "Two claims go too far. The table can't show that RoBERTa is always best, because it reports one benchmark. And it can't show that more parameters cause better accuracy."
+    },
+    {
+     "block_id": "e303",
+     "say": "Look at GPT-2. It has more parameters than BERT, yet lower accuracy. So size and accuracy don't even rise together here, and three rows could never prove a cause anyway."
+    },
+    {
+     "block_id": "e304",
+     "say": "A fair verdict also needs what's missing: which dataset, how each model was trained, and how fast and costly each one is to run."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Work through the comparison",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "BERT as the baseline",
+     "lines": [
+      "BERT: 91.2 accuracy, 110M params",
+      "Compare each model to BERT",
+      "One pair at a time"
+     ],
+     "marks": [
+      {
+       "text": "BERT: 91.2 accuracy, 110M params",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "BERT vs GPT-2",
+     "lines": [
+      "Params: 117M − 110M = +7M",
+      "Accuracy: 89.7 − 91.2 = −1.5",
+      "More params, lower accuracy"
+     ],
+     "marks": [
+      {
+       "text": "lower accuracy",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "BERT vs RoBERTa",
+     "lines": [
+      "Params: 125M − 110M = +15M",
+      "Accuracy: 92.8 − 91.2 = +1.6",
+      "More params, higher accuracy"
+     ],
+     "marks": [
+      {
+       "text": "higher accuracy",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "note",
+     "heading": "Both bigger, opposite results",
+     "lines": [
+      "Both models are bigger than BERT",
+      "Accuracy moved in opposite directions"
+     ],
+     "marks": [
+      {
+       "text": "opposite directions",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "GPT-2",
+      "right": "RoBERTa",
+      "rows": [
+       [
+        "+7M params",
+        "+15M params"
+       ],
+       [
+        "−1.5 accuracy",
+        "+1.6 accuracy"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's put numbers on it. We'll use BERT as the baseline, with 91.2 accuracy and 110 million parameters, and compare the other two models against it, one pair at a time."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, GPT-2. It has 117 million parameters, which is 7 million more than BERT."
+    },
+    {
+     "block_id": "e202",
+     "say": "But its accuracy is 89.7 against 91.2, so 1.5 points lower. The extra size did not buy a better score."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now RoBERTa. It has 15 million more parameters than BERT, and its accuracy is 92.8, which is 1.6 points higher."
+    },
+    {
+     "block_id": "e204",
+     "say": "Side by side, both models are bigger than BERT, yet one scored lower and the other scored higher."
+    },
+    {
+     "block_id": "e204",
+     "say": "So size alone isn't deciding the score."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Bottom line",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "Best accuracy",
+     "lines": [
+      "RoBERTa 92.8",
+      "BERT 91.2",
+      "GPT-2 89.7"
+     ],
+     "marks": [
+      {
+       "text": "RoBERTa 92.8",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "RoBERTa",
+       "BERT",
+       "GPT-2"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       92.8,
+       91.2,
+       89.7
+      ],
+      "unit": "acc",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "GPT-2 is dominated",
+     "lines": [
+      "BERT: 110M params, 91.2",
+      "GPT-2: 117M params, 89.7",
+      "BERT is smaller and more accurate"
+     ],
+     "marks": [
+      {
+       "text": "smaller and more accurate",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Size doesn't explain accuracy",
+     "lines": [
+      "Sorted by params, accuracy dips, then rises"
+     ],
+     "marks": [
+      {
+       "text": "dips, then rises",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Params",
+        "Accuracy"
+       ],
+       [
+        "110M",
+        "91.2"
+       ],
+       [
+        "117M",
+        "89.7"
+       ],
+       [
+        "125M",
+        "92.8"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Bottom line",
+     "lines": [
+      "RoBERTa: best accuracy in this table",
+      "GPT-2: beaten by BERT on both",
+      "Param count alone doesn't explain it"
+     ],
+     "marks": [
+      {
+       "text": "best accuracy in this table",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's pull this together. On accuracy, RoBERTa comes first at 92.8, BERT second at 91.2, and GPT-2 last at 89.7."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now look at GPT-2. BERT has fewer parameters and higher accuracy, so it wins on both counts. Nothing in this table gives a reason to choose GPT-2."
+    },
+    {
+     "block_id": "e403",
+     "say": "Sort the models by size. From 110 to 117 million parameters, accuracy drops. From 117 to 125 million, it rises. If size alone drove accuracy, it would climb at every step."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the point in one sentence: in this table, RoBERTa gives the best accuracy, BERT beats GPT-2 on both size and accuracy, and parameter count alone does not explain performance."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 81933,
+  "total_cost_cny": 1.295798
+ },
+ "seconds": 81.9
+}

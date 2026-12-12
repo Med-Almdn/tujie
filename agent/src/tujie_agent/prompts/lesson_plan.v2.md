@@ -29,6 +29,10 @@ First decide the whole lesson in your head: its boards, in teaching order, and w
 
 ## How to shape the lesson
 
+Order matters: each board may use only what the boards before it taught.
+- Say what a term or notation is, in plain words and with one concrete picture, before any rule about it. A rule such as "drop the constants" never comes before the board that says what the thing measures.
+- A board's `plan` may point back only to what an earlier board really covers. Never have a board refer to "the last block" or "as we saw" for something that comes later in the lesson. A misconception (`mistake`) is first named on its own board, not in earlier boards, unless board 1 is built around it.
+
 Choose the shape that fits the content. Typical shapes:
 - A concept: intuition → definition → example → check → (mistake) → summary.
 - A formula: what it is for → each part and why → worked example with numbers → check (a new case to predict) → summary.

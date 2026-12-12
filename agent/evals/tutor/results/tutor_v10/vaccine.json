@@ -1,0 +1,825 @@
+{
+ "input": {
+  "question": "How does a vaccine train the immune system?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 234843,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "How vaccines train your immune system",
+  "goal": "You'll see how a vaccine gives your immune system a safe practice round so it can respond much faster to the real germ.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "A safe practice round",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What happens after the shot",
+    "purpose": "definition",
+    "plan": "Explain the sequence inside the body: immune cells notice the vaccine antigen, activate B cells and T cells, make antibodies, then keep memory cells. Use a simple cause-and-effect chain from 'antigen enters' to 'memory remains'."
+   },
+   {
+    "id": "b3",
+    "title": "When the real germ arrives",
+    "purpose": "example",
+    "plan": "Use a concrete comparison: first-time infection versus vaccinated infection. Show that without memory, the body spends days figuring it out; with memory, antibodies and immune cells ramp up much faster, often stopping severe illness."
+   },
+   {
+    "id": "b4",
+    "title": "Check your understanding",
+    "purpose": "check",
+    "plan": "Ask: if a vaccine does not contain the full dangerous disease, how can it still protect you later? Answer: because the important part is immune memory of the germ's target, not suffering the full illness. Contrast 'training' with 'being sick'."
+   },
+   {
+    "id": "b5",
+    "title": "What vaccines do and don't promise",
+    "purpose": "mistake",
+    "plan": "Address the common confusion that vaccination means 'you can never get infected.' Explain that protection often means milder disease, lower chance of severe illness, and faster control, especially if the germ changes."
+   },
+   {
+    "id": "b6",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "End with the core idea: a vaccine safely exposes your immune system to a germ's signature so memory cells can launch a faster, stronger defense later."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "What happens after the shot",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "1. The body notices",
+     "lines": [
+      "Vaccine carries an antigen",
+      "Antigen = harmless piece of the germ",
+      "Immune cells see it as foreign → alarm"
+     ],
+     "marks": [
+      {
+       "text": "harmless piece of the germ",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "2. Two cell types switch on",
+     "lines": [
+      "B cells → make antibodies",
+      "Antibodies stick to the antigen",
+      "T cells → coordinate, kill infected cells"
+     ],
+     "marks": [
+      {
+       "text": "make antibodies",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "The whole sequence",
+     "lines": [
+      "Each step triggers the next"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "antigen enters",
+       "cells notice",
+       "B, T activate",
+       "antibodies made",
+       "memory remains"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Why the last step matters",
+     "lines": [
+      "Antibodies fade after weeks",
+      "Memory cells stay, ready to react"
+     ],
+     "marks": [
+      {
+       "text": "Memory cells stay, ready to react",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's follow what happens inside you after the shot. The vaccine carries an antigen, a harmless piece of the germ, such as a surface protein."
+    },
+    {
+     "block_id": "e201",
+     "say": "Immune cells spot it as foreign and sound the alarm."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, two kinds of white blood cells activate. B cells make antibodies, proteins shaped to stick to that antigen."
+    },
+    {
+     "block_id": "e202",
+     "say": "T cells help direct the response, and some can destroy infected cells."
+    },
+    {
+     "block_id": "e203",
+     "say": "Put together, it is one chain, and each step sets off the next, from the antigen entering to memory remaining."
+    },
+    {
+     "block_id": "e204",
+     "say": "The last step is the one that counts. Antibodies fade over weeks, but memory cells stay behind, and they are ready to react if that antigen ever shows up again."
+    }
+   ]
+  },
+  "5": {
+   "id": "b6",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "The whole story",
+     "lines": [
+      "vaccine = germ's signature, no disease",
+      "immune cells practise → antibodies",
+      "memory cells stay behind"
+     ],
+     "marks": [
+      {
+       "text": "germ's signature",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "signature shown",
+       "cells respond",
+       "memory kept"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "Later: the real germ",
+     "lines": [
+      "memory cells recognise it at once",
+      "antibodies rise sooner and higher"
+     ],
+     "marks": [
+      {
+       "text": "sooner and higher",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "10/(1+exp(-0.6*(x-10)))",
+        "label": "no memory"
+       },
+       {
+        "expr": "10/(1+exp(-1.5*(x-3)))",
+        "label": "with memory"
+       }
+      ],
+      "x_range": [
+       0.0,
+       14.0
+      ],
+      "y_range": [
+       0.0,
+       11.0
+      ],
+      "x_label": "days",
+      "y_label": "antibodies",
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e603",
+     "kind": "callout",
+     "heading": "One sentence to keep",
+     "lines": [
+      "A vaccine safely shows your immune system a germ's signature, so memory cells can launch a faster, stronger defense later."
+     ],
+     "marks": [
+      {
+       "text": "faster, stronger defense",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Let's pull it together. A vaccine shows your immune system the germ's signature, the antigen, without giving you the disease."
+    },
+    {
+     "block_id": "e601",
+     "say": "Your cells practise on it, make antibodies, and leave memory cells behind."
+    },
+    {
+     "block_id": "e602",
+     "say": "When the real germ arrives, memory cells spot the signature immediately, so antibodies climb sooner and reach a higher level."
+    },
+    {
+     "block_id": "e602",
+     "say": "This curve is a sketch of the idea, not measured data."
+    },
+    {
+     "block_id": "e603",
+     "say": "So here is the point in one sentence: a vaccine safely shows your immune system a germ's signature, so memory cells can launch a faster, stronger defense when the real germ comes."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Check your understanding",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Predict",
+     "lines": [
+      "A vaccine has no full, dangerous disease in it.",
+      "So how can it protect you later?"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Why it still works",
+     "lines": [
+      "Immune system needs the germ's target",
+      "Target = antigen, e.g. a surface protein",
+      "Vaccine shows the target safely",
+      "Memory cells keep it on file"
+     ],
+     "marks": [
+      {
+       "text": "the germ's target",
+       "color": "yellow"
+      },
+      {
+       "text": "antigen",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Training vs being sick",
+     "lines": [
+      "Same lesson, different price"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Vaccine",
+      "right": "Real infection",
+      "rows": [
+       [
+        "target shown",
+        "germ multiplies"
+       ],
+       [
+        "mild, brief",
+        "can be severe"
+       ],
+       [
+        "memory built",
+        "memory built"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Protection comes from memory of the target, not from having been sick."
+     ],
+     "marks": [
+      {
+       "text": "memory of the target",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test this. A vaccine has no full, dangerous disease in it. So how can it still protect you later? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: your immune system only needs the germ's target, called an antigen, such as a protein on its surface."
+    },
+    {
+     "block_id": "e402",
+     "say": "The vaccine shows that target safely, and memory cells keep it on file."
+    },
+    {
+     "block_id": "e403",
+     "say": "Compare the two. A vaccine teaches the lesson with little or no illness. A real infection teaches the same lesson, but the germ multiplies and you may get seriously sick."
+    },
+    {
+     "block_id": "e404",
+     "say": "A wrong guess would be that you must get sick to be protected. What protects you is the memory of the target."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "What vaccines do and don't promise",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Common mistake",
+     "lines": [
+      "Vaccinated ≠ can never be infected"
+     ],
+     "marks": [
+      {
+       "text": "can never be infected",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What it really gives you",
+     "lines": [
+      "a head start, not a shield",
+      "milder illness",
+      "lower risk of severe disease"
+     ],
+     "marks": [
+      {
+       "text": "a head start",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "No vaccine",
+      "right": "Vaccinated",
+      "rows": [
+       [
+        "slow start",
+        "fast start"
+       ],
+       [
+        "severe risk higher",
+        "severe risk lower"
+       ],
+       [
+        "longer illness",
+        "shorter illness"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "When the germ changes",
+     "lines": [
+      "flu and coronaviruses mutate",
+      "old memory = partial match",
+      "partial match still helps"
+     ],
+     "marks": [
+      {
+       "text": "partial match still helps",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "germ mutates",
+       "partial match",
+       "memory reacts",
+       "milder illness"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Vaccine = ready body, not force field"
+     ],
+     "marks": [
+      {
+       "text": "ready body",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's clear up a common mistake. Many people think a vaccine builds a wall that no germ can get past."
+    },
+    {
+     "block_id": "e502",
+     "say": "A few germs can still get in and start multiplying. But your memory cells react much sooner, so the infection is usually milder and shorter, and you're far less likely to become seriously ill."
+    },
+    {
+     "block_id": "e503",
+     "say": "Some germs change over time, so memory is a looser match and infection becomes more likely. But your immune system recognizes several parts of the germ, so it usually still responds. That's why protection against severe illness often outlasts protection against infection."
+    },
+    {
+     "block_id": "e504",
+     "say": "So a vaccine doesn't promise you'll never be infected. It promises your body will be ready."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "When the real germ arrives",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "Same germ, two people",
+     "lines": [
+      "Ana: never vaccinated",
+      "Ben: vaccinated months ago",
+      "Both meet the same virus today"
+     ],
+     "marks": [
+      {
+       "text": "vaccinated months ago",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Ana: a first meeting",
+     "lines": [
+      "Germ is new to her body",
+      "Days to find the right antibody",
+      "Germ multiplies the whole time"
+     ],
+     "marks": [
+      {
+       "text": "Days to find the right antibody",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Antibodies over time",
+     "lines": [
+      "Ben's memory cells know the germ at once",
+      "Antibodies rise sooner and higher"
+     ],
+     "marks": [
+      {
+       "text": "sooner and higher",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "10*exp(-(x-12)^2/30)",
+        "label": "Ana"
+       },
+       {
+        "expr": "30*exp(-(x-5)^2/6)",
+        "label": "Ben"
+       }
+      ],
+      "x_range": [
+       0.0,
+       20.0
+      ],
+      "y_range": null,
+      "x_label": "days",
+      "y_label": "antibodies",
+      "points": [
+       {
+        "name": "A",
+        "x": 12.0,
+        "y": 10.0,
+        "label": "slow peak"
+       },
+       {
+        "name": "B",
+        "x": 5.0,
+        "y": 30.0,
+        "label": "fast peak"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Why the head start matters",
+     "lines": [
+      "Germ gets less time to multiply",
+      "Often: mild illness, not severe illness"
+     ],
+     "marks": [
+      {
+       "text": "less time to multiply",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's see what that memory is worth when the real germ shows up."
+    },
+    {
+     "block_id": "e301",
+     "say": "Picture two people who catch the same virus on the same day. Ana was never vaccinated. Ben had his shot months ago."
+    },
+    {
+     "block_id": "e302",
+     "say": "Ana's immune system has never seen this germ. It has to notice it, pick the right B cells and T cells, and build up antibodies from scratch."
+    },
+    {
+     "block_id": "e302",
+     "say": "That takes days, and the germ keeps multiplying while she waits."
+    },
+    {
+     "block_id": "e303",
+     "say": "Ben's body already holds memory cells for this germ, so it skips the searching. Antibody production starts almost immediately."
+    },
+    {
+     "block_id": "e303",
+     "say": "This graph is a rough sketch of the shape, not measured data. Ben's curve peaks earlier and higher than Ana's."
+    },
+    {
+     "block_id": "e304",
+     "say": "Those saved days are the whole benefit. The germ has less time to spread before the defense is at full strength."
+    },
+    {
+     "block_id": "e304",
+     "say": "That's why a vaccinated person often has a mild illness, or none, where an unvaccinated person might become seriously ill."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 110234,
+  "total_cost_cny": 2.035546
+ },
+ "seconds": 110.2
+}

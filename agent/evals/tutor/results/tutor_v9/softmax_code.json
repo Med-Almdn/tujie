@@ -1,0 +1,987 @@
+{
+ "input": {
+  "selected_text": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 280852,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "Why softmax subtracts the max",
+  "goal": "You'll see how this code turns scores into probabilities, and why subtracting the largest score keeps the computation safe without changing the answer.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What softmax is trying to do",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Walk through the code once",
+    "purpose": "worked_example",
+    "plan": "Use x = [2, 1, 0]. Show the actual steps: subtract max 2 to get [0, -1, -2], exponentiate to [1, 0.368, 0.135] approximately, sum ≈ 1.503, divide to get probabilities ≈ [0.665, 0.245, 0.090]. Emphasize that subtracting the max made the largest entry become 0."
+   },
+   {
+    "id": "b3",
+    "title": "Why subtracting the max does not change softmax",
+    "purpose": "definition",
+    "plan": "Explain the invariance: adding or subtracting the same constant from every score multiplies every exp by the same factor, and that common factor cancels when dividing by the sum. Use a tiny symbolic form exp(x_i-c)/sum exp(x_j-c), then a concrete pair like [1001,1000] versus [1,0] giving the same probabilities."
+   },
+   {
+    "id": "b4",
+    "title": "The real reason: numerical safety",
+    "purpose": "mistake",
+    "plan": "Show the classic problem with large scores: exp(1000) overflows on a computer, but after subtracting max, the biggest term is exp(0)=1 and the rest are ≤ 1, so computation stays stable. Contrast 'changes the probabilities' with the correct idea 'changes only the scale before normalization'."
+   },
+   {
+    "id": "b5",
+    "title": "Check your understanding",
+    "purpose": "check",
+    "plan": "Ask: for x = [10, 9], do [10, 9] and [0, -1] give different softmax outputs? Answer: no, they are the same, because subtracting 10 shifts both by the same amount and the common exp factor cancels. Briefly note that the shifted version is safer numerically."
+   },
+   {
+    "id": "b6",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Sum up in one line: softmax = exponentiate to get positive weights, normalize to get probabilities, and subtract the max only to keep the numbers safe while preserving the result."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "Softmax does two jobs",
+     "lines": [
+      "exp → every score becomes positive",
+      "divide by sum → weights add to 1"
+     ],
+     "marks": [
+      {
+       "text": "weights add to 1",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "scores",
+       "exp",
+       "divide by sum",
+       "probabilities"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "Subtracting the max: safety only",
+     "lines": [
+      "same factor on every exp → cancels",
+      "biggest exp becomes exp(0) = 1"
+     ],
+     "marks": [
+      {
+       "text": "cancels",
+       "color": "yellow"
+      },
+      {
+       "text": "exp(0) = 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "No shift",
+      "right": "Shift by max",
+      "rows": [
+       [
+        "exp(1000) overflows",
+        "largest term is 1"
+       ],
+       [
+        "probabilities P",
+        "same probabilities P"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e603",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Softmax = exponentiate, then normalize",
+      "Subtract the max: safe numbers, same answer"
+     ],
+     "marks": [
+      {
+       "text": "same answer",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Now let's pull it together. Softmax does two jobs. Exponentiating turns every score, even a negative one, into a positive weight."
+    },
+    {
+     "block_id": "e601",
+     "say": "Dividing by the sum then scales those weights so they add up to one, and that makes them probabilities."
+    },
+    {
+     "block_id": "e602",
+     "say": "The subtraction is a separate matter. It changes every exponential by the same factor, and that factor cancels in the division, so the probabilities stay put."
+    },
+    {
+     "block_id": "e602",
+     "say": "What changes is the size of the numbers. The largest becomes exp of zero, which is one, so nothing overflows."
+    },
+    {
+     "block_id": "e603",
+     "say": "So here is the point in one sentence: softmax exponentiates scores and normalizes them into probabilities, and subtracting the max only keeps the numbers safe without changing the result."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Walk through the code once",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "The code, on x = [2, 1, 0]",
+     "lines": [
+      "input: three scores",
+      "goal: turn them into probabilities"
+     ],
+     "marks": [
+      {
+       "text": "three scores",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def softmax(x):\n    shifted = x - x.max()\n    e = np.exp(shifted)\n    return e / e.sum()",
+      "language": "python",
+      "focus": [
+       2,
+       3,
+       4
+      ],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Line by line",
+     "lines": [
+      "x.max() = 2, so shifted = [0, -1, -2]",
+      "e = [exp(0), exp(-1), exp(-2)] ≈ [1, 0.368, 0.135]",
+      "e.sum() ≈ 1 + 0.368 + 0.135 = 1.503",
+      "1 / 1.503 ≈ 0.665",
+      "0.368 / 1.503 ≈ 0.245 and 0.135 / 1.503 ≈ 0.090"
+     ],
+     "marks": [
+      {
+       "text": "shifted = [0, -1, -2]",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "The result",
+     "lines": [
+      "probabilities ≈ [0.665, 0.245, 0.090]",
+      "they add up to 1",
+      "order kept: biggest score → biggest share"
+     ],
+     "marks": [
+      {
+       "text": "they add up to 1",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "score 2",
+       "score 1",
+       "score 0"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.665,
+       0.245,
+       0.09
+      ],
+      "unit": "prob",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Notice",
+     "lines": [
+      "Subtracting the max makes the largest entry 0",
+      "so its exp is exactly 1",
+      "every other exp is below 1"
+     ],
+     "marks": [
+      {
+       "text": "largest entry 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's run this code once with real numbers."
+    },
+    {
+     "block_id": "e201",
+     "say": "We feed in three scores: 2, 1 and 0, and follow each line."
+    },
+    {
+     "block_id": "e202",
+     "say": "First, the largest score is 2, so we subtract 2 from every entry. That gives 0, minus 1 and minus 2."
+    },
+    {
+     "block_id": "e202",
+     "say": "Next, exponentiate each one. Exp of 0 is exactly 1, exp of minus 1 is about 0.368, and exp of minus 2 is about 0.135."
+    },
+    {
+     "block_id": "e202",
+     "say": "Add them up to get about 1.503, then divide each by that total. The results are about 0.665, 0.245 and 0.090."
+    },
+    {
+     "block_id": "e203",
+     "say": "Look at what came out. The three numbers add up to 1, so we can read them as probabilities."
+    },
+    {
+     "block_id": "e203",
+     "say": "The biggest score keeps the biggest share, and the smallest score keeps the smallest."
+    },
+    {
+     "block_id": "e204",
+     "say": "Here's the detail to remember. After subtracting the max, the largest entry always becomes 0, so its exponential is exactly 1."
+    },
+    {
+     "block_id": "e204",
+     "say": "Every other entry is negative, so its exponential is smaller than 1. Why that matters comes soon."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Check your understanding",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Predict",
+     "lines": [
+      "x = [10, 9]",
+      "Shifted copy: [0, -1]",
+      "Same softmax output, or different?"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Answer: the same",
+     "lines": [
+      "Both give ≈ [0.731, 0.269]",
+      "Only the size of the exp values differs"
+     ],
+     "marks": [
+      {
+       "text": "[0.731, 0.269]",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "[10, 9]",
+      "right": "[0, -1]",
+      "rows": [
+       [
+        "exp: 22026, 8103",
+        "exp: 1, 0.368"
+       ],
+       [
+        "sum ≈ 30130",
+        "sum ≈ 1.368"
+       ],
+       [
+        "0.731, 0.269",
+        "0.731, 0.269"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "steps",
+     "heading": "Why they match",
+     "lines": [
+      "[10, 9] − 10 = [0, -1]",
+      "exp(x − 10) = exp(x) × e⁻¹⁰",
+      "e⁻¹⁰ × [22026, 8103] ≈ [1, 0.368]",
+      "Sum gets it too: 30130 → 1.368",
+      "Divide: e⁻¹⁰ cancels → 0.731, 0.269"
+     ],
+     "marks": [
+      {
+       "text": "e⁻¹⁰ cancels",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "What the shift is for",
+     "lines": [
+      "Same probabilities",
+      "Smaller numbers: biggest exp = 1"
+     ],
+     "marks": [
+      {
+       "text": "biggest exp = 1",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's test the idea on a small case. Take the scores ten and nine, and the shifted scores zero and minus one."
+    },
+    {
+     "block_id": "e501",
+     "say": "Do these two inputs give different softmax outputs? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here's the answer: no, they are the same."
+    },
+    {
+     "block_id": "e502",
+     "say": "The exponentials look very different, twenty-two thousand against one, but after dividing by each sum, both inputs land on about 0.731 and 0.269."
+    },
+    {
+     "block_id": "e503",
+     "say": "Subtracting ten multiplies every exponential by the same factor, e to the minus ten."
+    },
+    {
+     "block_id": "e503",
+     "say": "That factor is inside the top and inside the sum, so when we divide, it cancels. A wrong guess would have missed that the shift hits every score equally."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the shift never changes the answer. It only keeps the numbers small enough for the computer to handle safely."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why subtracting the max does not change softmax",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Shift every score by c",
+     "lines": [
+      "subtract the same c from every score",
+      "exp(x_i − c) = exp(x_i) × exp(−c)",
+      "every term gets the same factor"
+     ],
+     "marks": [
+      {
+       "text": "the same factor",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "e^{x_i - c} = e^{x_i} \\cdot e^{-c}",
+      "parts": [
+       {
+        "symbol": "x_i",
+        "meaning": "one score"
+       },
+       {
+        "symbol": "c",
+        "meaning": "constant we subtract"
+       },
+       {
+        "symbol": "e^{-c}",
+        "meaning": "same for every i"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Watch it cancel",
+     "lines": [
+      "top: exp(x_i − c) = exp(−c) × exp(x_i)",
+      "bottom: Σ exp(x_j − c) = exp(−c) × Σ exp(x_j)",
+      "exp(−c) sits on top and bottom",
+      "cancel it → exp(x_i) / Σ exp(x_j)",
+      "that is the original softmax"
+     ],
+     "marks": [
+      {
+       "text": "cancel it",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "example",
+     "heading": "Same answer, big shift",
+     "lines": [
+      "[1001, 1000] − 1000 = [1, 0]",
+      "exp: 2.718 and 1, sum 3.718",
+      "2.718 / 3.718 ≈ 0.731, 1 / 3.718 ≈ 0.269"
+     ],
+     "marks": [
+      {
+       "text": "[1001, 1000] − 1000 = [1, 0]",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "scores",
+        "softmax"
+       ],
+       [
+        "[1001, 1000]",
+        "[0.731, 0.269]"
+       ],
+       [
+        "[1, 0]",
+        "[0.731, 0.269]"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "What to remember",
+     "lines": [
+      "Softmax depends only on the gaps between scores",
+      "Shifting all scores equally changes nothing"
+     ],
+     "marks": [
+      {
+       "text": "gaps between scores",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's see why that subtraction is allowed. Pick any constant c and subtract it from every score."
+    },
+    {
+     "block_id": "e301",
+     "say": "Because exp of a difference is a product, each exponential just gets multiplied by the same number, exp of minus c."
+    },
+    {
+     "block_id": "e302",
+     "say": "Look at the fraction. The top carries the factor exp of minus c."
+    },
+    {
+     "block_id": "e302",
+     "say": "The bottom is a sum, and every term in it has the same factor, so it pulls out of the sum too."
+    },
+    {
+     "block_id": "e302",
+     "say": "Top and bottom both have it, so it cancels, and we are left with exactly the original softmax."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here is a concrete pair. Subtract 1000 from 1001 and 1000, and you get 1 and 0."
+    },
+    {
+     "block_id": "e303",
+     "say": "The exponentials are about 2.718 and 1, the sum is 3.718, so the probabilities are 0.731 and 0.269."
+    },
+    {
+     "block_id": "e303",
+     "say": "The big scores give exactly the same result on paper."
+    },
+    {
+     "block_id": "e304",
+     "say": "So softmax cares about the gaps between scores, not how large the scores are."
+    },
+    {
+     "block_id": "e304",
+     "say": "That is what lets us subtract the max freely."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "The real reason: numerical safety",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "The problem with big scores",
+     "lines": [
+      "x = [1000, 999]",
+      "exp(1000) is too big for a float",
+      "float64 tops out near 1.8e308",
+      "too big → inf"
+     ],
+     "marks": [
+      {
+       "text": "too big → inf",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "exp(1000)",
+        "inf"
+       ],
+       [
+        "exp(999)",
+        "inf"
+       ],
+       [
+        "inf / inf",
+        "nan"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Same scores, shifted first",
+     "lines": [
+      "max = 1000",
+      "shifted = [0, -1]",
+      "exp → [1, 0.368]",
+      "sum ≈ 1.368",
+      "probs ≈ [0.731, 0.269]"
+     ],
+     "marks": [
+      {
+       "text": "probs ≈ [0.731, 0.269]",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Why the shift is safe",
+     "lines": [
+      "shifted scores are all ≤ 0",
+      "exp of a number ≤ 0 is in (0, 1]",
+      "biggest term = exp(0) = 1",
+      "so the sum is at least 1"
+     ],
+     "marks": [
+      {
+       "text": "biggest term = exp(0) = 1",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "exp(x)",
+        "label": "exp(x)"
+       }
+      ],
+      "x_range": [
+       -4.0,
+       1.0
+      ],
+      "y_range": null,
+      "x_label": "shifted score",
+      "y_label": "exp",
+      "points": [
+       {
+        "name": "max",
+        "x": 0.0,
+        "y": 1.0,
+        "label": "biggest: 1"
+       },
+       {
+        "name": "next",
+        "x": -1.0,
+        "y": 0.368,
+        "label": "0.368"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Don't mix these up",
+     "lines": [
+      "Wrong: the shift changes the probabilities",
+      "Right: it changes only the scale",
+      "every exp is multiplied by the same factor",
+      "the division then cancels that factor"
+     ],
+     "marks": [
+      {
+       "text": "Wrong: the shift changes the probabilities",
+       "color": "pink"
+      },
+      {
+       "text": "Right: it changes only the scale",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now for the real reason the code subtracts the max. Take the scores 1000 and 999."
+    },
+    {
+     "block_id": "e401",
+     "say": "On a computer, exp of 1000 is too big for a float, so it turns into infinity. Both terms overflow, and infinity divided by infinity is nan, not a probability."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now subtract the max, 1000. The scores become 0 and minus 1."
+    },
+    {
+     "block_id": "e402",
+     "say": "Exp gives 1 and about 0.368, which the sum turns into 1.368. Dividing gives about 0.731 and 0.269, a clean answer."
+    },
+    {
+     "block_id": "e403",
+     "say": "Every shifted score is zero or less, and exp of such a number lands between 0 and 1. The biggest term is exactly exp of 0, which is 1."
+    },
+    {
+     "block_id": "e403",
+     "say": "Nothing can overflow, and the sum is at least 1, so the division is safe."
+    },
+    {
+     "block_id": "e404",
+     "say": "So the shift does not change the answer. It only rescales every exp by the same factor before dividing, and the division cancels that factor. Its one job is to keep the numbers small enough to compute."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 139939,
+  "total_cost_cny": 2.162328
+ },
+ "seconds": 139.9
+}

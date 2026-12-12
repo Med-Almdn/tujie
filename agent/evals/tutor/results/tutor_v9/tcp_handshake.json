@@ -1,0 +1,606 @@
+{
+ "input": {
+  "selected_text": "When a connection opens, the client sends a SYN segment, the server replies with SYN-ACK, and the client answers with an ACK."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 184479,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "Why TCP needs three handshakes",
+  "goal": "You'll understand what each step in SYN → SYN-ACK → ACK does, and why two messages are not enough.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Three messages, one shared start",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What each side learns",
+    "purpose": "definition",
+    "plan": "Show client and server side by side. After SYN, only the server knows the client is trying. After SYN-ACK, the client knows the server heard it. After final ACK, the server knows the client heard back. Make the point that the third step gives the server certainty."
+   },
+   {
+    "id": "b3",
+    "title": "Why two messages are not enough",
+    "purpose": "example",
+    "plan": "Use a delayed or lost packet example. Client sends SYN, server sends SYN-ACK, but that reply is lost. Without the final ACK, the server might think a connection exists while the client does not. Emphasize that the last ACK prevents half-open confusion."
+   },
+   {
+    "id": "b4",
+    "title": "Check your understanding",
+    "purpose": "check",
+    "plan": "Ask: if the client sends SYN, the server sends SYN-ACK, and then nothing else arrives, which side might incorrectly think the connection is ready? Answer: the server is the one at risk, because it has not received the client's final ACK confirming the reply was received."
+   },
+   {
+    "id": "b5",
+    "title": "The one-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Sum up in one short board: TCP uses three messages so both sides know the other is ready, not just that a message was sent. Restate that the final ACK turns two separate hopes into shared certainty."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The one-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Ready, not just sent",
+     "lines": [
+      "Sent ≠ received",
+      "Each side needs proof the other is ready"
+     ],
+     "marks": [
+      {
+       "text": "Sent ≠ received",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "SYN: I'm trying",
+       "SYN-ACK: heard you",
+       "ACK: got it"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Hope becomes certainty",
+     "lines": [
+      "SYN-ACK → client sure, server hoping",
+      "final ACK → both sure"
+     ],
+     "marks": [
+      {
+       "text": "both sure",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "After SYN-ACK",
+      "right": "After final ACK",
+      "rows": [
+       [
+        "client: sure",
+        "client: sure"
+       ],
+       [
+        "server: hoping",
+        "server: sure"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "3 messages → both sides know the other is ready",
+      "final ACK: two hopes → shared certainty"
+     ],
+     "marks": [
+      {
+       "text": "shared certainty",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's pull it together. Sending a message doesn't tell you it arrived."
+    },
+    {
+     "block_id": "e501",
+     "say": "So TCP uses three messages, and each one gives the sender proof that the other side is listening and ready."
+    },
+    {
+     "block_id": "e502",
+     "say": "After the SYN-ACK, the client is sure, because it got a reply. The server is only hoping its reply arrived."
+    },
+    {
+     "block_id": "e502",
+     "say": "The final ACK removes that hope. Now both sides are sure."
+    },
+    {
+     "block_id": "e503",
+     "say": "So here is the point in one sentence: TCP uses three messages so that both sides know the other is ready, and the final ACK turns two separate hopes into shared certainty."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why two messages are not enough",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "Lose the reply",
+     "lines": [
+      "1. Client → SYN → Server",
+      "2. Server → SYN-ACK → lost",
+      "3. Client keeps waiting"
+     ],
+     "marks": [
+      {
+       "text": "lost",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "If two messages were enough",
+     "lines": [
+      "Server decides at SYN-ACK: too early"
+     ],
+     "marks": [
+      {
+       "text": "too early",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Client",
+      "right": "Server",
+      "rows": [
+       [
+        "got no reply",
+        "thinks it's open"
+       ],
+       [
+        "not connected",
+        "holds resources"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "What the third message fixes",
+     "lines": [
+      "Server waits for the final ACK",
+      "No ACK → connection not ready",
+      "Both sides agree, or neither opens"
+     ],
+     "marks": [
+      {
+       "text": "final ACK",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's see what breaks with only two messages. The client sends SYN, and the server answers with SYN-ACK."
+    },
+    {
+     "block_id": "e301",
+     "say": "But suppose that reply is lost on the way. The client never sees it, so it just keeps waiting."
+    },
+    {
+     "block_id": "e302",
+     "say": "In a two-message design, the server would call the connection open the moment it sent SYN-ACK."
+    },
+    {
+     "block_id": "e302",
+     "say": "But the client received nothing, so it believes there is no connection. The server now holds memory for a connection the client knows nothing about. That mismatch is called half-open."
+    },
+    {
+     "block_id": "e303",
+     "say": "With three messages, the server does not treat the connection as open when it sends SYN-ACK. It waits for the client's ACK."
+    },
+    {
+     "block_id": "e303",
+     "say": "If the reply was lost, that ACK never comes, so the server knows the connection is not ready and can give it up. The last ACK keeps both sides in agreement."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What each side learns",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Step 1: SYN",
+     "lines": [
+      "Client → Server: SYN",
+      "Server learns: a client is trying",
+      "Client learns: nothing yet"
+     ],
+     "marks": [
+      {
+       "text": "a client is trying",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Step 2: SYN-ACK",
+     "lines": [
+      "Server → Client: SYN-ACK",
+      "Client learns: server heard my SYN",
+      "Server learns: nothing new"
+     ],
+     "marks": [
+      {
+       "text": "server heard my SYN",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Step 3: ACK",
+     "lines": [
+      "Client → Server: ACK",
+      "Server learns: client heard my reply",
+      "Now both sides have proof"
+     ],
+     "marks": [
+      {
+       "text": "client heard my reply",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Who knows what",
+     "lines": [
+      "Step 3 gives the server its proof",
+      "Without it, the server only hopes"
+     ],
+     "marks": [
+      {
+       "text": "Step 3 gives the server its proof",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "After",
+        "Client knows",
+        "Server knows"
+       ],
+       [
+        "SYN",
+        "nothing yet",
+        "client is trying"
+       ],
+       [
+        "SYN-ACK",
+        "server heard me",
+        "client is trying"
+       ],
+       [
+        "ACK",
+        "server heard me",
+        "client heard me"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's see what each side learns. The client sends SYN. The server gets it, so it knows a client is trying. The client knows nothing yet."
+    },
+    {
+     "block_id": "e202",
+     "say": "The server replies with SYN-ACK. The ACK part means \"I heard you,\" so now the client has proof. The server still can't tell if its reply arrived."
+    },
+    {
+     "block_id": "e203",
+     "say": "Last, the client sends ACK. Now the server learns its reply got through. That is the certainty it was missing."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the first two messages give the client its proof, and only the third gives the server its proof. Without it, the server is guessing."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Check your understanding",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Predict",
+     "lines": [
+      "Client sends SYN",
+      "Server sends SYN-ACK",
+      "Then nothing else arrives",
+      "Which side might wrongly think it is ready?"
+     ],
+     "marks": [
+      {
+       "text": "Then nothing else arrives",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Answer",
+     "lines": [
+      "Answer: the server",
+      "SYN-ACK sent, final ACK missing",
+      "No proof the reply arrived"
+     ],
+     "marks": [
+      {
+       "text": "the server",
+       "color": "yellow"
+      },
+      {
+       "text": "final ACK missing",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Why not the client?",
+     "lines": [
+      "Client: ready only after SYN-ACK",
+      "Server: ready on a hope"
+     ],
+     "marks": [
+      {
+       "text": "ready on a hope",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Client",
+      "right": "Server",
+      "rows": [
+       [
+        "Waits for SYN-ACK",
+        "Waits for ACK"
+       ],
+       [
+        "Not ready yet",
+        "Can't be sure"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's test that with a question. The client sends SYN, the server replies with SYN-ACK, and then nothing else arrives."
+    },
+    {
+     "block_id": "e401",
+     "say": "Which side might wrongly believe the connection is ready? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: the server. It sent its SYN-ACK, but the final ACK never came, so it has no proof that the reply got through."
+    },
+    {
+     "block_id": "e403",
+     "say": "If you guessed the client, notice that it only counts the connection as ready once the SYN-ACK actually arrives. If that reply was lost, the client knows it is still waiting."
+    },
+    {
+     "block_id": "e403",
+     "say": "The server has no such evidence. It is acting on a hope that its reply was received."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 95466,
+  "total_cost_cny": 1.627166
+ },
+ "seconds": 95.5
+}

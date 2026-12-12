@@ -1,0 +1,716 @@
+{
+ "input": {
+  "question": "Why is the sky blue?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 129487,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "Why the sky looks blue",
+  "goal": "You'll see how sunlight and air molecules make blue light scatter across the whole sky.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Sunlight is mixed colors",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why blue beats red",
+    "purpose": "visual",
+    "plan": "Draw incoming sunlight entering air molecules, with a red ray mostly continuing straight and a blue ray being redirected in many directions. Emphasize that stronger scattering for short wavelengths is why light arrives from all parts of the sky, not just from the Sun's direction."
+   },
+   {
+    "id": "b3",
+    "title": "Why not violet?",
+    "purpose": "mistake",
+    "plan": "Address the common confusion: violet actually scatters even more than blue, but the Sun gives less violet light, and our eyes are less sensitive to violet. So the scattered mix we notice most strongly looks blue."
+   },
+   {
+    "id": "b4",
+    "title": "Put it together",
+    "purpose": "summary",
+    "plan": "Summarize the full mechanism in one chain: white sunlight enters atmosphere → air molecules scatter short wavelengths strongly → blue light comes to your eyes from every direction. End with one sentence: the sky is blue because air scatters blue light much more than red."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Put it together",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "The whole story",
+     "lines": [
+      "Sunlight = all colors mixed",
+      "Air molecules scatter short waves most",
+      "Blue gets redirected sideways"
+     ],
+     "marks": [
+      {
+       "text": "short waves most",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "white sunlight",
+       "air scatters blue",
+       "blue all over sky"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Red vs blue",
+     "lines": [
+      "Air is overhead in every direction",
+      "Blue arrives from all parts of the sky"
+     ],
+     "marks": [
+      {
+       "text": "all parts of the sky",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Red",
+      "right": "Blue",
+      "rows": [
+       [
+        "long wave",
+        "short wave"
+       ],
+       [
+        "mostly straight on",
+        "redirected widely"
+       ],
+       [
+        "stays near Sun",
+        "fills the sky"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Why not violet?",
+     "lines": [
+      "Violet scatters even more",
+      "But sunlight has less violet",
+      "Our eyes respond weakly to it",
+      "Scattered mix looks blue"
+     ],
+     "marks": [
+      {
+       "text": "Scattered mix looks blue",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Air scatters blue much more than red",
+      "→ blue sky"
+     ],
+     "marks": [
+      {
+       "text": "blue much more than red",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's put the pieces into one chain."
+    },
+    {
+     "block_id": "e401",
+     "say": "White sunlight enters the atmosphere with all colors mixed together. Air molecules scatter the short wavelengths most strongly, so blue gets knocked sideways."
+    },
+    {
+     "block_id": "e402",
+     "say": "Red mostly goes straight on, so it stays in the direction of the Sun."
+    },
+    {
+     "block_id": "e402",
+     "say": "Blue is redirected again and again. Air is overhead everywhere, so blue reaches your eyes from every part of the sky."
+    },
+    {
+     "block_id": "e403",
+     "say": "Violet scatters even more than blue, but sunlight holds less of it and our eyes respond weakly to it. The mix we notice most looks blue."
+    },
+    {
+     "block_id": "e404",
+     "say": "So here is the point in one sentence: the sky is blue because air scatters blue light much more than red."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Why not violet?",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Why not violet?",
+     "lines": [
+      "violet scatters more than blue",
+      "≈ 1.6× blue's scattering",
+      "so why isn't the sky violet?"
+     ],
+     "marks": [
+      {
+       "text": "so why isn't the sky violet?",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "red",
+       "blue",
+       "violet"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       0.17,
+       1.0,
+       1.6
+      ],
+      "unit": "× blue",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Reason 1: the Sun",
+     "lines": [
+      "scattered = sunlight in × scattering",
+      "Sun gives less violet than blue",
+      "bigger multiplier × smaller amount"
+     ],
+     "marks": [
+      {
+       "text": "Sun gives less violet than blue",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "S = I \\times k",
+      "parts": [
+       {
+        "symbol": "S",
+        "meaning": "scattered light"
+       },
+       {
+        "symbol": "I",
+        "meaning": "sunlight in"
+       },
+       {
+        "symbol": "k",
+        "meaning": "scattering strength"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Reason 2: our eyes",
+     "lines": [
+      "eye color sensors weak for violet",
+      "blue registers much more strongly"
+     ],
+     "marks": [
+      {
+       "text": "weak for violet",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Violet",
+      "right": "Blue",
+      "rows": [
+       [
+        "scatters most",
+        "scatters well"
+       ],
+       [
+        "less in sunlight",
+        "more in sunlight"
+       ],
+       [
+        "eye barely sees",
+        "eye sees well"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Scattering strength is only one factor",
+      "light amount × eye response count too",
+      "the scattered mix we notice looks blue"
+     ],
+     "marks": [
+      {
+       "text": "the scattered mix we notice looks blue",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now a fair objection. Violet has an even shorter wavelength than blue, so air scatters it about sixty percent more. By that logic, the sky should be violet."
+    },
+    {
+     "block_id": "e302",
+     "say": "Here's the first catch. The light scattered toward you equals what comes in, times how strongly it scatters. Sunlight carries less violet than blue, so the bigger multiplier is applied to a smaller amount."
+    },
+    {
+     "block_id": "e303",
+     "say": "The second catch is your eye. Its color sensors respond weakly to violet, so the violet that does reach you barely registers."
+    },
+    {
+     "block_id": "e304",
+     "say": "Add it all up, and the scattered light you notice most is blue."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why blue beats red",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Light meets air",
+     "lines": [
+      "white light hits an air molecule",
+      "red → mostly straight on",
+      "blue → sent in all directions"
+     ],
+     "marks": [
+      {
+       "text": "all directions",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 3.0,
+        "label": "Sun"
+       },
+       {
+        "name": "M",
+        "x": 4.0,
+        "y": 3.0,
+        "label": "air molecule"
+       },
+       {
+        "name": "R",
+        "x": 9.0,
+        "y": 3.0,
+        "label": ""
+       },
+       {
+        "name": "B1",
+        "x": 7.0,
+        "y": 6.0,
+        "label": ""
+       },
+       {
+        "name": "B2",
+        "x": 7.0,
+        "y": 0.0,
+        "label": ""
+       },
+       {
+        "name": "B3",
+        "x": 2.0,
+        "y": 6.0,
+        "label": ""
+       },
+       {
+        "name": "B4",
+        "x": 2.0,
+        "y": 0.0,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "M",
+        "label": "sunlight",
+        "style": "arrow"
+       },
+       {
+        "from": "M",
+        "to": "R",
+        "label": "red goes on",
+        "style": "arrow"
+       },
+       {
+        "from": "M",
+        "to": "B1",
+        "label": "blue scatters",
+        "style": "arrow"
+       },
+       {
+        "from": "M",
+        "to": "B2",
+        "label": null,
+        "style": "arrow"
+       },
+       {
+        "from": "M",
+        "to": "B3",
+        "label": null,
+        "style": "arrow"
+       },
+       {
+        "from": "M",
+        "to": "B4",
+        "label": null,
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [
+       {
+        "center": "M",
+        "radius": 0.4,
+        "label": null
+       }
+      ],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Why blue more than red?",
+     "lines": [
+      "blue = short wave, red = long wave",
+      "shorter wave → scattered more",
+      "blue ≈ 6× red"
+     ],
+     "marks": [
+      {
+       "text": "scattered more",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "(450/x)^4",
+        "label": "scattering"
+       }
+      ],
+      "x_range": [
+       400.0,
+       700.0
+      ],
+      "y_range": [
+       0.0,
+       1.2
+      ],
+      "x_label": "wavelength (nm)",
+      "y_label": "scattering",
+      "points": [
+       {
+        "name": "B",
+        "x": 450.0,
+        "y": 1.0,
+        "label": "blue"
+       },
+       {
+        "name": "R",
+        "x": 700.0,
+        "y": 0.171,
+        "label": "red"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "Why the whole sky?",
+     "lines": [
+      "blue bounces sideways off air",
+      "every patch of sky sends blue to you",
+      "look away from the Sun → still blue"
+     ],
+     "marks": [
+      {
+       "text": "sends blue to you",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's watch what air does to sunlight. A beam arrives from the left and meets an air molecule."
+    },
+    {
+     "block_id": "e201",
+     "say": "The red part mostly keeps going straight, but the blue part is knocked off in many directions."
+    },
+    {
+     "block_id": "e202",
+     "say": "The reason is wavelength. Blue waves are short, red waves are long, and shorter waves are scattered much more."
+    },
+    {
+     "block_id": "e202",
+     "say": "Deep blue at 450 nanometers scatters about six times more than red at 700."
+    },
+    {
+     "block_id": "e203",
+     "say": "So blue light gets sent sideways, toward you, from every patch of air."
+    },
+    {
+     "block_id": "e203",
+     "say": "That's why you see blue even when you look away from the Sun."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 74638,
+  "total_cost_cny": 1.372761
+ },
+ "seconds": 74.6
+}

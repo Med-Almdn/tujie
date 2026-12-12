@@ -1,0 +1,906 @@
+{
+ "input": {
+  "selected_text": "The perceptron was introduced in 1958. Backpropagation was popularized in 1986. AlexNet won ImageNet in 2012. The Transformer architecture appeared in 2017."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 266199,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "The milestones behind modern AI",
+  "goal": "You'll see why these four dates are turning points, and how each one removed a key limitation of the previous era.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The big picture",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why the perceptron was only a start",
+    "purpose": "definition",
+    "plan": "Explain the perceptron as a single neuron making a yes/no decision by drawing one straight-line boundary. Use a simple 2D picture idea: points above a line are class A, below are class B; stress that this cannot solve problems needing a curved or combined boundary."
+   },
+   {
+    "id": "b3",
+    "title": "What backprop unlocked",
+    "purpose": "analogy",
+    "plan": "Show backprop as the missing training method for multilayer networks: the output error is sent backward so each weight knows how to adjust. Use a concrete analogy of a team project where the final mistake is traced back through who contributed what; note that this made deep networks trainable in practice."
+   },
+   {
+    "id": "b4",
+    "title": "AlexNet and Transformer: two modern leaps",
+    "purpose": "example",
+    "plan": "Use two concrete tasks side by side. AlexNet: image classification on ImageNet, showing that deep CNNs plus lots of data/GPUs beat older handcrafted features in 2012. Transformer: next-word or translation example where attention links far-apart words directly, unlike step-by-step recurrent processing."
+   },
+   {
+    "id": "b5",
+    "title": "Which limit does each milestone remove?",
+    "purpose": "check",
+    "plan": "Ask the learner to match each milestone to a bottleneck: perceptron → simple linear decisions only; backprop → no effective way to train many layers; AlexNet → uncertainty that deep nets could win at scale on real benchmarks; Transformer → difficulty modeling long-range relationships efficiently in sequences. Answer by walking through each match and why the tempting confusions are wrong."
+   },
+   {
+    "id": "b6",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Summarize the whole arc in one line: perceptron introduced the neuron idea, backprop made deep training possible, AlexNet proved deep learning at scale, and Transformer made attention the core of modern AI."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "Four dates, one line",
+     "lines": [
+      "Each date fixed a limit of the one before"
+     ],
+     "marks": [
+      {
+       "text": "fixed a limit",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "timeline",
+      "items": [
+       "Perceptron",
+       "Backprop",
+       "AlexNet",
+       "Transformer"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [
+       "1958",
+       "1986",
+       "2012",
+       "2017"
+      ],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "What each one added",
+     "lines": [
+      "1958 perceptron → the neuron idea",
+      "1986 backprop → deep nets can be trained",
+      "2012 AlexNet → deep learning works at scale",
+      "2017 Transformer → attention at the core"
+     ],
+     "marks": [
+      {
+       "text": "deep nets can be trained",
+       "color": "green"
+      },
+      {
+       "text": "attention at the core",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e603",
+     "kind": "callout",
+     "heading": "One sentence to keep",
+     "lines": [
+      "Neuron → training → scale → attention",
+      "Each step removed the last step's limit"
+     ],
+     "marks": [
+      {
+       "text": "Each step removed the last step's limit",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Now let's pull the four dates into one line."
+    },
+    {
+     "block_id": "e601",
+     "say": "Each date answers a limit that the one before it left open."
+    },
+    {
+     "block_id": "e602",
+     "say": "In 1958 the perceptron gave us the neuron idea."
+    },
+    {
+     "block_id": "e602",
+     "say": "In 1986 backpropagation made it possible to train many layers."
+    },
+    {
+     "block_id": "e602",
+     "say": "In 2012 AlexNet showed that deep networks win at scale, with lots of data and GPUs. In 2017 the Transformer made attention the core of modern AI."
+    },
+    {
+     "block_id": "e603",
+     "say": "So the point in one sentence: modern AI grew from a single neuron to trainable depth, to proof at scale, to attention, and each step removed the limit of the one before."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why the perceptron was only a start",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "The perceptron (1958)",
+     "lines": [
+      "one artificial neuron",
+      "inputs × weights → add up",
+      "sum > 0 → yes, else no"
+     ],
+     "marks": [
+      {
+       "text": "yes, else no",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "w_1 x_1 + w_2 x_2 + b > 0",
+      "parts": [
+       {
+        "symbol": "w_1, w_2",
+        "meaning": "weights"
+       },
+       {
+        "symbol": "b",
+        "meaning": "bias"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "One neuron, one straight line",
+     "lines": [
+      "sum = 0 draws a straight line",
+      "above the line → class A",
+      "below the line → class B"
+     ],
+     "marks": [
+      {
+       "text": "straight line",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x",
+        "label": "boundary"
+       }
+      ],
+      "x_range": [
+       0.0,
+       4.0
+      ],
+      "y_range": [
+       0.0,
+       4.0
+      ],
+      "x_label": "x₁",
+      "y_label": "x₂",
+      "points": [
+       {
+        "name": "A1",
+        "x": 0.5,
+        "y": 2.5,
+        "label": "A"
+       },
+       {
+        "name": "A2",
+        "x": 1.5,
+        "y": 3.2,
+        "label": "A"
+       },
+       {
+        "name": "B1",
+        "x": 2.8,
+        "y": 0.8,
+        "label": "B"
+       },
+       {
+        "name": "B2",
+        "x": 3.4,
+        "y": 1.8,
+        "label": "B"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "Where one line fails: XOR",
+     "lines": [
+      "answer is 1 only if inputs differ",
+      "(0,1) and (1,0) → 1",
+      "(0,0) and (1,1) → 0",
+      "no single line separates them"
+     ],
+     "marks": [
+      {
+       "text": "no single line separates them",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "x₁",
+        "x₂",
+        "answer"
+       ],
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "one neuron = one straight cut",
+      "curved or combined boundaries need more layers"
+     ],
+     "marks": [
+      {
+       "text": "one straight cut",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's zoom in on the first date, 1958, the perceptron. It is a single artificial neuron that multiplies each input by a weight and adds them up."
+    },
+    {
+     "block_id": "e201",
+     "say": "If the total, plus a bias b, is above zero, it answers yes. Otherwise it answers no."
+    },
+    {
+     "block_id": "e202",
+     "say": "Here is what that decision looks like. Setting the sum equal to zero gives a straight line in the plane."
+    },
+    {
+     "block_id": "e202",
+     "say": "Points on one side get a yes, so they are class A. Points on the other side get a no, so they are class B. This works whenever one line can split the two groups."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now a tiny problem it cannot solve. The answer is 1 only when the two inputs differ."
+    },
+    {
+     "block_id": "e203",
+     "say": "Put these four points on a grid. The two 1s sit on one diagonal and the two 0s on the other. Any straight line you draw leaves a 1 and a 0 on the same side."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the perceptron introduced the neuron idea, but one neuron can only cut with one straight line. Curved or combined boundaries need several neurons stacked in layers."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What backprop unlocked",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The missing piece",
+     "lines": [
+      "1 layer → one straight line",
+      "hidden layers → curved boundaries",
+      "but how to train hidden weights?"
+     ],
+     "marks": [
+      {
+       "text": "how to train hidden weights",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Think of a team project",
+     "lines": [
+      "bad result → trace back → fix your part"
+     ],
+     "marks": [
+      {
+       "text": "trace back",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "analogy",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": "Backpropagation",
+      "like": "Team project review",
+      "pairs": [
+       {
+        "idea": "output error",
+        "like": "bad final grade"
+       },
+       {
+        "idea": "backward pass",
+        "like": "trace who handed what"
+       },
+       {
+        "idea": "weight update",
+        "like": "each fixes own part"
+       }
+      ]
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Tiny case (simplified)",
+     "lines": [
+      "target 1, output 0.6 → error 0.4",
+      "A feeds output with weight 0.5, B with 0.1",
+      "A's share: 0.4 × 0.5 = 0.2",
+      "B's share: 0.4 × 0.1 = 0.04",
+      "A's weights change most; repeat layer by layer"
+     ],
+     "marks": [
+      {
+       "text": "A's weights change most",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Error flows backward, layer by layer",
+      "every weight gets its share of blame",
+      "→ deep networks became trainable"
+     ],
+     "marks": [
+      {
+       "text": "share of blame",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Last time we hit the straight-line limit. Hidden layers can bend the boundary, but who trains them? The error shows up only at the output, so a hidden weight has no clue how to change."
+    },
+    {
+     "block_id": "e302",
+     "say": "Picture a team project that got a bad grade. You trace back through the chain: who handed work to whom, and how much each part mattered. The analogy breaks in one place: the network uses exact arithmetic, not opinions."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here is a simplified case. The target is 1, the output is 0.6, so the error is 0.4. Unit A feeds the output with weight 0.5, and unit B with 0.1. A's share of blame is 0.4 times 0.5, which is 0.2. B's share is only 0.04. So A's weights change most, and we repeat this one layer further back."
+    },
+    {
+     "block_id": "e304",
+     "say": "That is backpropagation. One backward pass gives every weight its share of the blame, so networks with many layers became trainable in practice. That is why 1986 matters."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "AlexNet and Transformer: two modern leaps",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "AlexNet, 2012: seeing",
+     "lines": [
+      "Task: label photos, 1000 classes",
+      "Before: features designed by hand",
+      "AlexNet: learns features itself",
+      "Data: 1.2 million images + GPUs"
+     ],
+     "marks": [
+      {
+       "text": "learns features itself",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Hand-built",
+       "AlexNet"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       26.2,
+       15.3
+      ],
+      "unit": "% error",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "example",
+     "heading": "Transformer, 2017: language",
+     "lines": [
+      "The cat that chased the mouse was tired",
+      "To translate \"was\", find its subject",
+      "cat → was: 5 words apart"
+     ],
+     "marks": [
+      {
+       "text": "5 words apart",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Word by word vs attention",
+     "lines": [
+      "Recurrent: pass memory along each word",
+      "Attention: \"was\" looks straight at \"cat\""
+     ],
+     "marks": [
+      {
+       "text": "looks straight",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Recurrent",
+      "right": "Attention",
+      "rows": [
+       [
+        "5 hops",
+        "1 link"
+       ],
+       [
+        "word by word",
+        "all at once"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "AlexNet: depth + data + GPUs",
+      "Transformer: direct links between words"
+     ],
+     "marks": [],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Backprop made deep networks trainable, so let's see what they did. In 2012, AlexNet labelled photos across 1000 categories."
+    },
+    {
+     "block_id": "e401",
+     "say": "Hand-designed features missed about 26 percent. AlexNet, a deep network trained on 1.2 million images with GPUs, missed about 15."
+    },
+    {
+     "block_id": "e402",
+     "say": "Now a sentence: the cat that chased the mouse was tired."
+    },
+    {
+     "block_id": "e402",
+     "say": "To translate \"was\" correctly, the model must know the subject is \"cat\", five words back."
+    },
+    {
+     "block_id": "e403",
+     "say": "A recurrent network passes memory along one word at a time, so \"cat\" fades on the way. Attention lets \"was\" look straight at \"cat\" in a single link."
+    },
+    {
+     "block_id": "e404",
+     "say": "Same pattern both times: AlexNet won with scale, and the Transformer won with direct links."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Which limit does each milestone remove?",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "Match each milestone to its limit",
+     "lines": [
+      "Milestones: perceptron, backprop, AlexNet, Transformer",
+      "A: weak links between far-apart words",
+      "B: only straight-line decisions",
+      "C: no way to train many layers",
+      "D: doubt that deep nets win at scale"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "steps",
+     "heading": "The matches",
+     "lines": [
+      "Perceptron → B: straight lines only",
+      "Backprop → C: error flows back, layers train",
+      "AlexNet → D: deep nets win at scale, 2012",
+      "Transformer → A: attention links far words"
+     ],
+     "marks": [
+      {
+       "text": "error flows back",
+       "color": "yellow"
+      },
+      {
+       "text": "attention links far words",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Common mix-up",
+     "lines": [
+      "AlexNet did not invent training",
+      "Backprop already existed in 1986"
+     ],
+     "marks": [
+      {
+       "text": "did not invent training",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Backprop",
+      "right": "AlexNet",
+      "rows": [
+       [
+        "1986",
+        "2012"
+       ],
+       [
+        "how to train",
+        "proof at scale"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's test the arc. Here are four milestones and four limits, and each limit goes with one milestone."
+    },
+    {
+     "block_id": "e501",
+     "say": "Match them up. Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here's the answer: perceptron is B, since one neuron draws only one straight line."
+    },
+    {
+     "block_id": "e502",
+     "say": "Backprop is C: sending the error backward tells every weight in every layer how to change."
+    },
+    {
+     "block_id": "e502",
+     "say": "AlexNet is D: in 2012 it proved deep nets win at scale. Transformer is A: attention links far-apart words directly."
+    },
+    {
+     "block_id": "e503",
+     "say": "The common mix-up is backprop versus AlexNet. Backprop was the training method in 1986. AlexNet only proved, with data and GPUs, that it scales."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 129377,
+  "total_cost_cny": 2.258486
+ },
+ "seconds": 129.4
+}

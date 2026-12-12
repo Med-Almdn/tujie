@@ -1,0 +1,508 @@
+{
+ "input": {
+  "selected_text": "TCP is connection-oriented and guarantees delivery, while UDP is connectionless and does not guarantee delivery. TCP is slower but reliable; UDP is faster and used for streaming.",
+  "question": "When would I pick UDP?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 163599,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "When to choose UDP",
+  "goal": "You'll see that you pick UDP when getting the newest data fast matters more than making sure every packet arrives.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What trade-off are you choosing?",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Good fits for UDP",
+    "purpose": "example",
+    "plan": "Show 3 concrete cases side by side: voice/video call, online game position updates, and DNS query. For each, state why a missing packet is acceptable or can be handled by the app, but waiting for retransmission would be worse."
+   },
+   {
+    "id": "b3",
+    "title": "When not to pick it",
+    "purpose": "mistake",
+    "plan": "Contrast with file download, email, and loading a web page. Emphasize the common mistake 'UDP is always better because it's faster'; explain that if every byte must arrive and in order, the app would need to rebuild TCP-like reliability itself."
+   },
+   {
+    "id": "b4",
+    "title": "One-sentence decision test",
+    "purpose": "summary",
+    "plan": "End with a simple decision question: 'If one lost packet happens, would I rather skip it or stall to recover it?' State the answers: skip it -> UDP, stall and recover it -> TCP."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "1": {
+   "id": "b2",
+   "title": "Good fits for UDP",
+   "purpose": "example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "example",
+     "heading": "Voice or video call",
+     "lines": [
+      "Lost packet → a tiny glitch",
+      "Resend arrives late → useless",
+      "Better: skip it, play the next"
+     ],
+     "marks": [
+      {
+       "text": "skip it",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "example",
+     "heading": "Game position updates",
+     "lines": [
+      "Position sent many times a second",
+      "New position replaces the old",
+      "Lost one? The next one fixes it"
+     ],
+     "marks": [
+      {
+       "text": "New position replaces the old",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "example",
+     "heading": "DNS query",
+     "lines": [
+      "Small question, small answer",
+      "No reply? The app asks again",
+      "Setting up a connection costs more"
+     ],
+     "marks": [
+      {
+       "text": "The app asks again",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "What they share",
+     "lines": [
+      "Lost packet: skip it, or retry in the app",
+      "Waiting would cost more than the loss"
+     ],
+     "marks": [
+      {
+       "text": "Waiting would cost more than the loss",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Case",
+        "If a packet is lost"
+       ],
+       [
+        "Call",
+        "skip it"
+       ],
+       [
+        "Game",
+        "next update replaces it"
+       ],
+       [
+        "DNS",
+        "app asks again"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's see where that trade-off shows up in real apps. First, a call."
+    },
+    {
+     "block_id": "e201",
+     "say": "If one packet of your voice is lost, you hear a tiny glitch. A resent copy would arrive after that moment has passed, so waiting only makes the audio lag."
+    },
+    {
+     "block_id": "e202",
+     "say": "Second, an online game. Your player's position is sent again and again, many times a second."
+    },
+    {
+     "block_id": "e202",
+     "say": "If one update is lost, the next one already carries a newer position. Stalling to recover the old one would show you where the player used to be."
+    },
+    {
+     "block_id": "e203",
+     "say": "Third, a DNS lookup, which turns a name into an address. The question and the answer both fit in one small packet."
+    },
+    {
+     "block_id": "e203",
+     "say": "If no reply comes, the app simply asks again. That is cheaper than building a whole connection for one tiny exchange."
+    },
+    {
+     "block_id": "e204",
+     "say": "Look at the pattern in all three. A lost packet is either harmless or the app can handle it, and waiting for a resend would hurt more than the loss itself."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "When not to pick it",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Where a lost packet hurts",
+     "lines": [
+      "Every byte must arrive, in order",
+      "A gap breaks the result"
+     ],
+     "marks": [
+      {
+       "text": "Every byte must arrive",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "Task",
+        "One lost packet"
+       ],
+       [
+        "File download",
+        "corrupt file"
+       ],
+       [
+        "Email",
+        "missing text"
+       ],
+       [
+        "Web page",
+        "broken page"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "callout",
+     "heading": "The common mistake",
+     "lines": [
+      "Myth: UDP is always better, it's faster",
+      "It is faster because it skips checking",
+      "Speed is useless if the data is wrong"
+     ],
+     "marks": [
+      {
+       "text": "UDP is always better",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Use UDP anyway, and then?",
+     "lines": [
+      "App must rebuild TCP-like reliability",
+      "More work, more bugs"
+     ],
+     "marks": [
+      {
+       "text": "rebuild TCP-like reliability",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "UDP",
+       "number packets",
+       "confirm arrival",
+       "resend losses",
+       "TCP again"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's look at the other side. Take a file download, an email, and a web page."
+    },
+    {
+     "block_id": "e301",
+     "say": "In each one, a single lost packet damages the result: a corrupt file, a message with missing text, a broken page."
+    },
+    {
+     "block_id": "e302",
+     "say": "This leads to a common mistake: thinking UDP is always better because it's faster."
+    },
+    {
+     "block_id": "e302",
+     "say": "It is faster only because it skips the checking. If you need that checking, the speed doesn't help you."
+    },
+    {
+     "block_id": "e303",
+     "say": "Suppose you pick UDP for a download anyway. Every byte must arrive, in order, so your app has to number the packets, confirm what arrived, and resend what was lost."
+    },
+    {
+     "block_id": "e303",
+     "say": "That is rebuilding TCP by hand, with more work and more bugs than using TCP itself."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "One-sentence decision test",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "The test",
+     "lines": [
+      "A packet gets lost.",
+      "Skip it, or stall to recover it?"
+     ],
+     "marks": [
+      {
+       "text": "Skip it, or stall to recover it?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Two answers",
+     "lines": [
+      "Skip it → UDP",
+      "Stall and recover → TCP"
+     ],
+     "marks": [
+      {
+       "text": "Skip it → UDP",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "UDP",
+      "right": "TCP",
+      "rows": [
+       [
+        "newest data wins",
+        "every byte counts"
+       ],
+       [
+        "late = useless",
+        "missing = broken"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "example",
+     "heading": "Try it",
+     "lines": [
+      "Voice call loses 20 ms of sound → skip, tiny blip",
+      "File download loses one chunk → stall, file stays intact"
+     ],
+     "marks": [],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Newest data fast → UDP",
+      "Every byte, in order → TCP"
+     ],
+     "marks": [
+      {
+       "text": "Newest data fast",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's boil everything down to one question. Imagine a single packet gets lost on the way. Would you rather skip it, or stall until it's recovered?"
+    },
+    {
+     "block_id": "e402",
+     "say": "If you'd skip it, pick UDP. A live call or a game only cares about the newest data, so a late packet is already useless."
+    },
+    {
+     "block_id": "e402",
+     "say": "If you'd stall, pick TCP, because every byte counts."
+    },
+    {
+     "block_id": "e403",
+     "say": "Try it on two cases. A call loses twenty milliseconds of sound. A small blip is fine, and waiting would freeze the conversation."
+    },
+    {
+     "block_id": "e403",
+     "say": "A download loses one chunk. Skipping would corrupt the file, so you wait for it."
+    },
+    {
+     "block_id": "e404",
+     "say": "So that's the test: pick UDP when getting the newest data fast matters more than making sure every packet arrives."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 80598,
+  "total_cost_cny": 1.219612
+ },
+ "seconds": 80.6
+}

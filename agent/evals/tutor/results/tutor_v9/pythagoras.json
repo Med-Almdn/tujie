@@ -1,0 +1,1137 @@
+{
+ "input": {
+  "question": "What is the Pythagorean theorem and why is it true?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 279637,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "Why a² + b² = c² in a right triangle",
+  "goal": "You'll understand what the Pythagorean theorem says and see a simple picture-proof for why it must be true.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "What the theorem says",
+    "purpose": "definition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A picture proof with four triangles",
+    "purpose": "visual",
+    "plan": "Draw a large square of side a+b, and place four identical right triangles inside it so their hypotenuses form a tilted inner square. Label the outer area two ways: once as (a+b)², and once as 4 × ½ab + c², so the leftover middle area must be c²."
+   },
+   {
+    "id": "b3",
+    "title": "Now do the area algebra",
+    "purpose": "worked_example",
+    "plan": "Use the same picture from the previous board and compute: outer square area = (a+b)² = a² + 2ab + b². The four triangles have total area 4 × ½ab = 2ab, so the center is a² + 2ab + b² - 2ab = a² + b², but that center is also the square with side c, so it equals c²."
+   },
+   {
+    "id": "b4",
+    "title": "Check your understanding",
+    "purpose": "check",
+    "plan": "Ask: if a right triangle has legs 6 and 8, what must the hypotenuse be? Show only the question first. Then answer: c² = 6² + 8² = 36 + 64 = 100, so c = 10; point out that we take the positive length."
+   },
+   {
+    "id": "b5",
+    "title": "Why the right angle matters",
+    "purpose": "mistake",
+    "plan": "Contrast a right triangle with a non-right triangle using a short compare: for a right triangle, the four copied triangles leave a perfect center square; without a 90° corner, that center shape is not the same square arrangement, so a² + b² = c² no longer holds exactly. Mention that other triangles need the law of cosines."
+   },
+   {
+    "id": "b6",
+    "title": "One-sentence takeaway",
+    "purpose": "summary",
+    "plan": "Summarize in one line: in a right triangle, the square on the hypotenuse has exactly the same area as the two squares on the legs together, which is why a² + b² = c²."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "Now do the area algebra",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "steps",
+     "heading": "Big square, whole area",
+     "lines": [
+      "side = a + b",
+      "area = (a + b)(a + b)",
+      "= a² + 2ab + b²"
+     ],
+     "marks": [
+      {
+       "text": "a² + 2ab + b²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "The four triangles",
+     "lines": [
+      "one triangle = ½ × a × b",
+      "four triangles = 4 × ½ab",
+      "= 2ab"
+     ],
+     "marks": [
+      {
+       "text": "= 2ab",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "What is left in the middle?",
+     "lines": [
+      "middle = whole − triangles",
+      "= a² + 2ab + b² − 2ab",
+      "= a² + b²"
+     ],
+     "marks": [
+      {
+       "text": "a² + b²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Same middle, second name",
+     "lines": [
+      "middle = square with side c",
+      "so its area = c²",
+      "therefore a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "a^2 + b^2 = c^2",
+      "parts": [
+       {
+        "symbol": "a",
+        "meaning": "leg"
+       },
+       {
+        "symbol": "b",
+        "meaning": "leg"
+       },
+       {
+        "symbol": "c",
+        "meaning": "hypotenuse"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's do the algebra on the same picture. The big square has side a plus b, so its area is a plus b, times a plus b."
+    },
+    {
+     "block_id": "e301",
+     "say": "Multiply that out and we get a squared, plus two a b, plus b squared."
+    },
+    {
+     "block_id": "e302",
+     "say": "Each corner triangle has legs a and b, so its area is one half a times b."
+    },
+    {
+     "block_id": "e302",
+     "say": "We have four of them. Four times one half a b gives two a b."
+    },
+    {
+     "block_id": "e303",
+     "say": "The tilted square in the middle is whatever remains after we remove the triangles from the big square."
+    },
+    {
+     "block_id": "e303",
+     "say": "So we subtract two a b. The two a b terms cancel, and the middle has area a squared plus b squared."
+    },
+    {
+     "block_id": "e304",
+     "say": "But look at the picture again. That middle shape is a square whose side is the hypotenuse, c, so its area is also c squared."
+    },
+    {
+     "block_id": "e304",
+     "say": "One region, two ways of finding its area. They must be equal, so a squared plus b squared equals c squared."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Check your understanding",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Your turn",
+     "lines": [
+      "Right triangle, legs 6 and 8",
+      "How long is the hypotenuse c?"
+     ],
+     "marks": [
+      {
+       "text": "legs 6 and 8",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 8.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 8.0,
+        "y": 6.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "leg = 8",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "leg = 6",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "c = ?",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Solve for c",
+     "lines": [
+      "c² = a² + b²",
+      "c² = 6² + 8²",
+      "c² = 36 + 64",
+      "c² = 100",
+      "c = √100 = 10, not −10"
+     ],
+     "marks": [
+      {
+       "text": "c² = 36 + 64",
+       "color": "blue"
+      },
+      {
+       "text": "c = √100 = 10",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "A common wrong guess",
+     "lines": [
+      "6 + 8 = 14 ✗",
+      "Squares add, not the sides",
+      "Check: 10 < 14, a straight side is shorter"
+     ],
+     "marks": [
+      {
+       "text": "6 + 8 = 14",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test the theorem on a real triangle."
+    },
+    {
+     "block_id": "e401",
+     "say": "This right triangle has legs 6 and 8. What must the hypotenuse be? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: the hypotenuse is 10. We start with the theorem, c squared equals a squared plus b squared."
+    },
+    {
+     "block_id": "e402",
+     "say": "Six squared is 36, and eight squared is 64. Together they make 100, so c squared is 100."
+    },
+    {
+     "block_id": "e402",
+     "say": "Then c is the square root of 100. Minus 10 also squares to 100, but a length can't be negative, so we take the positive value, 10."
+    },
+    {
+     "block_id": "e403",
+     "say": "Many people guess 14 by adding the legs. That can't work, because the straight hypotenuse must be shorter than walking along both legs."
+    },
+    {
+     "block_id": "e403",
+     "say": "The theorem adds the squares of the sides, not the sides themselves."
+    }
+   ]
+  },
+  "5": {
+   "id": "b6",
+   "title": "One-sentence takeaway",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "Squares on the three sides",
+     "lines": [
+      "Build a square on each side",
+      "Leg squares: a² = 9, b² = 16",
+      "Hypotenuse square: c² = 25"
+     ],
+     "marks": [
+      {
+       "text": "Hypotenuse square",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 0.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 4.0,
+        "y": -4.0,
+        "label": null
+       },
+       {
+        "name": "E",
+        "x": 0.0,
+        "y": -4.0,
+        "label": null
+       },
+       {
+        "name": "F",
+        "x": -3.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "G",
+        "x": -3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "H",
+        "x": 7.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "D",
+        "label": "b² = 16",
+        "style": "line"
+       },
+       {
+        "from": "G",
+        "to": "F",
+        "label": "a² = 9",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "color": "orange"
+       },
+       {
+        "points": [
+         "A",
+         "B",
+         "D",
+         "E"
+        ],
+        "color": "blue"
+       },
+       {
+        "points": [
+         "A",
+         "C",
+         "F",
+         "G"
+        ],
+        "color": "blue"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": null,
+        "right": true
+       }
+      ],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "Do the areas match?",
+     "lines": [
+      "9 + 16 = 25",
+      "3² + 4² = 5²",
+      "Leg squares together = hypotenuse square"
+     ],
+     "marks": [
+      {
+       "text": "9 + 16 = 25",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e603",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Right triangle: square on c = squares on a and b",
+      "a² + b² = c²"
+     ],
+     "marks": [
+      {
+       "text": "a² + b² = c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Let's pull it all together in one picture. Build a square on each side of a right triangle. Two smaller squares sit on the legs, and the biggest one sits on the hypotenuse."
+    },
+    {
+     "block_id": "e601",
+     "say": "Here the legs are 3 and 4, so the small squares have areas 9 and 16. The hypotenuse is 5, so the big square has area 25."
+    },
+    {
+     "block_id": "e602",
+     "say": "Add the two small areas: nine plus sixteen is twenty-five. That is exactly the area of the big square, five squared."
+    },
+    {
+     "block_id": "e602",
+     "say": "The four-triangle picture showed this has to happen for every right triangle, not only this one."
+    },
+    {
+     "block_id": "e603",
+     "say": "So the point in one sentence: in a right triangle, the square on the hypotenuse has exactly the same area as the two squares on the legs together, which is why a squared plus b squared equals c squared."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Why the right angle matters",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "A common slip",
+     "lines": [
+      "a² + b² = c² is not true for every triangle",
+      "It needs one corner of exactly 90°"
+     ],
+     "marks": [
+      {
+       "text": "not true for every triangle",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What the right angle does",
+     "lines": [
+      "90° corner → legs meet squarely",
+      "Tilt it → the four copies don't fit"
+     ],
+     "marks": [
+      {
+       "text": "legs meet squarely",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Right angle",
+      "right": "Not 90°",
+      "rows": [
+       [
+        "4 copies fit",
+        "gap or overlap"
+       ],
+       [
+        "center: square",
+        "center: crooked"
+       ],
+       [
+        "a² + b² = c²",
+        "a² + b² ≠ c²"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Try it: legs 3 and 4, corner 60°",
+     "lines": [
+      "a² + b² = 9 + 16 = 25",
+      "True c² = 9 + 16 − 12 = 13",
+      "25 ≠ 13, so the rule fails"
+     ],
+     "marks": [
+      {
+       "text": "25 ≠ 13",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 4.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 1.5,
+        "y": 2.598,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "b = 4",
+        "style": "line"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "label": "a = 3",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "c ≈ 3.6",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "60°",
+        "right": false
+       }
+      ],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "note",
+     "heading": "The general rule",
+     "lines": [
+      "C = 90° → cos C = 0 → Pythagoras",
+      "C < 90° → c² smaller than a² + b²",
+      "C > 90° → c² bigger than a² + b²"
+     ],
+     "marks": [
+      {
+       "text": "cos C = 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "c^2 = a^2 + b^2 - 2ab\\cos C",
+      "parts": [
+       {
+        "symbol": "C",
+        "meaning": "angle between a and b"
+       },
+       {
+        "symbol": "\\cos C",
+        "meaning": "0 at 90°"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now a warning about when this rule works. After the 6 and 8 example, it's tempting to use a squared plus b squared equals c squared on any triangle."
+    },
+    {
+     "block_id": "e501",
+     "say": "It only works when one corner is exactly ninety degrees."
+    },
+    {
+     "block_id": "e502",
+     "say": "Our picture needed the two legs to meet at a right angle, so they run along the sides of the big square."
+    },
+    {
+     "block_id": "e502",
+     "say": "Tilt that corner and the four triangles no longer fit. The middle is not a square, so the area argument breaks."
+    },
+    {
+     "block_id": "e503",
+     "say": "Take legs 3 and 4 with a sixty degree corner between them. Squares of the legs add to 25."
+    },
+    {
+     "block_id": "e503",
+     "say": "But the third side is only about 3.6, and its square is 13. So 25 does not match."
+    },
+    {
+     "block_id": "e504",
+     "say": "Other triangles use the law of cosines. It subtracts a correction term, two a b times cosine C."
+    },
+    {
+     "block_id": "e504",
+     "say": "At ninety degrees, cosine is zero, the correction vanishes, and you get Pythagoras back. With a smaller angle c squared is smaller, and with a larger angle it is bigger."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A picture proof with four triangles",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Set up the picture",
+     "lines": [
+      "Big square, side a + b",
+      "4 identical right triangles inside",
+      "Hypotenuses c form a tilted square"
+     ],
+     "marks": [
+      {
+       "text": "tilted square",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "A",
+        "x": 0.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "P",
+        "x": 3.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 7.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 7.0,
+        "y": 3.0,
+        "label": null
+       },
+       {
+        "name": "C",
+        "x": 7.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "R",
+        "x": 4.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "D",
+        "x": 0.0,
+        "y": 7.0,
+        "label": null
+       },
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 4.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "P",
+        "label": "a",
+        "style": "line"
+       },
+       {
+        "from": "P",
+        "to": "B",
+        "label": "b",
+        "style": "line"
+       },
+       {
+        "from": "B",
+        "to": "Q",
+        "label": "a",
+        "style": "line"
+       },
+       {
+        "from": "Q",
+        "to": "C",
+        "label": "b",
+        "style": "line"
+       },
+       {
+        "from": "C",
+        "to": "R",
+        "label": "a",
+        "style": "line"
+       },
+       {
+        "from": "R",
+        "to": "D",
+        "label": "b",
+        "style": "line"
+       },
+       {
+        "from": "D",
+        "to": "S",
+        "label": "a",
+        "style": "line"
+       },
+       {
+        "from": "S",
+        "to": "A",
+        "label": "b",
+        "style": "line"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "P",
+         "Q",
+         "R",
+         "S"
+        ],
+        "color": "yellow"
+       }
+      ],
+      "circles": [],
+      "angles": [
+       {
+        "at": "A",
+        "from": "P",
+        "to": "S",
+        "label": null,
+        "right": true
+       }
+      ],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Count the area, way 1",
+     "lines": [
+      "Outer side = a + b",
+      "Outer area = (a + b)²"
+     ],
+     "marks": [
+      {
+       "text": "(a + b)²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Count the area, way 2",
+     "lines": [
+      "4 triangles: 4 × ½ab",
+      "Middle: square of side c",
+      "Middle area = c²",
+      "Outer area = 4 × ½ab + c²"
+     ],
+     "marks": [
+      {
+       "text": "c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Two counts, one area",
+     "lines": [
+      "(a + b)² = 4 × ½ab + c²",
+      "Same big square, so the counts must match"
+     ],
+     "marks": [
+      {
+       "text": "(a + b)² = 4 × ½ab + c²",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's see why. Take a big square whose side is a plus b, and fit four identical right triangles inside it, one in each corner."
+    },
+    {
+     "block_id": "e201",
+     "say": "Their long sides, the hypotenuses, all have length c, and together they form a tilted square in the middle."
+    },
+    {
+     "block_id": "e202",
+     "say": "Let's count the area of the big square first. Each side is a plus b long, so the area is a plus b, all squared."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now count the same area in pieces. Each triangle has area one half a b, and there are four of them. The middle piece is a square with side c, so its area is c squared."
+    },
+    {
+     "block_id": "e203",
+     "say": "It really is a square, because along each straight edge the two sharp angles of a triangle plus the middle corner make 180 degrees. The sharp angles add up to 90, so the middle corner is 90 too."
+    },
+    {
+     "block_id": "e204",
+     "say": "Both counts describe the very same big square, so they have to be equal. That equation is the heart of the proof. Next, we simplify it and watch c squared appear."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 145107,
+  "total_cost_cny": 2.232819
+ },
+ "seconds": 145.1
+}

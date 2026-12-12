@@ -1,0 +1,516 @@
+{
+ "input": {
+  "question": "什么是条件概率？能举个例子吗？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 176645,
+ "first_sound": 1.0,
+ "lesson": {
+  "title": "什么是条件概率",
+  "goal": "你会明白“已知一个条件发生后，概率为什么要重新计算”，并能用一个具体例子算出条件概率。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住意思",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "公式为什么长这样",
+    "purpose": "definition",
+    "plan": "给出 P(A|B)=P(A且B)/P(B)。先解释分子是“A和B同时发生”，分母是“已经确定会发生的B”，强调这是“在B这块里，A占了多少”。用一个简单分区图或比较图表示“全体→B这一块→其中A且B这一小块”。"
+   },
+   {
+    "id": "b3",
+    "title": "用扑克牌算一个",
+    "purpose": "worked_example",
+    "plan": "用标准52张扑克牌：已知抽到的是红牌，求它是红心的概率。步骤写成：红牌共26张，红心13张，红心一定也是红牌，所以 P(红心|红牌)=13/26=1/2。强调不是用13/52，因为条件已经把范围缩到红牌。"
+   },
+   {
+    "id": "b4",
+    "title": "再试一题",
+    "purpose": "summary",
+    "plan": "先用一句话回顾：条件概率就是先缩小范围再计算。再给一个极短对比：P(红心)=13/52，而 P(红心|红牌)=13/26，说明同一个事件在不同条件下概率会变。最后用一句话收束全课。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "再试一题",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "note",
+     "heading": "一句话回顾",
+     "lines": [
+      "条件概率 = 先缩小范围，再计算",
+      "P(A|B) = P(A且B) / P(B)"
+     ],
+     "marks": [
+      {
+       "text": "先缩小范围，再计算",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "同一事件，不同条件",
+     "lines": [
+      "无条件：P(红心) = 13/52 = 1/4",
+      "已知红牌：P(红心|红牌) = 13/26 = 1/2"
+     ],
+     "marks": [
+      {
+       "text": "13/26 = 1/2",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "无条件",
+       "已知红牌"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       25.0,
+       50.0
+      ],
+      "unit": "%",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "记住这一点",
+     "lines": [
+      "已知红牌 → 26 张黑牌被排除",
+      "分母 52 → 26，分子不变",
+      "条件变了，概率要重新算"
+     ],
+     "marks": [
+      {
+       "text": "条件变了，概率要重新算",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "扑克牌的例子算完了，我们把它收成一句话。"
+    },
+    {
+     "block_id": "e401",
+     "say": "条件概率，就是先根据已知条件缩小范围，再在这个小范围里计算。"
+    },
+    {
+     "block_id": "e402",
+     "say": "把两个结果放在一起看。不知道任何条件时，抽到红心的概率是五十二分之十三，也就是四分之一。"
+    },
+    {
+     "block_id": "e402",
+     "say": "可是一旦知道抽到的是红牌，范围缩成二十六张，红心仍然是十三张，概率就变成了二分之一。"
+    },
+    {
+     "block_id": "e402",
+     "say": "红心还是那十三张，变的只是分母。"
+    },
+    {
+     "block_id": "e403",
+     "say": "原因很简单：黑牌被排除了，分母减半，所以概率变大。"
+    },
+    {
+     "block_id": "e403",
+     "say": "所以整节课的要点就是一句话：已知的信息会缩小范围，概率要在新的范围里重新计算。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "用扑克牌算一个",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "example",
+     "heading": "例：扑克牌",
+     "lines": [
+      "一副牌 52 张，洗匀抽一张",
+      "已知：抽到红牌（B）",
+      "求：是红心的概率（A）"
+     ],
+     "marks": [
+      {
+       "text": "已知：抽到红牌",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "一步一步算",
+     "lines": [
+      "红牌 = 红心 13 + 方块 13 = 26 张",
+      "红心一定是红牌 → A且B = 13 张",
+      "P(红心|红牌) = 13 ÷ 26",
+      "= 1/2"
+     ],
+     "marks": [
+      {
+       "text": "= 1/2",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "范围缩小了",
+     "lines": [
+      "52 张 → 只看 26 张红牌",
+      "红心占其中 13 张"
+     ],
+     "marks": [
+      {
+       "text": "只看 26 张红牌",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "全部牌",
+       "红牌",
+       "红心"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       52.0,
+       26.0,
+       13.0
+      ],
+      "unit": "张",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "容易错的地方",
+     "lines": [
+      "不是 13/52",
+      "条件已把范围缩到红牌",
+      "分母要用 26"
+     ],
+     "marks": [
+      {
+       "text": "13/52",
+       "color": "pink"
+      },
+      {
+       "text": "分母要用 26",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "有了公式，我们来算一个。标准的一副牌有52张，洗匀后抽一张。"
+    },
+    {
+     "block_id": "e301",
+     "say": "已知抽到的是红牌，问它是红心的概率是多少。"
+    },
+    {
+     "block_id": "e302",
+     "say": "先看范围。红牌包括红心和方块，各13张，一共26张。"
+    },
+    {
+     "block_id": "e302",
+     "say": "红心一定也是红牌，所以“红心且红牌”就是13张。分子13，分母26，结果是二分之一。"
+    },
+    {
+     "block_id": "e303",
+     "say": "把三个数摆在一起看：全部52张，红牌26张，红心13张。"
+    },
+    {
+     "block_id": "e303",
+     "say": "条件一出现，我们就只在这26张里数红心了。"
+    },
+    {
+     "block_id": "e304",
+     "say": "所以这里不能用十三除以五十二。那是没有条件时的概率。"
+    },
+    {
+     "block_id": "e304",
+     "say": "既然已经知道是红牌，分母就要换成26。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "公式为什么长这样",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "公式",
+     "lines": [
+      "P(A|B) = P(A且B) ÷ P(B)",
+      "读作：已知B发生，A的概率"
+     ],
+     "marks": [
+      {
+       "text": "P(A且B) ÷ P(B)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}",
+      "parts": [
+       {
+        "symbol": "P(A \\mid B)",
+        "meaning": "已知B，A的概率"
+       },
+       {
+        "symbol": "P(A \\cap B)",
+        "meaning": "A和B同时发生"
+       },
+       {
+        "symbol": "P(B)",
+        "meaning": "B发生的概率"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "分子：为什么是“A且B”？",
+     "lines": [
+      "已知B发生了",
+      "A要发生，就必须同时在B里",
+      "只数A和B同时发生的部分"
+     ],
+     "marks": [
+      {
+       "text": "A和B同时发生",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "分母：为什么是P(B)？",
+     "lines": [
+      "B已经确定会发生",
+      "B成了新的“全体”",
+      "不再除以1，改除以P(B)"
+     ],
+     "marks": [
+      {
+       "text": "B成了新的“全体”",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "一句话记住",
+     "lines": [
+      "在B这块里，A占了多少"
+     ],
+     "marks": [
+      {
+       "text": "在B这块里，A占了多少",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "全体",
+       "B这一块",
+       "其中A且B"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "有了“先缩小范围”的直觉，我们把它写成公式。"
+    },
+    {
+     "block_id": "e201",
+     "say": "左边读作：已知B发生了，A发生的概率。右边是一个分数，我们分别看上面和下面。"
+    },
+    {
+     "block_id": "e202",
+     "say": "先看分子。我们已经知道B发生了，所以A想发生，只能是在B里面发生。"
+    },
+    {
+     "block_id": "e202",
+     "say": "因此要数的，就是A和B同时发生的那一部分。"
+    },
+    {
+     "block_id": "e203",
+     "say": "再看分母。条件告诉我们B一定发生了，所以B就成了新的全体。"
+    },
+    {
+     "block_id": "e203",
+     "say": "以前是拿全体当1来比，现在要拿B来比，所以除以P(B)。"
+    },
+    {
+     "block_id": "e204",
+     "say": "合起来就是：在B这一块里，A且B占了多少。"
+    },
+    {
+     "block_id": "e204",
+     "say": "从全体出发，先缩小到B，再看里面A且B这一小块占几成。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 99915,
+  "total_cost_cny": 1.245654
+ },
+ "seconds": 99.9
+}

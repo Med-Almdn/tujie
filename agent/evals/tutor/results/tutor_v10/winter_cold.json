@@ -1,0 +1,760 @@
+{
+ "input": {
+  "question": "为什么冬天比夏天冷？"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 221866,
+ "first_sound": 5.2,
+ "lesson": {
+  "title": "为什么冬天比夏天冷",
+  "goal": "你会明白，冬天更冷主要不是因为离太阳更远，而是因为太阳照得更斜、白天更短，所以地面每天收到的能量更少。",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "先抓住真正原因",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "为什么会有冬夏",
+    "purpose": "visual",
+    "plan": "画太阳和地球公转的示意，但重点画地轴倾斜。说明不是地球整颗都一起变冷，而是某个半球在那段时间里更背向太阳，所以太阳更低、白天更短。"
+   },
+   {
+    "id": "b3",
+    "title": "用生活画面想清楚",
+    "purpose": "analogy",
+    "plan": "用手电筒照桌面的类比：直着照是小而亮的圆斑，斜着照是大而淡的长斑；再补一句阳光斜射还要穿过更厚的大气，会再损失一些能量。"
+   },
+   {
+    "id": "b4",
+    "title": "想一想：哪边更暖？",
+    "purpose": "check",
+    "plan": "先问：同一天里，中午和傍晚，哪一个通常更暖？为什么？答案：通常中午附近更容易更暖，因为太阳更高，单位面积得到的能量更多；如果只想到“时间点”而没想到“照射角度”，就会猜错。"
+   },
+   {
+    "id": "b5",
+    "title": "一句话收住",
+    "purpose": "summary",
+    "plan": "用一句总结构成因果链：地轴倾斜 → 冬天太阳更低、白天更短 → 地面每天收到的太阳能更少 → 冬天更冷；顺手点破常见误解“不是因为离太阳更远”。"
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "想一想：哪边更暖？",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "想一想",
+     "lines": [
+      "同一天里：中午 vs 傍晚",
+      "哪一个通常更暖？为什么？"
+     ],
+     "marks": [
+      {
+       "text": "哪一个通常更暖",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "答案：中午更暖",
+     "lines": [
+      "中午：太阳高 → 光接近直射",
+      "傍晚：太阳低 → 光斜着照",
+      "同样的能量 → 摊在更大的地面",
+      "单位面积得到的能量更少"
+     ],
+     "marks": [
+      {
+       "text": "太阳高",
+       "color": "green"
+      },
+      {
+       "text": "太阳低",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "sin(x)",
+        "label": "太阳高度"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.14
+      ],
+      "y_range": null,
+      "x_label": "时间",
+      "y_label": "太阳高度",
+      "points": [
+       {
+        "name": "N",
+        "x": 1.57,
+        "y": 1.0,
+        "label": "中午"
+       },
+       {
+        "name": "E",
+        "x": 2.8,
+        "y": 0.335,
+        "label": "傍晚"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "容易猜错的地方",
+     "lines": [
+      "只看时间点 ✗",
+      "要看照射角度 ✓"
+     ],
+     "marks": [
+      {
+       "text": "只看时间点 ✗",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "有了手电筒的画面，我们来检验一下。同一天里，中午和傍晚，哪一个通常更暖？为什么？"
+    },
+    {
+     "block_id": "e401",
+     "say": "想一想，先猜猜看。"
+    },
+    {
+     "block_id": "e402",
+     "say": "答案是：通常中午更暖。中午太阳最高，光接近直射，就像手电筒直着照桌面，能量集中在一小块地面上。"
+    },
+    {
+     "block_id": "e402",
+     "say": "傍晚太阳很低，光斜着照过来，同样多的能量摊在更大的一片地面上，每一小块分到的就少了。"
+    },
+    {
+     "block_id": "e403",
+     "say": "如果你只想到中午和傍晚是两个时间点，却没想到照射角度，就会猜错。"
+    },
+    {
+     "block_id": "e403",
+     "say": "关键不在几点，而在太阳有多高。冬天太阳偏低，道理和傍晚是一样的。"
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "一句话收住",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "整条因果链",
+     "lines": [
+      "光斜：同样的光铺得更大",
+      "昼短：照的时间更少"
+     ],
+     "marks": [
+      {
+       "text": "铺得更大",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "地轴倾斜",
+       "太阳低昼短",
+       "每天得热少",
+       "冬天更冷"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "callout",
+     "heading": "常见误解",
+     "lines": [
+      "误解：冬天离太阳更远",
+      "北半球1月初：离太阳最近",
+      "7月初：离太阳最远",
+      "距离只差约 3%"
+     ],
+     "marks": [
+      {
+       "text": "冬天离太阳更远",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "记住这一句",
+     "lines": [
+      "照得更斜 + 照得更短",
+      "→ 地面每天收到的能量更少"
+     ],
+     "marks": [
+      {
+       "text": "地面每天收到的能量更少",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "有了前面的判断，我们把整条线串起来。先是地轴倾斜，冬天时这个半球偏离太阳，所以太阳在天上的位置更低，白天也更短。"
+    },
+    {
+     "block_id": "e501",
+     "say": "太阳低，光斜着照，同样的光要铺在更大的面积上。白天短，照的时间也少。两样加起来，地面每天得到的热就少了，冬天自然更冷。"
+    },
+    {
+     "block_id": "e502",
+     "say": "很多人以为冬天是因为地球离太阳更远。其实北半球的一月初，地球正好离太阳最近，七月初反而最远。"
+    },
+    {
+     "block_id": "e502",
+     "say": "两个时候的距离只差大约百分之三，这点差别，远比不上照射角度和白天长短的影响。"
+    },
+    {
+     "block_id": "e503",
+     "say": "最后收成一句话：冬天更冷，是因为地轴倾斜让太阳照得更斜、白天更短，地面每天收到的太阳能量就更少。"
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "为什么会有冬夏",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "地轴是歪的",
+     "lines": [
+      "地球绕太阳公转，一年一圈",
+      "地轴倾斜约 23.5°",
+      "公转时，倾斜方向不变"
+     ],
+     "marks": [
+      {
+       "text": "倾斜方向不变",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "S",
+        "x": 0.0,
+        "y": 0.0,
+        "label": "太阳"
+       },
+       {
+        "name": "E1",
+        "x": -5.0,
+        "y": 0.0,
+        "label": "北半球夏"
+       },
+       {
+        "name": "N1",
+        "x": -4.22,
+        "y": 1.8,
+        "label": "北极"
+       },
+       {
+        "name": "B1",
+        "x": -5.78,
+        "y": -1.8,
+        "label": ""
+       },
+       {
+        "name": "E2",
+        "x": 5.0,
+        "y": 0.0,
+        "label": "北半球冬"
+       },
+       {
+        "name": "N2",
+        "x": 5.78,
+        "y": 1.8,
+        "label": "北极"
+       },
+       {
+        "name": "B2",
+        "x": 4.22,
+        "y": -1.8,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "E1",
+        "label": "阳光",
+        "style": "arrow"
+       },
+       {
+        "from": "S",
+        "to": "E2",
+        "label": "阳光",
+        "style": "arrow"
+       },
+       {
+        "from": "B1",
+        "to": "N1",
+        "label": "地轴",
+        "style": "line"
+       },
+       {
+        "from": "B2",
+        "to": "N2",
+        "label": "地轴",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [
+       {
+        "center": "S",
+        "radius": 1.2,
+        "label": null
+       },
+       {
+        "center": "E1",
+        "radius": 1.0,
+        "label": null
+       },
+       {
+        "center": "E2",
+        "radius": 1.0,
+        "label": null
+       }
+      ],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "北极偏离太阳时",
+     "lines": [
+      "北半球冬天：北极背向太阳",
+      "阳光落得更斜，太阳爬得低"
+     ],
+     "marks": [
+      {
+       "text": "北极背向太阳",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "北半球夏",
+      "right": "北半球冬",
+      "rows": [
+       [
+        "太阳高",
+        "太阳低"
+       ],
+       [
+        "白天长",
+        "白天短"
+       ],
+       [
+        "地面得热多",
+        "地面得热少"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "callout",
+     "heading": "不是整个地球一起变冷",
+     "lines": [
+      "北半球冬天时，南半球是夏天",
+      "地球整体没有变冷",
+      "只是阳光的分配变了"
+     ],
+     "marks": [
+      {
+       "text": "南半球是夏天",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "现在来看，这个原因是怎么来的。地球绕着太阳转一圈，叫公转，大约一年。"
+    },
+    {
+     "block_id": "e201",
+     "say": "关键是，地轴不是竖直的，它歪了大约二十三点五度，而且一年里一直指向同一个方向。"
+    },
+    {
+     "block_id": "e201",
+     "say": "你看图：左边的位置，北极偏向太阳。地球走到右边，倾斜方向没变，北极就偏离了太阳。"
+    },
+    {
+     "block_id": "e202",
+     "say": "北极偏离太阳的时候，北半球就是冬天。这时太阳在天上爬得不高，阳光落下来的角度很斜，白天也更短。"
+    },
+    {
+     "block_id": "e202",
+     "say": "反过来，北极偏向太阳时，太阳高、白天长，就是夏天。"
+    },
+    {
+     "block_id": "e203",
+     "say": "注意，不是整个地球一起变冷。北半球是冬天的时候，南半球正好是夏天。"
+    },
+    {
+     "block_id": "e203",
+     "say": "如果冬天是因为离太阳远，两个半球应该一起冷。可事实不是这样，所以关键在地轴的倾斜。"
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "用生活画面想清楚",
+   "purpose": "analogy",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "手电筒照桌面",
+     "lines": [
+      "直着照 → 小圆斑，很亮",
+      "斜着照 → 大长斑，很淡",
+      "光的总量没变，只是摊开了"
+     ],
+     "marks": [
+      {
+       "text": "只是摊开了",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "analogy",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": "太阳照地面",
+      "like": "手电筒照桌面",
+      "pairs": [
+       {
+        "idea": "太阳",
+        "like": "手电筒"
+       },
+       {
+        "idea": "地面",
+        "like": "桌面"
+       },
+       {
+        "idea": "太阳变低",
+        "like": "手电筒放斜"
+       }
+      ]
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "换成阳光",
+     "lines": [
+      "直射：光集中在小面积",
+      "斜射：光摊在大面积",
+      "每平方米能量：直射 > 斜射"
+     ],
+     "marks": [
+      {
+       "text": "直射 > 斜射",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "figure",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [
+       {
+        "name": "G0",
+        "x": -1.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "G1",
+        "x": 13.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "S1",
+        "x": 0.0,
+        "y": 4.0,
+        "label": null
+       },
+       {
+        "name": "S2",
+        "x": 1.0,
+        "y": 4.0,
+        "label": null
+       },
+       {
+        "name": "A",
+        "x": 1.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "B",
+        "x": 2.0,
+        "y": 0.0,
+        "label": null
+       },
+       {
+        "name": "S3",
+        "x": 4.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "S4",
+        "x": 8.0,
+        "y": 1.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "G0",
+        "to": "G1",
+        "label": null,
+        "style": "line"
+       },
+       {
+        "from": "S1",
+        "to": "A",
+        "label": "直射",
+        "style": "arrow"
+       },
+       {
+        "from": "S2",
+        "to": "B",
+        "label": null,
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "冬天的太阳变低了，可低太阳为什么更冷？拿手电筒照桌面想一想。直着照，光集中在一个小圆斑里，很亮。斜着照，同样的光被拉成一个大长斑，每一小块只分到一点，就变淡了。"
+    },
+    {
+     "block_id": "e301",
+     "say": "太阳像手电筒，地面像桌面。不同的是，手电筒可以靠近或拉远，而太阳离得太远，这里起作用的只有照射的角度。"
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 152256,
+  "total_cost_cny": 1.877221
+ },
+ "seconds": 153.9
+}

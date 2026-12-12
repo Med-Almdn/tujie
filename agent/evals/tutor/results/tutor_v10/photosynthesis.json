@@ -1,0 +1,749 @@
+{
+ "input": {
+  "question": "How does photosynthesis turn light into sugar?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 188116,
+ "first_sound": 0.8,
+ "lesson": {
+  "title": "How light becomes sugar",
+  "goal": "You'll see how photosynthesis uses light energy to build glucose from carbon dioxide and water.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Two jobs, not one",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "How light is captured",
+    "purpose": "definition",
+    "plan": "Explain the light reactions in chloroplasts: chlorophyll absorbs light, excites electrons, splits water to replace them, and makes ATP and NADPH. Use a cause-and-effect chain from light → excited electrons → ATP/NADPH, and note that oxygen is released from water."
+   },
+   {
+    "id": "b3",
+    "title": "How sugar is built",
+    "purpose": "worked_example",
+    "plan": "Walk through the Calvin cycle at a simple level: CO2 is attached to a 5-carbon molecule, then ATP and NADPH supply energy and electrons so the carbon can be reduced into G3P; two G3P can later make one glucose. Use a small carbon count example: 3 CO2 → 1 G3P, then 2 G3P → 1 glucose."
+   },
+   {
+    "id": "b4",
+    "title": "Check the logic",
+    "purpose": "check",
+    "plan": "Ask: if a plant has light but no CO2, can it make sugar? The answer is no: it can still capture light and make ATP/NADPH for a while, but without carbon dioxide it lacks the carbon building blocks for sugar. Make the learner predict first, then reveal the answer."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Sum up the mechanism in one clean line: light reactions turn sunlight into ATP and NADPH, and the Calvin cycle uses those to turn CO2 into sugar. Briefly mention oxygen as the leftover from splitting water, not from carbon dioxide."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "The whole mechanism",
+     "lines": [
+      "Light reactions: light → ATP + NADPH",
+      "Calvin cycle: CO₂ + ATP + NADPH → sugar"
+     ],
+     "marks": [
+      {
+       "text": "Light reactions",
+       "color": "blue"
+      },
+      {
+       "text": "Calvin cycle",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "ATP + NADPH",
+       "Calvin cycle",
+       "sugar"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Where does the oxygen come from?",
+     "lines": [
+      "O₂ comes from splitting water",
+      "CO₂ gives its carbon to the sugar"
+     ],
+     "marks": [
+      {
+       "text": "splitting water",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Water",
+      "right": "Carbon dioxide",
+      "rows": [
+       [
+        "split by light",
+        "joins 5-carbon molecule"
+       ],
+       [
+        "releases O₂",
+        "carbon goes to sugar"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Light reactions: sunlight → ATP + NADPH",
+      "Calvin cycle: ATP + NADPH turn CO₂ into sugar"
+     ],
+     "marks": [
+      {
+       "text": "sunlight → ATP + NADPH",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's pull it together. Photosynthesis is two linked jobs."
+    },
+    {
+     "block_id": "e501",
+     "say": "In the light reactions, chlorophyll catches sunlight and stores its energy in two carriers, ATP and NADPH. In the Calvin cycle, those carriers pay for turning carbon dioxide into sugar."
+    },
+    {
+     "block_id": "e502",
+     "say": "One detail is easy to mix up. The oxygen a plant releases comes from splitting water in the light reactions, not from carbon dioxide."
+    },
+    {
+     "block_id": "e502",
+     "say": "The carbon from carbon dioxide ends up in the sugar."
+    },
+    {
+     "block_id": "e503",
+     "say": "So here is the sentence to keep: the light reactions turn sunlight into ATP and NADPH, and the Calvin cycle uses them to turn carbon dioxide into sugar."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "How light is captured",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Where light is caught",
+     "lines": [
+      "Chloroplast → stacked thylakoid membranes",
+      "Chlorophyll sits in the membrane",
+      "Chlorophyll absorbs light"
+     ],
+     "marks": [
+      {
+       "text": "Chlorophyll absorbs light",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Light becomes chemical energy",
+     "lines": [
+      "Photon hits chlorophyll",
+      "Electron jumps to higher energy",
+      "Its energy is passed along → ATP, NADPH"
+     ],
+     "marks": [
+      {
+       "text": "ATP, NADPH",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "excited electrons",
+       "ATP + NADPH"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Where do new electrons come from?",
+     "lines": [
+      "Chlorophyll loses electrons",
+      "Replaced by splitting water",
+      "2 H₂O → O₂ + 4 H⁺ + 4 e⁻"
+     ],
+     "marks": [
+      {
+       "text": "Replaced by splitting water",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Light reactions make ATP, NADPH and O₂",
+      "The O₂ comes from water, not CO₂"
+     ],
+     "marks": [
+      {
+       "text": "The O₂ comes from water, not CO₂",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now, the first job: catching light."
+    },
+    {
+     "block_id": "e201",
+     "say": "It happens in the chloroplast, on stacked membranes called thylakoids, where chlorophyll absorbs the light."
+    },
+    {
+     "block_id": "e202",
+     "say": "A photon hits chlorophyll and lifts an electron to a higher energy level."
+    },
+    {
+     "block_id": "e202",
+     "say": "That electron moves down a chain of proteins, and its energy is used to make ATP and NADPH."
+    },
+    {
+     "block_id": "e203",
+     "say": "Chlorophyll just lost electrons, so it needs new ones. It takes them from water."
+    },
+    {
+     "block_id": "e203",
+     "say": "Two water molecules give one oxygen molecule, four hydrogen ions and four electrons."
+    },
+    {
+     "block_id": "e204",
+     "say": "So the oxygen comes from water, not from carbon dioxide."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Check the logic",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Predict",
+     "lines": [
+      "Bright light, plenty of water",
+      "CO₂ = none at all",
+      "Can the plant make sugar?"
+     ],
+     "marks": [
+      {
+       "text": "CO₂ = none at all",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Answer: no",
+     "lines": [
+      "Light reactions still run, briefly",
+      "ATP + NADPH pile up, unused",
+      "No CO₂ → nothing to attach"
+     ],
+     "marks": [
+      {
+       "text": "nothing to attach",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "light",
+       "ATP + NADPH",
+       "no CO₂",
+       "no sugar"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Mistake to avoid",
+     "lines": [
+      "Light = energy, not material",
+      "Glucose's 6 carbons come from CO₂"
+     ],
+     "marks": [
+      {
+       "text": "Light = energy, not material",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Light",
+      "right": "CO₂",
+      "rows": [
+       [
+        "energy",
+        "carbon atoms"
+       ],
+       [
+        "ATP, NADPH",
+        "sugar backbone"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test the logic. A plant sits in bright light with plenty of water, but there is no carbon dioxide at all."
+    },
+    {
+     "block_id": "e401",
+     "say": "Can it make sugar? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: no. The light reactions still run for a while and make ATP and NADPH."
+    },
+    {
+     "block_id": "e402",
+     "say": "But the Calvin cycle has no carbon to attach, so that energy has nothing to build."
+    },
+    {
+     "block_id": "e403",
+     "say": "A wrong guess treats light as an ingredient. Light only gives energy."
+    },
+    {
+     "block_id": "e403",
+     "say": "All six carbons in glucose come from carbon dioxide."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "How sugar is built",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Step 1: grab the carbon",
+     "lines": [
+      "CO2 (1 C) joins a 5-carbon molecule",
+      "5 + 1 = 6 C, then it splits",
+      "Result: two 3-carbon pieces"
+     ],
+     "marks": [
+      {
+       "text": "5-carbon molecule",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "CO2 + 5C",
+       "6 C",
+       "two 3C pieces"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "Step 2: add energy and electrons",
+     "lines": [
+      "ATP → energy",
+      "NADPH → electrons",
+      "3C pieces + both → G3P"
+     ],
+     "marks": [
+      {
+       "text": "G3P",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "ATP",
+      "right": "NADPH",
+      "rows": [
+       [
+        "gives energy",
+        "gives electrons"
+       ],
+       [
+        "leaves ADP",
+        "leaves NADP⁺"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "steps",
+     "heading": "Count the carbons",
+     "lines": [
+      "3 CO2 = 3 carbons in",
+      "3 CO2 + three 5C molecules = 18 C",
+      "18 C → six 3C pieces → six G3P",
+      "Keep 1 G3P (3 C); recycle 5 (15 C)",
+      "15 C → three 5C molecules again"
+     ],
+     "marks": [
+      {
+       "text": "Keep 1 G3P (3 C)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e304",
+     "kind": "note",
+     "heading": "From G3P to glucose",
+     "lines": [
+      "2 G3P → 1 glucose (3 + 3 = 6 C)",
+      "6 CO2 → 1 glucose"
+     ],
+     "marks": [
+      {
+       "text": "2 G3P → 1 glucose",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "CO2 in",
+        "Carbons",
+        "Product"
+       ],
+       [
+        "3",
+        "3",
+        "1 G3P"
+       ],
+       [
+        "6",
+        "6",
+        "1 glucose"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's spend that ATP and NADPH on sugar. First, the plant attaches carbon dioxide, which has one carbon, to a molecule that already has five."
+    },
+    {
+     "block_id": "e301",
+     "say": "The six carbons split into two three-carbon pieces."
+    },
+    {
+     "block_id": "e302",
+     "say": "Those pieces are still low in energy. ATP supplies energy and NADPH supplies electrons, and together they turn the pieces into G3P, a three-carbon sugar."
+    },
+    {
+     "block_id": "e303",
+     "say": "Now count carbons. Three carbon dioxide molecules bring in three carbons. Added to three five-carbon molecules, that makes eighteen, which is six three-carbon pieces, all turned into G3P."
+    },
+    {
+     "block_id": "e303",
+     "say": "One G3P leaves as the product, three carbons. The other five, fifteen carbons, are recycled into the five-carbon molecules, so the cycle can run again."
+    },
+    {
+     "block_id": "e304",
+     "say": "Run the cycle twice and you have two G3P. Joined together, they make one glucose, six carbons. So six carbon dioxide molecules build one glucose."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 91544,
+  "total_cost_cny": 1.662644
+ },
+ "seconds": 91.6
+}

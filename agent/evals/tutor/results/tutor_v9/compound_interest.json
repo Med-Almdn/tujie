@@ -1,0 +1,658 @@
+{
+ "input": {
+  "question": "How does compound interest work?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 213636,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "How compound interest grows your money",
+  "goal": "You'll see why earning interest on past interest makes money grow faster over time.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "Interest on interest",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "The rule behind it",
+    "purpose": "definition",
+    "plan": "Show the general rule new amount = old amount × (1 + rate). Then extend it to repeated compounding with A = P(1 + r)^t using a concrete anchor like P = 100, r = 0.10, t = 3 giving 133.10. Emphasize that multiplying repeats because each year keeps the previous growth."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work one through",
+    "purpose": "worked_example",
+    "plan": "Use $500 at 8% per year for 3 years. Write each year step by step: 500 → 540 → 583.20 → 629.856, then round to $629.86. Point out how each year's interest is a bit larger because the balance is larger."
+   },
+   {
+    "id": "b4",
+    "title": "Quick check",
+    "purpose": "check",
+    "plan": "Ask: if $200 earns 5% yearly for 2 years, is the final amount $220 or $220.50? Give time to guess. Answer: $220.50, because year 2 earns 5% on 210, not on 200."
+   },
+   {
+    "id": "b5",
+    "title": "One sentence to keep",
+    "purpose": "summary",
+    "plan": "Summarize in one clean sentence: compound interest means repeated percentage growth on the current balance, so growth accelerates over time. Briefly mention that more frequent compounding works the same way, just in smaller time steps."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "3": {
+   "id": "b4",
+   "title": "Quick check",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Quick check",
+     "lines": [
+      "$200 earns 5% per year",
+      "Left alone for 2 years",
+      "Final amount: $220 or $220.50?"
+     ],
+     "marks": [
+      {
+       "text": "$220 or $220.50?",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Answer: $220.50",
+     "lines": [
+      "Year 1: 200 × 1.05 = 210",
+      "Year 2: 210 × 1.05 = 220.50",
+      "Shortcut: 200 × 1.05² = 220.50"
+     ],
+     "marks": [
+      {
+       "text": "220.50",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "Why not $220?",
+     "lines": [
+      "$220 takes 5% of 200 both years",
+      "Year 2 balance is 210, not 200"
+     ],
+     "marks": [
+      {
+       "text": "5% of 200 both years",
+       "color": "pink"
+      },
+      {
+       "text": "210, not 200",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Year 1 interest",
+       "Year 2 interest"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       10.0,
+       10.5
+      ],
+      "unit": "$",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test the rule. Put 200 dollars in an account that pays 5 percent a year, and leave it for 2 years. Is the final amount 220 dollars, or 220 dollars and 50 cents? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: 220 dollars and 50 cents. In year one, 200 times 1.05 gives 210. In year two, we multiply the new balance, 210 times 1.05, and get 220.50."
+    },
+    {
+     "block_id": "e403",
+     "say": "A guess of 220 takes 5 percent of 200 twice. But in year two the bank pays on 210, so the interest is 10.50, not 10. That extra 50 cents is interest on interest."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "Let's work one through",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The setup",
+     "lines": [
+      "Start: $500",
+      "Rate: 8% per year = 0.08",
+      "Time: 3 years",
+      "Each year: balance × 1.08"
+     ],
+     "marks": [
+      {
+       "text": "balance × 1.08",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Year by year",
+     "lines": [
+      "Start: $500",
+      "Year 1: 500 × 1.08 = 540",
+      "Year 2: 540 × 1.08 = 583.20",
+      "Year 3: 583.20 × 1.08 = 629.856",
+      "Round: $629.86"
+     ],
+     "marks": [
+      {
+       "text": "629.856",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Interest earned each year",
+     "lines": [
+      "Year 1: +$40.00",
+      "Year 2: +$43.20",
+      "Year 3: +$46.66",
+      "Bigger balance → bigger interest"
+     ],
+     "marks": [
+      {
+       "text": "Bigger balance → bigger interest",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "Year 1",
+       "Year 2",
+       "Year 3"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       40.0,
+       43.2,
+       46.656
+      ],
+      "unit": "$",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Shortcut check",
+     "lines": [
+      "500 × 1.08³ = 500 × 1.259712",
+      "= 629.856 ≈ $629.86"
+     ],
+     "marks": [
+      {
+       "text": "500 × 1.08³",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. We put $500 in an account that pays 8 percent a year, and we leave it for 3 years."
+    },
+    {
+     "block_id": "e301",
+     "say": "Eight percent means each year the balance gets multiplied by 1.08."
+    },
+    {
+     "block_id": "e302",
+     "say": "Year one: 500 times 1.08 is 540. Year two starts from that 540, so 540 times 1.08 gives 583.20."
+    },
+    {
+     "block_id": "e302",
+     "say": "Year three: 583.20 times 1.08 is 629.856. Money is counted in cents, so we round only at the end, to $629.86."
+    },
+    {
+     "block_id": "e303",
+     "say": "Look at the interest itself. In year one it is 40 dollars, which is 8 percent of 500."
+    },
+    {
+     "block_id": "e303",
+     "say": "In year two it is 43.20, because 8 percent now applies to 540. In year three it is about 46.66. Each year the balance is larger, so the same 8 percent earns more."
+    },
+    {
+     "block_id": "e304",
+     "say": "Multiplying by 1.08 three times is the same as 500 times 1.08 cubed. That is 500 times 1.259712, which gives the same 629.856, so the formula and the year-by-year steps agree."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "One sentence to keep",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Why the curve bends",
+     "lines": [
+      "Simple: +$10 every year",
+      "Compound: +10% of a bigger balance",
+      "After 10 years: $259.37 vs $200"
+     ],
+     "marks": [
+      {
+       "text": "+10% of a bigger balance",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "100*1.1^x",
+        "label": "compound"
+       },
+       {
+        "expr": "100+10*x",
+        "label": "simple"
+       }
+      ],
+      "x_range": [
+       0.0,
+       10.0
+      ],
+      "y_range": [
+       0.0,
+       300.0
+      ],
+      "x_label": "years",
+      "y_label": "dollars",
+      "points": [
+       {
+        "name": "C",
+        "x": 10.0,
+        "y": 259.37,
+        "label": "$259.37"
+       },
+       {
+        "name": "S",
+        "x": 10.0,
+        "y": 200.0,
+        "label": "$200"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "More often, same idea",
+     "lines": [
+      "Monthly: n = 12 steps a year",
+      "Each step uses r ÷ n",
+      "Same multiplying, smaller time steps"
+     ],
+     "marks": [
+      {
+       "text": "smaller time steps",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P\\left(1 + \\tfrac{r}{n}\\right)^{nt}",
+      "parts": [
+       {
+        "symbol": "P",
+        "meaning": "start amount"
+       },
+       {
+        "symbol": "r",
+        "meaning": "yearly rate"
+       },
+       {
+        "symbol": "n",
+        "meaning": "times per year"
+       },
+       {
+        "symbol": "t",
+        "meaning": "years"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Keep this",
+     "lines": [
+      "Compound interest = repeated % growth on the current balance",
+      "So growth speeds up over time"
+     ],
+     "marks": [
+      {
+       "text": "repeated % growth on the current balance",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's boil it down. Take $100 growing at 10 percent a year."
+    },
+    {
+     "block_id": "e501",
+     "say": "The straight line adds the same 10 dollars every year. The compound curve adds 10 percent of a bigger balance each time, so it bends upward. After 10 years that is about 259 dollars against 200."
+    },
+    {
+     "block_id": "e502",
+     "say": "What if interest is added monthly instead of yearly? Nothing new happens."
+    },
+    {
+     "block_id": "e502",
+     "say": "You use a smaller slice of the rate, r divided by n, and apply it n times each year. It is the same multiplying, just in smaller time steps."
+    },
+    {
+     "block_id": "e503",
+     "say": "So here is the one sentence to keep: compound interest is repeated percentage growth on the current balance, which is why growth speeds up over time."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "The rule behind it",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "One year of growth",
+     "lines": [
+      "new = old × (1 + rate)",
+      "rate 10% → 1 + 0.10 = 1.10",
+      "100 × 1.10 = 110"
+     ],
+     "marks": [
+      {
+       "text": "new = old × (1 + rate)",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Repeat it: P = 100, r = 0.10",
+     "lines": [
+      "Year 1: 100 × 1.10 = 110",
+      "Year 2: 110 × 1.10 = 121",
+      "Year 3: 121 × 1.10 = 133.10"
+     ],
+     "marks": [
+      {
+       "text": "121 × 1.10 = 133.10",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Same factor, three times",
+     "lines": [
+      "100 × 1.10 × 1.10 × 1.10",
+      "= 100 × 1.10³ = 133.10"
+     ],
+     "marks": [
+      {
+       "text": "100 × 1.10³",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "A = P(1 + r)^t",
+      "parts": [
+       {
+        "symbol": "A",
+        "meaning": "final amount"
+       },
+       {
+        "symbol": "P",
+        "meaning": "starting amount"
+       },
+       {
+        "symbol": "r",
+        "meaning": "yearly rate"
+       },
+       {
+        "symbol": "t",
+        "meaning": "years"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Why multiply?",
+     "lines": [
+      "Each year starts from last year's balance",
+      "Adding 10 a year: 130 ✗",
+      "Multiplying: 133.10 ✓",
+      "Extra 3.10 = interest on interest"
+     ],
+     "marks": [
+      {
+       "text": "130 ✗",
+       "color": "pink"
+      },
+      {
+       "text": "133.10 ✓",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's make that a rule. Ten percent growth means you keep what you have and add a tenth more, which is the same as multiplying by 1.10."
+    },
+    {
+     "block_id": "e202",
+     "say": "Start with 100. Year one: 100 times 1.10 is 110."
+    },
+    {
+     "block_id": "e202",
+     "say": "Year two uses the new balance: 110 times 1.10 is 121. Year three: 121 times 1.10 is 133.10."
+    },
+    {
+     "block_id": "e203",
+     "say": "We multiplied by 1.10 three times, so that is 1.10 cubed. In general, A equals P times one plus r, to the power t."
+    },
+    {
+     "block_id": "e204",
+     "say": "It repeats because each year starts from the last balance, so earlier growth is kept and grows too. Just adding 10 a year gives 130, and the missing 3.10 is interest on interest."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 104033,
+  "total_cost_cny": 1.61673
+ },
+ "seconds": 104.1
+}

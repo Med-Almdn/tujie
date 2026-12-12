@@ -1,0 +1,961 @@
+{
+ "input": {
+  "selected_text": "A neural network is made of layers of neurons. Each neuron applies weights and an activation function. Training adjusts the weights using gradient descent to minimise a loss function."
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 271493,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "How a neural network actually learns",
+  "goal": "You'll see how layers, weights, activations, loss, and gradient descent fit together to turn wrong predictions into better ones.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From input to guess",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "What training is trying to fix",
+    "purpose": "definition",
+    "plan": "Define loss as a number for how wrong the network's output is, and gradient descent as the method for nudging weights to reduce that number. Use a tiny prediction example: true answer 1, network outputs 0.2, so the loss is large; if it outputs 0.9, the loss is much smaller."
+   },
+   {
+    "id": "b3",
+    "title": "One weight learns on a tiny example",
+    "purpose": "worked_example",
+    "plan": "Work a single-neuron numeric case: input x = 3, weight w = 0.5 so score = 1.5; suppose the target is higher, so increasing w would help. Show one gradient descent step as 'w = 0.5, gradient = -0.4, learning rate = 0.1, new w = 0.5 - 0.1×(-0.4) = 0.54'. Emphasize that the sign of the gradient tells direction and the learning rate sets step size."
+   },
+   {
+    "id": "b4",
+    "title": "Check your intuition",
+    "purpose": "check",
+    "plan": "Ask: if the gradient for a weight is positive, does gradient descent increase the weight or decrease it? Give numbers: w = 2.0, learning rate = 0.1, gradient = +0.3. Answer: decrease it to 1.97, because gradient descent moves opposite the gradient to lower loss."
+   },
+   {
+    "id": "b5",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up the classic confusion that the network does not directly 'know the right weights'. It only sees how the loss changes and follows the slope step by step, like walking downhill in fog. Contrast 'gradient = direction to change' with 'loss = how bad things are now'."
+   },
+   {
+    "id": "b6",
+    "title": "The whole loop in one picture",
+    "purpose": "summary",
+    "plan": "Summarize the cycle as input → prediction → loss → gradients → weight update → better prediction. Tie back to board 1: weights set importance, activations shape signals, and training keeps adjusting weights to reduce loss. End with one sentence: learning is repeated small corrections based on error."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "5": {
+   "id": "b6",
+   "title": "The whole loop in one picture",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e601",
+     "kind": "note",
+     "heading": "One lap of the loop",
+     "lines": [
+      "Each lap makes a small fix to the weights",
+      "Then the loop starts again"
+     ],
+     "marks": [
+      {
+       "text": "small fix",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "cycle",
+      "items": [
+       "input",
+       "prediction",
+       "loss",
+       "gradients",
+       "weight update"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e602",
+     "kind": "note",
+     "heading": "Back to board 1",
+     "lines": [
+      "weights = how much each input matters",
+      "activations = shape the signal",
+      "training = keep adjusting weights",
+      "goal: lower loss"
+     ],
+     "marks": [
+      {
+       "text": "keep adjusting weights",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e603",
+     "kind": "example",
+     "heading": "One lap, one weight",
+     "lines": [
+      "x = 3, w = 0.5 → score 1.5",
+      "gradient = -0.4, rate = 0.1",
+      "w → 0.54, new score = 3 × 0.54 = 1.62"
+     ],
+     "marks": [
+      {
+       "text": "w → 0.54",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e604",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Learning = repeated small corrections based on error"
+     ],
+     "marks": [
+      {
+       "text": "repeated small corrections",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e601",
+     "say": "Now let's put every piece into one loop. The network predicts, the loss measures the error, gradients show which way to nudge each weight, and the update applies that nudge."
+    },
+    {
+     "block_id": "e601",
+     "say": "Then it predicts again."
+    },
+    {
+     "block_id": "e602",
+     "say": "Back to board one: weights set how much each input matters, and activations shape the signal."
+    },
+    {
+     "block_id": "e602",
+     "say": "Training leaves that structure alone. It only adjusts the weights so the loss goes down."
+    },
+    {
+     "block_id": "e603",
+     "say": "One lap with our single weight: 3 times 0.5 gave a score of 1.5."
+    },
+    {
+     "block_id": "e603",
+     "say": "The gradient of negative 0.4 moved the weight to 0.54, so the next score is 1.62, closer to the target."
+    },
+    {
+     "block_id": "e604",
+     "say": "So that's the whole idea: learning is repeated small corrections based on error."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "What training is trying to fix",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Loss: a score for 'how wrong'",
+     "lines": [
+      "loss = one number for how wrong",
+      "big loss → bad guess",
+      "small loss → good guess"
+     ],
+     "marks": [
+      {
+       "text": "one number for how wrong",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "formula",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": "L = (y - \\hat{y})^2",
+      "parts": [
+       {
+        "symbol": "y",
+        "meaning": "true answer"
+       },
+       {
+        "symbol": "\\hat{y}",
+        "meaning": "network output"
+       }
+      ],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "steps",
+     "heading": "Tiny example",
+     "lines": [
+      "true answer = 1",
+      "output 0.2 → gap 0.8",
+      "loss = 0.8² = 0.64",
+      "output 0.9 → gap 0.1",
+      "loss = 0.1² = 0.01"
+     ],
+     "marks": [
+      {
+       "text": "loss = 0.1² = 0.01",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Loss as a hill",
+     "lines": [
+      "bad guess → high on the curve",
+      "good guess → near the bottom"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "(1-x)^2",
+        "label": "loss"
+       }
+      ],
+      "x_range": [
+       0.0,
+       1.2
+      ],
+      "y_range": null,
+      "x_label": "output",
+      "y_label": "loss",
+      "points": [
+       {
+        "name": "A",
+        "x": 0.2,
+        "y": 0.64,
+        "label": "output 0.2"
+       },
+       {
+        "name": "B",
+        "x": 0.9,
+        "y": 0.01,
+        "label": "output 0.9"
+       }
+      ],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Gradient descent",
+     "lines": [
+      "nudge each weight a small step",
+      "in the direction that lowers loss",
+      "check the loss again, repeat"
+     ],
+     "marks": [
+      {
+       "text": "nudge each weight a small step",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now the network can make a guess, so we need a way to score it. That score is the loss, one number for how wrong the output is."
+    },
+    {
+     "block_id": "e201",
+     "say": "We'll measure it as the squared gap between the true answer and the output."
+    },
+    {
+     "block_id": "e202",
+     "say": "Say the true answer is 1. If the network outputs 0.2, the gap is 0.8, and squared that gives a loss of 0.64."
+    },
+    {
+     "block_id": "e202",
+     "say": "If it outputs 0.9, the gap is only 0.1, so the loss falls to 0.01. A better guess means a much smaller loss."
+    },
+    {
+     "block_id": "e203",
+     "say": "Here is the loss drawn against the output. The bad guess sits high on the curve, and the good guess sits near the bottom."
+    },
+    {
+     "block_id": "e203",
+     "say": "Training means getting down to that bottom."
+    },
+    {
+     "block_id": "e204",
+     "say": "The method for moving down is gradient descent. We nudge each weight a small step in the direction that lowers the loss, then check again and repeat."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "A common mix-up",
+     "lines": [
+      "Wrong: the network knows the right weights",
+      "It never jumps straight to the answer"
+     ],
+     "marks": [
+      {
+       "text": "the network knows the right weights",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "What it actually sees",
+     "lines": [
+      "Only the loss and slope at the current w",
+      "Slope < 0 → raise w",
+      "Small step, then look again"
+     ],
+     "marks": [
+      {
+       "text": "Slope < 0 → raise w",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "(x-2)^2",
+        "label": "loss"
+       }
+      ],
+      "x_range": [
+       0.0,
+       4.0
+      ],
+      "y_range": null,
+      "x_label": "w",
+      "y_label": "loss",
+      "points": [
+       {
+        "name": "P",
+        "x": 0.5,
+        "y": 2.25,
+        "label": "now"
+       },
+       {
+        "name": "Q",
+        "x": 0.8,
+        "y": 1.44,
+        "label": ""
+       },
+       {
+        "name": "M",
+        "x": 2.0,
+        "y": 0.0,
+        "label": "hidden best"
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "small step",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "Two different numbers",
+     "lines": [
+      "Loss ≠ gradient"
+     ],
+     "marks": [
+      {
+       "text": "Loss ≠ gradient",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "Loss",
+      "right": "Gradient",
+      "rows": [
+       [
+        "how bad now",
+        "which way to move"
+       ],
+       [
+        "one number",
+        "one per weight"
+       ],
+       [
+        "here: 2.25",
+        "here: -3"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": null,
+     "lines": [
+      "Feel the slope → step downhill → repeat"
+     ],
+     "marks": [
+      {
+       "text": "step downhill",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Now let's clear up a common mix-up. People often picture the network knowing the right weights and moving straight to them. It doesn't."
+    },
+    {
+     "block_id": "e502",
+     "say": "Here is what it really has. At w equals 0.5, the loss is 2.25 and the slope is minus 3. A negative slope means the loss falls if w goes up."
+    },
+    {
+     "block_id": "e502",
+     "say": "So it takes a small step that way and checks again. It can't see the bottom of the bowl. It's like walking downhill in fog, feeling the ground under your feet."
+    },
+    {
+     "block_id": "e503",
+     "say": "Keep these two apart. The loss tells you how bad things are right now. The gradient tells you which way to change each weight."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the network never knows the answer. It feels the slope, steps downhill, and repeats."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "One weight learns on a tiny example",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "One neuron, one weight",
+     "lines": [
+      "input x = 3",
+      "weight w = 0.5",
+      "score = w × x = 1.5",
+      "target is higher → raise w"
+     ],
+     "marks": [
+      {
+       "text": "score = w × x = 1.5",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "One gradient descent step",
+     "lines": [
+      "w = 0.5, gradient = −0.4",
+      "learning rate = 0.1",
+      "step = 0.1 × (−0.4) = −0.04",
+      "new w = 0.5 − (−0.04)",
+      "new w = 0.54",
+      "new score = 3 × 0.54 = 1.62"
+     ],
+     "marks": [
+      {
+       "text": "new w = 0.54",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Why the weight went up",
+     "lines": [
+      "gradient < 0 → loss falls as w rises",
+      "so move w up, against the slope"
+     ],
+     "marks": [
+      {
+       "text": "gradient < 0",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "0.2*(x-1.5)^2",
+        "label": "loss"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.0
+      ],
+      "y_range": [
+       -0.05,
+       0.5
+      ],
+      "x_label": "w",
+      "y_label": "loss",
+      "points": [
+       {
+        "name": "P",
+        "x": 0.5,
+        "y": 0.2,
+        "label": "w = 0.5"
+       },
+       {
+        "name": "T1",
+        "x": 0.0,
+        "y": 0.4,
+        "label": ""
+       },
+       {
+        "name": "T2",
+        "x": 1.0,
+        "y": 0.0,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "T1",
+        "to": "T2",
+        "label": "slope −0.4",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Two separate jobs",
+     "lines": [
+      "gradient sign → direction",
+      "learning rate → step size",
+      "0.1 gives 0.54, 1.0 would give 0.9"
+     ],
+     "marks": [
+      {
+       "text": "learning rate → step size",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's watch one weight learn, with real numbers."
+    },
+    {
+     "block_id": "e301",
+     "say": "The neuron gets input 3, and its weight is 0.5, so its score is 3 times 0.5, which is 1.5. Suppose the target is higher than that. Then a bigger weight would help."
+    },
+    {
+     "block_id": "e302",
+     "say": "Backprop hands us a gradient of minus 0.4 for this weight. We pick a learning rate of 0.1."
+    },
+    {
+     "block_id": "e302",
+     "say": "Multiply them and the step is minus 0.04. Gradient descent subtracts the step, and subtracting a negative number adds, so the weight rises to 0.54."
+    },
+    {
+     "block_id": "e302",
+     "say": "Check the score: 3 times 0.54 is 1.62, a little closer to the higher target."
+    },
+    {
+     "block_id": "e303",
+     "say": "Here is the loss as the weight changes, drawn as a rough sketch. At w equals 0.5 the slope is negative, so the curve goes down as w moves right."
+    },
+    {
+     "block_id": "e303",
+     "say": "That is why the step goes right. The minus sign in the update always sends the weight downhill."
+    },
+    {
+     "block_id": "e304",
+     "say": "Remember the two jobs. The sign of the gradient tells us which way to move, and the learning rate decides how far."
+    },
+    {
+     "block_id": "e304",
+     "say": "With a rate of 0.1 we moved from 0.5 to 0.54. With a rate of 1.0, the same gradient would push the weight to 0.9, a much bigger jump that could overshoot."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Check your intuition",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Your turn",
+     "lines": [
+      "w = 2.0",
+      "learning rate = 0.1",
+      "gradient = +0.3",
+      "Does w go up or down?"
+     ],
+     "marks": [
+      {
+       "text": "gradient = +0.3",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "steps",
+     "heading": "Apply the update rule",
+     "lines": [
+      "new w = w − rate × gradient",
+      "rate × gradient = 0.1 × 0.3 = 0.03",
+      "new w = 2.0 − 0.03",
+      "new w = 1.97 (smaller)"
+     ],
+     "marks": [
+      {
+       "text": "1.97 (smaller)",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Why subtract?",
+     "lines": [
+      "slope > 0 → loss rises as w rises",
+      "so the way down is left"
+     ],
+     "marks": [
+      {
+       "text": "the way down is left",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "0.15*(x-1)^2",
+        "label": "loss"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.0
+      ],
+      "y_range": null,
+      "x_label": "w",
+      "y_label": "loss",
+      "points": [
+       {
+        "name": "A",
+        "x": 2.0,
+        "y": 0.15,
+        "label": "w = 2.0"
+       },
+       {
+        "name": "B",
+        "x": 1.0,
+        "y": 0.0,
+        "label": "minimum"
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "downhill",
+        "style": "arrow"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Remember the sign",
+     "lines": [
+      "gradient > 0 → decrease w",
+      "gradient < 0 → increase w",
+      "always step against the gradient"
+     ],
+     "marks": [
+      {
+       "text": "always step against the gradient",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's test this on your own. A weight is 2.0, the learning rate is 0.1, and the gradient is positive 0.3."
+    },
+    {
+     "block_id": "e401",
+     "say": "Does gradient descent make the weight bigger or smaller? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: the weight decreases."
+    },
+    {
+     "block_id": "e402",
+     "say": "The learning rate times the gradient is 0.1 times 0.3, which is 0.03. We subtract that from 2.0, so the new weight is 1.97."
+    },
+    {
+     "block_id": "e403",
+     "say": "Why subtract? Picture a loss curve whose slope at 2.0 is positive 0.3. Raising the weight would raise the loss."
+    },
+    {
+     "block_id": "e403",
+     "say": "So the way down is toward a smaller weight, and the update moves us that way."
+    },
+    {
+     "block_id": "e404",
+     "say": "If you guessed increase, you followed the gradient instead of going against it."
+    },
+    {
+     "block_id": "e404",
+     "say": "On the last board the gradient was negative 0.4, so the weight went up. It is the same rule with the opposite sign."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 132767,
+  "total_cost_cny": 2.186691
+ },
+ "seconds": 132.8
+}

@@ -1,0 +1,641 @@
+{
+ "input": {
+  "question": "What is recursion in programming?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 195637,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "What recursion means in programming",
+  "goal": "You'll see recursion as a function solving a big problem by calling itself on a smaller one until it hits a stopping case.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The core idea",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "A tiny recursive function",
+    "purpose": "worked_example",
+    "plan": "Use factorial as the example: n! = n × (n-1)!, with base case 1! = 1. Show code for factorial in a few lines, then walk through factorial(4) → 4 × factorial(3) → 4 × 3 × 2 × 1, ending at the base case."
+   },
+   {
+    "id": "b3",
+    "title": "What is really happening",
+    "purpose": "definition",
+    "plan": "Explain that each function call pauses and waits for the smaller call to return. Use a simple stack-like picture with fact(4), fact(3), fact(2), fact(1), then returning 1, 2, 6, 24 upward."
+   },
+   {
+    "id": "b4",
+    "title": "Where people get confused",
+    "purpose": "mistake",
+    "plan": "Clear up the classic misunderstanding that recursion is infinite looping. Contrast 'smaller input each time + base case' with a bad recursive call like f(n) calling f(n) again unchanged, which never progresses."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "Summarize recursion as self-reference with progress: a function reduces a problem to a smaller copy of itself until a base case gives a direct answer. Reuse factorial in one short sentence, not a full re-explanation."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Recursion in one line",
+     "lines": [
+      "self-reference + progress",
+      "big problem → smaller copy of itself"
+     ],
+     "marks": [
+      {
+       "text": "self-reference + progress",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "chain",
+      "items": [
+       "big problem",
+       "smaller copy",
+       "smaller still",
+       "base case"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Two parts, every time",
+     "lines": [
+      "base case: answer directly",
+      "recursive step: call on smaller input"
+     ],
+     "marks": [
+      {
+       "text": "base case",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "split",
+      "items": [
+       "base case",
+       "smaller call"
+      ],
+      "center": "Recursion",
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "example",
+     "heading": "Factorial",
+     "lines": [
+      "fact(4) = 4 × fact(3)",
+      "shrinks to fact(1) = 1",
+      "back up: 1, 2, 6, 24"
+     ],
+     "marks": [
+      {
+       "text": "fact(1) = 1",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Recursion: a function solves a problem by calling itself on a smaller one, until a base case answers directly."
+     ],
+     "marks": [
+      {
+       "text": "smaller one",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's pull it together. Recursion is self-reference with progress."
+    },
+    {
+     "block_id": "e501",
+     "say": "The function calls itself, but each call gets a smaller version of the problem."
+    },
+    {
+     "block_id": "e502",
+     "say": "Every recursive function needs both parts. The base case stops the calls with a direct answer."
+    },
+    {
+     "block_id": "e502",
+     "say": "The recursive step shrinks the input, so each call moves toward that stop."
+    },
+    {
+     "block_id": "e503",
+     "say": "Factorial shows both parts. Fact of 4 hands off to fact of 3, and so on, down to fact of 1, which returns 1. Then the answers pass back up: 2, 6, 24."
+    },
+    {
+     "block_id": "e504",
+     "say": "So that's the point: recursion solves a problem by calling itself on a smaller version, until a base case gives the answer directly."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "A tiny recursive function",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Factorial",
+     "lines": [
+      "4! = 4 × 3 × 2 × 1 = 24",
+      "4! = 4 × 3!",
+      "n! = n × (n-1)!",
+      "1! = 1 (stop)"
+     ],
+     "marks": [
+      {
+       "text": "n! = n × (n-1)!",
+       "color": "yellow"
+      },
+      {
+       "text": "1! = 1 (stop)",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "The same thing in code",
+     "lines": [
+      "n == 1 → base case, answer 1",
+      "otherwise → n × smaller factorial"
+     ],
+     "marks": [
+      {
+       "text": "base case",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)",
+      "language": "python",
+      "focus": [
+       2,
+       3
+      ],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Run factorial(4)",
+     "lines": [
+      "factorial(4) = 4 × factorial(3)",
+      "factorial(3) = 3 × factorial(2)",
+      "factorial(2) = 2 × factorial(1)",
+      "factorial(1) = 1 → base case, stop",
+      "2 × 1 = 2",
+      "3 × 2 = 6",
+      "4 × 6 = 24"
+     ],
+     "marks": [
+      {
+       "text": "base case, stop",
+       "color": "orange"
+      },
+      {
+       "text": "4 × 6 = 24",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's try this on factorial. Four factorial is 4 times 3 times 2 times 1, which is just 4 times three factorial."
+    },
+    {
+     "block_id": "e201",
+     "say": "So n factorial is n times the factorial of n minus 1. We need a place to stop, so we say one factorial is simply 1."
+    },
+    {
+     "block_id": "e202",
+     "say": "In code, that's two decisions. If n is 1, return 1. That's the base case."
+    },
+    {
+     "block_id": "e202",
+     "say": "Otherwise, return n times factorial of n minus 1. The function calls itself on a smaller number."
+    },
+    {
+     "block_id": "e203",
+     "say": "Start with factorial of 4. It becomes 4 times factorial of 3, then 3 times factorial of 2, then 2 times factorial of 1."
+    },
+    {
+     "block_id": "e203",
+     "say": "Factorial of 1 hits the base case and gives 1 directly."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now we fill in the answers: 2 times 1 is 2, 3 times 2 is 6, and 4 times 6 is 24."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "What is really happening",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "Calls pile up and wait",
+     "lines": [
+      "fact(4) needs fact(3) first",
+      "so it pauses and waits",
+      "paused calls stack, newest on top"
+     ],
+     "marks": [
+      {
+       "text": "pauses and waits",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "call",
+        "state"
+       ],
+       [
+        "fact(1)",
+        "returns 1"
+       ],
+       [
+        "fact(2)",
+        "waiting"
+       ],
+       [
+        "fact(3)",
+        "waiting"
+       ],
+       [
+        "fact(4)",
+        "waiting"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Answers return upward",
+     "lines": [
+      "fact(1) returns 1",
+      "fact(2) = 2 × 1 = 2",
+      "fact(3) = 3 × 2 = 6",
+      "fact(4) = 4 × 6 = 24"
+     ],
+     "marks": [
+      {
+       "text": "fact(4) = 4 × 6 = 24",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "No call finishes until the base case answers",
+      "The multiplying happens on the way back up"
+     ],
+     "marks": [
+      {
+       "text": "the base case",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's see what the computer does while it runs fact of 4. It can't finish the multiplication yet, because it needs fact of 3 first. So it pauses and waits."
+    },
+    {
+     "block_id": "e301",
+     "say": "Fact of 3 waits on fact of 2, and fact of 2 waits on fact of 1. The paused calls pile up like plates, newest on top, until fact of 1 reaches the base case."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now the pile unwinds from the top. Fact of 1 returns 1. Fact of 2 receives that 1, computes 2 times 1, and returns 2."
+    },
+    {
+     "block_id": "e302",
+     "say": "Fact of 3 receives 2 and returns 6. Finally fact of 4 receives 6, computes 4 times 6, and returns 24."
+    },
+    {
+     "block_id": "e303",
+     "say": "Notice that the multiplying happens on the way back up, not on the way down. Nothing can finish until the base case gives the first real answer."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Where people get confused",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "A common worry",
+     "lines": [
+      "Recursion = infinite loop?",
+      "No. It stops at the base case."
+     ],
+     "marks": [
+      {
+       "text": "Recursion = infinite loop?",
+       "color": "pink"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Two calls compared",
+     "lines": [
+      "good: fact(n) calls fact(n-1)",
+      "bad: f(n) calls f(n)"
+     ],
+     "marks": [
+      {
+       "text": "fact(n-1)",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "compare",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": "fact(n)",
+      "right": "bad f(n)",
+      "rows": [
+       [
+        "calls fact(n-1)",
+        "calls f(n)"
+       ],
+       [
+        "input shrinks",
+        "input unchanged"
+       ],
+       [
+        "stops at 1",
+        "never stops"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "steps",
+     "heading": "Follow the number 3",
+     "lines": [
+      "fact(3) → fact(2) → fact(1) → stop",
+      "f(3) → f(3) → f(3) → f(3) → ...",
+      "good: 3, 2, 1 moves toward the base case",
+      "bad: 3, 3, 3 never moves",
+      "bad ends in a stack overflow error"
+     ],
+     "marks": [
+      {
+       "text": "stack overflow error",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e404",
+     "kind": "callout",
+     "heading": "Two checks",
+     "lines": [
+      "1. Input gets smaller each call",
+      "2. A base case it can reach"
+     ],
+     "marks": [
+      {
+       "text": "smaller each call",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now let's clear up a common worry. Many people hear \"a function that calls itself\" and picture something that never ends."
+    },
+    {
+     "block_id": "e402",
+     "say": "Compare these two. Factorial calls itself with n minus 1, so the input gets smaller each time until it reaches 1."
+    },
+    {
+     "block_id": "e402",
+     "say": "The bad version calls itself with the same n, so nothing changes and nothing gets closer to an answer."
+    },
+    {
+     "block_id": "e403",
+     "say": "Follow the number 3. In factorial it goes 3, 2, 1, and then the base case answers directly."
+    },
+    {
+     "block_id": "e403",
+     "say": "In the bad version it stays 3 forever. Each call waits on the stack for the next one, until the stack runs out of room and the program crashes with a stack overflow error."
+    },
+    {
+     "block_id": "e404",
+     "say": "So check two things. Does every call get closer to the base case, and can it actually reach it? If both are true, it's recursion, not an endless loop."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 98064,
+  "total_cost_cny": 1.609474
+ },
+ "seconds": 98.1
+}

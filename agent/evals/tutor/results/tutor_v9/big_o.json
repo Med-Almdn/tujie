@@ -1,0 +1,845 @@
+{
+ "input": {
+  "question": "What does Big-O notation mean?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 203291,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "What Big-O really tells you",
+  "goal": "You'll understand that Big-O describes how an algorithm's work grows as the input gets bigger, focusing on the dominant pattern rather than exact time.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "The main idea: growth, not stopwatch time",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why we ignore constants",
+    "purpose": "definition",
+    "plan": "Define O(1), O(n), and O(n²) as common growth patterns. Show that 3n and n both grow linearly, so Big-O keeps the dominant shape and ignores constant multipliers and small extra terms."
+   },
+   {
+    "id": "b3",
+    "title": "Let's work through one",
+    "purpose": "worked_example",
+    "plan": "Use a concrete loop example: one loop over n items gives about n steps, so O(n); nested loops over n by n comparisons give about n² steps, so O(n²). Include actual counts for n = 5 and n = 100 to make the scaling visible."
+   },
+   {
+    "id": "b4",
+    "title": "Quick check",
+    "purpose": "check",
+    "plan": "Ask: which grows faster as n gets huge, O(n) or O(n²), and if n doubles from 100 to 200, what roughly happens to each? Answer: O(n) roughly doubles, O(n²) roughly quadruples; the wrong intuition is thinking both merely 'get a bit bigger'."
+   },
+   {
+    "id": "b5",
+    "title": "What to remember",
+    "purpose": "summary",
+    "plan": "Summarize in one sentence that Big-O is a comparison tool for scalability: it tells how work grows with input size, not the exact runtime on one machine."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "2": {
+   "id": "b3",
+   "title": "Let's work through one",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "One loop",
+     "lines": [
+      "loop over n items",
+      "1 step per item → n steps",
+      "n = 5 → 5 steps",
+      "n = 100 → 100 steps",
+      "So: O(n)"
+     ],
+     "marks": [
+      {
+       "text": "O(n)",
+       "color": "blue"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "for x in items:\n    print(x)",
+      "language": "python",
+      "focus": [
+       2
+      ],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e302",
+     "kind": "note",
+     "heading": "A loop inside a loop",
+     "lines": [
+      "inner loop runs n times per outer item",
+      "n × n = n² comparisons",
+      "n = 5 → 25",
+      "n = 100 → 10 000",
+      "So: O(n²)"
+     ],
+     "marks": [
+      {
+       "text": "n × n = n² comparisons",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "code",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": "for a in items:\n    for b in items:\n        compare(a, b)",
+      "language": "python",
+      "focus": [
+       3
+      ],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "Side by side",
+     "lines": [
+      "same input, very different work"
+     ],
+     "marks": [],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "n",
+        "O(n) steps",
+        "O(n²) steps"
+       ],
+       [
+        "5",
+        "5",
+        "25"
+       ],
+       [
+        "100",
+        "100",
+        "10 000"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "How it scales",
+     "lines": [
+      "n: 5 → 100 is 20× bigger",
+      "O(n) work: 20× more",
+      "O(n²) work: 400× more"
+     ],
+     "marks": [
+      {
+       "text": "400× more",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's count real steps. Here is one loop over n items, and the print runs once per item."
+    },
+    {
+     "block_id": "e301",
+     "say": "Five items mean five steps, one hundred items mean one hundred steps. That's O of n."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now nest a second loop inside the first. For each of the n outer items, the inner loop runs n more times."
+    },
+    {
+     "block_id": "e302",
+     "say": "So five items give twenty-five comparisons, and one hundred items give ten thousand. That's O of n squared."
+    },
+    {
+     "block_id": "e303",
+     "say": "Put the counts next to each other. The gap is small at five and huge at one hundred."
+    },
+    {
+     "block_id": "e304",
+     "say": "Going from five to one hundred items is twenty times more input. The single loop does twenty times more work, but the nested loop does four hundred times more. That difference in growth is what Big-O captures."
+    }
+   ]
+  },
+  "4": {
+   "id": "b5",
+   "title": "What to remember",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "note",
+     "heading": "Big-O in one look",
+     "lines": [
+      "Big-O = how work grows as n grows",
+      "flat, straight line, steep curve"
+     ],
+     "marks": [
+      {
+       "text": "how work grows as n grows",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "3",
+        "label": "O(1)"
+       },
+       {
+        "expr": "x",
+        "label": "O(n)"
+       },
+       {
+        "expr": "x^2",
+        "label": "O(n²)"
+       }
+      ],
+      "x_range": [
+       0.0,
+       5.0
+      ],
+      "y_range": [
+       0.0,
+       26.0
+      ],
+      "x_label": "n",
+      "y_label": "work",
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Remember the loops",
+     "lines": [
+      "n doubles → O(n) work ×2",
+      "n doubles → O(n²) work ×4"
+     ],
+     "marks": [
+      {
+       "text": "O(n²) work ×4",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "n",
+        "O(n) steps",
+        "O(n²) steps"
+       ],
+       [
+        "5",
+        "5",
+        "25"
+       ],
+       [
+        "100",
+        "100",
+        "10 000"
+       ],
+       [
+        "200",
+        "200",
+        "40 000"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "callout",
+     "heading": "Why constants don't count",
+     "lines": [
+      "3n and n → both O(n)",
+      "same shape, only the slope differs"
+     ],
+     "marks": [
+      {
+       "text": "both O(n)",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Big-O compares how algorithms scale",
+      "Not exact runtime on one machine"
+     ],
+     "marks": [
+      {
+       "text": "how algorithms scale",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's pull it together. Big-O tells you how the amount of work grows as the input size n grows."
+    },
+    {
+     "block_id": "e501",
+     "say": "Look at the three shapes. O of 1 stays flat, O of n climbs in a straight line, and O of n squared bends steeply upward."
+    },
+    {
+     "block_id": "e502",
+     "say": "Back to our loops. At n equal to 100, one loop takes about 100 steps, while nested loops take about 10 thousand."
+    },
+    {
+     "block_id": "e502",
+     "say": "Double n to 200, and the single loop doubles, but the nested loops quadruple to 40 thousand."
+    },
+    {
+     "block_id": "e503",
+     "say": "Constants like the 3 in 3n get dropped, because both grow along a straight line. Big-O keeps the dominant shape and ignores the rest."
+    },
+    {
+     "block_id": "e504",
+     "say": "So the point is this: Big-O is a tool for comparing how algorithms scale as the input grows, not for predicting the exact runtime on one machine."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "Quick check",
+   "purpose": "check",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "Make a guess",
+     "lines": [
+      "n gets huge: O(n) or O(n²) grows faster?",
+      "n doubles: 100 → 200",
+      "What happens to the work in each?"
+     ],
+     "marks": [
+      {
+       "text": "n doubles: 100 → 200",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "Doubling n",
+     "lines": [
+      "O(n): 100 → 200 steps",
+      "O(n²): 10 000 → 40 000 steps",
+      "double n → n² work ×4"
+     ],
+     "marks": [
+      {
+       "text": "work ×4",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "steps",
+        "n = 100",
+        "n = 200",
+        "change"
+       ],
+       [
+        "O(n)",
+        "100",
+        "200",
+        "×2"
+       ],
+       [
+        "O(n²)",
+        "10 000",
+        "40 000",
+        "×4"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "callout",
+     "heading": "The missed idea",
+     "lines": [
+      "Wrong: both just get a bit bigger",
+      "Right: one doubles, one quadruples",
+      "The gap keeps widening as n grows"
+     ],
+     "marks": [
+      {
+       "text": "both just get a bit bigger",
+       "color": "pink"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "O(n)",
+       "O(n²)"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       2.0,
+       4.0
+      ],
+      "unit": "× work",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Let's test that with a quick check. When n gets huge, which grows faster, O of n or O of n squared?"
+    },
+    {
+     "block_id": "e401",
+     "say": "Now picture n doubling from 100 to 200. Roughly what happens to the work in each case? Take a moment to think, and make a guess."
+    },
+    {
+     "block_id": "e402",
+     "say": "Here's the answer: O of n squared grows faster. With O of n, doubling n from 100 to 200 doubles the work, from about 100 steps to 200."
+    },
+    {
+     "block_id": "e402",
+     "say": "With O of n squared, 100 squared is 10,000 and 200 squared is 40,000. That is four times the work."
+    },
+    {
+     "block_id": "e403",
+     "say": "A wrong guess says both just get a bit bigger. That misses the shape of the growth: the same doubling of input costs twice as much in one case and four times as much in the other, and the gap widens with every step up."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why we ignore constants",
+   "purpose": "definition",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Three common growth patterns",
+     "lines": [
+      "O(1): same work at any n",
+      "O(n): work grows in step with n",
+      "O(n²): work grows like n × n"
+     ],
+     "marks": [
+      {
+       "text": "O(n²)",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "1",
+        "label": "O(1)"
+       },
+       {
+        "expr": "x",
+        "label": "O(n)"
+       },
+       {
+        "expr": "x^2",
+        "label": "O(n²)"
+       }
+      ],
+      "x_range": [
+       0.0,
+       5.0
+      ],
+      "y_range": [
+       0.0,
+       25.0
+      ],
+      "x_label": "n",
+      "y_label": "work",
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Is 3n different from n?",
+     "lines": [
+      "3n: 3 steps per item",
+      "n: 1 step per item",
+      "n × 10 → both × 10"
+     ],
+     "marks": [
+      {
+       "text": "both × 10",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "n",
+        "n",
+        "3n"
+       ],
+       [
+        "10",
+        "10",
+        "30"
+       ],
+       [
+        "100",
+        "100",
+        "300"
+       ],
+       [
+        "1000",
+        "1000",
+        "3000"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "steps",
+     "heading": "Small extra terms fade too",
+     "lines": [
+      "cost = 3n + 5",
+      "n = 10 → 30 + 5 = 35",
+      "n = 1000 → 3000 + 5 = 3005",
+      "drop the 5 → 3n",
+      "drop the 3 → n, so O(n)"
+     ],
+     "marks": [
+      {
+       "text": "3000 + 5 = 3005",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Big-O keeps the dominant shape",
+      "It drops constant multipliers and small terms"
+     ],
+     "marks": [
+      {
+       "text": "dominant shape",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's name the three patterns you'll meet most. O of 1: the work stays the same at any size. O of n: work grows in step with n. O of n squared: work grows like n times n, and shoots up."
+    },
+    {
+     "block_id": "e202",
+     "say": "Is 3n different from n? On a stopwatch, yes: 300 steps against 100 when n is 100. But make n ten times bigger and both grow ten times. Same straight-line shape."
+    },
+    {
+     "block_id": "e203",
+     "say": "Small extra terms fade too. At n of 1000, 3n plus 5 is 3005, so the 5 is noise. Drop it, drop the 3, and you keep n."
+    },
+    {
+     "block_id": "e204",
+     "say": "So Big-O keeps only the part that wins as n grows."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 102707,
+  "total_cost_cny": 1.644193
+ },
+ "seconds": 102.7
+}

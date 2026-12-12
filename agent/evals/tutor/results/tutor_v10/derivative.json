@@ -1,0 +1,914 @@
+{
+ "input": {
+  "question": "What is a derivative, intuitively?"
+ },
+ "spec": null,
+ "script": [],
+ "audio_ms": 221547,
+ "first_sound": 0.7,
+ "lesson": {
+  "title": "What a derivative is, intuitively",
+  "goal": "You'll see that a derivative is the instant-by-instant rate of change: the slope right here, not over a whole interval.",
+  "boards": [
+   {
+    "id": "b1",
+    "title": "From average change to change right now",
+    "purpose": "intuition",
+    "plan": null
+   },
+   {
+    "id": "b2",
+    "title": "Why slope captures the idea",
+    "purpose": "visual",
+    "plan": "Draw a curve such as y = x^2 with two nearby points, then show a secant line for average change and a tangent line at one point for the derivative. Make the point that as the second point moves closer, the average slope approaches the tangent slope."
+   },
+   {
+    "id": "b3",
+    "title": "A concrete example with numbers",
+    "purpose": "worked_example",
+    "plan": "Use s(t) = t^2 as position in meters after t seconds. Compute average speed from t=2 to t=3 as (9-4)/(3-2)=5 m/s, then from t=2 to t=2.1 as (4.41-4)/0.1=4.1 m/s, and from t=2 to t=2.01 as (4.0401-4)/0.01=4.01 m/s. Show these getting close to 4 m/s, so the derivative at t=2 is 4."
+   },
+   {
+    "id": "b4",
+    "title": "One common confusion",
+    "purpose": "mistake",
+    "plan": "Contrast value vs derivative at the same point using y = x^2 at x=2: the function value is 4, but the derivative is also 4 here by coincidence. Then use x=3 to separate them: value 9, derivative 6. Emphasize that the derivative is not the height of the graph; it is the steepness."
+   },
+   {
+    "id": "b5",
+    "title": "The point in one sentence",
+    "purpose": "summary",
+    "plan": "Wrap up with one sentence: a derivative is the slope of a curve at a point, meaning the instantaneous rate of change. Briefly connect back to the car-speed idea so the learner leaves with one concrete image."
+   }
+  ]
+ },
+ "lesson_boards": {
+  "4": {
+   "id": "b5",
+   "title": "The point in one sentence",
+   "purpose": "summary",
+   "blocks": [
+    {
+     "id": "e501",
+     "kind": "callout",
+     "heading": "The point in one sentence",
+     "lines": [
+      "Derivative = slope of the curve at one point",
+      "= rate of change right now"
+     ],
+     "marks": [
+      {
+       "text": "slope of the curve at one point",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e502",
+     "kind": "note",
+     "heading": "Back to the car",
+     "lines": [
+      "position: s(t) = t²",
+      "at t = 2 s, tangent slope = 4",
+      "speedometer reads 4 m/s"
+     ],
+     "marks": [
+      {
+       "text": "speedometer reads 4 m/s",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "s = t²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.2
+      ],
+      "y_range": [
+       0.0,
+       10.0
+      ],
+      "x_label": "t (s)",
+      "y_label": "s (m)",
+      "points": [
+       {
+        "name": "P",
+        "x": 2.0,
+        "y": 4.0,
+        "label": "t = 2"
+       },
+       {
+        "name": "A",
+        "x": 1.0,
+        "y": 0.0,
+        "label": ""
+       },
+       {
+        "name": "B",
+        "x": 3.0,
+        "y": 8.0,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "slope 4",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e503",
+     "kind": "note",
+     "heading": "How we got there",
+     "lines": [
+      "shrink the time gap",
+      "average speeds settle on 4"
+     ],
+     "marks": [
+      {
+       "text": "settle on 4",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "gap",
+        "average speed"
+       ],
+       [
+        "1 s",
+        "5 m/s"
+       ],
+       [
+        "0.1 s",
+        "4.1 m/s"
+       ],
+       [
+        "0.01 s",
+        "4.01 m/s"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e504",
+     "kind": "callout",
+     "heading": "Remember",
+     "lines": [
+      "Derivative = steepness, not height",
+      "how fast, right now"
+     ],
+     "marks": [
+      {
+       "text": "steepness, not height",
+       "color": "orange"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e501",
+     "say": "Let's pull it together in one sentence."
+    },
+    {
+     "block_id": "e501",
+     "say": "A derivative is the slope of a curve at a single point, which is the rate of change right now."
+    },
+    {
+     "block_id": "e502",
+     "say": "Think of the car again. Its position is s of t equals t squared."
+    },
+    {
+     "block_id": "e502",
+     "say": "At two seconds the tangent line has slope 4, and that is exactly what the speedometer would read: 4 meters per second."
+    },
+    {
+     "block_id": "e503",
+     "say": "We found it by shrinking the gap. Average speeds of 5, then 4.1, then 4.01 settle toward 4."
+    },
+    {
+     "block_id": "e504",
+     "say": "So remember this: a derivative tells you how steep the curve is at a point, not how high it sits, and that steepness is how fast things are changing right now."
+    }
+   ]
+  },
+  "2": {
+   "id": "b3",
+   "title": "A concrete example with numbers",
+   "purpose": "worked_example",
+   "blocks": [
+    {
+     "id": "e301",
+     "kind": "note",
+     "heading": "The setup",
+     "lines": [
+      "s(t) = t² = position in meters",
+      "t = time in seconds",
+      "Goal: speed at exactly t = 2",
+      "s(2) = 2² = 4 m"
+     ],
+     "marks": [
+      {
+       "text": "speed at exactly t = 2",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e302",
+     "kind": "steps",
+     "heading": "Shrink the time window",
+     "lines": [
+      "2 → 3: (9 − 4) ÷ 1 = 5 m/s",
+      "2 → 2.1: (4.41 − 4) ÷ 0.1 = 4.1 m/s",
+      "2 → 2.01: (4.0401 − 4) ÷ 0.01 = 4.01 m/s"
+     ],
+     "marks": [
+      {
+       "text": "4.1 m/s",
+       "color": "green"
+      },
+      {
+       "text": "4.01 m/s",
+       "color": "green"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e303",
+     "kind": "note",
+     "heading": "What is the pattern?",
+     "lines": [
+      "Window h = 1, 0.1, 0.01",
+      "Average speed = 4 + h",
+      "h → 0 ⇒ speed → 4"
+     ],
+     "marks": [
+      {
+       "text": "4 + h",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "bars",
+      "items": [
+       "2 → 3",
+       "2 → 2.1",
+       "2 → 2.01"
+      ],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [
+       5.0,
+       4.1,
+       4.01
+      ],
+      "unit": "m/s",
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e304",
+     "kind": "callout",
+     "heading": "Result",
+     "lines": [
+      "Speed at exactly t = 2 is 4 m/s",
+      "That number is the derivative of t² at t = 2"
+     ],
+     "marks": [
+      {
+       "text": "4 m/s",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e301",
+     "say": "Now let's put numbers on it. Say a ball's position is s of t equals t squared, in meters, after t seconds."
+    },
+    {
+     "block_id": "e301",
+     "say": "We want its speed at exactly two seconds, when it is 4 meters from the start."
+    },
+    {
+     "block_id": "e302",
+     "say": "First, the whole second from 2 to 3. The ball moves 9 minus 4, which is 5 meters in 1 second, so 5 meters per second."
+    },
+    {
+     "block_id": "e302",
+     "say": "Now shrink the window to a tenth of a second. It moves 0.41 meters, and dividing by 0.1 gives 4.1."
+    },
+    {
+     "block_id": "e302",
+     "say": "Shrink again to a hundredth of a second. It moves 0.0401 meters, and dividing by 0.01 gives 4.01."
+    },
+    {
+     "block_id": "e303",
+     "say": "Look at the bars. The window, which I call h, is 1, then 0.1, then 0.01, and each average speed is exactly 4 plus h."
+    },
+    {
+     "block_id": "e303",
+     "say": "As h shrinks, that extra piece disappears, and the speed settles at 4."
+    },
+    {
+     "block_id": "e304",
+     "say": "So the speed at exactly t equals 2 is 4 meters per second."
+    },
+    {
+     "block_id": "e304",
+     "say": "That number is the derivative of t squared at t equals 2. We never divided by a zero-length window. We watched where the averages were heading."
+    }
+   ]
+  },
+  "1": {
+   "id": "b2",
+   "title": "Why slope captures the idea",
+   "purpose": "visual",
+   "blocks": [
+    {
+     "id": "e201",
+     "kind": "note",
+     "heading": "Why slope?",
+     "lines": [
+      "curve y = x²",
+      "steep part → y changes fast",
+      "flat part → y changes slowly",
+      "slope = steepness as a number"
+     ],
+     "marks": [
+      {
+       "text": "slope = steepness as a number",
+       "color": "blue"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e202",
+     "kind": "note",
+     "heading": "Average change: the secant",
+     "lines": [
+      "pick two points, P and Q",
+      "draw the line through both",
+      "slope = rise ÷ run"
+     ],
+     "marks": [
+      {
+       "text": "slope = rise ÷ run",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "y = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.5
+      ],
+      "y_range": [
+       0.0,
+       10.0
+      ],
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 3.0,
+        "y": 9.0,
+        "label": null
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "secant",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e203",
+     "kind": "note",
+     "heading": "Slide Q toward P",
+     "lines": [
+      "Q far away: slope 4",
+      "Q closer (R): slope 3",
+      "Q right on P: tangent, slope 2"
+     ],
+     "marks": [
+      {
+       "text": "tangent, slope 2",
+       "color": "green"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "y = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       3.5
+      ],
+      "y_range": [
+       0.0,
+       10.0
+      ],
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 1.0,
+        "y": 1.0,
+        "label": null
+       },
+       {
+        "name": "Q",
+        "x": 3.0,
+        "y": 9.0,
+        "label": ""
+       },
+       {
+        "name": "R",
+        "x": 2.0,
+        "y": 4.0,
+        "label": null
+       },
+       {
+        "name": "T",
+        "x": 3.0,
+        "y": 5.0,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "P",
+        "to": "Q",
+        "label": "slope 4",
+        "style": "dashed"
+       },
+       {
+        "from": "P",
+        "to": "R",
+        "label": "slope 3",
+        "style": "dashed"
+       },
+       {
+        "from": "P",
+        "to": "T",
+        "label": "tangent",
+        "style": "line"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e204",
+     "kind": "callout",
+     "heading": "The key link",
+     "lines": [
+      "second point → P: secant slope → tangent slope",
+      "tangent slope at P = the derivative at P"
+     ],
+     "marks": [
+      {
+       "text": "tangent slope at P = the derivative at P",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e201",
+     "say": "Now let's draw the idea, using the curve y equals x squared."
+    },
+    {
+     "block_id": "e201",
+     "say": "Where the curve is steep, y changes quickly as x moves. Where it is flat, y barely changes. Slope is that steepness written as a single number, so it is a good tool for measuring how fast something changes."
+    },
+    {
+     "block_id": "e202",
+     "say": "Pick two points on the curve, P and Q, and draw a straight line through both. This line is called a secant."
+    },
+    {
+     "block_id": "e202",
+     "say": "Its slope is the rise divided by the run between the points. That gives the average change over the whole stretch from P to Q, not the change at P itself."
+    },
+    {
+     "block_id": "e203",
+     "say": "Now keep P fixed and slide the second point toward it. With Q far away, the secant has slope 4. Move to R, closer in, and the slope drops to 3."
+    },
+    {
+     "block_id": "e203",
+     "say": "As the second point gets closer to P, the secant tilts more and more like a line that just touches the curve at P. That line is the tangent, and here its slope is 2."
+    },
+    {
+     "block_id": "e204",
+     "say": "So here is the link. The derivative at a point is the slope the secants settle toward as the two points merge. It is the slope of the tangent, which tells you the rate of change right there."
+    }
+   ]
+  },
+  "3": {
+   "id": "b4",
+   "title": "One common confusion",
+   "purpose": "mistake",
+   "blocks": [
+    {
+     "id": "e401",
+     "kind": "callout",
+     "heading": "The trap",
+     "lines": [
+      "Wrong: derivative = height of graph",
+      "Height: how high you are",
+      "Derivative: how steep it is here"
+     ],
+     "marks": [
+      {
+       "text": "Wrong: derivative = height of graph",
+       "color": "pink"
+      },
+      {
+       "text": "how steep it is here",
+       "color": "yellow"
+      }
+     ],
+     "sketch": null
+    },
+    {
+     "id": "e402",
+     "kind": "note",
+     "heading": "y = x² at two points",
+     "lines": [
+      "x = 2: height 4, slope 4",
+      "x = 3: height 9, slope 6",
+      "Equal at x = 2 is a coincidence"
+     ],
+     "marks": [
+      {
+       "text": "Equal at x = 2 is a coincidence",
+       "color": "orange"
+      }
+     ],
+     "sketch": {
+      "kind": "table",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [
+       [
+        "x",
+        "height",
+        "slope"
+       ],
+       [
+        "2",
+        "4",
+        "4"
+       ],
+       [
+        "3",
+        "9",
+        "6"
+       ]
+      ],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [],
+      "x_range": null,
+      "y_range": null,
+      "x_label": null,
+      "y_label": null,
+      "points": [],
+      "segments": [],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    },
+    {
+     "id": "e403",
+     "kind": "note",
+     "heading": "Height vs steepness",
+     "lines": [
+      "Height → where you are",
+      "Derivative → how steep, right here"
+     ],
+     "marks": [
+      {
+       "text": "how steep, right here",
+       "color": "yellow"
+      }
+     ],
+     "sketch": {
+      "kind": "plot",
+      "items": [],
+      "center": null,
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null,
+      "rows": [],
+      "formula": null,
+      "parts": [],
+      "values": [],
+      "unit": null,
+      "dates": [],
+      "code": null,
+      "language": null,
+      "focus": [],
+      "curves": [
+       {
+        "expr": "x^2",
+        "label": "y = x²"
+       }
+      ],
+      "x_range": [
+       0.0,
+       4.0
+      ],
+      "y_range": null,
+      "x_label": "x",
+      "y_label": "y",
+      "points": [
+       {
+        "name": "P",
+        "x": 2.0,
+        "y": 4.0,
+        "label": "(2, 4)"
+       },
+       {
+        "name": "Q",
+        "x": 3.0,
+        "y": 9.0,
+        "label": "(3, 9)"
+       },
+       {
+        "name": "A",
+        "x": 1.0,
+        "y": 0.0,
+        "label": ""
+       },
+       {
+        "name": "B",
+        "x": 2.5,
+        "y": 6.0,
+        "label": ""
+       },
+       {
+        "name": "C",
+        "x": 2.6,
+        "y": 6.6,
+        "label": ""
+       },
+       {
+        "name": "D",
+        "x": 3.5,
+        "y": 12.0,
+        "label": ""
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "slope 4",
+        "style": "dashed"
+       },
+       {
+        "from": "C",
+        "to": "D",
+        "label": "slope 6",
+        "style": "dashed"
+       }
+      ],
+      "polygons": [],
+      "circles": [],
+      "angles": [],
+      "image": null,
+      "image_size": null,
+      "pointers": [],
+      "idea": null,
+      "like": null,
+      "pairs": []
+     }
+    }
+   ],
+   "beats": [
+    {
+     "block_id": "e401",
+     "say": "Now for a trap that catches many people: reading the derivative as the height of the graph."
+    },
+    {
+     "block_id": "e401",
+     "say": "Height tells you where you are. The derivative tells you how steeply the curve is climbing right there."
+    },
+    {
+     "block_id": "e402",
+     "say": "Take y equals x squared. At x equals 2, the height is 4, and the tangent slope is also 4. That match is a coincidence, and it hides the difference."
+    },
+    {
+     "block_id": "e402",
+     "say": "Move to x equals 3. The height is 9, but the slope is only 6. The two numbers answer different questions."
+    },
+    {
+     "block_id": "e403",
+     "say": "Look at the graph. The point at x equals 3 sits much higher, at 9, yet its tangent has slope 6, not 9."
+    },
+    {
+     "block_id": "e403",
+     "say": "Height is how far up you are. The derivative is how steep the path is at that spot, and that is the number to remember."
+    }
+   ]
+  }
+ },
+ "end": {
+  "code": null,
+  "message": null,
+  "total_ms": 114403,
+  "total_cost_cny": 1.751586
+ },
+ "seconds": 114.4
+}
