@@ -8,6 +8,11 @@ from dataclasses import replace
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
 from tujie_agent.ports.models import Completion, Message, ModelClient, StreamItem, Usage
 
+CACHE_READ_RATE = 0.1
+"""Anthropic bills a prompt-cache read at a tenth of the input price..."""
+CACHE_WRITE_RATE = 1.25
+"""...and a cache write at 1.25x (5-minute cache)."""
+
 # model id → (CNY per million input tokens, CNY per million output tokens)
 PriceTable = Mapping[str, tuple[float, float]]
 
@@ -95,21 +100,36 @@ class CostingClient:
     def model(self) -> str:
         return self._inner.model
 
-    def cost(self, tokens_in: int, tokens_out: int) -> float:
+    def cost(self, tokens_in: int, tokens_out: int, read: int = 0, written: int = 0) -> float:
+        """`read` and `written` are the input tokens served from / written to the prompt cache
+        (Anthropic's rates: 0.1x and 1.25x the input price)."""
         price_in, price_out = self._prices.get(self.model, (0.0, 0.0))
-        return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
+        plain = max(tokens_in - read - written, 0)
+        cost_in = (plain + CACHE_READ_RATE * read + CACHE_WRITE_RATE * written) * price_in
+        return (cost_in + tokens_out * price_out) / 1_000_000
 
     async def complete(
         self, messages: list[Message], *, json_output: bool, timeout_s: float
     ) -> Completion:
         result = await self._inner.complete(messages, json_output=json_output, timeout_s=timeout_s)
-        return replace(result, cost_cny=round(self.cost(result.tokens_in, result.tokens_out), 6))
+        cost = self.cost(
+            result.tokens_in, result.tokens_out, result.cache_read_tokens, result.cache_write_tokens
+        )
+        return replace(result, cost_cny=round(cost, 6))
 
     async def stream(
         self, messages: list[Message], *, timeout_s: float
     ) -> AsyncIterator[StreamItem]:
         async for item in self._inner.stream(messages, timeout_s=timeout_s):
             if isinstance(item, Usage):
-                cost = round(self.cost(item.tokens_in, item.tokens_out), 6)
+                cost = round(
+                    self.cost(
+                        item.tokens_in,
+                        item.tokens_out,
+                        item.cache_read_tokens,
+                        item.cache_write_tokens,
+                    ),
+                    6,
+                )
                 item = replace(item, cost_cny=cost)
             yield item

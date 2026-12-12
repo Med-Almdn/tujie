@@ -54,6 +54,8 @@ class FallbackChain:
                 ms=result.ms,
                 cost_cny=result.cost_cny,
                 attempts=[*attempts, f"{client.model}: ok"],
+                cache_read_tokens=result.cache_read_tokens,
+                cache_write_tokens=result.cache_write_tokens,
             )
         assert last is not None
         raise last
@@ -104,6 +106,8 @@ class FallbackChain:
                     ms=int((time.perf_counter() - started) * 1000),
                     cost_cny=usage.cost_cny,
                     attempts=[*attempts, f"{client.model}: ok"],
+                    cache_read_tokens=usage.cache_read_tokens,
+                    cache_write_tokens=usage.cache_write_tokens,
                 )
         assert last is not None
         raise last

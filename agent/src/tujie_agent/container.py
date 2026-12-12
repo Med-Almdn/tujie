@@ -14,7 +14,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from tujie_agent.adapters.models import OpenAICompatibleClient
+from tujie_agent.adapters.models import AnthropicMessagesClient, OpenAICompatibleClient
 from tujie_agent.adapters.ocr import (
     PaddleLayoutDetector,
     PaddleOcrEngine,
@@ -111,6 +111,8 @@ def real_client_factory(settings: Settings) -> ClientFactory:
             provider = settings.providers[choice.provider]
             missing = provider.base_url_env if not base_url else provider.api_key_env
             raise ConfigError(f"{missing} is not set in .env (needed by {choice.provider})")
+        if settings.providers[choice.provider].api == "anthropic":
+            return AnthropicMessagesClient(base_url=base_url, api_key=api_key, model=choice.model)
         return OpenAICompatibleClient(base_url=base_url, api_key=api_key, model=choice.model)
 
     return build

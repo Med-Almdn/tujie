@@ -122,6 +122,15 @@ providers:
     base_url: https://api.openai-next.com/v1
     base_url_env: OPENDEV_BASE_URL # optional: overrides base_url when set in .env
     api_key_env: OPENDEV_API_KEY
+  # The same OpenDev account over Claude's native Messages API (POST <base>/messages): the long
+  # fixed system prompt is read from the prompt cache at 0.1x the input price. Measured
+  # 2026-12-12 on the lesson board prompt (11.3k tokens): 8.4k read from the cache each call,
+  # first token 6-7 s on both routes (no speed gain that day), input cost ~60% lower.
+  opendev_claude:
+    base_url: https://api.openai-next.com/v1
+    base_url_env: OPENDEV_BASE_URL
+    api_key_env: OPENDEV_API_KEY
+    api: anthropic
   zhipu: # GLM (BigModel), OpenAI-compatible
     base_url: https://open.bigmodel.cn/api/paas/v4
     base_url_env: ZHIPU_BASE_URL # optional: overrides base_url when set in .env
@@ -165,7 +174,7 @@ model_sets:
       - { provider: opendev, model: qwen-flash }
       - { provider: opendev, model: qwen-plus }
     filler:
-      - { provider: opendev, model: claude-sonnet-5-5 }
+      - { provider: opendev_claude, model: claude-sonnet-5-5 }
       # Before qwen-max: on 2026-12-11 the gateway refused (HTTP 502) every new Claude request
       # longer than ~3.5k chars, and qwen-max boards had wrong arithmetic (eval 4.64 -> 3.66).
       - { provider: opendev, model: gpt-5.4 }
@@ -186,7 +195,7 @@ model_sets:
     # 10-12 s. Boards 2+ (nobody waits for them) stay with the filler.
     planner:
       - { provider: opendev, model: gpt-5.4 }
-      - { provider: opendev, model: claude-sonnet-5-5 }
+      - { provider: opendev_claude, model: claude-sonnet-5-5 }
 
 # CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
 # and Anthropic's USD 3 / 15 at 7.2 CNY per USD for Sonnet. Verify before quoting them in the demo:
