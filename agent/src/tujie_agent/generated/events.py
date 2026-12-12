@@ -6,6 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, RootModel
 
+from . import common
 from . import source as source_1
 from . import spec as spec_1
 
@@ -27,6 +28,7 @@ class RoutedEvent(BaseModel):
         "table",
         "code_trace",
         "text_card",
+        "figure",
     ] = Field(..., title="VisualTypeName")
     language: Literal["zh", "en"] = Field(..., title="Language")
 
@@ -40,6 +42,45 @@ class SpecPartialEvent(BaseModel):
     spec: dict[str, Any]
     """
     The spec as parsed so far; may be incomplete.
+    """
+
+
+class Lesson(BaseModel):
+    """
+    The explanation's opening: the one-sentence intuition, then one concrete analogy, both in the spec's language and grounded in the selection's meaning.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    hook: str
+    """
+    The core idea in one plain sentence (at most about 16 words, or 30 Chinese characters).
+    """
+    analogy: str | None = None
+    """
+    One everyday comparison that makes the idea click (at most about 20 words). Empty when no honest analogy fits.
+    """
+
+
+class Motion(BaseModel):
+    """
+    The one visual action that plays while a segment is spoken. The app animates it on the voice clock; the model only picks the action and its targets.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    action: Literal[
+        "show", "focus", "flow", "callout", "transform", "compare", "count", "trace"
+    ]
+    """
+    show: draw the targets in. focus: dim the rest, glow the targets. flow: a pulse travels from targets[0] to targets[1] along their edge. callout: a label slides out from targets[0]. transform: targets[0] morphs into targets[1]. compare: the targets slide side by side, `label` names the difference. count: targets[0]'s number counts up. trace: a chart line or figure part draws itself and its key point pulses.
+    """
+    targets: list[common.ElementId] = Field(..., max_length=3, min_length=1)
+    label: str | None = None
+    """
+    Short text the action shows (a callout's words, a compare's difference): at most about 6 words, or 12 Chinese characters.
     """
 
 
@@ -467,6 +508,10 @@ class ScriptSegment(BaseModel):
     """
     The element's block on the dark board.
     """
+    motion: Motion | None = None
+    """
+    The visual action played while `say` is spoken. Absent: the element is simply drawn in (show).
+    """
 
 
 class AudioEvent(BaseModel):
@@ -498,6 +543,10 @@ class AudioEvent(BaseModel):
     """
     In a lesson: the board this clip speaks (one clip per board).
     """
+    text: str | None = ""
+    """
+    The words spoken in this clip (the segment's read or say), for the captions; word marks point into it.
+    """
 
 
 class TraceEvent(BaseModel):
@@ -515,14 +564,42 @@ class TraceEvent(BaseModel):
     note: str | None = None
 
 
-class DoneEvent(BaseModel):
+class Timings(BaseModel):
+    """
+    Milliseconds from the start of the request to each milestone; null when it was not reached (a cache hit sends no spec_partial, a silent run no audio).
+    """
+
     model_config = ConfigDict(
         extra="forbid",
     )
-    event: Literal["done"]
-    request_id: str
-    total_ms: int = Field(..., ge=0)
-    total_cost_cny: float = Field(..., ge=0.0)
+    routed_ms: int | None = Field(None, ge=0)
+    """
+    The routed event.
+    """
+    hook_ms: int | None = Field(None, ge=0)
+    """
+    The first hook event (its text).
+    """
+    first_partial_ms: int | None = Field(None, ge=0)
+    """
+    The first spec_partial event.
+    """
+    spec_final_ms: int | None = Field(None, ge=0)
+    """
+    The spec_final event.
+    """
+    first_script_ms: int | None = Field(None, ge=0)
+    """
+    The first script event in which an element's explanation (say) is written.
+    """
+    first_audio_ms: int | None = Field(None, ge=0)
+    """
+    The first audio event.
+    """
+    done_ms: int | None = Field(None, ge=0)
+    """
+    The done event.
+    """
 
 
 class ErrorEvent(BaseModel):
@@ -642,7 +719,7 @@ class LessonBoardEvent(BaseModel):
 
 class ScriptEvent(BaseModel):
     """
-    The narration script, sent once after spec_final, in drawing order. Audio for it follows in `audio` events.
+    The narration script, in drawing order. Sent right after spec_final with each element's source words to read (say and note still empty), then again, whole, each time the narrator finishes an element: each script event replaces the previous one. Audio for it follows in `audio` events, in playing order; an element's say clip always comes after a script event in which its say is written.
     """
 
     model_config = ConfigDict(
@@ -652,6 +729,36 @@ class ScriptEvent(BaseModel):
     request_id: str
     language: Literal["zh", "en"] = Field(..., title="Language")
     segments: list[ScriptSegment]
+    lesson: Lesson | None = None
+    """
+    The intuition the whole explanation builds toward: shown and said before the first beat. Absent until the narrator has written it.
+    """
+
+
+class HookEvent(BaseModel):
+    """
+    The explanation's first sentence, written by a small fast call as soon as the selection is read, long before the drawing: shown at once in the card, then spoken. Sent once with its text, then again with its audio (url, duration and word marks) when it is spoken. The narrator's lesson keeps this hook.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    event: Literal["hook"]
+    request_id: str
+    language: Literal["zh", "en"] = Field(..., title="Language")
+    text: str
+    """
+    One plain sentence (at most about 16 words, or 30 Chinese characters).
+    """
+    url: str | None = None
+    """
+    The spoken hook's audio; null until it is spoken.
+    """
+    duration_ms: int | None = Field(0, ge=0)
+    marks: list[WordMark] | None = Field([], validate_default=True)
+    """
+    Word start times in the spoken hook (positions in `text`).
+    """
 
 
 class GroundingResult(BaseModel):
@@ -670,6 +777,20 @@ class GroundingResult(BaseModel):
     The source words the anchor covers, each with its screen box, in reading order. Filled for OCR'd selections whose OCR gives word boxes; narration lights them up one by one.
     """
     reason: str | None = None
+
+
+class DoneEvent(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    event: Literal["done"]
+    request_id: str
+    total_ms: int = Field(..., ge=0)
+    total_cost_cny: float = Field(..., ge=0.0)
+    timings: Timings | None = None
+    """
+    When the request's milestones were reached. Optional, for the trace panel and benchmarks: never needed to show the answer.
+    """
 
 
 class SpecFinalEvent(BaseModel):
@@ -711,6 +832,7 @@ class StreamEvent(
         RoutedEvent
         | SpecPartialEvent
         | SpecFinalEvent
+        | HookEvent
         | ScriptEvent
         | AudioEvent
         | TraceEvent
@@ -724,6 +846,7 @@ class StreamEvent(
         RoutedEvent
         | SpecPartialEvent
         | SpecFinalEvent
+        | HookEvent
         | ScriptEvent
         | AudioEvent
         | TraceEvent

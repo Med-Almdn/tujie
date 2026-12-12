@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import re
 from statistics import median
 
 from tujie_agent.ports.ocr import BoxT, OcrLine
+
+_CAPTION = re.compile(
+    r"^(table|tab\.|figure|fig\.|表|图)\s*[0-9一二三四五六七八九十]", re.IGNORECASE
+)
 
 
 def _cjk(ch: str) -> bool:
@@ -55,13 +60,17 @@ def table_cells(lines: list[OcrLine]) -> list[list[tuple[str, BoxT]]] | None:
     """Rows of (text, box). Columns are the merged x-ranges of all lines; None if the lines do
     not form at least 2 rows and 2 columns."""
     rows = group_rows(lines)
-    spans = sorted((line.box[0], line.box[2]) for line in lines)
-    columns: list[list[int]] = []
-    for x1, x2 in spans:
-        if columns and x1 <= columns[-1][1]:
-            columns[-1][1] = max(columns[-1][1], x2)
-        else:
-            columns.append([x1, x2])
+    columns = _columns(lines)
+    # One wide line (a header read as one: "Complexity per Layer Sequential Maximum Path
+    # Length") bridges the gaps and merges the columns: the rows with the most cells say better.
+    if len(rows) >= 3:
+        counts = sorted(len(row) for row in rows)
+        dense = [
+            line for row in rows if len(row) >= max(3, counts[len(counts) // 2]) for line in row
+        ]
+        by_rows = _columns(dense) if dense else []
+        if len(by_rows) > len(columns):
+            columns = by_rows
     if len(rows) < 2 or len(columns) < 2:
         return None
 
@@ -77,6 +86,17 @@ def table_cells(lines: list[OcrLine]) -> list[list[tuple[str, BoxT]]] | None:
             cells[index].append(line)
         table.append([_merge(cell) for cell in cells])
     return table
+
+
+def _columns(lines: list[OcrLine]) -> list[list[int]]:
+    """The merged x-ranges of `lines`, left to right."""
+    columns: list[list[int]] = []
+    for x1, x2 in sorted((line.box[0], line.box[2]) for line in lines):
+        if columns and x1 <= columns[-1][1]:
+            columns[-1][1] = max(columns[-1][1], x2)
+        else:
+            columns.append([x1, x2])
+    return columns
 
 
 def _merge(lines: list[OcrLine]) -> tuple[str, BoxT]:
@@ -114,6 +134,54 @@ def code_lines(lines: list[OcrLine]) -> list[str]:
             indent = nearest
         result.append(" " * indent + " ".join(x.text.strip() for x in ordered))
     return result
+
+
+MAX_CAPTION_ROWS = 3
+
+
+def _is_caption_row(row: list[OcrLine], width: int) -> bool:
+    """One piece of text spanning much of the block, or one that starts like a caption."""
+    if len(row) != 1:
+        return False
+    line = row[0]
+    text = line.text.strip()
+    wide = (line.box[2] - line.box[0]) >= 0.5 * width and len(text) >= 20
+    return wide or bool(_CAPTION.match(text))
+
+
+def split_captions(
+    lines: list[OcrLine],
+) -> tuple[list[OcrLine], list[OcrLine], list[OcrLine]]:
+    """(caption lines above, the lines between, caption lines below). A table's caption or title
+    is one wide line of prose above or below its grid; left in, it would merge every column of
+    the grid into one."""
+    rows = group_rows(lines)
+    if len(rows) < 3:
+        return [], lines, []
+    width = max(x.box[2] for x in lines) - min(x.box[0] for x in lines)
+    above: list[OcrLine] = []
+    below: list[OcrLine] = []
+    while rows and len(above) < MAX_CAPTION_ROWS and _is_caption_row(rows[0], width):
+        above += rows.pop(0)
+    while rows and len(below) < MAX_CAPTION_ROWS and _is_caption_row(rows[-1], width):
+        below = rows.pop() + below
+    return above, [x for row in rows for x in row], below
+
+
+def looks_like_table_picture(lines: list[OcrLine], max_cell_chars: int = 30) -> bool:
+    """A screenshot of a table, even one OCR has left holes in (it drops or mangles maths like
+    `O(n²·d)`): 3+ columns, 3+ rows that fill 2+ of them, a full header row, short cells."""
+    cells = table_cells(lines)
+    if cells is None or len(cells[0]) < 3:
+        return False
+    filled = [[text for text, _ in row if text] for row in cells]
+    texts = [text for row in filled for text in row]
+    columns = len(cells[0])
+    return (
+        sum(1 for row in filled if len(row) >= 2) >= 3
+        and any(len(row) >= max(3, columns - 1) for row in filled)
+        and sum(len(t) for t in texts) / len(texts) <= max_cell_chars
+    )
 
 
 def looks_like_table(lines: list[OcrLine], max_cell_chars: int = 24) -> bool:

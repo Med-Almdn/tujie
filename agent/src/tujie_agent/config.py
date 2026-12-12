@@ -27,9 +27,11 @@ class ServerSettings(_Strict):
 
 class PipelineSettings(_Strict):
     """`profiles` name step lists; `profile` picks the one that runs (env TUJIE_PIPELINE overrides
-    it). `live` calls the models; `fixture` replays fixture specs offline."""
+    it). `live` calls the models; `fixture` replays fixture specs offline. `question_profile`,
+    when set, runs instead for a typed question with nothing selected (no picture, no text)."""
 
     profile: str = "live"
+    question_profile: str | None = None
     profiles: dict[str, list[str]]
     fixture_spec: str | None = None
     fixtures_dir: str | None = "../contracts/fixtures"
@@ -38,11 +40,19 @@ class PipelineSettings(_Strict):
     def _known_profile(self) -> PipelineSettings:
         if self.profile not in self.profiles:
             raise ValueError(f"pipeline.profile '{self.profile}' is not in pipeline.profiles")
+        if self.question_profile is not None and self.question_profile not in self.profiles:
+            raise ValueError(
+                f"pipeline.question_profile '{self.question_profile}' is not in pipeline.profiles"
+            )
         return self
 
     @property
     def steps(self) -> list[str]:
         return self.profiles[self.profile]
+
+    @property
+    def question_steps(self) -> list[str] | None:
+        return self.profiles[self.question_profile] if self.question_profile else None
 
     def with_profile(self, profile: str) -> PipelineSettings:
         return self.model_validate({**self.model_dump(), "profile": profile})
@@ -60,6 +70,19 @@ class Features(_Strict):
     """The lesson's prompts. v3: an outline before board 1 (each board keeps its own example),
     the one hard question answered, lines that carry their reason, sketches only when they show
     something. v2: the earlier set, kept to compare with (evals/screen)."""
+    crop_to_filler: bool = True
+    """Send the selection's picture to the filler when its model can see images (`vision: true`).
+    The OCR text stays the grounding truth either way."""
+    filler_chooses_type: bool = False
+    """A text selection skips the router: the filler chooses the visual type in the same call
+    that writes the spec (one model call instead of two, ~2 s sooner)."""
+    narration_in_fill: bool = False
+    """The filler writes the narration (lesson and segments) right after the spec, in the same
+    reply: no separate narrator call. The spec is handed on the moment its part is complete."""
+    table_tour: bool = False
+    """A screenshot of a table is toured on the table itself (a figure tour that grades each
+    column's cells), read from the picture: OCR mangles a table's maths and drops cells. Needs
+    `crop_to_filler` and a filler that can see images."""
 
 
 class VisualSettings(_Strict):
@@ -76,6 +99,17 @@ class Limits(_Strict):
     # Past this many seconds into a request, a broken spec is not sent back for repair: the
     # fallback card is shown at once rather than after another slow model call.
     repair_budget_s: float = Field(20.0, gt=0)
+    second_repair_budget_s: float = Field(30.0, gt=0)
+    """A second repair call only this early, when the first repair was still wrong."""
+
+
+class RoutingSettings(_Strict):
+    skip_router_for: list[Literal["table", "code", "formula"]] = ["table", "code", "formula"]
+    """A selection that is mostly one region of these kinds, with no question, gets the kind's
+    visual type without a router call (one model round trip less). [] always asks the router."""
+    router_budget_s: float = Field(6.0, gt=0)
+    """The router role as a whole (retries and fallbacks included) gets this long; then the
+    region kind's default type is used, so the drawing never waits on a slow router."""
 
 
 class OcrSettings(_Strict):
@@ -131,6 +165,15 @@ class VoiceSettings(_Strict):
     tts_cny_per_10k_chars: float = 0.0
 
 
+class PromptSettings(_Strict):
+    """Which version of each prompt runs: prompts/<name>.<version>.md. A changed prompt is a
+    new file, so the eval can compare versions side by side."""
+
+    version: str = "v1"
+    pinned: dict[str, str] = {}
+    """Per prompt (e.g. `formula_reader`, `visuals/flow`), a version that replaces `version`."""
+
+
 class StorageSettings(_Strict):
     sqlite_path: str | None = None
     """None keeps memory in RAM (lost on restart). `~` is expanded."""
@@ -143,7 +186,7 @@ class ProviderSettings(_Strict):
     api_key_env: str
     api: Literal["openai", "anthropic"] = "openai"
     """Wire format: `openai` (POST <base>/chat/completions) or `anthropic` (POST <base>/messages,
-    Claude's native API, with prompt caching; OpenDev serves both)."""
+    with prompt caching; OpenDev serves both, the native one answers faster)."""
 
     @model_validator(mode="after")
     def _has_url(self) -> ProviderSettings:
@@ -157,6 +200,8 @@ class ModelChoice(_Strict):
     model: str
     model_env: str | None = None
     """Env variable (e.g. ZHIPU_MODEL in .env) that, when set and non-empty, replaces `model`."""
+    vision: bool = False
+    """The model can see images. Images are only ever sent to models marked so."""
 
     @model_validator(mode="after")
     def _model_from_env(self) -> ModelChoice:
@@ -171,14 +216,23 @@ class Settings(_Strict):
     pipeline: PipelineSettings
     features: Features = Features()
     visuals: VisualSettings
-    default_language: Literal["zh", "en"] = "zh"
+    default_language: Literal["zh", "en"] = "en"
+    """The answer's language when the question does not show one (decision: English)."""
+    prompts: PromptSettings = PromptSettings()
     grounding: GroundingSettings = GroundingSettings()
     limits: Limits = Limits()
+    routing: RoutingSettings = RoutingSettings()
     ocr: OcrSettings = OcrSettings()
     voice: VoiceSettings = VoiceSettings()
     storage: StorageSettings = StorageSettings()
     timeouts_s: dict[Role, float]
     stream_timeouts_s: dict[Role, float] = {}
+    first_token_timeouts_s: dict[Role, float] = {}
+    hedge_after_s: dict[Role, float] = {}
+    model_cooldown_s: float = 120.0
+    """A model that just failed is skipped by every role this long (unless all have failed)."""
+    """A stream whose first text takes longer than this moves on to the next model of the chain
+    (a proxy that buffers the whole reply would otherwise hold the role until it finishes)."""
     providers: dict[str, ProviderSettings]
     models: str | None = None
     """Name of the entry in `model_sets` that serves the roles (env TUJIE_MODELS overrides)."""
@@ -214,6 +268,9 @@ class Settings(_Strict):
                     raise ValueError(f"role '{role}' uses unknown provider '{choice.provider}'")
             if role not in self.timeouts_s:
                 raise ValueError(f"role '{role}' has no timeout in timeouts_s")
+        for choice in self.roles.get("vision", []):
+            if not choice.vision:
+                raise ValueError(f"role 'vision' uses '{choice.model}', not marked `vision: true`")
         if self.voice.provider not in self.providers:
             raise ValueError(f"voice uses unknown provider '{self.voice.provider}'")
         return self
@@ -234,4 +291,17 @@ def load_settings(path: Path | None = None) -> Settings:
     models = os.environ.get("TUJIE_MODELS")
     if models:
         data["models"] = models
+    # For a container (see agent/Dockerfile): listen on all its interfaces, and use engines that
+    # run on Linux, since Windows OCR and Windows voices do not.
+    for env, section, key in _ENV_OVERRIDES:
+        value = os.environ.get(env, "").strip()
+        if value:
+            data.setdefault(section, {})[key] = value
     return Settings.model_validate(data)
+
+
+_ENV_OVERRIDES = (
+    ("TUJIE_HOST", "server", "host"),
+    ("TUJIE_OCR_ENGINE", "ocr", "engine"),
+    ("TUJIE_TTS_ENGINE", "voice", "tts_engine"),
+)

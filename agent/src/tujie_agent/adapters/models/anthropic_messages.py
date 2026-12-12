@@ -8,9 +8,7 @@ read from the prompt cache at a tenth of the input price.
 Each system message becomes one system block marked `cache_control: ephemeral` (at most four
 breakpoints a request): put what never changes first, what changes per request in later
 messages. `usage.cache_read_input_tokens` / `cache_creation_input_tokens` show what was cached.
-Plain HTTP with httpx (no SDK), like the OpenAI-compatible adapter.
-
-Ported from the heyilias/Tujie repo (Dec 2026).
+Plain HTTP with httpx (no SDK): it shares the provider's warm connection pool.
 """
 
 from __future__ import annotations

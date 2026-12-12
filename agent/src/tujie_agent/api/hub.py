@@ -106,7 +106,8 @@ class RequestHub:
             await queue.put(event)
 
         bus.subscribe(enqueue)
-        task = asyncio.create_task(self._container.orchestrator.run(ctx, bus))
+        orchestrator = self._container.orchestrator_for(ctx.request)
+        task = asyncio.create_task(orchestrator.run(ctx, bus))
         self._tasks.add(task)
         self._by_id[ctx.request_id] = task
         task.add_done_callback(self._tasks.discard)

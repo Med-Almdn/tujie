@@ -1,35 +1,47 @@
 from __future__ import annotations
 
 import asyncio
+import heapq
+import itertools
 import json
-import struct
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Literal
 
 from tujie_agent.contracts import (
     AudioEvent,
-    ClipSection,
     Language,
     ScriptSegment,
     Spec,
+    SpecPartialEvent,
+    StreamEvent,
     WordMark,
 )
 from tujie_agent.gateway import ModelGateway
+from tujie_agent.language import detect_language
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import TuJieError
-from tujie_agent.pipeline.events import EventBus
+from tujie_agent.pipeline.events import EventBus, Subscriber
 from tujie_agent.pipeline.prompts import PromptLibrary
+from tujie_agent.pipeline.script_feed import ScriptFeed
 from tujie_agent.pipeline.spec_json import extract_object
-from tujie_agent.pipeline.words import word_spans
+from tujie_agent.pipeline.spoken_math import looks_like_equation, speakable, speakable_words
+from tujie_agent.pipeline.words import join_words, word_spans
 from tujie_agent.ports.models import Message
 from tujie_agent.ports.storage import AudioRepo
-from tujie_agent.ports.voice import SpeechClip, SpokenWord, StreamingTts, TtsEngine
+from tujie_agent.ports.voice import SpeechClip, SpokenWord, TtsEngine
 
 MAX_SEGMENT_CHARS = 200
 TTS_CONCURRENCY = 3
-SPEECH_MS_PER_CHAR: dict[Language, int] = {"zh": 195, "en": 76}
-"""How long the cloud voice takes per character (measured 2026-12-08), to guess where each
-element starts in a clip that is still being made."""
+EARLY_READS = 4
+"""Source elements whose words are spoken while the filler still writes: the first clip is
+ready when the drawing is, even with a voice that takes seconds to answer."""
+
+
+def clip_key(text: str, language: str) -> tuple[str, str]:
+    """Two texts that differ only in case, spacing or punctuation speak the same words."""
+    return "".join(ch for ch in text.lower() if ch.isalnum()), language
 
 
 @dataclass(frozen=True)
@@ -41,64 +53,44 @@ class Segment:
     part: Literal["read", "say"] | None = None
     screen_words: tuple[str, ...] = ()
     """For a read clip: the on-screen words its text was joined from, for the word marks."""
-    sections: tuple[tuple[str, int], ...] = ()
-    """For a clip that explains several elements: each one's id and where its text starts."""
 
 
-def clips_from_script(script: list[ScriptSegment], language: Language) -> list[Segment]:
-    """The whole explanation as one clip, element after element, so it is spoken in one breath
-    (the source words are not read aloud: they are on screen already). Empty without any."""
-    gap = " " if language == "en" else ""
-    text, sections = "", []
-    for item in script:
-        said = (item.say or "").strip()[:MAX_SEGMENT_CHARS]
-        if not said:
-            continue
-        if text:
-            text += gap
-        sections.append((item.element_id, len(text)))
-        text += said
-    if not sections:
-        return []
-    return [Segment(sections[0][0], text, language, "say", sections=tuple(sections))]
-
-
-def section_starts(
-    clip: Segment, spoken: tuple[SpokenWord, ...], duration_ms: int
-) -> list[ClipSection]:
-    """When each element's explanation starts in the clip: the first spoken word of its text, or,
-    if the voice gave no word timings, its share of the text."""
-    starts: list[ClipSection] = []
-    for index, (element_id, offset) in enumerate(clip.sections):
-        word = next((w for w in spoken if w.start >= offset), None)
-        if index == 0:
-            ms = 0
-        elif word is not None:
-            ms = word.ms
-        else:
-            ms = round(duration_ms * offset / max(len(clip.text), 1))
-        starts.append(
-            ClipSection(element_id=element_id, ms=max(ms, starts[-1].ms if starts else 0))
-        )
-    return starts
-
-
-def wav_stream_header(sample_rate: int) -> bytes:
-    """The header of a 16-bit mono WAV whose length is not known yet: players read on until the
-    data stops."""
-    fmt = struct.pack("<IHHIIHH", 16, 1, 1, sample_rate, sample_rate * 2, 2, 16)
+def reads_aloud(item: ScriptSegment, language: Language) -> bool:
+    """The source words are read aloud only in the explanation's language: an English paper
+    explained in Chinese is all Chinese (its words still light up on the page as it is said).
+    An equation's OCR text is not read at all: symbol by symbol (and often garbled) it is noise,
+    and the explanation after it says what it means."""
     return (
-        b"RIFF"
-        + struct.pack("<I", 0x7FFF_FFFF)
-        + b"WAVEfmt "
-        + fmt
-        + b"data"
-        + struct.pack("<I", 0x7FFF_FFF0)
+        bool(item.read)
+        and (item.read_language or language) == language
+        and not looks_like_equation(item.read)
     )
 
 
-def estimated_ms(text: str, language: Language) -> int:
-    return len(text) * SPEECH_MS_PER_CHAR[language]
+def spoken_read(
+    text: str, words: tuple[str, ...], language: Language
+) -> tuple[str, tuple[str, ...]]:
+    """A read clip's text with its notation said in words ("p_c" → "p sub c"), and its screen
+    words to match, word by word, so the highlights still line up."""
+    if not words:
+        return speakable(text, language), ()
+    said = tuple(speakable_words(list(words), language))
+    return join_words(list(said)), said
+
+
+def clips_from_script(script: list[ScriptSegment], language: Language) -> list[Segment]:
+    """Each element's source words read aloud (in the explanation's language), then its
+    explanation."""
+    clips: list[Segment] = []
+    for item in script:
+        if reads_aloud(item, language):
+            read_in = item.read_language or language
+            text, words = spoken_read(item.read, tuple(w.text for w in item.words or []), read_in)
+            clips.append(Segment(item.element_id, text[:MAX_SEGMENT_CHARS], read_in, "read", words))
+        if item.say:
+            said = speakable(item.say, language)
+            clips.append(Segment(item.element_id, said[:MAX_SEGMENT_CHARS], language, "say"))
+    return clips
 
 
 def word_marks(clip: Segment, spoken: tuple[SpokenWord, ...]) -> list[WordMark]:
@@ -120,11 +112,17 @@ def word_marks(clip: Segment, spoken: tuple[SpokenWord, ...]) -> list[WordMark]:
 def body_order(spec: Spec) -> list[str]:
     """Element ids in the order the drawing presents them (steps, events, points...), then any
     element the body does not mention."""
+    seen = mentioned_ids(spec.body, {e.id for e in spec.elements})
+    return seen + [e.id for e in spec.elements if e.id not in seen]
+
+
+def mentioned_ids(body: object, ids: set[str]) -> list[str]:
+    """The ids of `ids` that a (possibly partial) body names, in order."""
     seen: list[str] = []
 
     def visit(value: object) -> None:
         if isinstance(value, str):
-            if value not in seen and any(e.id == value for e in spec.elements):
+            if value in ids and value not in seen:
                 seen.append(value)
         elif isinstance(value, list):
             for item in value:
@@ -133,8 +131,24 @@ def body_order(spec: Spec) -> list[str]:
             for item in value.values():
                 visit(item)
 
-    visit(spec.body)
-    return seen + [e.id for e in spec.elements if e.id not in seen]
+    visit(body)
+    return seen
+
+
+def _quote(element: dict[str, object]) -> str | None:
+    """A source element's quote, when it is short enough to be one clip."""
+    anchor = element.get("anchor")
+    quote = anchor.get("quote") if isinstance(anchor, dict) else None
+    if element.get("kind") != "source" or not isinstance(quote, str) or not quote.strip():
+        return None
+    return quote if len(quote) <= MAX_SEGMENT_CHARS else None
+
+
+def _ready(segment: Segment) -> Callable[[], Awaitable[Segment | None]]:
+    async def get() -> Segment | None:
+        return segment
+
+    return get
 
 
 def segments_from_reply(text: str, spec: Spec) -> list[Segment]:
@@ -151,15 +165,59 @@ def segments_from_reply(text: str, spec: Spec) -> list[Segment]:
         element_id, said = str(item.get("element_id", "")), str(item.get("text", "")).strip()
         if element_id in known and element_id not in used and said:
             used.add(element_id)
-            segments.append(Segment(element_id, said[:MAX_SEGMENT_CHARS]))
+            segments.append(Segment(element_id, speakable(said, spec.language)[:MAX_SEGMENT_CHARS]))
     order = body_order(spec)
     return sorted(segments, key=lambda s: order.index(s.element_id))
 
 
+class PriorityLimiter:
+    """At most `limit` holders at once; a free place goes to the waiter with the lowest
+    priority number (the clip that plays soonest), not to whoever asked first."""
+
+    def __init__(self, limit: int) -> None:
+        self._free = limit
+        self._waiting: list[tuple[int, int, asyncio.Future[None]]] = []
+        self._order = itertools.count()
+
+    @asynccontextmanager
+    async def slot(self, priority: int) -> AsyncIterator[None]:
+        if self._free > 0 and not self._waiting:
+            self._free -= 1
+        else:
+            future: asyncio.Future[None] = asyncio.get_running_loop().create_future()
+            heapq.heappush(self._waiting, (priority, next(self._order), future))
+            try:
+                await future
+            except asyncio.CancelledError:
+                if future.done() and not future.cancelled():
+                    self._release()  # the place was handed over just as we were cancelled
+                raise
+        try:
+            yield
+        finally:
+            self._release()
+
+    def _release(self) -> None:
+        while self._waiting:
+            _, _, future = heapq.heappop(self._waiting)
+            if not future.done():
+                future.set_result(None)
+                return
+        self._free += 1
+
+
+# A clip to speak: its place in the narration, and how to get its segment (None: no clip).
+ClipSource = tuple[int, Callable[[], Awaitable[Segment | None]]]
+
+
 class NarrateStep:
-    """Speaks the narration script (the whole explanation as one clip), or, without one, one
-    segment per element written by the small model. Audio events are sent in
-    drawing order as soon as each clip is ready, so playback starts early.
+    """Speaks the narration script (each element's source words, then its explanation), or,
+    without one, one segment per element written by the small model. Audio events are sent in
+    narration order (the app plays them in arrival order) as soon as each clip is ready.
+
+    Speed: with a streamed script (ctx.script_feed) every element's source words are spoken at
+    once, while the narrator is still writing; each explanation is spoken as soon as it lands.
+    The voice runs TTS_CONCURRENCY clips at a time, the clip that plays soonest first.
 
     Runs after publish: if it fails, the drawing is already shown (the orchestrator only notes it).
     """
@@ -180,27 +238,44 @@ class NarrateStep:
         self._audio = audio
         self._tts_price = tts_cny_per_10k_chars
 
-    async def _finish_early(self, ctx: RequestContext, bus: EventBus, early: Any) -> None:
-        """The early clip's final event: exact length, and the starts of the elements the script
-        kept (a repaired spec may have dropped some)."""
-        kept = {s.element_id for s in ctx.script} or {e for e, _ in early.sections}
-        sections = [ClipSection(element_id=e, ms=ms) for e, ms in early.sections if e in kept]
-        if not sections:
-            return
-        ctx.cost_cny += early.chars * self._tts_price / 10_000
-        ctx.notes.append(f"spoken while writing: {len(sections)} elements")
-        await bus.publish(
-            AudioEvent(
-                event="audio",
-                request_id=ctx.request_id,
-                element_id=sections[0].element_id,
-                url=f"/audio/{early.audio_id}",
-                duration_ms=early.duration_ms,
-                part="say",
-                sections=sections,
-                streaming=False,
-            )
-        )
+    def observe(self, ctx: RequestContext) -> Subscriber | None:
+        """Watches the filler's partial specs and starts speaking the source words (`read`
+        clips) of the first EARLY_READS source elements as soon as each is written in full,
+        before `spec_final`. Which comes first in the narration is not known yet (the body,
+        written after the elements, decides), but every read clip is spoken anyway."""
+        tts = self._tts
+        if tts is None:
+            return None
+        started: set[str] = set()
+
+        async def watch(event: StreamEvent) -> None:
+            if not isinstance(event, SpecPartialEvent) or ctx.source is None:
+                return
+            if len(started) >= EARLY_READS:
+                return
+            elements = event.spec.get("elements")
+            if not isinstance(elements, list):
+                return
+            # The last element may still be being written, until the reply moves on.
+            complete = elements if ctx.elements_written else elements[:-1]
+            fallback: Language = ctx.route.language if ctx.route else ctx.default_language
+            language = detect_language(ctx.source.text, fallback)
+            if language != fallback:
+                return  # the source's words are not read aloud in another language
+            for element in complete:
+                if not isinstance(element, dict) or len(started) >= EARLY_READS:
+                    continue
+                element_id, quote = str(element.get("id", "")), _quote(element)
+                if element_id in started or quote is None or looks_like_equation(quote):
+                    continue
+                # Said as its read clip will be, so that clip finds this one.
+                quote = spoken_read(quote, tuple(quote.split()), language)[0]
+                started.add(element_id)
+                key = clip_key(quote, language)
+                if key not in ctx.early_clips:
+                    ctx.early_clips[key] = asyncio.create_task(tts.synthesize(quote, language))
+
+        return watch
 
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
         spec = ctx.spec
@@ -209,42 +284,80 @@ class NarrateStep:
         if self._tts is None:
             ctx.notes.append("no TTS configured; narration skipped")
             return
-        tts = self._tts
-        if ctx.early_voice is not None:
-            # Already speaking since the filler wrote the first element: finish that clip.
-            early = await ctx.early_voice.result()
-            if early is not None:
-                await self._finish_early(ctx, bus, early)
-                return
-            ctx.notes.append("the early voice said nothing; narrating as usual")
-        if ctx.script:
-            segments = clips_from_script(ctx.script, spec.language)
-            if len(segments) == 1 and isinstance(tts, StreamingTts):
-                await self._stream(ctx, bus, segments[0], tts, spec.language)
-                return
+        feed = ctx.script_feed
+        if feed is not None:
+            clips = self._from_feed(feed, spec.language)
         else:
-            segments = await self._write_segments(ctx, spec)
-        if not segments:
-            ctx.notes.append("narrator returned no usable segments")
-            return
+            if ctx.script:
+                segments = clips_from_script(ctx.script, spec.language)
+            else:
+                segments = await self._write_segments(ctx, spec)
+            if not segments:
+                ctx.notes.append("narrator returned no usable segments")
+                return
+            clips = [(i, _ready(segment)) for i, segment in enumerate(segments)]
+        await self._speak(ctx, bus, spec.language, clips)
 
-        limit = asyncio.Semaphore(TTS_CONCURRENCY)
+    @staticmethod
+    def _from_feed(feed: ScriptFeed, language: Language) -> list[ClipSource]:
+        """Two places per element: its read (known now) and its say (once written)."""
+        clips: list[ClipSource] = []
+        for index, item in enumerate(feed.segments):
+            if reads_aloud(item, language):
+                read = clips_from_script([item.model_copy(update={"say": ""})], language)[0]
+                clips.append((2 * index, _ready(read)))
 
-        async def speak(segment: Segment) -> SpeechClip | TuJieError:
-            async with limit:
+            async def say(element_id: str = item.element_id) -> Segment | None:
+                written = await feed.written(element_id)
+                if not written.say:
+                    return None
+                said = speakable(written.say, language)
+                return Segment(element_id, said[:MAX_SEGMENT_CHARS], language, "say")
+
+            clips.append((2 * index + 1, say))
+        return clips
+
+    async def _speak(
+        self, ctx: RequestContext, bus: EventBus, language: Language, clips: list[ClipSource]
+    ) -> None:
+        tts = self._tts
+        assert tts is not None
+        limit = PriorityLimiter(TTS_CONCURRENCY)
+
+        async def speak(
+            priority: int, get: Callable[[], Awaitable[Segment | None]]
+        ) -> tuple[Segment, SpeechClip | TuJieError] | None:
+            segment = await get()
+            if segment is None:
+                return None
+            spoken_in = segment.language or language
+            early = ctx.early_clips.pop(clip_key(segment.text, spoken_in), None)
+            if early is not None:
                 try:
-                    return await tts.synthesize(segment.text, segment.language or spec.language)
+                    return segment, await early  # started while the filler was writing
+                except (TuJieError, asyncio.CancelledError):
+                    pass  # speak it again below
+            async with limit.slot(priority):
+                try:
+                    clip = await tts.synthesize(segment.text, spoken_in)
                 except TuJieError as error:
-                    return error
+                    return segment, error
+                return segment, clip
 
-        tasks = [asyncio.create_task(speak(segment)) for segment in segments]
-        failures = 0
+        tasks = [asyncio.create_task(speak(priority, get)) for priority, get in clips]
+        spoken = failures = 0
+        engines: dict[str, int] = {}
         try:
-            for segment, task in zip(segments, tasks, strict=True):
-                clip = await task
+            for task in tasks:  # in narration order: the app plays clips as they arrive
+                result = await task
+                if result is None:
+                    continue
+                segment, clip = result
+                spoken += 1
                 if isinstance(clip, TuJieError):
                     failures += 1
                     continue
+                engines[clip.engine or "voice"] = engines.get(clip.engine or "voice", 0) + 1
                 ctx.cost_cny += len(segment.text) * self._tts_price / 10_000
                 audio_id = self._audio.put(clip.audio, clip.mime_type)
                 await bus.publish(
@@ -255,68 +368,17 @@ class NarrateStep:
                         url=f"/audio/{audio_id}",
                         duration_ms=clip.duration_ms,
                         part=segment.part,
-                        marks=word_marks(segment, clip.words) if segment.part == "read" else [],
-                        sections=section_starts(segment, clip.words, clip.duration_ms),
+                        text=segment.text,
+                        marks=word_marks(segment, clip.words),
                     )
                 )
         finally:
             for task in tasks:
                 task.cancel()
+        if engines:
+            ctx.notes.append("voice: " + ", ".join(f"{n} x{c}" for n, c in engines.items()))
         if failures:
-            ctx.notes.append(f"TTS failed for {failures} of {len(segments)} segments")
-
-    async def _stream(
-        self,
-        ctx: RequestContext,
-        bus: EventBus,
-        segment: Segment,
-        tts: StreamingTts,
-        language: Language,
-    ) -> None:
-        """One clip, played while it is made: its audio event goes out with the first sound
-        (length and element starts guessed from the text), and again with the exact values once
-        the clip is complete."""
-        language = segment.language or language
-        live: str | None = None
-
-        def event(
-            audio_id: str, duration_ms: int, words: tuple[SpokenWord, ...], streaming: bool
-        ) -> AudioEvent:
-            return AudioEvent(
-                event="audio",
-                request_id=ctx.request_id,
-                element_id=segment.element_id,
-                url=f"/audio/{audio_id}",
-                duration_ms=duration_ms,
-                part=segment.part,
-                sections=section_starts(segment, words, duration_ms),
-                streaming=streaming,
-            )
-
-        async def on_pcm(pcm: bytes, rate: int) -> None:
-            nonlocal live
-            if live is None:
-                live = self._audio.open_stream(wav_stream_header(rate), "audio/wav")
-                self._audio.append(live, pcm)
-                guess = estimated_ms(segment.text, language)
-                await bus.publish(event(live, guess, (), True))  # starts by share of the text
-            else:
-                self._audio.append(live, pcm)
-
-        try:
-            clip = await tts.synthesize_stream(segment.text, language, on_pcm)
-        except TuJieError:
-            if live is not None:
-                self._audio.finish(live, None)
-            ctx.notes.append("TTS failed for the narration clip")
-            return
-        ctx.cost_cny += len(segment.text) * self._tts_price / 10_000
-        if live is None:
-            # The backup voice spoke the whole clip at once.
-            live = self._audio.put(clip.audio, clip.mime_type)
-        else:
-            self._audio.finish(live, clip.audio)
-        await bus.publish(event(live, clip.duration_ms, clip.words, False))
+            ctx.notes.append(f"TTS failed for {failures} of {spoken} segments")
 
     async def _write_segments(self, ctx: RequestContext, spec: Spec) -> list[Segment]:
         """Without a script: the narrator model writes one spoken segment per element."""

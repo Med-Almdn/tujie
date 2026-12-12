@@ -10,6 +10,8 @@ import type {
   Spec,
   StreamEvent,
 } from "../contracts";
+import type { BoardClock, BoardContent, BoardInit, BoardIntent, BoardState } from "../glassBoard";
+import type { Rect } from "../geometry";
 import type { GlassScene, GlassSceneDraw } from "../glass";
 import type { LessonRecord } from "../lessonRecord";
 import type { VoiceClipData } from "../lessonVoice";
@@ -25,7 +27,7 @@ export type Box = [number, number, number, number];
 export type UiLanguage = "zh" | "en";
 
 /** Which TuJie window a renderer is; the preload exposes only that window's bridge. */
-export type WindowKind = "panel" | "overlay" | "highlighter" | "home" | "export";
+export type WindowKind = "panel" | "overlay" | "highlighter" | "home" | "export" | "board";
 
 /** default: the models in the agent's config. cloud: the user's own API key. local: a model on
  * this computer (Ollama, LM Studio), text only. */
@@ -216,6 +218,15 @@ export const Channels = {
   overlayDone: "overlay:done", // overlay → main
   // highlighter
   highlightDraw: "highlight:draw", // main → highlighter
+  // the glass board
+  boardOpen: "board:open", // panel → main (open the board over this selection, physical px)
+  boardInit: "board:init", // main → board
+  boardBounds: "board:bounds", // main → board (it was moved)
+  boardContent: "board:content", // panel → main → board
+  boardClock: "board:clock", // panel → main → board
+  boardIntent: "board:intent", // board → main (→ panel)
+  boardHit: "board:hit", // board → main (the pointer is over the card or the pill, or not)
+  boardState: "board:state", // main → panel (opened / closed)
 } as const;
 
 /** `window.tujie` in the panel. */
@@ -253,6 +264,26 @@ export interface PanelBridge {
   onDemo(callback: (replay: DemoReplay) => void): () => void;
   /** The glass was wiped by the user (Esc). */
   onGlassCleared(callback: () => void): () => void;
+  /** Opens the selection's board over this rectangle (physical px). */
+  openBoard(screenRect: [number, number, number, number]): void;
+  /** The board draws what the panel knows; these stream it there (ignored while it is closed). */
+  sendBoardContent(content: BoardContent): void;
+  sendBoardClock(clock: BoardClock): void;
+  /** What the user asked for on the board (pause, replay, a follow-up, hover, close). */
+  onBoardIntent(callback: (intent: BoardIntent) => void): () => void;
+  onBoardState(callback: (state: BoardState) => void): () => void;
+}
+
+/** `window.tujieBoard` in the glass board. */
+export interface BoardBridge {
+  /** A new explanation, or null: the board was put away (draw nothing). */
+  onInit(callback: (init: BoardInit | null) => void): () => void;
+  onBounds(callback: (bounds: Rect) => void): () => void;
+  onContent(callback: (content: BoardContent) => void): () => void;
+  onClock(callback: (clock: BoardClock) => void): () => void;
+  intent(intent: BoardIntent): void;
+  /** The board covers the display and lets clicks through, except over its card and pill. */
+  setInteractive(on: boolean): void;
 }
 
 export type HomeSection = "history" | "settings";

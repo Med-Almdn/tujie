@@ -37,7 +37,7 @@ class QuizMaker:
 
     async def _ask(self, prompt: str, payload: dict[str, object]) -> dict[str, object]:
         messages = [
-            Message(role="system", content=self._prompts.text(prompt)),
+            Message(role="system", content=self._prompts.exact(prompt)),
             Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
         ]
         # Streamed: a stream is given until it finishes (the role's stream timeout), where one

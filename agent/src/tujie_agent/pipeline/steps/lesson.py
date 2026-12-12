@@ -427,9 +427,9 @@ class LessonStep:
 
     def plan_messages(self, ctx: RequestContext) -> list[Message]:
         system = (
-            self._prompts.text(self._files["plan"])
+            self._prompts.exact(self._files["plan"])
             + "\n\n"
-            + self._prompts.text(self._files["rules"])
+            + self._prompts.exact(self._files["rules"])
         )
         return [
             Message(role="system", content=system),
@@ -463,9 +463,9 @@ class LessonStep:
             else f"board {index + 1} of {len(plan.boards)}"
         )
         system = (
-            self._prompts.text(self._files["board"])
+            self._prompts.exact(self._files["board"])
             + "\n\n"
-            + self._prompts.text(self._files["rules"])
+            + self._prompts.exact(self._files["rules"])
         )
         return [
             Message(role="system", content=system),
@@ -473,7 +473,7 @@ class LessonStep:
         ]
 
     async def _write(
-        self, ctx: RequestContext, writer: BoardWriter, role: Role = "filler"
+        self, ctx: RequestContext, writer: BoardWriter, role: Role | None = None
     ) -> LessonBoard:
         """A board of its own call (boards 2..n, or board 1 if the plan did not write it)."""
         buffer: list[str] = []
@@ -485,6 +485,7 @@ class LessonStep:
             if due():  # the whole reply is read once it ends (`finish`)
                 await writer.grow(parse_partial("".join(buffer)))
 
+        writer_role: Role = role or ("lesson" if self._gateway.has("lesson") else "filler")
         data: dict[str, Any] | None = None
         # A board that fails (broken JSON, every model down) is asked for once more: boards 2+
         # are written long before the voice reaches them, so there is time.
@@ -492,7 +493,7 @@ class LessonStep:
             buffer.clear()
             try:
                 completion = await self._gateway.stream(
-                    role, self.board_messages(ctx, plan, writer.index), on_text=on_text
+                    writer_role, self.board_messages(ctx, plan, writer.index), on_text=on_text
                 )
                 ctx.record(completion)
                 data = extract_object(completion.text)

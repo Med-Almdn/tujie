@@ -23,6 +23,7 @@ from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import TuJieError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.plugins import Step
+from tujie_agent.pipeline.timings import Milestones
 
 log = logging.getLogger(__name__)
 
@@ -43,6 +44,15 @@ class Orchestrator:
         return [step.name for step in self._steps]
 
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
+        milestones = Milestones(ctx)
+        bus.subscribe(milestones)
+        for step in self._steps:
+            # A later step may watch the events of earlier ones (the voice starts on the first
+            # elements while the filler is still writing).
+            observe = getattr(step, "observe", None)
+            watcher = observe(ctx) if callable(observe) else None
+            if watcher is not None:
+                bus.subscribe(watcher)
         for step in self._steps:
             started = time.perf_counter()
             cost_before, calls_before, notes_before = ctx.cost_cny, len(ctx.calls), len(ctx.notes)
@@ -77,14 +87,32 @@ class Orchestrator:
             if ctx.finished:
                 break
 
+        await self._settle(ctx)
+        total_ms = ctx.elapsed_ms()
         await bus.publish(
             DoneEvent(
                 event="done",
                 request_id=ctx.request_id,
-                total_ms=ctx.elapsed_ms(),
+                total_ms=total_ms,
                 total_cost_cny=round(ctx.cost_cny, 6),
+                timings=milestones.timings(total_ms),
             )
         )
+
+    @staticmethod
+    async def _settle(ctx: RequestContext) -> None:
+        """Waits for work steps left running (they catch their own errors; this is a guard), and
+        stops any early clip nobody used."""
+        for clip in ctx.early_clips.values():
+            clip.cancel()
+        ctx.early_clips.clear()
+        for task in ctx.background:
+            try:
+                await task
+            except Exception as error:
+                log.warning("request=%s background work failed", ctx.request_id, exc_info=error)
+                ctx.notes.append(f"background work failed ({type(error).__name__})")
+        ctx.background.clear()
 
     async def _recover(
         self, ctx: RequestContext, bus: EventBus, step: str, error: Exception
@@ -94,10 +122,11 @@ class Orchestrator:
         code = error.code if isinstance(error, TuJieError) else "internal"
         # Expected failures (typed) are logged in one line; anything else with its traceback.
         log.warning(
-            "request=%s step=%s code=%s",
+            "request=%s step=%s code=%s: %s",
             ctx.request_id,
             step,
             code,
+            error,
             exc_info=None if isinstance(error, TuJieError) else error,
         )
         if ctx.published:

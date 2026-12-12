@@ -7,6 +7,7 @@ export type StreamEvent =
   | RoutedEvent
   | SpecPartialEvent
   | SpecFinalEvent
+  | HookEvent
   | ScriptEvent
   | AudioEvent
   | TraceEvent
@@ -15,7 +16,16 @@ export type StreamEvent =
   | LessonPlanEvent
   | LessonBoardEvent;
 export type VisualTypeName =
-  "flow" | "formula" | "stepper" | "concept_map" | "timeline" | "comparison" | "table" | "code_trace" | "text_card";
+  | "flow"
+  | "formula"
+  | "stepper"
+  | "concept_map"
+  | "timeline"
+  | "comparison"
+  | "table"
+  | "code_trace"
+  | "text_card"
+  | "figure";
 export type Language = "zh" | "en";
 export type ElementId = string;
 export type RegionKind = "text" | "formula" | "table" | "code" | "figure";
@@ -111,7 +121,7 @@ export interface Element {
   /**
    * Required when kind is 'source' (enforced by the checker).
    */
-  anchor?: QuoteAnchor | CellAnchor | LinesAnchor | null;
+  anchor?: QuoteAnchor | CellAnchor | LinesAnchor | BoxAnchor | null;
 }
 /**
  * This interface was referenced by `Spec`'s JSON-Schema
@@ -139,6 +149,19 @@ export interface LinesAnchor {
   from_line: number;
   to_line: number;
   quote: string;
+}
+/**
+ * Part of a figure, chart or image in the selection (a curve, a panel, an axis): [x1, y1, x2, y2] in pixels of the selection's crop, origin top left. Only on a figure region; the checker turns it into a screen box in the grounding.
+ *
+ * This interface was referenced by `Spec`'s JSON-Schema
+ * via the `definition` "BoxAnchor".
+ */
+export interface BoxAnchor {
+  /**
+   * @minItems 4
+   * @maxItems 4
+   */
+  box: [number, number, number, number];
 }
 /**
  * This interface was referenced by `Spec`'s JSON-Schema
@@ -198,6 +221,9 @@ export interface Region {
   kind: RegionKind;
   box: Box;
   supported?: boolean;
+  /**
+   * The region's words. For a figure: the labels OCR found in it (axes, legend, caption), if any.
+   */
   text?: string | null;
   latex?: string | null;
   cells?: Cell[][] | null;
@@ -223,13 +249,56 @@ export interface Cell {
   box?: [number, number, number, number] | null;
 }
 /**
- * The narration script, sent once after spec_final, in drawing order. Audio for it follows in `audio` events.
+ * The explanation's first sentence, written by a small fast call as soon as the selection is read, long before the drawing: shown at once in the card, then spoken. Sent once with its text, then again with its audio (url, duration and word marks) when it is spoken. The narrator's lesson keeps this hook.
+ */
+export interface HookEvent {
+  event: "hook";
+  request_id: string;
+  language: Language;
+  /**
+   * One plain sentence (at most about 16 words, or 30 Chinese characters).
+   */
+  text: string;
+  /**
+   * The spoken hook's audio; null until it is spoken.
+   */
+  url?: string | null;
+  duration_ms?: number;
+  /**
+   * Word start times in the spoken hook (positions in `text`).
+   */
+  marks?: WordMark[];
+}
+/**
+ * When one spoken word starts in an audio clip, and where it is in the clip's text.
+ */
+export interface WordMark {
+  /**
+   * Start of the word in the clip, in milliseconds.
+   */
+  ms: number;
+  /**
+   * First character of the word in the spoken text (the segment's read or say).
+   */
+  start: number;
+  /**
+   * One past its last character.
+   */
+  end: number;
+  /**
+   * For a read clip: the indexes of the segment's on-screen words this spoken word covers.
+   */
+  words?: number[];
+}
+/**
+ * The narration script, in drawing order. Sent right after spec_final with each element's source words to read (say and note still empty), then again, whole, each time the narrator finishes an element: each script event replaces the previous one. Audio for it follows in `audio` events, in playing order; an element's say clip always comes after a script event in which its say is written.
  */
 export interface ScriptEvent {
   event: "script";
   request_id: string;
   language: Language;
   segments: ScriptSegment[];
+  lesson?: Lesson;
 }
 /**
  * What TuJie says and writes for one element: it reads the element's source words aloud (lighting them up on screen), explains them, and writes a short note on the glass beside them.
@@ -254,6 +323,7 @@ export interface ScriptSegment {
    */
   words?: GroundedWord[];
   board?: BoardBlock;
+  motion?: Motion;
 }
 /**
  * The element's block on the dark board.
@@ -535,6 +605,37 @@ export interface BoardSketch {
     color?: "yellow" | "green" | "orange" | "blue" | "pink";
   }[];
 }
+/**
+ * The visual action played while `say` is spoken. Absent: the element is simply drawn in (show).
+ */
+export interface Motion {
+  /**
+   * show: draw the targets in. focus: dim the rest, glow the targets. flow: a pulse travels from targets[0] to targets[1] along their edge. callout: a label slides out from targets[0]. transform: targets[0] morphs into targets[1]. compare: the targets slide side by side, `label` names the difference. count: targets[0]'s number counts up. trace: a chart line or figure part draws itself and its key point pulses.
+   */
+  action: "show" | "focus" | "flow" | "callout" | "transform" | "compare" | "count" | "trace";
+  /**
+   * @minItems 1
+   * @maxItems 3
+   */
+  targets: [ElementId] | [ElementId, ElementId] | [ElementId, ElementId, ElementId];
+  /**
+   * Short text the action shows (a callout's words, a compare's difference): at most about 6 words, or 12 Chinese characters.
+   */
+  label?: string;
+}
+/**
+ * The intuition the whole explanation builds toward: shown and said before the first beat. Absent until the narrator has written it.
+ */
+export interface Lesson {
+  /**
+   * The core idea in one plain sentence (at most about 16 words, or 30 Chinese characters).
+   */
+  hook: string;
+  /**
+   * One everyday comparison that makes the idea click (at most about 20 words). Empty when no honest analogy fits.
+   */
+  analogy?: string;
+}
 export interface AudioEvent {
   event: "audio";
   request_id: string;
@@ -561,27 +662,10 @@ export interface AudioEvent {
    * In a lesson: the board this clip speaks (one clip per board).
    */
   board_id?: string;
-}
-/**
- * When one spoken word starts in an audio clip, and where it is in the clip's text.
- */
-export interface WordMark {
   /**
-   * Start of the word in the clip, in milliseconds.
+   * The words spoken in this clip (the segment's read or say), for the captions; word marks point into it.
    */
-  ms: number;
-  /**
-   * First character of the word in the spoken text (the segment's read or say).
-   */
-  start: number;
-  /**
-   * One past its last character.
-   */
-  end: number;
-  /**
-   * For a read clip: the indexes of the segment's on-screen words this spoken word covers.
-   */
-  words?: number[];
+  text?: string;
 }
 /**
  * Where the explanation of one element starts inside a clip that explains several.
@@ -609,6 +693,43 @@ export interface DoneEvent {
   request_id: string;
   total_ms: number;
   total_cost_cny: number;
+  /**
+   * When the request's milestones were reached. Optional, for the trace panel and benchmarks: never needed to show the answer.
+   */
+  timings?: Timings | null;
+}
+/**
+ * Milliseconds from the start of the request to each milestone; null when it was not reached (a cache hit sends no spec_partial, a silent run no audio).
+ */
+export interface Timings {
+  /**
+   * The routed event.
+   */
+  routed_ms?: number | null;
+  /**
+   * The first hook event (its text).
+   */
+  hook_ms?: number | null;
+  /**
+   * The first spec_partial event.
+   */
+  first_partial_ms?: number | null;
+  /**
+   * The spec_final event.
+   */
+  spec_final_ms?: number | null;
+  /**
+   * The first script event in which an element's explanation (say) is written.
+   */
+  first_script_ms?: number | null;
+  /**
+   * The first audio event.
+   */
+  first_audio_ms?: number | null;
+  /**
+   * The done event.
+   */
+  done_ms?: number | null;
 }
 export interface ErrorEvent {
   event: "error";

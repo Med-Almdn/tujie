@@ -17,9 +17,9 @@ def redact(text: str) -> str:
 
 class RedactToken(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
-        # uvicorn's access formatter unpacks `args` (client, method, path, version, status), so
-        # the shape of `args` is kept and only its strings are cleaned.
-        if isinstance(record.args, tuple):
+        # Each argument is cleaned where it is, so the record keeps its shape: uvicorn's access
+        # formatter unpacks exactly its five (client, method, path, version, status).
+        if isinstance(record.args, tuple) and record.args:
             record.args = tuple(redact(a) if isinstance(a, str) else a for a in record.args)
         if isinstance(record.msg, str):
             record.msg = redact(record.msg)

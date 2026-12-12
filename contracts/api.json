@@ -70,6 +70,11 @@
           "maxItems": 6,
           "default": [],
           "description": "Earlier lessons in this conversation (the Study window's thread), oldest first."
+},
+        "fresh": {
+          "type": "boolean",
+          "default": false,
+          "description": "Draw again instead of reusing a cached drawing; the new one replaces it."
         }
       }
     },

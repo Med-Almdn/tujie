@@ -10,13 +10,17 @@ from tujie_agent.contracts import (
     FollowupRequest,
     GroundingResult,
     Language,
+    Lesson,
     ScriptSegment,
     Source,
     Spec,
     VisualTypeName,
 )
+from tujie_agent.pipeline.inline_narration import InlineNarration
+from tujie_agent.pipeline.script_feed import ScriptFeed
 from tujie_agent.ports.models import Completion
 from tujie_agent.ports.ocr import OcrLine
+from tujie_agent.ports.voice import SpeechClip
 
 
 @dataclass
@@ -27,10 +31,12 @@ class Route:
     main_region: str | None = None
     needs_vision: bool = False
     reason: str = ""
+    choices: tuple[VisualTypeName, ...] = ()
+    """Non-empty: no router call, the filler picks the type from these in its own reply (and
+    `fill` sends `routed`); `visual_type` is then the fallback until it has."""
     # No router call: `visual_type` is only a guess from the region kind, and the filler picks
     # the type itself from `choices` in the same call (the `fast` profile).
     auto: bool = False
-    choices: tuple[str, ...] = ()
 
 
 @dataclass
@@ -39,7 +45,7 @@ class RequestContext:
 
     request_id: str
     request: ExplainRequest
-    default_language: Language = "zh"
+    default_language: Language = "en"
     followup: FollowupRequest | None = None
     """Set when this request follows up an earlier one (Example, a question, a language switch)."""
     previous_spec: Spec | None = None
@@ -66,6 +72,22 @@ class RequestContext:
     early_voice: Any = None
     """The voice already speaking while the filler writes (pipeline.early_voice.EarlyVoice);
     `narrate` finishes its clip."""
+    hook: str | None = None
+    """The first sentence, written by `hook` while the drawing is built; the lesson keeps it."""
+    lesson: Lesson | None = None
+    """The narrator's hook and analogy, once written; sent with every later `script` event."""
+    inline_narration: InlineNarration | None = None
+    """The narration the filler writes after the spec, in the same reply (still streaming, maybe);
+    `script` follows it instead of calling the narrator."""
+    script_feed: ScriptFeed | None = None
+    """The script while the narrator streams it: `narrate` speaks each part as it is ready."""
+    background: list[asyncio.Task[None]] = field(default_factory=list)
+    """Work a step started and left running (the streamed script); awaited before `done`."""
+    elements_written: bool = False
+    """The filler has written every element (its reply has moved on to the body)."""
+    early_clips: dict[tuple[str, str], asyncio.Task[SpeechClip]] = field(default_factory=dict)
+    """Clips the voice started while the filler was still writing: (normalised text, language)
+    → the synthesis. `narrate` uses one when its clip has that text."""
     problems: list[str] = field(default_factory=list)
     """What `check` found wrong with the spec; `repair` tries to fix it, `publish` refuses it."""
     repaired: bool = False

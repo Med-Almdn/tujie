@@ -8,8 +8,10 @@ from tujie_agent.anchors import anchor_kind
 from tujie_agent.contracts import GroundingResult, Source, Spec
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.events import EventBus
+from tujie_agent.pipeline.figure_snap import snap_figure_boxes
 from tujie_agent.pipeline.line_boxes import add_line_boxes
 from tujie_agent.pipeline.plugins import AnchorChecker, VisualType
+from tujie_agent.pipeline.table_grid import snap_table_boxes
 from tujie_agent.ports.ocr import OcrLine
 from tujie_agent.registry import Registry
 
@@ -77,6 +79,15 @@ class SpecChecker:
         return CheckResult(grounding=results, problems=problems)
 
 
+def snap_boxes(spec: Spec, ctx: RequestContext) -> Spec:
+    """The model's boxes onto what the crop shows: a table tour's onto the table's grid, a
+    figure tour's onto the figure's words and drawn blocks."""
+    if ctx.source is None:
+        return spec
+    spec = snap_table_boxes(spec, ctx.source, ctx.ocr_lines)
+    return snap_figure_boxes(spec, ctx.source, ctx.ocr_lines, ctx.request.crop_png_base64)
+
+
 class CheckStep:
     """Records what is wrong with the spec in ctx.problems; `repair` acts on it and `publish`
     refuses a spec that still has problems."""
@@ -91,6 +102,8 @@ class CheckStep:
             if not ctx.problems:
                 ctx.problems = ["no spec to check"]
             return
+        if not ctx.cache_hit:  # a cached spec was snapped when it was made
+            ctx.spec = snap_boxes(ctx.spec, ctx)
         result = self._checker.check(ctx.spec, ctx.source, ctx.ocr_lines)
         ctx.grounding = result.grounding
         ctx.problems = result.problems
@@ -101,3 +114,6 @@ class CheckStep:
         failed = len(result.failed)
         if failed:
             ctx.notes.append(f"{failed} of {len(result.grounding)} anchors not found")
+        if result.problems:
+            # In the trace, so a repair can be traced back to what the filler got wrong.
+            ctx.notes.append("problems: " + "; ".join(result.problems)[:300])

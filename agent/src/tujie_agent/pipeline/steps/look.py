@@ -54,7 +54,7 @@ class LookStep:
             return
         selected = ctx.source.text[:1500]
         messages = [
-            Message(role="system", content=self._prompts.text("screen_reader.v1.md")),
+            Message(role="system", content=self._prompts.exact("screen_reader.v1.md")),
             Message(
                 role="user",
                 content=f"Text of the outlined selection:\n{selected}",

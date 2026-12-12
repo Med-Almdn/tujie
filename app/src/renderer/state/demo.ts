@@ -47,6 +47,13 @@ function groundElement(element: Element, source: Source): GroundingResult {
     };
   }
 
+  if ("box" in anchor) {
+    // A part of a figure: crop pixels, moved to the screen like the agent's box checker does.
+    const [left, top] = source.screen_rect as Box;
+    const [x1, y1, x2, y2] = anchor.box;
+    return { element_id: element.id, ok: true, boxes: [[x1 + left, y1 + top, x2 + left, y2 + top]] };
+  }
+
   const range = findQuote(source.text, anchor.quote);
   const region = "region" in anchor ? source.regions.find((r) => r.id === anchor.region) : undefined;
   const inText = range ? source.regions.find((r) => r.text && findQuote(r.text, anchor.quote)) : undefined;

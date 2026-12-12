@@ -204,6 +204,8 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
         status: "error",
         error: { code: action.code, message: action.message, fallback: action.fallback ?? null },
       };
+    case "hook":
+      return state; // The opening sentence belongs to a selection's explanation (selection/selectionState.ts).
     default: {
       const unhandled: never = action;
       return unhandled;

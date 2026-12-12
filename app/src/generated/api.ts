@@ -46,6 +46,10 @@ export interface ExplainRequest {
     | [EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson]
     | [EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson]
     | [EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson, EarlierLesson];
+  /**
+   * Draw again instead of reusing a cached drawing; the new one replaces it.
+   */
+  fresh?: boolean;
 }
 /**
  * A lesson the learner already had in this conversation: the new one builds on it.

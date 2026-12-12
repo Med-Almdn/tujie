@@ -1,9 +1,12 @@
 // One preload for every TuJie window. Sandboxed preloads must be a single file (they cannot load
-// chunks), so the three bridges live here and each window gets only its own, chosen by the
+// chunks), so the four bridges live here and each window gets only its own, chosen by the
 // --tujie-window argument that windows.ts passes. Main still checks every IPC sender.
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
+import type { BoardClock, BoardContent, BoardInit, BoardIntent, BoardState } from "@shared/glassBoard";
+import type { Rect } from "@shared/geometry";
 import {
   Channels,
+  type BoardBridge,
   type DemoReplay,
   type ExportBridge,
   type HighlightDraw,
@@ -49,6 +52,20 @@ const panel: PanelBridge = {
   onSettingsChanged: (callback) => subscribe<Settings>(Channels.settingsChanged, callback),
   onDemo: (callback) => subscribe<DemoReplay>(Channels.demoReplay, callback),
   onGlassCleared: (callback) => subscribe<void>(Channels.glassCleared, () => callback()),
+  openBoard: (screenRect) => ipcRenderer.send(Channels.boardOpen, screenRect),
+  sendBoardContent: (content) => ipcRenderer.send(Channels.boardContent, content),
+  sendBoardClock: (clock) => ipcRenderer.send(Channels.boardClock, clock),
+  onBoardIntent: (callback) => subscribe<BoardIntent>(Channels.boardIntent, callback),
+  onBoardState: (callback) => subscribe<BoardState>(Channels.boardState, callback),
+};
+
+const board: BoardBridge = {
+  onInit: (callback) => subscribe<BoardInit | null>(Channels.boardInit, callback),
+  onBounds: (callback) => subscribe<Rect>(Channels.boardBounds, callback),
+  onContent: (callback) => subscribe<BoardContent>(Channels.boardContent, callback),
+  onClock: (callback) => subscribe<BoardClock>(Channels.boardClock, callback),
+  intent: (intent) => ipcRenderer.send(Channels.boardIntent, intent),
+  setInteractive: (on) => ipcRenderer.send(Channels.boardHit, on === true),
 };
 
 const overlay: OverlayBridge = {
@@ -103,3 +120,4 @@ else if (kind === "overlay") contextBridge.exposeInMainWorld("tujieOverlay", ove
 else if (kind === "highlighter") contextBridge.exposeInMainWorld("tujieHighlighter", highlighter);
 else if (kind === "home") contextBridge.exposeInMainWorld("tujieHome", home);
 else if (kind === "export") contextBridge.exposeInMainWorld("tujieExport", exporter);
+else if (kind === "board") contextBridge.exposeInMainWorld("tujieBoard", board);

@@ -21,12 +21,9 @@ from dataclasses import dataclass
 from tujie_agent.contracts import AudioEvent, ClipSection, Language
 from tujie_agent.pipeline.errors import TuJieError
 from tujie_agent.pipeline.events import EventBus
-from tujie_agent.pipeline.steps.narrate import (
-    MAX_SEGMENT_CHARS,
-    estimated_ms,
-    wav_stream_header,
-)
+from tujie_agent.pipeline.steps.narrate import MAX_SEGMENT_CHARS
 from tujie_agent.pipeline.steps.script import short_say
+from tujie_agent.pipeline.voice_stream import estimated_ms, wav_stream_header
 from tujie_agent.ports.storage import AudioRepo
 from tujie_agent.ports.voice import StreamingTts
 

@@ -5,6 +5,9 @@ export interface Recording {
   mimeType: string;
 }
 
+/** How many bars the toolbar's listening waveform has. */
+export const MIC_BARS = 30;
+
 export class Recorder {
   private recorder: MediaRecorder | null = null;
   private chunks: Blob[] = [];
@@ -38,6 +41,22 @@ export class Recorder {
     } catch {
       this.closeMeter(); // The meter is only for show: recording works without it.
     }
+  }
+
+  /**
+   * The voice now as the selection board's waveform bar levels (0..1), loudest in the middle:
+   * each bar reads a band of the speech range. Null when not recording.
+   */
+  bars(count = MIC_BARS): number[] | null {
+    if (!this.analyser || !this.bins || !this.recording) return null;
+    this.analyser.getByteFrequencyData(this.bins);
+    const bins = this.bins;
+    const mid = (count - 1) / 2;
+    return Array.from({ length: count }, (_, i) => {
+      const edge = Math.abs(i - mid) / mid; // 0 in the middle, 1 at the ends
+      const band = (bins[2 + Math.round(edge * 34)] ?? 0) / 255;
+      return Math.round(Math.min(1, band ** 1.3 * 1.4 * (1 - edge * 0.3)) * 100) / 100;
+    });
   }
 
   /** The microphone's spectrum now (0-255 per band, low to high), or null when not recording. */

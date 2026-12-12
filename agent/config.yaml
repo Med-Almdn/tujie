@@ -7,25 +7,21 @@ server:
 
 pipeline:
   # Which step list runs. Env TUJIE_PIPELINE overrides it (TUJIE_PIPELINE=fixture for offline demos).
-  profile: tutor # a lesson of 1-6 boards (the product); one: the older one-board answer; fixture: offline demo
+  # A selection (a box drawn on the screen, or selected text): `profile`, Ilias's explanation
+  # drawn on the selection itself. A typed question with nothing selected: `question_profile`,
+  # the tutor's lesson of boards. TUJIE_PIPELINE overrides `profile` (fixture: offline demos).
+  profile: live
+  question_profile: tutor
   profiles:
     # Steps after `publish` can fail without taking the answer away.
-    live: [ingest, read_formula, look, route, cache, fill, check, repair, publish, script, narrate, remember]
-    # Like live, without the router call: the filler picks the visual type itself. Measured on
-    # the 9 samples: first board piece 7.6 s vs 9.7 s, the right type 8/9 vs 6/9.
-    fast: [ingest, read_formula, look, pick, cache, fill, check, repair, publish, script, narrate, remember]
-    # Like fast, and the same call also writes the narration: `script` makes no model call.
-    # Each element carries its spoken line, voiced as soon as the element is complete. Measured
-    # on the 9 samples: first sound 9.9 s vs 18.7 s (fast) and 20.7 s (live). Costs about twice
-    # as much (~0.30 vs ~0.15 CNY): the filler model also writes the narration.
-    one: [ingest, read_formula, look, pick, cache, fill_all, check, repair, publish, script, narrate, remember]
-    # The tutor: a lesson of 1-6 boards (plan, then every board written at once), each board
-    # spoken as soon as its first block is written. See docs/plan-tutor.md.
-    # No vision model: formulas are taken as OCR reads them (a vision call cost 7-8 s at the start).
-    tutor: [ingest, pick, lesson]
+    # `hook` writes and speaks the first sentence in the background while the drawing is built.
+    live: [ingest, hook, read_formula, route, cache, fill, check, repair, publish, script, narrate, remember]
     # No model, no key: replays contracts/fixtures specs (the paired spec when the selected text is
     # a fixture source, else fixture_spec). Used by the tests and for offline demos.
     # `script` there has no model: each element's script is its label.
+    # The tutor: a lesson of 1-6 boards (plan, then every board written at once), each board
+    # spoken as soon as its first block is written. See docs/plan-tutor.md.
+    tutor: [ingest, pick, lesson]
     fixture: [ingest, fixture_spec, check, publish, script, remember]
   fixture_spec: ../contracts/fixtures/specs/flow_attention.json
   fixtures_dir: ../contracts/fixtures # also the worked examples appended to the filler prompt
@@ -42,12 +38,29 @@ features:
   lesson_prompts: v3
   glossary: true
   trace_panel: true
+  crop_to_filler: true # the filler also sees the selection's picture, if its model has `vision: true`
+  filler_chooses_type: true # text selections: no router call, the filler picks the type itself
+  # The filler writes the narration right after the spec, in the same reply (no narrator call).
+  # Measured on OpenDev (Dec 2026): the reply takes ~1 s longer, the narration is ~4-5 s sooner.
+  narration_in_fill: true
+  # A screenshot of a table: toured on the table itself, its cells read from the picture.
+  table_tour: true
 
 visuals:
   # Only types that have an agent module AND a renderer. text_card must stay: it is the fallback.
-  enabled: [flow, formula, stepper, concept_map, timeline, comparison, table, code_trace, text_card]
+  enabled:
+    [flow, formula, stepper, concept_map, timeline, comparison, table, code_trace, text_card, figure]
 
-default_language: zh # overridden by the first-run choice in the app
+# English unless the question is asked in Chinese (or the user switches). Technical terms stay
+# in English either way. The app's first-run choice is sent as language_override.
+default_language: en
+
+# Which prompt files run: prompts/<name>.<version>.md (v1 files are kept for the eval).
+prompts:
+  version: v3
+  # Not changed in v3: the router, the chooser and the no-script narrator; formula_reader has
+  # no v2 (it only transcribes LaTeX).
+  pinned: { formula_reader: v1, router: v2, choose_type: v2, narrator: v2, hook: v2, narration_inline: v1 }
 
 grounding:
   fuzzy_threshold: 90
@@ -56,19 +69,46 @@ grounding:
 limits:
   source_chars: 1500
   repair_budget_s: 20 # no repair call this late into a request; the fallback card instead
+  second_repair_budget_s: 30 # a second repair call, when the first was still wrong, only this early
+
+# Speed: a selection that is mostly one table / code / formula region, with no question, is
+# routed by its kind (no router call, ~2 s saved). [] always asks the router.
+routing:
+  skip_router_for: [table, code, formula]
+  router_budget_s: 6 # the whole router role, retries and fallbacks included; then the kind's type
 
 timeouts_s:
   router: 3
-  filler: 8 # one repair call (not streamed)
+  filler: 8 # a call of the filler role that is not streamed (none today: repair streams)
   vision: 6
   narrator: 4
   planner: 8
+  lesson: 8
 
 # A streamed answer is judged by when it finishes: the filler writes the whole spec in one stream.
 stream_timeouts_s:
-  filler: 40 # with the narration in the same call (profile one) it writes about twice as much
+  filler: 32 # the spec and its narration; the spec is handed on as soon as it is written
   narrator: 20 # the narration script: every element's lines in one call (measured 4-15 s)
   planner: 40 # a lesson's plan and its board 1, in one stream
+  lesson: 40 # one lesson board (boards 2+)
+
+# A stream that sends no text for this long moves on to the next model of the chain.
+# Measured on claude-sonnet-4-6 over OpenDev's /messages with the crop (Dec 2026): when it
+# streams, the first token comes in 1.4-2.4 s and the rest at ~55 tokens/s; at other times
+# OpenDev holds the reply back, first token 7.9-8.2 s and the rest in one burst ~7 s later.
+# An 8 s limit cut those good replies, and the next link (opus, buffered) is slower still.
+first_token_timeouts_s:
+  filler: 14 # the filler's prompt is the longest (rules + the crop); repair streams too
+  narrator: 14 # a held-back script still beats labels; the voice starts with the source
+  lesson: 14
+
+# A backup request: when the first model of a role has sent no text this long, the second is
+# asked too and whichever writes first is the answer (the other is cancelled). OpenDev sometimes
+# holds a reply for 14 s or more (Dec 11: a figure became a text card after two such waits); a
+# fresh call usually streams in 2-5 s. Streaming replies start in 1.4-3.1 s, so a backup is
+# rarely asked for.
+hedge_after_s:
+  filler: 7
 
 ocr:
   # windows: Windows' built-in OCR, ~0.1 s a selection (Chinese + English OCR languages installed).
@@ -81,7 +121,9 @@ ocr:
   engine: hybrid
   lang: ch # paddle only: Chinese + English
   layout: true # paddle only: PP-DocLayout splits the crop into text / formula / table / code / figure
-  # S: ~1.6 s a selection, found the same formulas and tables as L (~7.8 s) on our test pages.
+  # S: 0.4 s a selection on CPU (median of 48, Dec 12) and found 4 of the 6 tables; L is slower.
+  # PP-OCRv5 itself reads 99.5% of characters (Windows 96%) but takes 7 s (tables 13-20 s),
+  # too slow to be the default; table boxes are snapped to Windows OCR's lines instead.
   layout_model: PP-DocLayout-S
 
 voice:
@@ -124,44 +166,137 @@ providers:
   bailian:
     base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
     api_key_env: DASHSCOPE_API_KEY
-  opendev: # the OpenDev gateway: one key serves Claude, Qwen, GLM, ... (OpenAI-compatible)
+  opendev:
     base_url: https://api.openai-next.com/v1
-    base_url_env: OPENDEV_BASE_URL # optional: overrides base_url when set in .env
+    base_url_env: OPENDEV_BASE_URL # ends in /v1
     api_key_env: OPENDEV_API_KEY
-  # The same OpenDev account over Claude's native Messages API (POST <base>/messages): the long
-  # fixed system prompt is read from the prompt cache at 0.1x the input price. Measured
-  # 2026-12-12 on the lesson board prompt (11.3k tokens): 8.4k read from the cache each call,
-  # first token 6-7 s on both routes (no speed gain that day), input cost ~60% lower.
-  opendev_claude:
+    # anthropic: POST <base>/messages, Claude's native API. On OpenDev it answers the first token
+    # in ~1.9 s (3.9 s over /chat/completions, measured) and takes prompt caching.
+    api: anthropic
+  # The same OpenDev account over its OpenAI-compatible API, for the non-Claude backups (GPT-4.1).
+  opendev_openai:
     base_url: https://api.openai-next.com/v1
     base_url_env: OPENDEV_BASE_URL
     api_key_env: OPENDEV_API_KEY
-    api: anthropic
+    api: openai
   zhipu: # GLM (BigModel), OpenAI-compatible
     base_url: https://open.bigmodel.cn/api/paas/v4
     base_url_env: ZHIPU_BASE_URL # optional: overrides base_url when set in .env
     api_key_env: ZHIPU_API_KEY
 
 # Which model set serves the roles. Env TUJIE_MODELS overrides it.
-# `glm` is for testing only, with one key (ZHIPU_API_KEY); `production` is the real set.
-models: production
+# `claude` (the default) is Claude through OpenDev (OPENDEV_BASE_URL, OPENDEV_API_KEY), falling
+# back to GLM / Qwen. `glm` is for testing with one key (ZHIPU_API_KEY). With no key at all the
+# agent still starts, and every selection is shown as a grounded text card.
+# `gpt` (the default since Dec 11 2026) puts GPT-4.1 first: OpenDev still answered every real
+# Claude request with 502 that night. Set `claude` again once Claude answers.
+models: gpt
 
 # Time limits for one model set that replace those in timeouts_s.
 # GLM answers the router in 3-5 s (measured), so its 3 s budget always timed out.
 model_set_timeouts_s:
   glm:
     router: 8
-  # The gateway: qwen-flash answers in 2-3 s, Sonnet in ~7 s even for one word (measured).
-  production:
+  claude: # sonnet-4-6: ~2.1 s to the first token (3.1 s with an image), then the reply
     router: 6
-    vision: 8
-    filler: 15
+    filler: 12 # a filler call that is not streamed
+    vision: 10 # read_formula: LaTeX of a formula crop
+  gpt: # gpt-4.1: ~3 s to the first token, ~5 s for a short reply (Dec 11)
+    router: 6
+    filler: 12
+    vision: 10
 
 # Each role is a fallback chain: the first model is tried first.
+# `vision: true` marks a model that can see images: only those are sent the selection's picture
+# (a text-only fallback gets the same request without it). Every `vision` role model needs it.
 model_sets:
+  claude: # OpenDev serves Claude over the OpenAI-compatible API (OPENDEV_BASE_URL ends in /v1)
+    # Measured on OpenDev (Dec 2026): claude-sonnet-4-6 streams, first token ~2.1 s (3.1 s with
+    # an image). claude-opus-5-5 is slower and the proxy buffers its reply (no partial drawing),
+    # so it is only the second link. claude-haiku-5-5 is not offered; haiku-4-5 kept failing.
+    # GPT-4.1 is the second link everywhere: on Dec 11 2026 OpenDev answered every Claude model
+    # with 502 once a request passed ~2.5k tokens (all real TuJie requests), while GPT-4.1 on the
+    # same key answered them. A failing Claude call fails fast (~2 s), so the backup costs little,
+    # and a model that failed is skipped for model_cooldown_s. Gemini 3 Flash (another vendor) is
+    # the third link: as fast as GPT-4.1 (first token ~4 s). gemini-4-neon was too slow (~60 s).
+    router:
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: zhipu, model: glm-4-flash }
+      - { provider: bailian, model: qwen-turbo }
+    # A second sonnet call, not opus: after sonnet sent nothing for 14 s, buffered opus never
+    # finished in time (Dec 10: two text cards); a fresh sonnet call usually streams.
+    filler:
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: zhipu, model: glm-4-plus }
+      - { provider: bailian, model: qwen-max }
+    vision:
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev, model: claude-opus-5-5, vision: true }
+      - { provider: zhipu, model: glm-4v-flash, vision: true }
+      - { provider: bailian, model: qwen-vl-plus, vision: true }
+    narrator: # sonnet-5-5 buffers its reply, but a short script (~450 tokens) still beats labels
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev, model: claude-sonnet-5-5, vision: true }
+      - { provider: zhipu, model: glm-4-flash }
+      - { provider: bailian, model: qwen-turbo }
+    # The tutor (typed questions). The plan and board 1, which the learner waits for: gpt-5.4
+    # shows board 1's first block at 3.1-3.3 s, claude-sonnet-5-5 at 5.8-7.4 s (2026-12-11).
+    planner:
+      - { provider: opendev_openai, model: gpt-5.4 }
+      - { provider: opendev, model: claude-sonnet-5-5 }
+    # Boards 2+ (nobody waits for them); screen eval 4.73 with these (2026-12-12).
+    lesson:
+      - { provider: opendev, model: claude-sonnet-5-5 }
+      - { provider: opendev_openai, model: gpt-5.4 }
+      - { provider: opendev_openai, model: qwen-max }
+  gpt: # the claude set with GPT-4.1 first and Claude kept as a later backup
+    router:
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: zhipu, model: glm-4-flash }
+      - { provider: bailian, model: qwen-turbo }
+    filler:
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: zhipu, model: glm-4-plus }
+      - { provider: bailian, model: qwen-max }
+    vision:
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: zhipu, model: glm-4v-flash, vision: true }
+      - { provider: bailian, model: qwen-vl-plus, vision: true }
+    narrator:
+      - { provider: opendev_openai, model: gpt-4.1, vision: true }
+      - { provider: opendev_openai, model: gemini-3-flash-preview-nothinking, vision: true }
+      - { provider: opendev, model: claude-sonnet-4-6, vision: true }
+      - { provider: zhipu, model: glm-4-flash }
+      - { provider: bailian, model: qwen-turbo }
   # ZHIPU_MODEL in .env, when set, replaces the models marked `model_env: ZHIPU_MODEL` below.
   # Vision keeps glm-4v-flash and the backup filler keeps glm-4-flash. A model missing from
   # prices_cny_per_million is counted as free in the trace panel: add its price there.
+    # The tutor (typed questions). The plan and board 1, which the learner waits for: gpt-5.4
+    # shows board 1's first block at 3.1-3.3 s, claude-sonnet-5-5 at 5.8-7.4 s (2026-12-11).
+    planner:
+      - { provider: opendev_openai, model: gpt-5.4 }
+      - { provider: opendev, model: claude-sonnet-5-5 }
+    # Boards 2+ (nobody waits for them); screen eval 4.73 with these (2026-12-12).
+    lesson:
+      - { provider: opendev, model: claude-sonnet-5-5 }
+      - { provider: opendev_openai, model: gpt-5.4 }
+      - { provider: opendev_openai, model: qwen-max }
   glm: # check the ids on https://open.bigmodel.cn (models get renamed)
     router:
       - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
@@ -169,43 +304,14 @@ model_sets:
       - { provider: zhipu, model: glm-4-plus, model_env: ZHIPU_MODEL }
       - { provider: zhipu, model: glm-4-flash }
     vision:
-      - { provider: zhipu, model: glm-4v-flash }
+      - { provider: zhipu, model: glm-4v-flash, vision: true }
     narrator:
       - { provider: zhipu, model: glm-4-flash, model_env: ZHIPU_MODEL }
-  # production: everything through the OpenDev gateway (one key, OPENDEV_BASE_URL + OPENDEV_API_KEY),
-  # ids copied exactly from its model list. No GLM key here.
-  # Measured 2026-12-08: qwen-turbo answers HTTP 429 and qwen-vl-plus 404 on the gateway.
-  production:
-    router:
-      - { provider: opendev, model: qwen-flash }
-      - { provider: opendev, model: qwen-plus }
-    filler:
-      - { provider: opendev_claude, model: claude-sonnet-5-5 }
-      # Before qwen-max: on 2026-12-11 the gateway refused (HTTP 502) every new Claude request
-      # longer than ~3.5k chars, and qwen-max boards had wrong arithmetic (eval 4.64 -> 3.66).
-      - { provider: opendev, model: gpt-5.4 }
-      - { provider: opendev, model: qwen-max }
-    # The whole screen + the prompt: gpt-5.4-mini 4 s, gemini-3.5-flash 6 s, qwen3-vl-plus 11-12 s.
-    # One formula crop (2026-12-11, 3 crops): claude-sonnet-5-5 4.0-5.0 s, all exact;
-    # gemini-3.5-flash 3.9-6.0 s, all exact; gpt-5.4 3.7-4.0 s, dropped a sum's lower bound;
-    # qwen3-vl-plus 3.8-4.7 s, misread a letter. gpt-5.4-mini answered HTTP 503 every time.
-    vision:
-      - { provider: opendev, model: gemini-3.5-flash }
-      - { provider: opendev, model: qwen3-vl-plus }
-    narrator:
-      - { provider: opendev, model: qwen-flash }
-      - { provider: opendev, model: qwen-plus }
-    # A lesson's plan and board 1, which the learner waits for. Through the gateway, the same
-    # lesson prompt (2 questions, 2026-12-11): gpt-5.4 shows board 1's first block at 3.1-3.3 s,
-    # claude-sonnet-5-5 at 5.8-7.4 s, qwen-max 5.9-6.9 s (flatter boards), gemini-3.5-flash
-    # 10-12 s. Boards 2+ (nobody waits for them) stay with the filler.
-    planner:
-      - { provider: opendev, model: gpt-5.4 }
-      - { provider: opendev_claude, model: claude-sonnet-5-5 }
 
 # CNY per million tokens: [input, output]. Mainland-China list prices as of late 2026 (Bailian),
-# and Anthropic's USD 3 / 15 at 7.2 CNY per USD for Sonnet. Verify before quoting them in the demo:
-# https://help.aliyun.com/zh/model-studio/model-pricing and the OpenDev price page.
+# and Anthropic's list prices at 7.2 CNY per USD for Claude (Sonnet 4.6 USD 3 / 15, Opus 5.5
+# USD 4 / 20, Sonnet 5.5 USD 2 / 10). OpenDev may charge differently. Verify before quoting
+# them in the demo: https://help.aliyun.com/zh/model-studio/model-pricing and the OpenDev page.
 prices_cny_per_million:
   qwen-turbo: [0.3, 0.6]
   qwen-plus: [0.8, 2.0]
@@ -213,6 +319,10 @@ prices_cny_per_million:
   qwen-vl-plus: [1.5, 4.5]
   claude-sonnet-5-5: [21.6, 108.0]
   gpt-5.4: [17.8, 106.5] # stand-in: OpenAI's list price ($2.50 / $15); the gateway's is not published to us. Verify.
+  claude-sonnet-4-6: [21.6, 108.0]
+  claude-opus-5-5: [28.8, 144.0] # verify on OpenDev
+  gpt-4.1: [14.4, 57.6] # OpenAI list USD 2 / 8; verify on OpenDev
+  gemini-3-flash-preview-nothinking: [3.6, 21.6] # Google list USD 0.5 / 3; verify on OpenDev
   # GLM test set: list prices to verify on the BigModel price page (flash models have been free).
   # Gateway prices not published to us: stand-ins at the rates of the models they replace. Verify.
   qwen-flash: [0.3, 0.6]

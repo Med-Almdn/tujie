@@ -29,7 +29,12 @@ eval/reports/
 .DS_Store
 Thumbs.db
 
+<<<<<<< HEAD
 # The screen eval: its agent config (port 8767) and its answers
 agent/config.screen*.yaml
 agent/evals/screen/results/
 agent/config.app.yaml
+=======
+# Local model files (Kokoro voice): downloaded, not committed
+agent/models/
+>>>>>>> ilias/main

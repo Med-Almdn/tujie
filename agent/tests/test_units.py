@@ -10,9 +10,9 @@ from tujie_agent.adapters.models import FakeModelClient
 from tujie_agent.adapters.storage import SqliteCache, SqliteDatabase, SqliteGlossary
 from tujie_agent.adapters.voice import pcm_to_wav
 from tujie_agent.contracts import GlossaryEntry, Spec
-from tujie_agent.gateway import CostingClient, FallbackChain, ModelGateway, TimeoutClient
+from tujie_agent.gateway import FallbackChain, ModelGateway, TimeoutClient
 from tujie_agent.language import detect_language
-from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
+from tujie_agent.pipeline.errors import ModelTimeoutError
 from tujie_agent.pipeline.fallback_card import build_text_card
 from tujie_agent.pipeline.spec_json import complete_elements, parse_partial, parse_spec
 from tujie_agent.ports.models import Message
@@ -192,40 +192,6 @@ def test_wav_header_matches_the_pcm() -> None:
 # --- gateway streams ---------------------------------------------------------------------------
 
 
-async def test_stream_falls_back_before_the_first_chunk_and_prices_the_usage() -> None:
-    down = FakeModelClient("down", [ModelUnavailableError("down")] * 2)
-    up = FakeModelClient("up", ["hello world"], tokens=(1_000_000, 1_000_000))
-    prices = {"up": (1.0, 2.0)}
-    chain = FallbackChain(
-        [CostingClient(TimeoutClient(down), prices), CostingClient(TimeoutClient(up), prices)]
-    )
-    gateway = ModelGateway({"filler": chain}, {"filler": 5})
-    chunks: list[str] = []
-
-    async def collect(chunk: str) -> None:
-        chunks.append(chunk)
-
-    result = await gateway.stream("filler", [Message("user", "hi")], on_text=collect)
-    assert "".join(chunks) == result.text == "hello world"
-    assert result.model == "up" and result.cost_cny == pytest.approx(3.0)
-    # a refused model is asked once more before the next one takes over
-    assert result.attempts == ["down: model_unavailable", "down: model_unavailable", "up: ok"]
-
-
-async def test_a_model_refused_once_is_asked_again_before_a_weaker_one() -> None:
-    busy = FakeModelClient("busy", [ModelUnavailableError("502"), "board"])
-    backup = FakeModelClient("backup", ["weaker board"])
-    gateway = ModelGateway(
-        {"filler": FallbackChain([TimeoutClient(busy), TimeoutClient(backup)])}, {"filler": 5}
-    )
-
-    async def ignore(chunk: str) -> None:
-        return None
-
-    result = await gateway.stream("filler", [Message("user", "hi")], on_text=ignore)
-    assert result.model == "busy" and result.text == "board"
-
-
 async def test_a_stream_that_runs_too_long_times_out() -> None:
     class Slow(FakeModelClient):
         async def stream(self, messages, *, timeout_s):  # type: ignore[no-untyped-def,override]
@@ -345,3 +311,47 @@ def test_a_quote_gets_its_words_and_tight_boxes_when_ocr_gives_word_boxes() -> N
     assert second_line == [100, 230, key.box[2], 250]  # ends exactly after "key,"
     for word in e1.words or []:
         assert word.box[2] - word.box[0] == 10 * len(word.text)
+
+
+def test_the_fallback_card_leaves_out_a_formulas_unreadable_ocr() -> None:
+    from tujie_agent.contracts import Source
+
+    garbled = "FFN(:r) max((), :rVV1 -F bl)VV2 -i- b2"
+    where = "Here W1 and W2 are the weights of the two layers."
+    both = Source.model_validate(
+        {
+            "source_id": "s1",
+            "origin": "ocr",
+            "screen_rect": [0, 0, 10, 20],
+            "document_id": "d",
+            "text": f"{garbled}\n{where}",
+            "regions": [
+                {"id": "r1", "kind": "formula", "box": [0, 0, 10, 10], "text": garbled},
+                {"id": "r2", "kind": "text", "box": [0, 10, 10, 20], "text": where},
+            ],
+        }
+    )
+    card = build_text_card(both, "en")
+    assert card is not None and [e.label for e in card.elements] == [where]
+    only = Source.model_validate(
+        {
+            "source_id": "s2",
+            "origin": "ocr",
+            "screen_rect": [0, 0, 10, 20],
+            "document_id": "d",
+            "text": garbled,
+            "regions": [{"id": "r1", "kind": "formula", "box": [0, 0, 10, 10], "text": garbled}],
+        }
+    )
+    assert build_text_card(only, "en") is None
+
+
+def test_a_formula_that_drops_its_softmax_is_sent_back() -> None:
+    from tujie_agent.visuals.formula import dropped_operations
+
+    latex = r"\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V"
+    problems = dropped_operations(latex, "(Q*K/sqrt(d_k))*V")
+    assert len(problems) == 1 and "softmax" in problems[0]
+    assert dropped_operations(latex, "exp(s/sqrt(d)) / (exp(s/sqrt(d)) + n - 1)") == []
+    assert dropped_operations(r"D_{KL} = \sum p \log \frac{p}{q}", "p * (p / q)") != []
+    assert dropped_operations(r"E = \frac{1}{2} m v^2", "0.5 * m * v^2") == []

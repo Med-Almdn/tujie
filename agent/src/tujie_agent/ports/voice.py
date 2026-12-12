@@ -1,10 +1,25 @@
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
+import contextvars
+from collections.abc import Awaitable, Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
 from tujie_agent.contracts import Language
+
+URGENT: contextvars.ContextVar[bool] = contextvars.ContextVar("tujie_voice_urgent", default=False)
+"""Set while the clip being asked for is heard first (the opening line): an engine that makes one
+clip at a time (Kokoro, on the CPU) makes it before the clips already waiting."""
+
+
+@contextmanager
+def urgent_voice() -> Iterator[None]:
+    token = URGENT.set(True)
+    try:
+        yield
+    finally:
+        URGENT.reset(token)
 
 
 @dataclass(frozen=True)
@@ -22,7 +37,9 @@ class SpeechClip:
     mime_type: str
     duration_ms: int
     words: tuple[SpokenWord, ...] = ()
-    """Word timings, when the engine reports them (Windows voices do; CosyVoice here does not)."""
+    """Word timings: reported by the engine (Windows and Edge voices) or estimated (Qwen)."""
+    engine: str = ""
+    """Which engine of the voice chain spoke it, for the trace."""
 
 
 class TtsEngine(Protocol):

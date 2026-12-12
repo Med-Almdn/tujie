@@ -22,6 +22,7 @@ dependencies = [
     "winrt-windows-media-core>=2.3 ; sys_platform == 'win32'",
     "sherpa-onnx>=1.12",
     "numpy>=1.26",
+    "edge-tts>=7.4.2",
 ]
 
 [project.optional-dependencies]
@@ -33,10 +34,12 @@ ocr = [
     "paddleocr>=3.0,<4",
     "paddlepaddle>=3.0,<4",
 ]
+kokoro = [
+    "kokoro-onnx>=0.4",
+    "misaki[zh]>=0.9",
+]
 
 [dependency-groups]
-# The screen eval (evals/screen): Pillow draws its dataset (build_dataset.py).
-eval = ["pillow>=10.4"]
 dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
@@ -46,6 +49,11 @@ dev = [
     "types-PyYAML>=6.0",
     "import-linter>=2.1",
     "datamodel-code-generator>=0.26",
+]
+# The evals (../eval, evals/screen): Pillow draws the datasets; websockets reads the event stream.
+eval = [
+    "pillow>=10.4",
+    "websockets>=13.0",
 ]
 
 [build-system]

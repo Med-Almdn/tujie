@@ -33,15 +33,19 @@ from tujie_agent.generated.events import (
     ErrorEvent,
     GroundedWord,
     GroundingResult,
+    HookEvent,
+    Lesson,
     LessonBlock,
     LessonBoard,
     LessonBoardEvent,
     LessonPlanEvent,
+    Motion,
     RoutedEvent,
     ScriptEvent,
     ScriptSegment,
     SpecFinalEvent,
     SpecPartialEvent,
+    Timings,
     TraceEvent,
     WordMark,
 )
@@ -50,6 +54,7 @@ from tujie_agent.generated.events import (
 )
 from tujie_agent.generated.source import Cell, Region, Source
 from tujie_agent.generated.spec import (
+    BoxAnchor,
     CellAnchor,
     Element,
     GlossaryEntry,
@@ -60,6 +65,7 @@ from tujie_agent.generated.spec import (
 from tujie_agent.generated.visuals.code_trace import CodeTraceBody
 from tujie_agent.generated.visuals.comparison import ComparisonBody
 from tujie_agent.generated.visuals.concept_map import ConceptMapBody
+from tujie_agent.generated.visuals.figure import FigureBody, FigureCallout
 from tujie_agent.generated.visuals.flow import FlowBody, FlowEdge
 from tujie_agent.generated.visuals.formula import FormulaBody
 from tujie_agent.generated.visuals.stepper import StepperBody
@@ -83,6 +89,7 @@ VisualTypeName = Literal[
     "table",
     "code_trace",
     "text_card",
+    "figure",
 ]
 
 StreamEvent = (
@@ -90,6 +97,7 @@ StreamEvent = (
     | SpecPartialEvent
     | SpecFinalEvent
     | ScriptEvent
+    | HookEvent
     | AudioEvent
     | TraceEvent
     | DoneEvent
@@ -97,7 +105,7 @@ StreamEvent = (
     | LessonPlanEvent
     | LessonBoardEvent
 )
-Anchor = QuoteAnchor | CellAnchor | LinesAnchor
+Anchor = QuoteAnchor | CellAnchor | LinesAnchor | BoxAnchor
 
 __all__ = [
     "PROTOCOL_VERSION",
@@ -108,6 +116,7 @@ __all__ = [
     "BoardMark",
     "BoardOutline",
     "BoardSketch",
+    "BoxAnchor",
     "Cell",
     "CellAnchor",
     "ClipSection",
@@ -119,6 +128,8 @@ __all__ = [
     "ErrorEvent",
     "ExplainAccepted",
     "ExplainRequest",
+    "FigureBody",
+    "FigureCallout",
     "FlowBody",
     "FlowEdge",
     "FollowupRequest",
@@ -130,12 +141,15 @@ __all__ = [
     "GroundedWord",
     "GroundingResult",
     "HealthResponse",
+    "HookEvent",
     "Language",
+    "Lesson",
     "LessonBlock",
     "LessonBoard",
     "LessonBoardEvent",
     "LessonPlanEvent",
     "LinesAnchor",
+    "Motion",
     "Quiz",
     "QuizBoard",
     "QuizQuestion",
@@ -156,6 +170,7 @@ __all__ = [
     "TableBody",
     "TextCardBody",
     "TimelineBody",
+    "Timings",
     "TraceEvent",
     "VisualTypeName",
     "VoiceRequest",

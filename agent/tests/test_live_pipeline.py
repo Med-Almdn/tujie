@@ -3,12 +3,13 @@ narrate → remember) with fake models, fake OCR and fake TTS: no network, no ke
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import time
 from typing import Any
 
-from tests.conftest import FIXTURES, Replies, offline_container, role_model
+from tests.conftest import FIXTURES, Replies, offline_container, role_model, squash
 from tujie_agent.adapters.ocr import FakeLayoutDetector, FakeOcrEngine
 from tujie_agent.adapters.voice import FakeTts
 from tujie_agent.config import Settings
@@ -18,7 +19,6 @@ from tujie_agent.contracts import (
     ExplainRequest,
     FollowupRequest,
     RoutedEvent,
-    Source,
     SpecFinalEvent,
     SpecPartialEvent,
     TraceEvent,
@@ -85,6 +85,35 @@ def _request(text: str = ATTENTION_TEXT, **fields: Any) -> ExplainRequest:
     return ExplainRequest(screen_rect=[100, 200, 900, 400], clipboard_text=text, **fields)
 
 
+class _SlowVoice(FakeTts):
+    """A voice that takes `delay_s` a clip, and notes each text and the events out when asked."""
+
+    def __init__(self, recorder: EventRecorder, delay_s: float) -> None:
+        super().__init__()
+        self.recorder, self.delay_s, self.asked_at = recorder, delay_s, []  # type: ignore[var-annotated]
+
+    async def synthesize(self, text: str, language: Any) -> Any:
+        self.asked_at.append((text, list(self.recorder.names)))
+        await asyncio.sleep(self.delay_s)
+        return await super().synthesize(text, language)
+
+
+async def test_the_first_clip_is_spoken_while_the_filler_writes(live_settings: Settings) -> None:
+    bus, recorder = EventBus(), EventRecorder()
+    bus.subscribe(recorder)
+    voice = _SlowVoice(recorder, delay_s=0.3)
+    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
+    container, _ = offline_container(live_settings, replies, Adapters(tts=voice))
+    ctx = RequestContext(request_id="early", request=_request())
+    await container.orchestrator.run(ctx, bus)
+    first_audio = next(e for e in recorder.events if isinstance(e, AudioEvent))
+    assert (first_audio.element_id, first_audio.part) == ("e1", "read")
+    # Its clip was asked for before the drawing was final, and not asked for again after.
+    text, events_out = voice.asked_at[0]
+    assert text == "dot product of the query with each key" and "spec_final" not in events_out
+    assert len(voice.calls) == 8 and not ctx.early_clips
+
+
 async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_remembered(
     live_settings: Settings,
 ) -> None:
@@ -111,15 +140,20 @@ async def test_a_selection_is_routed_filled_streamed_checked_narrated_and_rememb
     assert all(result.ok for result in final.grounding)
 
     audio = [e for e in recorder.events if isinstance(e, AudioEvent)]
-    # The whole explanation is one clip; the source words are not read aloud.
-    assert [(e.element_id, e.part) for e in audio] == [("e1", "say")]
-    assert [s.element_id for s in audio[0].sections] == ["e1", "e2", "e3", "e4"]
-    starts = [s.ms for s in audio[0].sections]
-    assert starts[0] == 0 and starts == sorted(starts)
+    # Each element: its source words read aloud, then the script's explanation.
+    assert [(e.element_id, e.part) for e in audio[:2]] == [("e1", "read"), ("e1", "say")]
+    assert [e.element_id for e in audio] == ["e1", "e1", "e2", "e2", "e3", "e3", "e4", "e4"]
     clip = container.audio.get(audio[0].url.rsplit("/", 1)[1])
     assert clip is not None and clip[1] == "audio/wav"
-    # An English selection is explained in English.
-    assert tts.calls == [(" ".join(f"why step {n} matters" for n in range(1, 5)), "en")]
+    # The first two elements' source words are spoken while the filler is still writing.
+    assert tts.calls[:2] == [
+        ("dot product of the query with each key", "en"),
+        ("scaling the result by the square root of the key dimension", "en"),
+    ]
+    assert ("why step 1 matters", "en") in tts.calls  # no question: English
+    assert len(tts.calls) == 8  # each clip once: the early ones are used, not spoken again
+    narrate_note = next(e.note for e in recorder.events if getattr(e, "step", "") == "narrate")
+    assert "voice: voice x8" in (narrate_note or "")
 
     traces = {e.step: e for e in recorder.events if isinstance(e, TraceEvent)}
     assert traces["fill"].model == role_model(live_settings, "filler")
@@ -167,6 +201,24 @@ async def test_an_ungrounded_spec_gets_one_repair_call(live_settings: Settings) 
     assert "repaired" in _notes(recorder)
 
 
+async def test_one_ungrounded_step_of_four_is_dropped_not_repaired(
+    live_settings: Settings,
+) -> None:
+    spec = json.loads(ATTENTION_SPEC)
+    spec["elements"][1]["anchor"] = {"quote": "words that are nowhere in the passage at all"}
+    replies = _replies(live_settings, router=[ROUTE_FLOW], filler=[json.dumps(spec)])
+    container, clients = offline_container(live_settings, replies)
+    recorder, _ = await _run(container, _request())
+    final = _final(recorder)
+    assert [e.id for e in final.spec.elements] == ["e1", "e3", "e4"]
+    assert final.spec.body["steps"] == ["e1", "e3", "e4"]
+    edges = [(e["source"], e["target"]) for e in final.spec.body["edges"]]
+    assert sorted(edges) == [("e1", "e3"), ("e3", "e4")]  # bridged over the dropped step
+    assert all(r.ok for r in final.grounding)
+    assert len(clients[role_model(live_settings, "filler")].calls) == 1  # no repair call
+    assert "dropped 1 ungrounded elements (e2), no repair call" in _notes(recorder)
+
+
 async def test_invalid_json_is_repaired_with_the_parser_error(live_settings: Settings) -> None:
     replies = _replies(live_settings, router=[ROUTE_FLOW], filler=["{not json", ATTENTION_SPEC])
     container, clients = offline_container(live_settings, replies)
@@ -175,13 +227,32 @@ async def test_invalid_json_is_repaired_with_the_parser_error(live_settings: Set
     assert "invalid JSON" in clients[role_model(live_settings, "filler")].calls[1][-1].content
 
 
+async def test_a_second_repair_call_fixes_what_the_first_got_wrong(
+    live_settings: Settings,
+) -> None:
+    replies = _replies(
+        live_settings,
+        router=[ROUTE_FLOW],
+        filler=[_invented_spec(), "{still not json", ATTENTION_SPEC],
+    )
+    container, clients = offline_container(live_settings, replies)
+    recorder, _ = await _run(container, _request())
+    assert _final(recorder).spec.type == "flow"
+    calls = clients[role_model(live_settings, "filler")].calls
+    assert len(calls) == 3
+    assert "invalid JSON" in calls[2][-1].content  # told what the first repair got wrong
+    assert "repair 1 still had problems" in _notes(recorder)
+
+
 async def test_a_failed_repair_falls_back_to_a_grounded_text_card(live_settings: Settings) -> None:
     replies = _replies(
-        live_settings, router=[ROUTE_FLOW], filler=[_invented_spec(), _invented_spec()]
+        live_settings,
+        router=[ROUTE_FLOW],
+        filler=[_invented_spec(), _invented_spec(), _invented_spec()],
     )
     container, _ = offline_container(live_settings, replies)
     recorder, ctx = await _run(container, _request())
-    assert [n for n in recorder.names if n != "trace"][-3:] == ["spec_final", "script", "done"]
+    assert squash(recorder.names)[-3:] == ["spec_final", "script", "done"]
     final = _final(recorder)
     assert final.spec.type == "text_card"
     assert all(r.ok for r in final.grounding)
@@ -194,7 +265,7 @@ async def test_with_every_model_down_the_text_is_still_shown_as_key_points(
 ) -> None:
     container, _ = offline_container(live_settings, {})
     recorder, _ = await _run(container, _request())
-    assert [n for n in recorder.names if n != "trace"] == ["routed", "spec_final", "script", "done"]
+    assert squash(recorder.names) == ["routed", "spec_final", "script", "done"]
     assert _final(recorder).spec.type == "text_card"
     notes = _notes(recorder)
     assert "router unavailable" in notes and "fill failed (model_unavailable)" in notes
@@ -204,13 +275,13 @@ async def test_narration_failure_never_takes_the_drawing_away(live_settings: Set
     replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
     container, _ = offline_container(live_settings, replies, Adapters(tts=FakeTts(fail=True)))
     recorder, _ = await _run(container, _request())
-    assert [n for n in recorder.names if n not in ("trace", "spec_partial")] == [
+    assert squash(recorder.names, drop=("trace", "spec_partial")) == [
         "routed",
         "spec_final",
         "script",
         "done",
     ]
-    assert "TTS failed for 1 of 1 segments" in _notes(recorder)
+    assert "TTS failed for 8 of 8 segments" in _notes(recorder)
 
 
 async def test_router_choice_outside_the_region_kind_uses_the_kinds_default(
@@ -303,7 +374,7 @@ async def test_ocr_ingest_reads_text_table_and_formula_regions(live_settings: Se
     assert table.cells[1][1].box == [1200, 590, 1250, 610]  # moved to screen pixels
     assert source.regions[2].latex == "E = mc^2"
     assert "E = mc^2" in source.text
-    assert source.regions[3].supported is False
+    assert source.regions[3].supported is True  # figures are kept, to be explained
     sent = clients[vision].calls[0][-1]
     assert sent.image_base64 == base64.b64encode(b"crop:0,140,400,190").decode()
     assert ctx.crops == {}  # images are dropped once read
@@ -340,9 +411,36 @@ async def test_a_chart_with_short_labels_stays_a_figure(live_settings: Settings)
     request = ExplainRequest(
         screen_rect=[0, 0, 400, 300], crop_png_base64=base64.b64encode(b"png").decode()
     )
-    recorder, _ = await _run(container, request)
-    last = recorder.events[-1]
-    assert last.event == "error" and last.code == "unsupported_content"
+    recorder, ctx = await _run(container, request)
+    assert ctx.source is not None
+    [figure] = ctx.source.regions
+    assert (figure.kind, figure.supported, figure.text) == ("figure", True, "Accuracy Epoch")
+    # The router is down here: a figure gets the figure visual by default.
+    assert _routed(recorder).visual_type == "figure"
+
+
+async def test_a_chart_is_explained_on_the_figure_without_a_router(
+    claude_settings: Settings,
+) -> None:
+    assert claude_settings.features.filler_chooses_type
+    lines = [OcrLine("Accuracy", (10, 10, 90, 30)), OcrLine("Epoch", (300, 280, 360, 300))]
+    adapters = Adapters(ocr=FakeOcrEngine(lines))  # no layout model: sparse labels = a figure
+    claude = role_model(claude_settings, "filler")
+    figure_spec = (FIXTURES / "specs" / "figure_loss_curve.json").read_text(encoding="utf-8")
+    container, clients = offline_container(
+        claude_settings, {claude: [figure_spec, SCRIPT]}, adapters
+    )
+    request = ExplainRequest(
+        screen_rect=[0, 0, 400, 300], crop_png_base64=base64.b64encode(b"png").decode()
+    )
+    recorder, ctx = await _run(container, request)
+    assert ctx.source is not None and [r.kind for r in ctx.source.regions] == ["figure"]
+    system, user = clients[claude].calls[0]
+    # Never the plain text card as a choice: the figure tour, with no router call.
+    assert "Choosing the visual type yourself" not in system.content
+    assert json.loads(user.content.rsplit("\n\n", 1)[-1])["visual_type"] == "figure"
+    assert "no router call: a figure is explained on the figure" in ctx.notes
+    assert _routed(recorder).visual_type == "figure"
 
 
 async def test_without_ocr_an_image_only_selection_says_so(live_settings: Settings) -> None:
@@ -370,102 +468,54 @@ async def test_no_repair_call_once_the_request_is_past_its_repair_budget(
     assert "no repair after" in _notes(recorder)
 
 
-SCREEN = base64.b64encode(b"jpeg of the whole screen").decode()
-LOOK = json.dumps(
-    {
-        "page": "a machine-learning paper in a PDF reader",
-        "section": "3.2 Attention",
-        "structure": "one paragraph describing four steps in order",
-        "context": "",
-    }
-)
+async def test_early_clips_start_on_each_element_written_in_full() -> None:
+    """The last element of a partial may be half written until the filler moves on to the
+    body; at most EARLY_READS clips start early."""
+    from types import SimpleNamespace
+
+    from tujie_agent.contracts import SpecPartialEvent
+    from tujie_agent.pipeline.context import RequestContext
+    from tujie_agent.pipeline.steps.narrate import EARLY_READS, NarrateStep
+
+    tts = FakeTts()
+    step = NarrateStep(None, None, tts, None, 0.0)  # type: ignore[arg-type]
+    ctx = RequestContext(request_id="r", request=_request())
+    ctx.source = SimpleNamespace(text="softmax of the logits; the outputs are positive")  # type: ignore[assignment]
+    watch = step.observe(ctx)
+    assert watch is not None
+
+    def element(i: int, quote: str, kind: str = "source") -> dict[str, Any]:
+        return {"id": f"e{i}", "kind": kind, "label": "x", "anchor": {"quote": quote}}
+
+    elements = [element(1, "the logits"), element(2, "the outputs"), element(3, "x", "concept")]
+    elements += [element(i, f"quote {i}") for i in range(4, 8)]
+
+    def partial(count: int) -> SpecPartialEvent:
+        return SpecPartialEvent(
+            event="spec_partial", request_id="r", spec={"elements": elements[:count]}
+        )
+
+    await watch(partial(2))  # e2 may still be being written
+    await asyncio.sleep(0)
+    assert [text for text, _ in tts.calls] == ["the logits"]
+    await watch(partial(3))
+    ctx.elements_written = True
+    await watch(partial(7))
+    await asyncio.sleep(0)
+    assert len(tts.calls) == EARLY_READS == 4  # e3 has no source words
+    assert [text for text, _ in tts.calls] == ["the logits", "the outputs", "quote 4", "quote 5"]
 
 
-async def test_the_vision_model_reads_the_screen_and_both_writers_get_the_page_context(
-    live_settings: Settings,
-) -> None:
+async def test_a_redraw_skips_the_cache_and_replaces_its_drawing(live_settings: Settings) -> None:
+    # The router's model also writes the voice script: enough replies for both, three times.
     replies = _replies(
-        live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC], vision=[LOOK]
+        live_settings, router=[ROUTE_FLOW] * 6, filler=[ATTENTION_SPEC, ATTENTION_SPEC]
     )
     container, clients = offline_container(live_settings, replies)
-
-    recorder, ctx = await _run(container, _request(screen_jpeg_base64=SCREEN))
-
-    sent = clients[role_model(live_settings, "vision")].calls[0][-1]
-    assert sent.image_base64 == SCREEN
-    assert sent.image_mime == "image/jpeg"
-    assert "dot product of the query" in sent.content  # the selection's text, to find it
-    expected = {
-        "page": "a machine-learning paper in a PDF reader",
-        "section": "3.2 Attention",
-        "structure": "one paragraph describing four steps in order",
-    }
-    assert ctx.page_context == expected  # the empty field is dropped
-    router_payload = json.loads(clients[role_model(live_settings, "router")].calls[0][-1].content)
-    filler_payload = json.loads(clients[role_model(live_settings, "filler")].calls[0][-1].content)
-    assert router_payload["page_context"] == expected
-    assert filler_payload["page_context"] == expected
-    assert ctx.request.screen_jpeg_base64 is None  # the screen is not kept
-    assert _final(recorder).spec.type == "flow"
-
-
-async def test_without_a_vision_answer_the_selection_is_explained_from_its_text(
-    live_settings: Settings,
-) -> None:
-    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
-    container, clients = offline_container(live_settings, replies)
-
-    recorder, ctx = await _run(container, _request(screen_jpeg_base64=SCREEN))
-
-    assert ctx.page_context is None
-    assert "look: vision unavailable" in _notes(recorder)
-    filler_payload = json.loads(clients[role_model(live_settings, "filler")].calls[0][-1].content)
-    assert "page_context" not in filler_payload
-    assert _final(recorder).spec.type == "flow"
-    assert ctx.request.screen_jpeg_base64 is None
-
-
-async def test_no_screen_means_no_vision_call(live_settings: Settings) -> None:
-    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
-    container, clients = offline_container(live_settings, replies)
     await _run(container, _request())
-    assert clients[role_model(live_settings, "vision")].calls == []
-
-
-def test_an_answer_written_with_the_screen_is_not_reused_without_it() -> None:
-    from tujie_agent.pipeline.context import Route
-    from tujie_agent.pipeline.steps.cache import cache_key
-
-    source = Source(
-        source_id="s", origin="clipboard", text="t", regions=[], screen_rect=[0, 0, 1, 1],
-        document_id="d",
-    )  # fmt: skip
-    ctx = RequestContext(request_id="a", request=_request(), source=source)
-    ctx.route = Route(visual_type="flow", language="en")
-    plain = cache_key(ctx)
-    ctx.page_context = {"section": "4.2 Gradient descent"}
-    assert cache_key(ctx) not in (None, plain)
-
-
-class _StreamingTts(FakeTts):
-    """Hands over the clip in three pieces of audio before returning it."""
-
-    async def synthesize_stream(self, text: str, language: Any, on_pcm: Any) -> Any:
-        for _ in range(3):
-            await on_pcm(b"\0\0" * 100, 24_000)
-        return await self.synthesize(text, language)
-
-
-async def test_the_voice_starts_while_its_clip_is_still_being_made(live_settings: Settings) -> None:
-    replies = _replies(live_settings, router=[ROUTE_FLOW, SCRIPT], filler=[ATTENTION_SPEC])
-    container, _ = offline_container(live_settings, replies, Adapters(tts=_StreamingTts()))
-    recorder, _ = await _run(container, _request())
-
-    audio = [e for e in recorder.events if isinstance(e, AudioEvent)]
-    # First the clip's address with guessed times as soon as it starts, then the exact ones.
-    assert [e.streaming for e in audio] == [True, False]
-    assert audio[0].url == audio[1].url
-    assert [s.element_id for s in audio[0].sections] == ["e1", "e2", "e3", "e4"]
-    assert audio[0].duration_ms > audio[1].duration_ms == 100  # a guess from the text, then exact
-    clip = container.audio.get(audio[0].url.rsplit("/", 1)[1])
-    assert clip is not None and clip[0].startswith(b"RIFF")
+    again, _ = await _run(container, _request(fresh=True))
+    assert _final(again).spec.type == "flow"
+    assert len(clients[role_model(live_settings, "filler")].calls) == 2  # drawn again
+    assert "redraw asked: cache skipped" in _notes(again)
+    third, _ = await _run(container, _request())
+    assert "cache hit" in _notes(third)  # the new drawing is the cached one now

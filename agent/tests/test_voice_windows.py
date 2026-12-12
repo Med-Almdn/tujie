@@ -22,12 +22,7 @@ from tujie_agent.adapters.voice.windows import (
 from tujie_agent.config import Settings
 from tujie_agent.container import Adapters
 from tujie_agent.contracts import AudioEvent, GroundedWord, ScriptSegment
-from tujie_agent.pipeline.steps.narrate import (
-    Segment,
-    clips_from_script,
-    section_starts,
-    word_marks,
-)
+from tujie_agent.pipeline.steps.narrate import Segment, clips_from_script, word_marks
 from tujie_agent.pipeline.words import join_words, word_spans
 from tujie_agent.ports.voice import SpokenWord
 
@@ -81,7 +76,7 @@ def test_spoken_words_point_at_the_screen_words_they_cover() -> None:
     assert word_marks(say, (SpokenWord(0, 0, 2),))[0].words == []
 
 
-def test_the_script_becomes_read_then_say_clips_in_each_voice() -> None:
+def test_the_script_becomes_read_then_say_clips_in_the_explanations_language() -> None:
     script = [
         ScriptSegment(
             element_id="e1",
@@ -96,29 +91,20 @@ def test_the_script_becomes_read_then_say_clips_in_each_voice() -> None:
         ),
         ScriptSegment(element_id="e2", read="", say="新增的说明", note="说明"),
     ]
+    # Explained in Chinese: the English source words are not read aloud, every line is Chinese.
     clips = clips_from_script(script, "zh")
-    # One clip with the explanations only: the source words are on screen, not read aloud.
-    assert [(c.element_id, c.part, c.language, c.text) for c in clips] == [
-        ("e1", "say", "zh", "加权求和新增的说明"),
+    assert [(c.element_id, c.part, c.language) for c in clips] == [
+        ("e1", "say", "zh"),
+        ("e2", "say", "zh"),
     ]
-    assert clips[0].sections == (("e1", 0), ("e2", 4))
-    assert (
-        clips_from_script([ScriptSegment(element_id="e1", read="x", say="", note="")], "en") == []
-    )
-
-
-def test_each_element_starts_at_its_first_spoken_word() -> None:
-    clip = Segment("e1", "First part. Second part.", "en", "say", sections=(("e1", 0), ("e2", 12)))
-    spoken = (
-        SpokenWord(ms=100, start=0, end=5),
-        SpokenWord(ms=400, start=6, end=11),
-        SpokenWord(ms=900, start=12, end=18),
-        SpokenWord(ms=1300, start=19, end=24),
-    )
-    starts = section_starts(clip, spoken, 1600)
-    assert [(s.element_id, s.ms) for s in starts] == [("e1", 0), ("e2", 900)]
-    # Without word timings: the element's share of the text.
-    assert [s.ms for s in section_starts(clip, (), 2400)] == [0, 1200]
+    # Explained in English: they are, with their on-screen words for the marks.
+    clips = clips_from_script(script, "en")
+    assert [(c.element_id, c.part, c.language) for c in clips] == [
+        ("e1", "read", "en"),
+        ("e1", "say", "en"),
+        ("e2", "say", "en"),
+    ]
+    assert clips[0].screen_words == ("weighted", "sum")
 
 
 async def test_without_a_script_the_narrator_model_writes_the_segments(
@@ -133,7 +119,7 @@ async def test_without_a_script_the_narrator_model_writes_the_segments(
     audio = [e for e in recorder.events if isinstance(e, AudioEvent)]
     assert [e.element_id for e in audio] == ["e1", "e2", "e3", "e4"]
     assert all(e.part is None for e in audio)
-    assert tts.calls[0] == ("segment 1", "en")
+    assert ("segment 1", "en") in tts.calls
 
 
 @real_voice

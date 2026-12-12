@@ -73,12 +73,12 @@ async def write_hook(
     """The opening sentences, or None (no text, no fast model, too slow, unusable). Never raises
     a model error: a missing hook costs nothing."""
     source = ctx.source.text.strip() if ctx.source else ""
-    if not source or not gateway.has("narrator") or not prompts.has(PROMPT):
+    if not source or not gateway.has("narrator") or not prompts.has_exact(PROMPT):
         return None
     kind = kind_of([r.kind for r in getattr(ctx.source, "regions", None) or []])
     head = f"language: {ctx.language}\nkind: {KIND_NAMES[kind]}"
     messages = [
-        Message(role="system", content=prompts.text(PROMPT)),
+        Message(role="system", content=prompts.exact(PROMPT)),
         Message(role="user", content=f"{head}\n\n{source[:SOURCE_CHARS]}"),
     ]
     try:

@@ -103,7 +103,7 @@ def test_a_board_that_failed_stands_in_with_its_title_never_its_plan() -> None:
 
 async def test_without_a_first_board_in_the_plan_each_board_gets_its_own_call() -> None:
     settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
-    replies = _replies(settings, planner=[PLAN], filler=[_board("A"), _board("B")])
+    replies = _replies(settings, planner=[PLAN], lesson=[_board("A"), _board("B")])
     container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
 
     recorder, ctx = await _run(container, _request())
@@ -117,7 +117,7 @@ async def test_without_a_first_board_in_the_plan_each_board_gets_its_own_call() 
     assert [b.id for b in final[1].blocks] == ["e201", "e202"]
     assert final[0].beats[0].say == "Let's take this slowly."
     assert len(clients[role_model(settings, "planner")].calls) == 1  # the plan, by the fast model
-    assert len(clients[role_model(settings, "filler")].calls) == 2  # then one call per board
+    assert len(clients[role_model(settings, "lesson")].calls) == 2  # then one call per board
 
     clips = [e for e in recorder.events if isinstance(e, AudioEvent) and not e.streaming]
     assert [c.board_id for c in clips] == ["b1", "b2"]  # one clip per board, in order
@@ -132,7 +132,7 @@ async def test_the_plan_writes_the_first_board_itself_so_one_call_less_is_made()
     settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
     plan = json.loads(PLAN)
     plan["first_board"] = json.loads(_board("A"))
-    replies = _replies(settings, planner=[json.dumps(plan)], filler=[_board("B")])
+    replies = _replies(settings, planner=[json.dumps(plan)], lesson=[_board("B")])
     container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
 
     recorder, _ = await _run(container, _request())
@@ -144,7 +144,7 @@ async def test_the_plan_writes_the_first_board_itself_so_one_call_less_is_made()
     }
     assert final[0].blocks[0].heading == "A one" and final[1].blocks[0].heading == "B one"
     assert len(clients[role_model(settings, "planner")].calls) == 1  # plan + board 1
-    assert len(clients[role_model(settings, "filler")].calls) == 1  # then board 2
+    assert len(clients[role_model(settings, "lesson")].calls) == 1  # then board 2
     clips = [e for e in recorder.events if isinstance(e, AudioEvent) and not e.streaming]
     assert [c.board_id for c in clips] == ["b1", "b2"]
 
@@ -158,7 +158,7 @@ async def test_board_one_is_shown_before_the_rest_of_the_lesson_is_outlined() ->
         "first_board": first,
         "next_boards": [{"title": "Work it out", "purpose": "worked_example", "plan": "Numbers."}],
     }
-    replies = _replies(settings, planner=[json.dumps(reply)], filler=[_board("B")])
+    replies = _replies(settings, planner=[json.dumps(reply)], lesson=[_board("B")])
     container, _ = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
 
     recorder, _ = await _run(container, _request())
@@ -190,14 +190,14 @@ async def test_a_lesson_that_cannot_be_planned_fails_honestly_instead_of_restati
 
 async def test_a_board_whose_reply_is_broken_is_asked_for_once_more() -> None:
     settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
-    replies = _replies(settings, planner=[PLAN], filler=["not json", _board("A"), _board("B")])
+    replies = _replies(settings, planner=[PLAN], lesson=["not json", _board("A"), _board("B")])
     container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
 
     recorder, ctx = await _run(container, _request())
 
     final = [e.board for e in recorder.events if isinstance(e, LessonBoardEvent) and e.complete]
     assert len(final) == 2 and all(len(b.blocks) == 2 for b in final)  # no stand-in
-    assert len(clients[role_model(settings, "filler")].calls) == 3
+    assert len(clients[role_model(settings, "lesson")].calls) == 3
     assert any("(try 1)" in note for note in ctx.notes)
 
 
@@ -208,7 +208,7 @@ async def test_a_question_mid_lesson_becomes_a_board_after_the_one_the_learner_w
     plan = json.loads(PLAN)
     plan["first_board"] = json.loads(_board("A"))
     # the answer is written by the fast model (the planner's), like board 1
-    replies = _replies(settings, planner=[json.dumps(plan), _board("Q")], filler=[_board("B")])
+    replies = _replies(settings, planner=[json.dumps(plan), _board("Q")], lesson=[_board("B")])
     container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
     _, root = await _run(container, _request())
 
@@ -260,7 +260,7 @@ async def test_a_follow_up_in_a_thread_is_planned_and_written_knowing_the_earlie
     settings = _offline(load_settings(AGENT_DIR / "config.yaml"), "tutor")
     plan = json.loads(PLAN)
     plan["first_board"] = json.loads(_board("A"))
-    replies = _replies(settings, planner=[json.dumps(plan)], filler=[_board("B")])
+    replies = _replies(settings, planner=[json.dumps(plan)], lesson=[_board("B")])
     container, clients = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
     earlier = EarlierLesson(
         title="Kinetic energy", question="Why squared?", boards=["Work", "Numbers"], takeaway="v²."
@@ -268,7 +268,7 @@ async def test_a_follow_up_in_a_thread_is_planned_and_written_knowing_the_earlie
 
     await _run(container, _request(earlier=[earlier]))
 
-    for role in ("planner", "filler"):
+    for role in ("planner", "lesson"):
         payload = json.loads(clients[role_model(settings, role)].calls[0][-1].content)
         assert payload["earlier_lessons"] == [
             {

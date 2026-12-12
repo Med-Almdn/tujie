@@ -45,6 +45,10 @@ import { listDemos, loadDemo } from "./demo";
 import { closeDemoPage, showDemoPage } from "./demoPage";
 import { shiftRun } from "@shared/demoRun";
 import { ExplainFlow } from "./explainFlow";
+import { Board } from "./board";
+import { safeSend } from "./safeSend";
+import { displayMapOf, physicalToDisplayRect } from "./screenCoords";
+import type { BoardClock, BoardContent, BoardIntent } from "@shared/glassBoard";
 import { Highlighter } from "./highlighter";
 import { registerHotkeys } from "./hotkeys";
 import { SettingsStore } from "./settings";
@@ -96,6 +100,23 @@ void app.whenReady().then(() => {
     onDrawing: (on) => panel.webContents.send(Channels.drawChanged, on),
   });
   const flow = new ExplainFlow({ panel, helper, highlighter, settings, config: appConfig });
+
+  // A selection is explained on Ilias's glass board (main/board.ts): a layer over the whole
+  // display that draws the answer beside the selection, with its own pill. A typed question gets
+  // the lesson board in the highlighter instead.
+  const board = new Board({
+    onState: (open) => safeSend(panel, Channels.boardState, { open }),
+    onClose: () => closeBoard(),
+  });
+  board.prepare();
+  /** The board closes: the panel is told (it stops the voice). */
+  const closeBoard = () => {
+    if (!board.isOpen()) return;
+    safeSend(panel, Channels.boardIntent, { kind: "close" } satisfies BoardIntent);
+    board.hide();
+    highlighter.clear();
+  };
+  const boardHotkey = appConfig.hotkeys.explain.replace(/CommandOrControl|CmdOrCtrl|Control/g, "Ctrl");
   const runtime = new AgentRuntime(agentInfo);
   runtime.push(settings.get().model, settings.apiKey());
 
@@ -356,16 +377,54 @@ void app.whenReady().then(() => {
     else send();
   };
 
+  // The selection's board: the panel opens it over the selection, streams the answer and the
+  // clock to it, and hears back what the user asks on it.
+  ipcMain.on(Channels.boardOpen, (event, rect: unknown) => {
+    if (!fromPanel(event) || !Array.isArray(rect) || rect.length !== 4) return;
+    if (!rect.every((n) => typeof n === "number" && Number.isFinite(n))) return;
+    const selection = rect as [number, number, number, number];
+    const { display } = physicalToDisplayRect(selection);
+    board.show({
+      bounds: { ...display.bounds },
+      workArea: { ...display.workArea },
+      hotkey: boardHotkey,
+      display: displayMapOf(display),
+      backdrop: { blur: null, sharp: null, paper: "transparent" },
+      selection,
+      demo: false,
+    });
+    // The board has its own pill; the bar comes back from its panel button.
+    panel.hide();
+  });
+  ipcMain.on(Channels.boardContent, (event, content: BoardContent) => {
+    if (fromPanel(event) && content && typeof content === "object") board.sendContent(content);
+  });
+  ipcMain.on(Channels.boardClock, (event, clock: BoardClock) => {
+    if (fromPanel(event) && typeof clock?.ms === "number") board.sendClock(clock);
+  });
+  ipcMain.on(Channels.boardHit, (event, on: unknown) => {
+    if (board.isBoard(event.sender)) board.setInteractive(on === true);
+  });
+  ipcMain.on(Channels.boardIntent, (event, intent: BoardIntent) => {
+    if (!board.isBoard(event.sender) || typeof intent?.kind !== "string") return;
+    if (intent.kind === "close") return closeBoard();
+    if (intent.kind === "panel") return panel.isVisible() ? panel.hide() : showPanel();
+    if (intent.kind === "fit") return intent.bounds && typeof intent.bounds === "object" ? board.fit(intent.bounds) : undefined;
+    safeSend(panel, Channels.boardIntent, intent);
+  });
+
   const tray = createTray(
     {
       explain: () => {
         closeDemoPage();
+        closeBoard();
         void flow.run();
       },
       showPanel,
       hidePanel: () => {
         // Tell the panel too (as Esc does), or it would draw the board again as the answer goes on.
         panel.webContents.send(Channels.glassCleared);
+        closeBoard();
         highlighter.clear();
         closeDemoPage();
         panel.hide();
@@ -418,6 +477,7 @@ void app.whenReady().then(() => {
     globalShortcut.unregisterAll();
     helper.stop();
     highlighter.destroy();
+    board.destroy();
   });
 });
 

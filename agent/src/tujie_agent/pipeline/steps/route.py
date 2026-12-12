@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 import json
+from collections.abc import Collection
 from typing import Any, get_args
 
 from tujie_agent.contracts import (
@@ -30,9 +32,13 @@ DEFAULT_TYPE: dict[RegionKind, VisualTypeName] = {
     "code": "code_trace",
     "formula": "formula",
     "text": "text_card",
-    "figure": "text_card",
+    "figure": "figure",
 }
 VISUAL_TYPES: tuple[str, ...] = get_args(VisualTypeName)
+# Region kinds whose type the filler chooses itself, when `filler_chooses_type` is on.
+CHOOSER_KINDS: frozenset[RegionKind] = frozenset({"text", "figure"})
+# Text around the main region (a caption, a label) that still leaves the choice obvious.
+OBVIOUS_EXTRA_CHARS = 120
 
 
 def answer_language(ctx: RequestContext) -> Language:
@@ -58,16 +64,47 @@ def main_region(source: Source, wanted: str | None) -> str | None:
     supported = [r for r in source.regions if r.supported is not False]
     if wanted and any(r.id == wanted for r in supported):
         return wanted
-    # The first table / code / formula region is usually what was selected for; else text.
-    for kind in ("table", "code", "formula", "text"):
+    # The first table / code / formula / figure region is usually what was selected for; else
+    # text (a figure's caption is text around the figure).
+    for kind in ("table", "code", "formula", "figure", "text"):
         for region in supported:
             if region.kind == kind:
                 return region.id
     return None
 
 
+def _question(ctx: RequestContext) -> str:
+    return ((ctx.followup.question if ctx.followup else ctx.request.question) or "").strip()
+
+
+def obvious_kind(
+    ctx: RequestContext, source: Source, region_id: str | None, kinds: Collection[str]
+) -> RegionKind | None:
+    """The main region's kind when it alone decides the type: it is one of `kinds` (table, code,
+    formula), there is no question, and the rest of the selection is at most a caption."""
+    main = next((r for r in source.regions if r.id == region_id), None)
+    if main is None or main.kind not in kinds or _question(ctx):
+        return None
+    rest = sum(
+        len(r.text or "")
+        for r in source.regions
+        if r.id != main.id and r.kind != "figure" and r.supported is not False
+    )
+    return main.kind if rest <= max(OBVIOUS_EXTRA_CHARS, len(main.text or "") // 2) else None
+
+
 class RouteStep:
     """Small model: picks the visual type and difficulty. Language follows fixed rules.
+
+    No router call when the answer is obvious: a selection that is mostly one table, code or
+    formula region (config `routing.skip_router_for`) with no question gets that kind's type.
+    Text goes to the router (unless `filler_chooses_type`, below). The router role as a whole
+    gets `router_budget_s`, then the
+    kind's type is used: `routed` (the app's first sign of progress) never waits long.
+
+    With `filler_chooses_type`, a text or figure selection (a picture crop, a chart) skips the
+    router: the filler chooses the type in the same call that writes the spec (one model call
+    instead of two).
 
     Follow-ups: Example and language switch keep the previous type (no router call); a question
     re-routes with the previous spec as context.
@@ -83,7 +120,10 @@ class RouteStep:
         enabled: frozenset[str],
         glossary: GlossaryRepo,
         max_chars: int,
+        skip_router_for: Collection[str] = (),
+        router_budget_s: float | None = None,
         *,
+        filler_chooses_type: bool = False,
         ask_model: bool = True,
     ) -> None:
         self._ask_model = ask_model
@@ -94,6 +134,19 @@ class RouteStep:
         self._enabled = enabled
         self._glossary = glossary
         self._max_chars = max_chars
+        self._skip_kinds = frozenset(skip_router_for)
+        self._budget_s = router_budget_s
+        self._filler_chooses = filler_chooses_type
+
+    def filler_choices(self, ctx: RequestContext, kind: RegionKind) -> tuple[VisualTypeName, ...]:
+        """The types the filler may choose from itself (config `features.filler_chooses_type`):
+        a text or figure selection's, on a first request (a follow-up has a previous type to
+        keep or re-route from). Empty means: ask the router. Table, code and formula regions
+        are decided before this, without a model (`skip_router_for`)."""
+        if not self._filler_chooses or kind not in CHOOSER_KINDS or ctx.previous_spec is not None:
+            return ()
+        choices = tuple(t for t in get_args(VisualTypeName) if self._allowed(t, kind))
+        return choices if len(choices) > 1 else ()
 
     def _allowed(self, visual_type: str, kind: RegionKind) -> bool:
         return (
@@ -120,6 +173,7 @@ class RouteStep:
 
         followup = ctx.followup
         previous = ctx.previous_spec
+        obvious = obvious_kind(ctx, source, region_id, self._skip_kinds)
         if previous is not None and followup is not None and followup.kind != "question":
             ctx.route = Route(
                 visual_type=previous.type,
@@ -127,12 +181,10 @@ class RouteStep:
                 main_region=region_id,
                 reason=f"follow-up: {followup.kind}",
             )
-        elif self._ask_model:
-            ctx.route = await self._ask_router(ctx, source, language, region_id, kind)
-        else:
-            # No router call (3-6 s saved): the filler picks the type itself.
-            choices = tuple(
-                t for t in sorted(self._enabled) if t in VISUAL_TYPES and self._allowed(t, kind)
+        elif not self._ask_model:
+            # No router call (3-6 s saved): the filler (or the lesson) picks the type itself.
+            picks = tuple(
+                t for t in get_args(VisualTypeName) if t in VISUAL_TYPES and self._allowed(t, kind)
             )
             ctx.route = Route(
                 visual_type=self._default(kind),
@@ -140,8 +192,43 @@ class RouteStep:
                 main_region=region_id,
                 reason="the filler picks the type",
                 auto=True,
+                choices=picks,
+            )
+        elif obvious is not None and self._allowed(DEFAULT_TYPE[obvious], obvious):
+            ctx.route = Route(
+                visual_type=DEFAULT_TYPE[obvious],
+                language=language,
+                main_region=region_id,
+                reason=f"{obvious} region, no question",
+            )
+            ctx.notes.append(f"no router call: a {obvious} region")
+        elif (
+            kind == "figure"
+            and self._filler_chooses
+            and previous is None
+            and self._allowed("figure", "figure")
+        ):
+            # A figure is explained on the figure, never as plain text: no router, no choice (the
+            # text card stays the fallback for when the filler fails).
+            ctx.route = Route(
+                visual_type="figure",
+                language=language,
+                main_region=region_id,
+                reason="a figure region: the figure tour",
+            )
+            ctx.notes.append("no router call: a figure is explained on the figure")
+        elif choices := self.filler_choices(ctx, kind):
+            ctx.route = Route(
+                visual_type=self._default(kind),
+                language=language,
+                main_region=region_id,
+                reason="the filler chooses the type",
                 choices=choices,
             )
+            ctx.notes.append("no router call: the filler chooses the type")
+            return  # `fill` sends `routed` as soon as the type is in its reply
+        else:
+            ctx.route = await self._ask_router(ctx, source, language, region_id, kind)
 
         await bus.publish(
             RoutedEvent(
@@ -183,9 +270,16 @@ class RouteStep:
             Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
         ]
         try:
-            completion = await self._gateway.complete("router", messages, json_output=True)
-        except (ModelTimeoutError, ModelUnavailableError) as error:
-            ctx.notes.append(f"router unavailable ({error.code}); type from the region kind")
+            completion = await asyncio.wait_for(
+                self._gateway.complete("router", messages, json_output=True), self._budget_s
+            )
+        except (ModelTimeoutError, ModelUnavailableError, TimeoutError) as error:
+            code = (
+                error.code
+                if isinstance(error, ModelTimeoutError | ModelUnavailableError)
+                else (f"over the {self._budget_s:g} s budget")
+            )
+            ctx.notes.append(f"router unavailable ({code}); type from the region kind")
             return Route(
                 visual_type=self._default(kind),
                 language=language,

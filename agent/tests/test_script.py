@@ -16,6 +16,7 @@ from tests.test_live_pipeline import (
 from tujie_agent.config import Settings
 from tujie_agent.contracts import GroundedWord, GroundingResult, ScriptEvent, Spec
 from tujie_agent.pipeline.steps.script import (
+    Written,
     drop_repeat,
     join_words,
     parse_script,
@@ -72,8 +73,22 @@ def test_the_model_reply_is_parsed_and_unknown_or_empty_segments_are_dropped() -
             ]
         }
     )
-    assert parse_script(reply, {"e1", "e2"}) == {"e1": ("Compare the query.", "q·k", None)}
-    assert parse_script("not json at all", {"e1"}) == {}
+    assert parse_script(reply, {"e1", "e2"}) == (None, {"e1": Written("Compare the query.", "q·k")})
+    assert parse_script("not json at all", {"e1"}) == (None, {})
+    with_lesson = json.dumps(
+        {
+            "lesson": {"hook": "Words look at each other.", "analogy": ""},
+            "segments": [{"element_id": "e1", "say": "So.", "motion": {"action": "show"}}],
+        }
+    )
+    lesson, written = parse_script(with_lesson, {"e1"})
+    assert lesson is not None and lesson.hook == "Words look at each other."
+    assert lesson.analogy is None  # no honest analogy: none is shown
+    assert written["e1"].motion == {"action": "show"}
+    # The segments written inside an unclosed lesson are still found.
+    nested = json.dumps({"lesson": {"hook": "H.", "segments": [{"element_id": "e1", "say": "S."}]}})
+    lesson, written = parse_script(nested, {"e1"})
+    assert lesson is not None and lesson.hook == "H." and written["e1"].say == "S."
 
 
 async def test_the_script_event_reads_the_source_then_says_and_notes(
@@ -83,13 +98,16 @@ async def test_the_script_event_reads_the_source_then_says_and_notes(
     container, clients = offline_container(live_settings, replies)
     recorder, ctx = await _run(container, _request())
 
-    script = next(e for e in recorder.events if isinstance(e, ScriptEvent))
+    scripts = [e for e in recorder.events if isinstance(e, ScriptEvent)]
+    # First the source words to read (no model needed), then the script as it is written.
+    assert [(s.read != "", s.say, s.note) for s in scripts[0].segments] == [(True, "", "")] * 4
+    script = scripts[-1]
     assert [s.element_id for s in script.segments] == ["e1", "e2", "e3", "e4"]
     first = script.segments[0]
     assert first.read == "dot product of the query with each key"
     assert first.read_language == "en"
     assert (first.say, first.note) == ("why step 1 matters", "step 1")
-    assert script.language == "en"
+    assert script.language == "en"  # no question: English
     assert ctx.script == script.segments
 
     names = [n for n in recorder.names if n != "trace"]
@@ -99,7 +117,7 @@ async def test_the_script_event_reads_the_source_then_says_and_notes(
     system, user = clients[role_model(live_settings, "narrator")].calls[1]
     assert "note" in system.content
     payload = json.loads(user.content)
-    assert payload["elements"][3]["source"] == "weighted sum of the values"
+    assert payload["elements"][3]["read"] == "weighted sum of the values"
 
 
 async def test_without_a_script_reply_each_element_is_scripted_from_its_label(
@@ -108,7 +126,7 @@ async def test_without_a_script_reply_each_element_is_scripted_from_its_label(
     replies = _replies(live_settings, router=[ROUTE_FLOW, "{}"], filler=[ATTENTION_SPEC])
     container, _ = offline_container(live_settings, replies)
     recorder, _ = await _run(container, _request())
-    script = next(e for e in recorder.events if isinstance(e, ScriptEvent))
+    script = [e for e in recorder.events if isinstance(e, ScriptEvent)][-1]
     assert (script.segments[0].say, script.segments[0].note) == ("计算相似度", "计算相似度")
     assert all(s.read for s in script.segments)
 
@@ -125,23 +143,3 @@ def test_an_explanation_that_starts_by_rereading_the_source_loses_the_repeat() -
         "So the light is captured first."
     )
     assert drop_repeat("叶绿素吸收光能。", "叶绿素吸收光能") == ""
-
-
-async def test_one_call_writes_the_spec_and_its_script_and_the_narrator_is_not_asked(
-    live_settings: Settings,
-) -> None:
-    settings = live_settings.model_copy(
-        update={"pipeline": live_settings.pipeline.with_profile("one")}
-    )
-    spec = json.loads(ATTENTION_SPEC)
-    for element in spec["elements"]:  # each element carries its own spoken line
-        element.update(say=f"one call says {element['id']}", note=f"note {element['id']}")
-    replies = _replies(settings, router=[], filler=[json.dumps(spec)])
-    container, clients = offline_container(settings, replies)
-    recorder, ctx = await _run(container, _request())
-
-    script = next(e for e in recorder.events if isinstance(e, ScriptEvent))
-    assert [s.say for s in script.segments][:2] == ["one call says e1", "one call says e2"]
-    assert ctx.spec is not None and ctx.spec.type == "flow"
-    assert "script written with the spec" in ctx.notes
-    assert not clients[role_model(settings, "narrator")].calls  # no second call

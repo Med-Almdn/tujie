@@ -49,7 +49,7 @@ def _tutor(hook: bool) -> Any:
 
 
 async def _lesson(settings: Any) -> tuple[list[AudioEvent], list[str]]:
-    replies = _replies(settings, planner=[PLAN], filler=[_board("A"), _board("B")])
+    replies = _replies(settings, planner=[PLAN], lesson=[_board("A"), _board("B")])
     container, _ = offline_container(settings, replies, Adapters(tts=_Voice()))  # type: ignore[arg-type]
     recorder, ctx = await _run(container, _request())
     assert isinstance(recorder.events[-1], DoneEvent)

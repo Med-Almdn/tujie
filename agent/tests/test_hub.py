@@ -25,7 +25,9 @@ class _Slow:
 async def test_a_new_request_stops_the_one_still_running() -> None:
     orchestrator = _Slow()
     container = SimpleNamespace(
-        orchestrator=orchestrator, settings=SimpleNamespace(default_language="en")
+        orchestrator=orchestrator,
+        orchestrator_for=lambda _request: orchestrator,
+        settings=SimpleNamespace(default_language="en"),
     )
     hub = RequestHub(container)  # type: ignore[arg-type]
     request = ExplainRequest(screen_rect=[0, 0, 10, 10], question="why?")
@@ -41,7 +43,9 @@ async def test_a_question_mid_lesson_does_not_stop_the_lesson() -> None:
 
     orchestrator = _Slow()
     container = SimpleNamespace(
-        orchestrator=orchestrator, settings=SimpleNamespace(default_language="en")
+        orchestrator=orchestrator,
+        orchestrator_for=lambda _request: orchestrator,
+        settings=SimpleNamespace(default_language="en"),
     )
     hub = RequestHub(container)  # type: ignore[arg-type]
     lesson = hub.start(ExplainRequest(screen_rect=[0, 0, 10, 10], question="why?"))
@@ -62,7 +66,9 @@ async def test_a_question_mid_lesson_does_not_stop_the_lesson() -> None:
 async def test_closing_the_stream_stops_the_request() -> None:
     orchestrator = _Slow()
     container = SimpleNamespace(
-        orchestrator=orchestrator, settings=SimpleNamespace(default_language="en")
+        orchestrator=orchestrator,
+        orchestrator_for=lambda _request: orchestrator,
+        settings=SimpleNamespace(default_language="en"),
     )
     hub = RequestHub(container)  # type: ignore[arg-type]
     request = hub.start(ExplainRequest(screen_rect=[0, 0, 10, 10], question="why?"))

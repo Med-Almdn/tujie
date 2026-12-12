@@ -4,7 +4,7 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
-Role = Literal["router", "filler", "vision", "narrator", "planner"]
+Role = Literal["router", "filler", "vision", "narrator", "planner", "lesson"]
 
 
 @dataclass(frozen=True)

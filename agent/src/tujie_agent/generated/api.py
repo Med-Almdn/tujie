@@ -162,6 +162,10 @@ class ExplainRequest(BaseModel):
     """
     Earlier lessons in this conversation (the Study window's thread), oldest first.
     """
+    fresh: bool | None = False
+    """
+    Draw again instead of reusing a cached drawing; the new one replaces it.
+    """
 
 
 class FollowupRequest(BaseModel):

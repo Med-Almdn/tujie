@@ -7,6 +7,7 @@ import type { GlassScene } from "@shared/glass";
 import type { SelectionCaptured, Settings, StudyQuestion, UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
+import { useSelectionPlayer } from "./selection/useSelectionPlayer";
 import { AgentClient, LessonExpiredError, NotSupportedError } from "./services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
@@ -71,6 +72,19 @@ export function App() {
     audioRef.current ??= new AudioQueue(new HtmlAudioPlayer(), setSpeakingId);
     return audioRef.current;
   }, []);
+
+  // A selection is explained on Ilias's glass board, as his app does (selection/); a typed
+  // question with nothing selected gets our lesson board.
+  const selection = useSelectionPlayer({
+    client,
+    settings,
+    setSettings,
+    voiceOn: features.voiceOutput && (settings?.voiceOutput ?? true),
+  });
+  const selectionRef = useRef(selection);
+  useEffect(() => {
+    selectionRef.current = selection;
+  });
 
   /** Runs one streamed request (explain or follow-up); a newer one replaces it. */
   const runStream = useCallback(
@@ -140,6 +154,7 @@ export function App() {
   // A new selection from the hotkey: the bar asks for a question first.
   useEffect(() => {
     const unsubscribe = window.tujie.onSelection((selection) => {
+      selectionRef.current.stop();
       closeStreamRef.current?.();
       closeStreamRef.current = null;
       audioRef.current?.clear();
@@ -161,20 +176,30 @@ export function App() {
    * The answer is in the selected text's language, or the question's. */
   const explainPending = useCallback(
     (question: string | null) => {
-      const selection = pending;
-      if (!selection) return;
+      const selected = pending;
+      if (!selected) return;
       threadRef.current = null;
       setPending(null);
+      if (selected.cropPngBase64 || selected.clipboardText?.trim()) {
+        // Something is selected: Ilias's explanation, on his board over the selection.
+        closeStreamRef.current?.();
+        closeStreamRef.current = null;
+        audio().clear();
+        setBoardHidden(true);
+        dispatch({ event: "local_stopped" });
+        selectionRef.current.explain(selected, question);
+        return;
+      }
       setBoardHidden(false);
       dispatch({ event: "local_request_started" });
       void runStream((agent, onEvent) =>
         agent.explain(
           {
-            screen_rect: selection.screenRect,
-            crop_png_base64: selection.cropPngBase64,
-            screen_jpeg_base64: selection.screenJpegBase64,
-            clipboard_text: selection.clipboardText,
-            document_hint: selection.documentHint,
+            screen_rect: selected.screenRect,
+            crop_png_base64: selected.cropPngBase64,
+            screen_jpeg_base64: selected.screenJpegBase64,
+            clipboard_text: selected.clipboardText,
+            document_hint: selected.documentHint,
             question: question?.trim() || null,
             language_override: null,
           },
@@ -182,13 +207,14 @@ export function App() {
         ),
       );
     },
-    [pending, runStream],
+    [pending, runStream, audio],
   );
 
   /** A question with nothing selected: answered on its own, the board in the upper middle of
    * the screen (physical pixels, like a selection's rectangle). */
   const askAlone = useCallback(
     (question: string, study?: StudyQuestion) => {
+      selectionRef.current.stop();
       threadRef.current = study ? study.thread : null;
       const scale = window.devicePixelRatio || 1;
       const w = window.screen.width * scale;
@@ -334,6 +360,7 @@ export function App() {
       lessonSavedRef.current = `${record.id}:stopped:${record.boards.length}`;
       void lessonVoice(record.boards.map((b) => b.id)).then((voice) => window.tujie.saveLesson(record, voice));
     }
+    selectionRef.current.stop();
     closeStreamRef.current?.();
     closeStreamRef.current = null;
     asideRef.current = null;
@@ -401,6 +428,11 @@ export function App() {
     let lastKey = "";
     let lastReveal = "all";
     const timer = setInterval(() => {
+      // A selection's explanation conducts the glass itself (selection/useSelectionPlayer.ts).
+      if (selectionRef.current.active) {
+        lastKey = "";
+        return;
+      }
       const s = stateRef.current;
       const queue = audioRef.current;
       const live = queue?.now() ?? null;
@@ -541,7 +573,15 @@ export function App() {
   const voiceLevels = useCallback(() => recorderRef.current?.levels() ?? null, []);
 
   // The talk hotkey toggles recording.
-  useEffect(() => window.tujie.onVoiceToggle(() => void toggleMic()), [toggleMic]);
+  useEffect(
+    () =>
+      window.tujie.onVoiceToggle(() => {
+        // With a selection's board open, the question goes to its explanation.
+        if (selectionRef.current.active) return selectionRef.current.toggleMic();
+        void toggleMic();
+      }),
+    [toggleMic],
+  );
 
   // The interface's language is the user's choice (Settings), else the system's.
   const uiLanguage: UiLanguage = settings?.language ?? systemLanguage();

@@ -15,13 +15,20 @@ CACHE_WRITE_RATE = 1.25
 
 # model id → (CNY per million input tokens, CNY per million output tokens)
 PriceTable = Mapping[str, tuple[float, float]]
+CACHE_READ_RATE = 0.1
+CACHE_WRITE_RATE = 1.25
 
 
 class TimeoutClient:
-    """Turns a slow call into ModelTimeoutError."""
+    """Turns a slow call into ModelTimeoutError.
 
-    def __init__(self, inner: ModelClient) -> None:
+    `first_token_s`: a stream that sends no text for this long fails at once, so the fallback
+    chain moves on (a proxy that buffers a whole reply sends its first token only at the end).
+    """
+
+    def __init__(self, inner: ModelClient, first_token_s: float | None = None) -> None:
         self._inner = inner
+        self._first_token_s = first_token_s
 
     @property
     def model(self) -> str:
@@ -42,29 +49,42 @@ class TimeoutClient:
         self, messages: list[Message], *, timeout_s: float
     ) -> AsyncIterator[StreamItem]:
         """The whole stream, not each chunk, must finish within `timeout_s`."""
-        deadline = time.perf_counter() + timeout_s
+        started = time.perf_counter()
+        deadline = started + timeout_s
+        first_deadline = started + (self._first_token_s or timeout_s)
+        texted = False
         items = aiter(self._inner.stream(messages, timeout_s=timeout_s))
         while True:
-            remaining = deadline - time.perf_counter()
+            limit = deadline if texted else min(deadline, first_deadline)
             try:
-                item = await asyncio.wait_for(anext(items), timeout=max(remaining, 0.001))
+                item = await asyncio.wait_for(
+                    anext(items), timeout=max(limit - time.perf_counter(), 0.001)
+                )
             except StopAsyncIteration:
                 return
             except TimeoutError as error:
+                if not texted and limit < deadline:
+                    raise ModelTimeoutError(
+                        f"{self.model} sent no text within {self._first_token_s}s"
+                    ) from error
                 raise ModelTimeoutError(
                     f"{self.model} streamed longer than {timeout_s}s"
                 ) from error
+            texted = texted or isinstance(item, str)
             yield item
 
 
 class RetryingClient:
-    """Retries a call the provider refused or failed (`retries` more times) before giving up. A
-    timeout is not retried: the same model is likely slow again, and the fallback chain's next
-    model is the better bet for the time left."""
+    """Retries a failed call `retries` more times before giving up.
 
-    def __init__(self, inner: ModelClient, retries: int = 1) -> None:
+    With `retry_timeouts=False` only an unavailable model is retried: a model that just timed
+    out is likely to be slow again, and the next one in the chain is a faster bet.
+    """
+
+    def __init__(self, inner: ModelClient, retries: int = 1, retry_timeouts: bool = True) -> None:
         self._inner = inner
         self._retries = retries
+        self._retry_timeouts = retry_timeouts
 
     @property
     def model(self) -> str:
@@ -79,14 +99,34 @@ class RetryingClient:
                 return await self._inner.complete(
                     messages, json_output=json_output, timeout_s=timeout_s
                 )
+            except ModelTimeoutError as error:
+                if not self._retry_timeouts:
+                    raise
+                last = error
             except ModelUnavailableError as error:
                 last = error
         assert last is not None
         raise last
 
-    def stream(self, messages: list[Message], *, timeout_s: float) -> AsyncIterator[StreamItem]:
-        # A stream is not retried here: the fallback chain moves on if it fails before any text.
-        return self._inner.stream(messages, timeout_s=timeout_s)
+    async def stream(
+        self, messages: list[Message], *, timeout_s: float
+    ) -> AsyncIterator[StreamItem]:
+        """A stream that fails before its first text is retried like a call (a dropped TLS
+        connection is the common case). Once text has been sent it is never retried: the
+        caller has already shown it."""
+        for attempt in range(self._retries + 1):
+            started = False
+            try:
+                async for item in self._inner.stream(messages, timeout_s=timeout_s):
+                    started = started or isinstance(item, str)
+                    yield item
+                return
+            except ModelTimeoutError:
+                if started or not self._retry_timeouts or attempt == self._retries:
+                    raise
+            except ModelUnavailableError:
+                if started or attempt == self._retries:
+                    raise
 
 
 class CostingClient:

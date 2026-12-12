@@ -32,7 +32,7 @@ def test_every_registered_visual_is_in_the_contract_and_has_a_schema() -> None:
 
 
 def test_every_anchor_kind_in_the_contract_has_a_checker() -> None:
-    assert build_anchor_registry(90).keys() == {"quote", "cell", "lines"}
+    assert build_anchor_registry(90).keys() == {"quote", "cell", "lines", "box"}
 
 
 def test_config_only_names_known_steps(settings: Settings) -> None:
@@ -81,29 +81,55 @@ def test_roles_come_from_the_chosen_model_set(
 ) -> None:
     from tujie_agent.config import AGENT_DIR, load_settings
 
-    assert settings.models == "production"
+    assert settings.models == "gpt"  # Ilias's set for a selection: GPT-4.1 first, over OpenDev
+    assert settings.roles["filler"][0].provider == "opendev_openai"
+    # The tutor's own roles (a typed question): the plan, then boards 2+.
+    assert settings.roles["planner"][0].model == "gpt-5.4"
+    assert settings.roles["lesson"][0].model == "claude-sonnet-5-5"
     # One OpenDev account: Claude over its native API (prompt caching), the rest over OpenAI's.
-    providers = {c.provider for chain in settings.roles.values() for c in chain}
-    assert providers == {"opendev", "opendev_claude"}
-    assert {settings.providers[p].api_key_env for p in providers} == {"OPENDEV_API_KEY"}
-    assert settings.roles["filler"][0].model == "claude-sonnet-5-5"
-    assert settings.roles["filler"][0].provider == "opendev_claude"
+    assert settings.providers["opendev"].api == "anthropic"
+    assert settings.providers["opendev_openai"].api == "openai"
     monkeypatch.setenv("TUJIE_MODELS", "glm")
     glm = load_settings(AGENT_DIR / "config.yaml")
     assert {c.provider for chain in glm.roles.values() for c in chain} == {"zhipu"}
     # Each set's own limits replace the defaults; roles a set does not name keep them.
     assert glm.timeouts_s["router"] == glm.model_set_timeouts_s["glm"]["router"]
-    assert settings.timeouts_s["router"] == settings.model_set_timeouts_s["production"]["router"]
+    assert settings.timeouts_s["router"] == settings.model_set_timeouts_s["gpt"]["router"]
     assert glm.timeouts_s["narrator"] == settings.timeouts_s["narrator"]
     monkeypatch.setenv("TUJIE_MODELS", "nope")
     with pytest.raises(ValueError, match="not in model_sets"):
         load_settings(AGENT_DIR / "config.yaml")
 
 
+def test_container_env_overrides_host_ocr_and_voice(monkeypatch: pytest.MonkeyPatch) -> None:
+    from tujie_agent.config import AGENT_DIR, load_settings
+
+    default = load_settings(AGENT_DIR / "config.yaml")
+    assert (default.server.host, default.ocr.engine, default.voice.tts_engine) == (
+        "127.0.0.1",
+        "hybrid",
+        "kokoro",
+    )
+    monkeypatch.setenv("TUJIE_HOST", "0.0.0.0")
+    monkeypatch.setenv("TUJIE_OCR_ENGINE", "none")
+    monkeypatch.setenv("TUJIE_TTS_ENGINE", "bailian")
+    docker = load_settings(AGENT_DIR / "config.yaml")
+    assert (docker.server.host, docker.ocr.engine, docker.voice.tts_engine) == (
+        "0.0.0.0",
+        "none",
+        "bailian",
+    )
+    monkeypatch.setenv("TUJIE_OCR_ENGINE", "tesseract")
+    with pytest.raises(ValueError):
+        load_settings(AGENT_DIR / "config.yaml")
+
+
 def test_every_model_set_covers_every_role_and_has_prices(settings: Settings) -> None:
     for name, roles in settings.model_sets.items():
-        # planner is optional: without it a lesson is planned by the filler.
-        assert set(roles) - {"planner"} == {"router", "filler", "vision", "narrator"}, name
+        # planner and lesson are optional: without them a lesson is written by the filler.
+        assert set(roles) - {"planner", "lesson"} == {"router", "filler", "vision", "narrator"}, (
+            name
+        )
         for chain in roles.values():
             for choice in chain:
                 assert choice.provider in settings.providers, (name, choice)
@@ -117,6 +143,7 @@ def test_zhipu_model_in_env_replaces_the_marked_glm_models(
 
     monkeypatch.setenv("TUJIE_MODELS", "glm")
     monkeypatch.setenv("ZHIPU_MODEL", "glm-test-model")
+    monkeypatch.setenv("TUJIE_MODELS", "glm")
     roles = load_settings(AGENT_DIR / "config.yaml").roles
     assert roles["router"][0].model == "glm-test-model"
     assert roles["narrator"][0].model == "glm-test-model"

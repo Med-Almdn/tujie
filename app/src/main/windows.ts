@@ -1,10 +1,11 @@
 import { join } from "node:path";
 import { BrowserWindow, ipcMain, type Display } from "electron";
 import { Channels, type OverlayRect, type UiLanguage, type WindowKind } from "@shared/ipc/channels";
+import { windowIconPath } from "./appIcon";
 
 const PRELOAD = join(__dirname, "../preload/index.js");
 
-function loadPage(win: BrowserWindow, page: "index" | "overlay" | "highlighter" | "home"): Promise<void> {
+function loadPage(win: BrowserWindow, page: "index" | "overlay" | "highlighter" | "home" | "board"): Promise<void> {
   if (process.env.ELECTRON_RENDERER_URL) {
     return win.loadURL(`${process.env.ELECTRON_RENDERER_URL}/${page}.html`);
   }
@@ -37,7 +38,8 @@ export function createPanelWindow(size: { width: number; height: number }): Brow
     skipTaskbar: false,
     title: "图解 TuJie",
     backgroundColor: "#00000000",
-    webPreferences: secure("panel"),
+    // It conducts a selection's board while hidden: its clock and voice must not be throttled.
+    webPreferences: { ...secure("panel"), backgroundThrottling: false },
   });
   void loadPage(win, "index");
   win.on("close", (event) => {
@@ -77,6 +79,7 @@ export function selectRegion(
       enableLargerThanScreen: true,
       show: false,
       backgroundColor: "#000000",
+      icon: windowIconPath(),
       webPreferences: secure("overlay"),
     });
     win.setAlwaysOnTop(true, "screen-saver");
@@ -138,6 +141,7 @@ export function createHighlighterWindow(display: Display): BrowserWindow {
     enableLargerThanScreen: true,
     show: false,
     hasShadow: false,
+    icon: windowIconPath(),
     webPreferences: secure("highlighter"),
   });
   win.setIgnoreMouseEvents(true, { forward: true }); // mouse moves reach the page: board buttons
@@ -158,5 +162,40 @@ export function createExportWindow(): BrowserWindow {
     webPreferences: { ...secure("export"), backgroundThrottling: false },
   });
   void loadPage(win, "home");
+  return win;
+}
+
+/**
+ * The board: a transparent, frameless layer over the whole display, holding the highlight on
+ * the selection, the explanation card beside it and the command pill. Clicks pass through to
+ * the user's app except over the card and the pill (the board says where: Board.setInteractive).
+ * Topmost at the "screen-saver" level, so a maximised or full-screen browser cannot cover it.
+ * Shown without focus (showInactive); it takes focus only when the user clicks it, and never
+ * closes on losing it. Created once and reused, so it opens the moment the selection is made.
+ */
+export function createBoardWindow(): BrowserWindow {
+  const win = new BrowserWindow({
+    width: 480,
+    height: 320,
+    frame: false,
+    transparent: true,
+    movable: false,
+    enableLargerThanScreen: true,
+    backgroundColor: "#00000000",
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    hasShadow: false,
+    show: false,
+    title: "TuJie board",
+    icon: windowIconPath(),
+    webPreferences: { ...secure("board"), backgroundThrottling: false },
+  });
+  win.setAlwaysOnTop(true, "screen-saver");
+  win.setIgnoreMouseEvents(true, { forward: true });
+  void loadPage(win, "board");
   return win;
 }

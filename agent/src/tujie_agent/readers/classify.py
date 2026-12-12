@@ -11,11 +11,15 @@ import re
 from tujie_agent.contracts import RegionKind
 
 _CODE_KEYWORDS = re.compile(
-    r"^\s*(def |class |return\b|for |while |if |elif |else\b|import |from \S+ import|#include|"
+    # for / while / if only as code writes them ("for x in", "if (", "while x:"), not as the
+    # prose line "for different layer types" (a table caption, Dec 12) or "if we ..." does.
+    r"^\s*(def |class |return\b|for\s*\(|for \w+(, ?\w+)* in |(while|if|elif)\s*\(|"
+    r"(while|if|elif) [^\n]*:\s*$|else\b\s*[:{]|import |from \S+ import|#include|"
     r"public |private |static |void |int |float |double |char |function |const |let |var |"
     r"print\(|printf\(|System\.out|console\.log|try\b|catch\b|except\b|switch\b|case )"
 )
 _CODE_ENDINGS = re.compile(r"[:{};]\s*$|^\s*[})]")
+_STRONG_ENDINGS = re.compile(r"[{};]\s*$")
 _LATEX = re.compile(r"\\(frac|sum|int|sqrt|cdot|alpha|beta|theta|lambda|sigma|mu|pi|left|right)")
 _MATH = re.compile(r"[=^_+\-*/√∑∫≈≤≥±×÷²³]")
 _WORD = re.compile(r"[A-Za-z]{4,}|[一-鿿]")
@@ -54,10 +58,37 @@ def is_formula(text: str) -> bool:
     return maths >= 2 and words <= 3
 
 
+def has_code_tokens(lines: list[str]) -> bool:
+    """Keywords or C-style line endings: signs of code that maths and prose don't have.
+    (Indentation and a closing bracket are not enough: an equation OCR'd into pieces, a chart's
+    labels and a post's lines are indented too.)"""
+    return any(_CODE_KEYWORDS.search(line) or _STRONG_ENDINGS.search(line) for line in lines)
+
+
+_TOKEN = re.compile(r"[A-Za-z]+|\d+")
+
+
+def looks_like_ocr_equation(text: str) -> bool:
+    """An equation OCR has mangled: OCR drops '=', fractions and roots, so what is left is a
+    short line or two of mostly one-letter symbols and brackets, with few real words
+    ('Attention(Q, K, V) softmax ) V')."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    if not lines or len(lines) > 4 or len(text) > 160 or has_code_tokens(lines):
+        return False
+    if is_formula(text.strip()):
+        return True
+    tokens = _TOKEN.findall(text)
+    symbols = sum(1 for t in tokens if len(t) == 1 and t.isalpha())
+    words = len(_WORD.findall(text))
+    return symbols >= 3 and words <= 3 and any(ch in text for ch in "()[]^_=")
+
+
 def classify(text: str) -> RegionKind:
     lines = [line for line in text.splitlines() if line.strip()]
     if is_table(lines):
         return "table"
+    if not has_code_tokens(lines) and is_formula(text.strip()):
+        return "formula"  # before code: an equation's pieces can be indented like code
     if is_code(lines):
         return "code"
     if is_formula(text.strip()):

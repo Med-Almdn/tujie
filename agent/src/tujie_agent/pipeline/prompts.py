@@ -1,29 +1,68 @@
 """Prompt files (versioned, in tujie_agent/prompts/) and worked examples from the fixtures.
 
-Changing a prompt = a new file `<name>.v2.md` and switching the name in config, so the eval can
-compare v1 and v2 side by side.
+Changing a prompt = a new file `<name>.v2.md` and switching the version in config (`prompts:`),
+so the eval can compare v1 and v2 side by side. Steps ask for a prompt by its file name
+(`router.v1.md`) or by its bare name (`router`); either way the configured version is served:
+`prompts.version`, unless `prompts.pinned` names another version for that prompt.
 """
 
 from __future__ import annotations
 
 import json
+import re
+from collections.abc import Mapping
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 from tujie_agent.pipeline.errors import ConfigError
 
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "prompts"
+_VERSIONED = re.compile(r"^(?P<name>.+)\.(?P<version>v\d+)\.md$")
+
+
+def prompt_name(file_name: str) -> str:
+    """`visuals/flow.v1.md` → `visuals/flow`; a bare name is returned as it is."""
+    match = _VERSIONED.match(file_name)
+    return match.group("name") if match else file_name.removesuffix(".md")
 
 
 class PromptLibrary:
-    def __init__(self, prompt_dir: Path = PROMPT_DIR, fixtures_dir: Path | None = None) -> None:
+    def __init__(
+        self,
+        prompt_dir: Path = PROMPT_DIR,
+        fixtures_dir: Path | None = None,
+        *,
+        version: str | None = None,
+        pinned: Mapping[str, str] | None = None,
+    ) -> None:
+        """`version` None serves each file exactly as named (no version switching)."""
         self._dir = prompt_dir
         self._fixtures = fixtures_dir
+        self._version = version
+        self._pinned = dict(pinned or {})
+
+    def file_for(self, name: str) -> str:
+        """The file that serves this prompt under the configured versions."""
+        match = _VERSIONED.match(name)
+        base = prompt_name(name)
+        version = self._pinned.get(base) or self._version
+        if version is None:
+            return name if match else f"{base}.v1.md"
+        return f"{base}.{version}.md"
 
     def text(self, name: str) -> str:
-        return _read(self._dir / name)
+        return _read(self._dir / self.file_for(name))
 
     def has(self, name: str) -> bool:
+        return (self._dir / self.file_for(name)).is_file()
+
+    def exact(self, name: str) -> str:
+        """The file named, whatever `prompts.version` says: the tutor's prompts are versioned
+        by `features.lesson_prompts`, not by the selection flow's prompt set."""
+        return _read(self._dir / name)
+
+    def has_exact(self, name: str) -> bool:
         return (self._dir / name).is_file()
 
     def examples(self, visual_type: str, limit: int = 2) -> list[tuple[str, str]]:
@@ -54,5 +93,19 @@ def _examples(fixtures: Path, visual_type: str) -> list[tuple[str, str]]:
         source = json.loads((fixtures / "sources" / source_name).read_text(encoding="utf-8"))
         for key in ("source_id", "document_id", "screen_rect"):
             source.pop(key, None)
-        found.append((json.dumps(source, ensure_ascii=False), json.dumps(spec, ensure_ascii=False)))
+        found.append((json.dumps(source, ensure_ascii=False), compact_json(spec)))
     return found
+
+
+def _without_nulls(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _without_nulls(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_without_nulls(v) for v in value]
+    return value
+
+
+def compact_json(value: Any) -> str:
+    """JSON the way the filler is asked to write it: one line, no spaces, no null fields. A
+    worked example in that form shows the shape at the fewest tokens."""
+    return json.dumps(_without_nulls(value), ensure_ascii=False, separators=(",", ":"))

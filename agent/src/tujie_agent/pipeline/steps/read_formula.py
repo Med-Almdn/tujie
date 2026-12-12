@@ -2,16 +2,14 @@ from __future__ import annotations
 
 import asyncio
 import base64
-import hashlib
 
-from tujie_agent.anchors.normalize import normalize
 from tujie_agent.gateway import ModelGateway
 from tujie_agent.pipeline.context import RequestContext
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError, OcrEmptyError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.ports.models import Message
-from tujie_agent.readers import compose_text
+from tujie_agent.readers import compose_text, source_id
 
 
 def clean_latex(reply: str) -> str:
@@ -28,18 +26,34 @@ def clean_latex(reply: str) -> str:
 
 class ReadFormulaStep:
     """Only for formula regions that the clipboard and OCR could not read cleanly: the vision
-    model reads the crop into LaTeX, which then becomes the region's text."""
+    model reads the crop into LaTeX, which then becomes the region's text.
+
+    With `filler_sees_crop` there is no such call: the filler gets the selection's picture and
+    reads the equation from it itself, in the call that writes the spec (one call fewer, and
+    the OCR text, with the paper's "where ..." lines, stays the grounding truth)."""
 
     name = "read_formula"
 
-    def __init__(self, gateway: ModelGateway, prompts: PromptLibrary, max_chars: int) -> None:
+    def __init__(
+        self,
+        gateway: ModelGateway,
+        prompts: PromptLibrary,
+        max_chars: int,
+        *,
+        filler_sees_crop: bool = False,
+    ) -> None:
         self._gateway = gateway
         self._prompts = prompts
         self._max_chars = max_chars
+        self._filler_sees_crop = filler_sees_crop
 
     async def run(self, ctx: RequestContext, bus: EventBus) -> None:
         source = ctx.source
         if source is None or not ctx.crops:
+            return
+        if self._filler_sees_crop and ctx.request.crop_png_base64:
+            ctx.crops.clear()
+            ctx.notes.append("formula read by the filler from the crop (no vision call)")
             return
         # Every formula at once: each is one vision call of ~4 s, and the lesson waits for them.
         regions = [r for r in source.regions if r.id in ctx.crops]
@@ -56,8 +70,8 @@ class ReadFormulaStep:
         ctx.crops.clear()  # images are dropped as soon as they are read
         if changed:
             source.text = compose_text(source.regions, self._max_chars)
-            source.source_id = hashlib.sha256(normalize(source.text).encode()).hexdigest()
-        if not source.text.strip():
+            source.source_id = source_id(source.text, source.regions, ctx.request.crop_png_base64)
+        if not source.text.strip() and not any(r.kind == "figure" for r in source.regions):
             raise OcrEmptyError("no text found in the selection")
 
     async def _read(self, ctx: RequestContext, crop: bytes) -> str | None:

@@ -11,7 +11,7 @@ import pytest
 
 from tujie_agent.adapters.models import AnthropicMessagesClient
 from tujie_agent.config import Settings
-from tujie_agent.container import real_client_factory
+from tujie_agent.container import ProviderConnections, real_client_factory
 from tujie_agent.gateway import CostingClient
 from tujie_agent.pipeline.errors import ModelUnavailableError
 from tujie_agent.ports.models import Message, Usage
@@ -130,11 +130,11 @@ def test_a_provider_with_api_anthropic_gets_the_messages_adapter(
 ) -> None:
     monkeypatch.setenv("OPENDEV_BASE_URL", "https://proxy.test/v1")
     monkeypatch.setenv("OPENDEV_API_KEY", "k")
-    assert live_settings.providers["opendev_claude"].api == "anthropic"
-    assert live_settings.providers["opendev"].api == "openai"
-    build = real_client_factory(live_settings)
-    filler = live_settings.model_sets["production"]["filler"][0]
-    assert (filler.provider, filler.model) == ("opendev_claude", "claude-sonnet-5-5")
+    assert live_settings.providers["opendev"].api == "anthropic"
+    assert live_settings.providers["opendev_openai"].api == "openai"
+    build = real_client_factory(live_settings, ProviderConnections(live_settings))
+    filler = live_settings.model_sets["claude"]["filler"][0]
+    assert filler.provider == "opendev"
     assert isinstance(build(filler), AnthropicMessagesClient)
-    router = live_settings.model_sets["production"]["router"][0]
+    router = live_settings.model_sets["gpt"]["router"][0]  # GPT-4.1, over the OpenAI API
     assert not isinstance(build(router), AnthropicMessagesClient)

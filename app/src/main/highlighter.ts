@@ -1,5 +1,6 @@
-import { globalShortcut, screen, type BrowserWindow, type Display, type Rectangle, type WebContents } from "electron";
+import { screen, type BrowserWindow, type Display, type Rectangle, type WebContents } from "electron";
 import { keepTogether } from "@shared/board";
+import { holdEscape } from "./escapeKey";
 import type { GlassScene, GlassSceneDraw } from "@shared/glass";
 import type { InkMap } from "@shared/inkMap";
 import { Channels, type Box, type HighlightDraw, type OverlayRect } from "@shared/ipc/channels";
@@ -209,17 +210,19 @@ export class Highlighter {
   /** Esc is taken only while there is something on the glass, then given back. */
   private setEscape(wanted: boolean): void {
     if (wanted === this.escapeHeld) return;
-    if (wanted) {
-      this.escapeHeld = globalShortcut.register("Escape", () => {
-        // While drawing, Esc only ends drawing; the next Esc wipes the glass.
-        if (this.drawing) return this.setDrawing(false);
-        this.clear();
-        this.options.onEscape();
-      });
-    } else {
-      globalShortcut.unregister("Escape");
-      this.escapeHeld = false;
-    }
+    // Esc is shared with the selection's board (main/escapeKey.ts): the last one to ask has it.
+    this.escapeHeld = wanted;
+    holdEscape(
+      "glass",
+      wanted
+        ? () => {
+            // While drawing, Esc only ends drawing; the next Esc wipes the glass.
+            if (this.drawing) return this.setDrawing(false);
+            this.clear();
+            this.options.onEscape();
+          }
+        : null,
+    );
   }
 
   private windowFor(display: Display): BrowserWindow {
