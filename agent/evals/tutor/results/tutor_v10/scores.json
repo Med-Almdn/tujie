@@ -196,7 +196,7 @@
   "visual_correct": 5,
   "beyond_screen": 5,
   "voice_human": 5,
-  "pace": 4,
-  "weakest": "The lesson jumps straight into specific growth patterns and dropping constants before giving a simple, high-level definition of what Big-O actually measures."
+  "pace": 5,
+  "weakest": "The table in Board 2 shows O(1) taking exactly 1 step; it would be helpful to clarify that O(1) means a constant number of steps, not strictly one."
  }
 }

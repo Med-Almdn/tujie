@@ -10,8 +10,8 @@ Judge: gemini-3.1-pro-preview. Scores 1-5 (rubric.md).
 | visual_correct | 4.55 | 4.6 |
 | beyond_screen | 5.0 | 5.0 |
 | voice_human | 4.9 | 4.8 |
-| pace | 4.8 | 4.6 |
-| overall | 4.76 | 4.72 |
+| pace | 4.85 | 4.6 |
+| overall | 4.77 | 4.72 |
 
 | Case | depth | example | visual_value | visual_correct | beyond_screen | voice_human | pace | Weakest point |
 |---|---|---|---|---|---|---|---|---|
@@ -34,4 +34,4 @@ Judge: gemini-3.1-pro-preview. Scores 1-5 (rubric.md).
 | pythagoras | 5 | 5 | 5 | 4 | 5 | 5 | 5 | In the final board, the narration explicitly mentions the large square sitting on the hypotenuse, but this polygon is missing from the drawing. |
 | vaccine | 5 | 5 | 5 | 4 | 5 | 5 | 5 | In the final summary board, the math for the 'with memory' curve asymptotes to the same maximum height (10) as the 'no memory' curve, contradicting the narration that it reaches a higher level. |
 | winter_cold | 5 | 5 | 5 | 4 | 5 | 5 | 5 | The ray diagram in the second board is missing the line segments for the slanted rays, making it impossible to visually compare the spread of light against the direct rays. |
-| big_o | 5 | 5 | 5 | 5 | 5 | 5 | 4 | The lesson jumps straight into specific growth patterns and dropping constants before giving a simple, high-level definition of what Big-O actually measures. |
+| big_o | 5 | 5 | 5 | 5 | 5 | 5 | 5 | The table in Board 2 shows O(1) taking exactly 1 step; it would be helpful to clarify that O(1) means a constant number of steps, not strictly one. |

@@ -30,6 +30,7 @@ First decide the whole lesson in your head: its boards, in teaching order, and w
 ## How to shape the lesson
 
 Order matters: each board may use only what the boards before it taught.
+- When the learner asks what a term, notation or idea *means* ("what does X mean?", "what is X?"), board 1 opens with one plain sentence that says what X is and what it measures or does, before any pattern, rule or example. Only then the intuition.
 - Say what a term or notation is, in plain words and with one concrete picture, before any rule about it. A rule such as "drop the constants" never comes before the board that says what the thing measures.
 - A board's `plan` may point back only to what an earlier board really covers. Never have a board refer to "the last block" or "as we saw" for something that comes later in the lesson. A misconception (`mistake`) is first named on its own board, not in earlier boards, unless board 1 is built around it.
 
