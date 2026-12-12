@@ -9,7 +9,7 @@
   "time": "Time",
   "example": "Example",
   "trace": "Steps",
-  "askPlaceholder": "Ask about this…",
+  "askPlaceholder": "Ask me anything, or press Ctrl+Shift+E to select on screen…",
   "ask": "Ask",
   "mic": "Talk",
   "micStop": "Stop",

@@ -36,6 +36,8 @@ export interface ToolbarProps {
   onExplain: (question: string | null) => void;
   onCancelAsk: () => void;
   onAsk: (question: string) => void;
+  /** A question with nothing selected (no screenshot): answered on its own. */
+  onAskAlone: (question: string) => void;
   onMicToggle: () => void;
   /** Words the microphone heard, to put in the text field; `onDictationUsed` once they are there. */
   dictation: { text: string; id: number } | null;
@@ -69,16 +71,17 @@ export function Toolbar(props: ToolbarProps) {
   // Heard words after an explanation: into the follow-up field (the ask field takes them otherwise).
   const { dictation, onDictationUsed, asking } = props;
   useEffect(() => {
-    if (!dictation || asking || !hasExplanation) return;
+    if (!dictation || asking) return;
     setQuestion((current) => joinWords(current, dictation.text));
     onDictationUsed();
     window.focus();
-  }, [dictation, asking, hasExplanation, onDictationUsed]);
+  }, [dictation, asking, onDictationUsed]);
 
   const submit = () => {
     const text = question.trim();
-    if (!text || busy || !hasExplanation) return;
-    props.onAsk(text);
+    if (!text || busy) return;
+    if (hasExplanation) props.onAsk(text);
+    else props.onAskAlone(text);
     setQuestion("");
   };
 
@@ -256,7 +259,6 @@ function Middle(props: MiddleProps) {
     );
   }
   if (props.notice) return <Status tone="muted">{t(language, props.notice)}</Status>;
-  if (!props.hasExplanation) return <Status tone="muted">{t(language, "idle")}</Status>;
   const title = state.spec?.title ?? state.lesson?.title ?? "";
   return (
     <div

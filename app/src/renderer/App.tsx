@@ -598,6 +598,7 @@ export function App() {
         window.tujie.hide();
       }}
       onAsk={(question) => followup({ kind: "question", question })}
+      onAskAlone={(question) => askAlone(question)}
       onMicToggle={() => void toggleMic()}
       boardShown={!boardHidden}
       canToggleBoard={hasBoard && pending === null}
