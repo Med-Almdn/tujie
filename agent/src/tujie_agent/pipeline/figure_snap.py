@@ -100,6 +100,10 @@ class Word:
     box: Box
 
 
+# A block taken for a box that missed the named words: at least this share of the box's size.
+MISSED_SIZE = (0.15, 1.5)
+
+
 def _stem(token: str) -> str:
     return (
         token[:-1] if len(token) > 3 and token.endswith("s") and not token.endswith("ss") else token
@@ -524,6 +528,27 @@ def snap_box(
                 or (len(terms) >= 2 and only_there and not named_near and best not in bare)
             ):
                 return list(best)
+        # The model's box holds none of the words the label names, but a block on the figure
+        # does: the box missed (Dec 12, "Multi-Head: parallel attention blocks" boxed on the
+        # Linear / V K Q row under the stacked attention blocks). The block of the named word
+        # nearest the box, if it is about the size of what was boxed.
+        near = (model[0] - NEAR, model[1] - NEAR, model[2] + NEAR, model[3] + NEAR)
+        # Only for a box on the drawing (on some block): one on the caption stays where it is.
+        on_drawing = any(_area(_intersection(b, model)) > 0 for b in blocks)
+        if (
+            use_blocks
+            and on_drawing
+            and not any(w.token in terms and _holds(near, w.box) for w in words)
+        ):
+            boxed = [
+                (w, _block_of(w, blocks))
+                for w in words
+                if w.token in terms and any(_holds(b, w.box) for b in blocks)
+            ]
+            boxed = [(w, b) for w, b in boxed if MISSED_SIZE[0] <= _area(b) / model_area <= 1.5]
+            if boxed:
+                _, block = min(boxed, key=lambda wb: _gap(wb[1], model))
+                return list(block)
     letters = _letter_row(label, model, words, glyphs) if use_words else None
     if letters is not None:
         return list(letters)
@@ -616,11 +641,74 @@ def _letter_row(label: str, model: Box, words: Sequence[Word], glyphs: Sequence[
     return (x1 - WORD_PAD, y1 - WORD_PAD, x2 + WORD_PAD, y2 + WORD_PAD)
 
 
-def quote_box(quote: str, lines: Sequence[Line], blocks: Sequence[Box] = ()) -> Box | None:
+# Where a label says its part is, when the part's name is written more than once ("Linear" four
+# times on the Transformer's multi-head attention: three inputs at the bottom, one at the top).
+_FLOW_END = {"final", "last", "output", "result", "end"}
+_FLOW_START = {"input", "first", "initial", "start", "incoming"}
+_TOP = {"top", "upper", "above"}
+_BOTTOM = {"bottom", "lower", "below"}
+_LEFT = {"left", "leftmost"}
+_RIGHT = {"right", "rightmost"}
+# Words that mark a figure's inputs: where they are says which way the figure flows.
+_INPUT_MARKS = {"input", "q", "k", "v", "x"}
+
+
+def _flows_up(lines: Sequence[Line]) -> bool:
+    """Whether the figure is read bottom to top: its input words sit in its lower half."""
+    words = [w for line in lines for w in line.words]
+    if not words:
+        return False
+    top = min(w.box[1] for w in words)
+    bottom = max(w.box[3] for w in words)
+    marks = [(w.box[1] + w.box[3]) / 2 for w in words if w.token in _INPUT_MARKS]
+    return bool(marks) and sum(marks) / len(marks) > (top + bottom) / 2
+
+
+def _by_position(
+    label: str, quote: str, picks: list[list[Word]], lines: Sequence[Line]
+) -> list[list[Word]]:
+    """The equally good readings of a quote the label's own words point to ("final linear
+    projection": the top "Linear" of a figure read bottom to top); all of them when the label
+    says nothing about where."""
+    # A word of the name itself is no position ("Output Embedding" is not "the output one").
+    words = set(_tokens(label)) - set(_tokens(quote))
+    up = _flows_up(lines)
+    centre = {id(p): _center(_union([w.box for w in p])) for p in picks}
+    xs = {k: v[0] for k, v in centre.items()}
+    ys = {k: v[1] for k, v in centre.items()}
+
+    def extreme(values: dict[int, float], high: bool) -> list[list[Word]]:
+        target = max(values.values()) if high else min(values.values())
+        spread = max(values.values()) - min(values.values())
+        near = max(4.0, 0.15 * spread)
+        return [p for p in picks if abs(values[id(p)] - target) <= near]
+
+    if words & _TOP:
+        return extreme(ys, high=False)
+    if words & _BOTTOM:
+        return extreme(ys, high=True)
+    if words & _LEFT:
+        return extreme(xs, high=False)
+    if words & _RIGHT:
+        return extreme(xs, high=True)
+    if words & _FLOW_END:
+        return extreme(ys, high=not up)
+    if words & _FLOW_START:
+        return extreme(ys, high=up)
+    return picks
+
+
+def quote_box(
+    quote: str, lines: Sequence[Line], blocks: Sequence[Box] = (), label: str = ""
+) -> Box | None:
     """The box around a short quote's words where they are written together on the figure, in
     any reading order (one word above the other), or the block they label when they fill it:
     None if they are not all there, close, as the lines they are on read (a label on its own
-    line before the same words inside a longer one: an axis title before the chart's title)."""
+    line before the same words inside a longer one: an axis title before the chart's title).
+
+    A quote written more than once just as well ("Linear" on four blocks) is placed by the
+    `label`'s words ("final", "input", "top"...): one of them, or all of a row ("input
+    projections": the three at the bottom). With no such word, the first reading, as before."""
     tokens = _tokens(quote)
     if not tokens or len(tokens) > 8:
         return None
@@ -634,6 +722,7 @@ def quote_box(quote: str, lines: Sequence[Line], blocks: Sequence[Box] = ()) -> 
         options.append(found[:6])
     wanted = _squeezed(quote)
     best: tuple[tuple[int, int, float], list[Word]] | None = None
+    ties: list[tuple[tuple[int, int], list[Word]]] = []
     for combo in itertools.product(*options):
         uses = [(w.token, w.box) for w in combo]
         if len(set(uses)) < len(uses):
@@ -648,11 +737,24 @@ def quote_box(quote: str, lines: Sequence[Line], blocks: Sequence[Box] = ()) -> 
         # The closest reading: the fewest other words, then on the fewest lines (a title read
         # as one line before a block's label read over two), then the tightest.
         rank = (len(written) - len(wanted), len(ordered_lines), _diagonal(combo))
+        ties.append((rank[:2], list(combo)))
         if best is None or rank < best[0]:
             best = (rank, list(combo))
     if best is None:
         return None
     chosen = best[1]
+    # The same words written again elsewhere, read just as well: the label says which.
+    tied = [c for r, c in ties if r == best[0][:2]]
+    separate = [
+        c
+        for i, c in enumerate(tied)
+        if all(_iou(_union([w.box for w in c]), _union([w.box for w in o])) < 0.5 for o in tied[:i])
+    ]
+    if label and len(separate) > 1:
+        placed = _by_position(label, quote, separate, lines)
+        if len(placed) < len(separate):
+            # One part, or a row of them ("input projections"): all of the row.
+            return _union([w.box for c in placed for w in c])
     height = max(w.box[3] - w.box[1] for w in chosen)
     ordered = sorted(chosen, key=lambda w: (w.box[1], w.box[0]))
     for a, b in itertools.pairwise(ordered):
@@ -744,7 +846,8 @@ def snap_figure_boxes(
         elif isinstance(anchor, QuoteAnchor):
             # Box the label where it is written: the quote's words in reading order may be
             # words of two blocks ("Output", "Embedding" read across two columns).
-            found = quote_box(anchor.quote, by_line, shapes.blocks)
+            label = e.label + (" " + e.term_en if e.term_en else "")
+            found = quote_box(anchor.quote, by_line, shapes.blocks, label)
             region = on_figure(found) if found is not None else None
             if found is not None and region is not None:
                 new_box = fitted(found, region)

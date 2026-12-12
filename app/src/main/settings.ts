@@ -8,11 +8,20 @@ export const DEFAULT_MODEL: ModelSettings = {
   mode: "default",
   provider: PROVIDERS[0]!.id,
   baseUrl: PROVIDERS[0]!.baseUrl,
-  textModel: PROVIDERS[0]!.textModel,
-  visionModel: PROVIDERS[0]!.visionModel,
+  textModel: "",
   localUrl: LOCAL_SERVERS[0].baseUrl,
   localModel: LOCAL_SERVERS[0].example,
 };
+
+/** Model names older versions filled in when a provider was picked. */
+const PREFILLED_MODELS = new Set([
+  "gpt-4o-mini",
+  "deepseek-chat",
+  "moonshot-v1-8k",
+  "anthropic/claude-sonnet-4.5",
+  "qwen-plus",
+  "glm-4-plus",
+]);
 
 type Stored = Omit<Settings, "apiKey"> & { apiKeyEncrypted: string | null };
 
@@ -37,7 +46,15 @@ export class SettingsStore {
 
   constructor() {
     const read = this.read();
-    this.stored = { ...DEFAULTS, ...read, model: { ...DEFAULT_MODEL, ...(read.model ?? {}) } };
+    const model = { ...DEFAULT_MODEL, ...(read.model ?? {}) };
+    // A preset that was removed (DashScope, Zhipu): back to the default preset's address.
+    if (!PROVIDERS.some((p) => p.id === model.provider)) {
+      model.provider = DEFAULT_MODEL.provider;
+      model.baseUrl = DEFAULT_MODEL.baseUrl;
+    }
+    // The model box starts empty: a name the app used to fill in for a preset is cleared.
+    if (PREFILLED_MODELS.has(model.textModel)) model.textModel = "";
+    this.stored = { ...DEFAULTS, ...read, model };
   }
 
   get(): Settings {
@@ -117,7 +134,7 @@ export function pick(patch: Partial<Omit<Settings, "apiKey">>): Partial<Stored> 
   if (model && typeof model === "object") {
     const m: Partial<ModelSettings> = {};
     if (model.mode === "default" || model.mode === "cloud" || model.mode === "local") m.mode = model.mode;
-    for (const key of ["provider", "baseUrl", "textModel", "visionModel", "localUrl", "localModel"] as const) {
+    for (const key of ["provider", "baseUrl", "textModel", "localUrl", "localModel"] as const) {
       const value = text(model[key]);
       if (value !== undefined) m[key] = value;
     }

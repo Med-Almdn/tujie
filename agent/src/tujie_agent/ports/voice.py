@@ -37,7 +37,7 @@ class SpeechClip:
     mime_type: str
     duration_ms: int
     words: tuple[SpokenWord, ...] = ()
-    """Word timings: reported by the engine (Windows and Edge voices) or estimated (Qwen)."""
+    """Word timings: reported by the engine (Windows and Edge voices) or estimated (gateway)."""
     engine: str = ""
     """Which engine of the voice chain spoke it, for the trace."""
 

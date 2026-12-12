@@ -322,11 +322,11 @@ async def test_warming_opens_each_keyed_provider_once_and_never_fails(
         seen.append(request)
         return httpx.Response(200, json={"data": []})
 
-    monkeypatch.setenv("ZHIPU_API_KEY", "test-key")
+    monkeypatch.setenv("OPENDEV_API_KEY", "test-key")
     connections = ProviderConnections(live_settings, httpx.MockTransport(handler))
-    assert connections.used() == ["zhipu"]  # the glm model set: one provider for every role
+    assert connections.used() == ["opendev_openai"]  # the test set: one provider for every role
     result = await connections.warm()
-    assert result["zhipu"].endswith(" ms")
+    assert result["opendev_openai"].endswith(" ms")
     [request] = seen
     assert request.method == "GET" and request.url.path.endswith("/models")
     assert request.headers["Authorization"] == "Bearer test-key"
@@ -335,9 +335,9 @@ async def test_warming_opens_each_keyed_provider_once_and_never_fails(
         raise httpx.ConnectError("offline")
 
     offline = ProviderConnections(live_settings, httpx.MockTransport(broken))
-    assert (await offline.warm())["zhipu"] == "failed (ConnectError)"
-    monkeypatch.setenv("ZHIPU_API_KEY", "")
-    assert (await connections.warm())["zhipu"] == "no key"
+    assert (await offline.warm())["opendev_openai"] == "failed (ConnectError)"
+    monkeypatch.setenv("OPENDEV_API_KEY", "")
+    assert (await connections.warm())["opendev_openai"] == "no key"
     assert len(seen) == 1
     await connections.aclose()
     await offline.aclose()
@@ -353,7 +353,7 @@ async def test_every_model_of_a_provider_shares_one_http_client(
         reply = {"choices": [{"message": {"content": "{}"}}], "usage": {}}
         return httpx.Response(200, json=reply)
 
-    monkeypatch.setenv("ZHIPU_API_KEY", "test-key")
+    monkeypatch.setenv("OPENDEV_API_KEY", "test-key")
     connections = ProviderConnections(live_settings, httpx.MockTransport(handler))
     build = real_client_factory(live_settings, connections)
     router = build(live_settings.roles["router"][0])
@@ -362,7 +362,7 @@ async def test_every_model_of_a_provider_shares_one_http_client(
     await router.complete(hello, json_output=True, timeout_s=1)
     await filler.complete(hello, json_output=True, timeout_s=1)
     assert len(paths) == 2 and all(p.endswith("/chat/completions") for p in paths)
-    assert connections.client("zhipu") is connections.client("zhipu")
+    assert connections.client("opendev_openai") is connections.client("opendev_openai")
     await connections.aclose()
 
 
@@ -392,7 +392,7 @@ async def test_fixed_prompt_parts_come_first_and_are_byte_stable_for_prompt_cach
 def test_the_agent_starts_and_warms_without_any_key(
     live_settings: Settings, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("ZHIPU_API_KEY", "")
+    monkeypatch.setenv("OPENDEV_API_KEY", "")
     container = build_container(live_settings, adapters=Adapters())
     assert container.connections is not None
     with TestClient(create_app(container, "t")) as client:

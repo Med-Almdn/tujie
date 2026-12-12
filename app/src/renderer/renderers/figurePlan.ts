@@ -65,6 +65,9 @@ export interface FigurePlanInput {
   noteWidth: number;
   /** What notes must keep off besides the figure (the board's card and toolbar). */
   obstacles?: Rect[];
+  /** The page's text and pictures around the figure (from the screenshot): notes keep off them
+   * too, without the extra margin obstacles get. */
+  text?: Rect[];
 }
 
 const GAP = 14;
@@ -424,7 +427,8 @@ function layoutOutside(items: Pending[], frame: Rect, bounds: Rect, taken: Rect[
 
 export function planFigure(input: FigurePlanInput): FigurePlan {
   const { frame, bounds, fontSize, noteWidth } = input;
-  const obstacles = (input.obstacles ?? []).map((o) => inflate(o, NOTE_GAP));
+  const text = input.text ?? [];
+  const obstacles = [...(input.obstacles ?? []).map((o) => inflate(o, NOTE_GAP)), ...text];
   const whole = area(frame);
   const parts = input.parts.map((p) => ({ ...p, box: p.box && area(p.box) < whole * WHOLE ? p.box : null }));
   const partBoxes = parts.flatMap((p) => (p.box ? [p.box] : []));
@@ -445,9 +449,39 @@ export function planFigure(input: FigurePlanInput): FigurePlan {
     const blocked = [inflate(frame, GAP - 2), ...taken.map((t) => inflate(t, 8))];
     const below = slide(at(bottom(frame) + GAP), "y", 1, blocked, bounds);
     const above = below ? null : slide(at(frame.y - GAP - size.height), "y", -1, blocked, bounds);
-    const pick = below ?? above;
-    const rect = pick ?? at(bottom(frame) - size.height - 10);
-    takeaway = { id: input.takeaway.id, ...rect, lines: size.lines, inside: !pick };
+    let pick: Rect | null = below ?? above;
+    let lines = size.lines;
+    if (!pick) {
+      // No row above or below (the page's text is there): the free spot nearest the figure, the
+      // takeaway wrapped narrower (a margin of the screen, a blank part of the page).
+      const narrow = measure(input.takeaway.label, fontSize * 1.08, Math.min(maxWidth, 320));
+      let best: { rect: Rect; d: number } | null = null;
+      for (let y = bounds.y; y <= bottom(bounds) - narrow.height; y += 12)
+        for (let x = bounds.x; x <= right(bounds) - narrow.width; x += 16) {
+          const r = { x, y, width: narrow.width, height: narrow.height };
+          if (blocked.some((b) => overlaps(b, r))) continue;
+          const d = gapBetween(r, frame);
+          if (!best || d < best.d) best = { rect: r, d };
+        }
+      if (best) {
+        pick = best.rect;
+        lines = narrow.lines;
+      }
+    }
+    let rect = pick;
+    if (!rect) {
+      // Nowhere free: on the figure, where it hides the least of what is written and drawn.
+      let best: { rect: Rect; cost: number } | null = null;
+      for (let y = frame.y + 6; y <= bottom(frame) - size.height - 6; y += 10)
+        for (let x = frame.x + 6; x <= right(frame) - size.width - 6; x += 16) {
+          const r = { x, y, width: size.width, height: size.height };
+          const hidden = text.reduce((sum, t) => sum + overlap(t, r), 0) + partBoxes.reduce((sum, b) => sum + overlap(b, r) * 2, 0);
+          const cost = hidden + (bottom(frame) - bottom(r)) * 0.5; // the lower edge, all else equal
+          if (!best || cost < best.cost) best = { rect: r, cost };
+        }
+      rect = best?.rect ?? at(bottom(frame) - size.height - 10);
+    }
+    takeaway = { id: input.takeaway.id, ...rect, lines, inside: !pick };
     taken.push(inflate(rect, 6));
   }
 
@@ -467,6 +501,8 @@ export function planFigure(input: FigurePlanInput): FigurePlan {
         if (!inside(r, bounds)) continue;
         let score = 0;
         if (taken.some((t) => overlap(t, r) > 0)) score += 1e7;
+        // Over the page's text costs by how much of it is covered.
+        score += (text.reduce((sum, t) => sum + overlap(t, r), 0) / area(r)) * 5e5;
         if (part.box && overlap(inflate(part.box, 2), r) > 0) score += 1e6;
         if (overlap(frame, r) > 0) {
           score += 1e5 + (overlap(frame, r) / area(r)) * 150;
@@ -492,5 +528,81 @@ export function planFigure(input: FigurePlanInput): FigurePlan {
       marks: part.marks ?? [],
     });
   }
+  uncross(callouts, parts, bounds, [...taken]);
   return { callouts, takeaway };
+}
+
+type Point = { x: number; y: number };
+
+/** Whether segments a→b and c→d cross (touching ends do not count). */
+function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
+  const side = (p: Point, q: Point, r: Point) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  const d1 = side(c, d, a);
+  const d2 = side(c, d, b);
+  const d3 = side(a, b, c);
+  const d4 = side(a, b, d);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+}
+
+function arrowLine(note: Rect, box: Rect): [Point, Point] {
+  return [nearest(note, centre(box)), nearest(box, centre(note))];
+}
+
+/**
+ * Two notes whose arrows cross trade places (each keeps its size; a left-column note keeps its
+ * right edge on the figure's side), when both still fit where the other was and stay off
+ * everything else. Repeated until no swap helps.
+ */
+function uncross(callouts: PlacedCallout[], parts: { box: Rect | null }[], bounds: Rect, taken: Rect[]): void {
+  const noteRect = (c: PlacedCallout): Rect => ({ x: c.note.x, y: c.note.y, width: c.note.width, height: c.note.height });
+  const crossings = () => {
+    let n = 0;
+    for (let i = 0; i < callouts.length; i++)
+      for (let j = i + 1; j < callouts.length; j++) {
+        const a = callouts[i]!;
+        const b = callouts[j]!;
+        if (!a.box || !b.box) continue;
+        const [p, q] = arrowLine(noteRect(a), a.box);
+        const [r, s] = arrowLine(noteRect(b), b.box);
+        if (segmentsCross(p, q, r, s)) n++;
+      }
+    return n;
+  };
+  for (let round = 0; round < 12; round++) {
+    const before = crossings();
+    if (before === 0) return;
+    let swapped = false;
+    for (let i = 0; i < callouts.length && !swapped; i++)
+      for (let j = i + 1; j < callouts.length && !swapped; j++) {
+        const a = callouts[i]!;
+        const b = callouts[j]!;
+        if (!a.box || !b.box) continue;
+        const ra = noteRect(a);
+        const rb = noteRect(b);
+        const [p, q] = arrowLine(ra, a.box);
+        const [r, s] = arrowLine(rb, b.box);
+        if (!segmentsCross(p, q, r, s)) continue;
+        // Each takes the other's spot, anchored on the side facing the figure.
+        const moveTo = (me: Rect, spot: Rect): Rect => {
+          const leftOf = spot.x + spot.width <= (a.box!.x + b.box!.x) / 2;
+          return { x: leftOf ? spot.x + spot.width - me.width : spot.x, y: spot.y, width: me.width, height: me.height };
+        };
+        const na = moveTo(ra, rb);
+        const nb = moveTo(rb, ra);
+        const others = [
+          ...taken.filter((t) => !(overlap(t, inflate(ra, 4)) === area(inflate(ra, 4)) || overlap(t, inflate(rb, 4)) === area(inflate(rb, 4)))),
+          ...parts.flatMap((part) => (part.box && part.box !== a.box && part.box !== b.box ? [part.box] : [])),
+        ];
+        const fits = (r1: Rect) => inside(r1, bounds) && !others.some((o) => overlaps(o, r1) && !inside(o, inflate(ra, 5)) && !inside(o, inflate(rb, 5)));
+        if (overlaps(na, nb) || !fits(na) || !fits(nb)) continue;
+        const save = [a.note, b.note, a.arrow, b.arrow];
+        a.note = { ...a.note, ...na };
+        b.note = { ...b.note, ...nb };
+        a.arrow = arrowBetween(na, a.box);
+        b.arrow = arrowBetween(nb, b.box);
+        if (crossings() < before) swapped = true;
+        else [a.note, b.note, a.arrow, b.arrow] = save as [PlacedText, PlacedText, PlacedCallout["arrow"], PlacedCallout["arrow"]];
+      }
+    if (!swapped) return;
+  }
 }

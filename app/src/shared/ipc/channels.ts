@@ -39,8 +39,6 @@ export interface ModelSettings {
   provider: string;
   baseUrl: string;
   textModel: string;
-  /** Optional: reads charts, formulas and the page around the selection. */
-  visionModel: string;
   localUrl: string;
   localModel: string;
 }
@@ -193,6 +191,9 @@ export const Channels = {
   quizGrade: "study:grade", // home → main (invoke: own words graded by the agent)
   studyAsk: "study:ask", // home → main (a follow-up to a saved lesson: its file and the question)
   studyQuestion: "study:question", // main → panel (StudyQuestion: teach it)
+  homeAsk: "home:ask", // home → main (a new question typed on the Home page)
+  homeExplain: "home:explain", // home → main (select something on screen to explain)
+  askQuestion: "panel:ask-question", // main → panel (a new question to teach, from Home)
   lessonExport: "history:export", // home → main (invoke: save a board as PNG or the lesson as PDF)
   exportShow: "export:show", // main → export window (draw this board of this lesson)
   exportReady: "export:ready", // export window → main (drawn: capture it now)
@@ -213,6 +214,8 @@ export const Channels = {
   homeSection: "home:section", // main → home (which section to show)
   homeClose: "home:close", // home → main
   homeMinimize: "home:minimize", // home → main
+  homeMaximize: "home:maximize", // home → main (maximise, or restore when maximised)
+  homeMaximized: "home:maximized", // main → home (boolean: the window is maximised)
   // overlay
   overlayInit: "overlay:init", // main → overlay
   overlayDone: "overlay:done", // overlay → main
@@ -220,6 +223,7 @@ export const Channels = {
   highlightDraw: "highlight:draw", // main → highlighter
   // the glass board
   boardOpen: "board:open", // panel → main (open the board over this selection, physical px)
+  boardShown: "board:shown", // panel → main (the bar's board button: put the board away / back)
   boardInit: "board:init", // main → board
   boardBounds: "board:bounds", // main → board (it was moved)
   boardContent: "board:content", // panel → main → board
@@ -255,6 +259,8 @@ export interface PanelBridge {
   onBoardToggle(callback: () => void): () => void;
   /** A follow-up asked in the Study window. */
   onStudyQuestion(callback: (question: StudyQuestion) => void): () => void;
+  /** A new question typed on the Home page: taught like one typed in the bar. */
+  onAskQuestion(callback: (question: string) => void): () => void;
   /** The toolbar's window height (CSS px): it grows upward when its details open. */
   resize(height: number): void;
   /** Each returns an unsubscribe function. */
@@ -266,6 +272,8 @@ export interface PanelBridge {
   onGlassCleared(callback: () => void): () => void;
   /** Opens the selection's board over this rectangle (physical px). */
   openBoard(screenRect: [number, number, number, number]): void;
+  /** The bar's board button and close: false puts the selection's board away, true brings it back. */
+  showBoard(shown: boolean): void;
   /** The board draws what the panel knows; these stream it there (ignored while it is closed). */
   sendBoardContent(content: BoardContent): void;
   sendBoardClock(clock: BoardClock): void;
@@ -286,7 +294,7 @@ export interface BoardBridge {
   setInteractive(on: boolean): void;
 }
 
-export type HomeSection = "history" | "settings";
+export type HomeSection = "home" | "history" | "settings";
 
 /** `window.tujieExport` in the hidden window that draws boards for export. */
 export interface ExportBridge {
@@ -314,6 +322,10 @@ export interface HomeBridge {
   readLessonVoice(file: string, boardId: string): Promise<Uint8Array | null>;
   /** Asks a follow-up to the saved lesson `file`: taught on the screen, knowing its thread. */
   askInThread(file: string, question: string): void;
+  /** A new question from the Home page: taught on the screen (the Home window steps aside). */
+  ask(question: string): void;
+  /** Starts a selection on screen, as the explain hotkey does. */
+  explainOnScreen(): void;
   /** Saves board `index` of the saved lesson as a PNG, or the whole lesson as a PDF, where the
    * user picks; the path saved to, or null (cancelled or failed). */
   exportLesson(file: string, format: "png" | "pdf", index: number): Promise<string | null>;
@@ -322,6 +334,9 @@ export interface HomeBridge {
   chooseHistoryDir(): Promise<Settings>;
   close(): void;
   minimize(): void;
+  /** Maximises the window, or restores it when it is maximised. */
+  toggleMaximize(): void;
+  onMaximized(callback: (maximized: boolean) => void): () => void;
   onSettingsChanged(callback: (settings: Settings) => void): () => void;
   onHistoryChanged(callback: () => void): () => void;
   /** The section to show (the bar's button opens Settings; the tray can open History). */

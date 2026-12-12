@@ -125,14 +125,14 @@ class OcrSettings(_Strict):
 
 
 class VoiceSettings(_Strict):
-    tts_engine: Literal["kokoro", "qwen", "gateway", "windows", "bailian", "none"] = "windows"
+    tts_engine: Literal["kokoro", "gateway", "windows", "none"] = "windows"
     """kokoro: Kokoro on this computer (natural, offline, free; the Windows voices back it up).
     gateway: `gateway_tts_model` over the provider's `/audio/speech` (natural voices; word
     timings estimated), the Windows voices when it fails. windows: the voices installed in
-    Windows, free and local, with word timings. bailian: CosyVoice (needs the provider's key)."""
+    Windows, free and local, with word timings."""
     gateway_tts_model: str = "qwen3-tts-flash"
     tts_provider: str | None = None
-    """The provider whose key speaks (qwen, gateway, bailian); `provider` when unset."""
+    """The provider whose key speaks (gateway); `provider` when unset."""
     gateway_voices: dict[Literal["zh", "en"], str] = {"zh": "Cherry", "en": "Katerina"}
     windows_voices: dict[Literal["zh", "en"], str] = {
         "zh": "Microsoft Huihui",
@@ -141,12 +141,12 @@ class VoiceSettings(_Strict):
     """A voice's display name, or the start of it; the first voice of the language otherwise."""
     windows_rate: float = 1.0
     """Speaking rate of the Windows voices (0.5-6.0; 1.0 is normal)."""
-    provider: str = "bailian"
-    asr_model: str = "qwen3-asr-flash"
-    asr_api: Literal["local", "chat", "transcriptions"] = "chat"
-    """local: SenseVoice on this computer (no key, offline; the cloud one below backs it up when
-    a key is set). chat: audio in a chat request (Qwen ASR). transcriptions: the OpenAI
-    `/audio/transcriptions` endpoint (whisper-1 and the like)."""
+    provider: str = "opendev"
+    asr_model: str = "whisper-1"
+    asr_api: Literal["local", "transcriptions"] = "local"
+    """local: SenseVoice on this computer (no key, offline; the provider's transcription endpoint
+    backs it up when a key is set). transcriptions: the OpenAI `/audio/transcriptions` endpoint
+    only (whisper-1 and the like)."""
     sensevoice_dir: str = "~/.tujie/models/sense-voice"
     """Where scripts/download_sensevoice.py put SenseVoice-Small (`asr_api: local`)."""
     asr_threads: int = 4
@@ -157,9 +157,6 @@ class VoiceSettings(_Strict):
     """Kokoro speaker ids: 47 = zf_xiaoxiao, 3 = af_heart (see the model's voice list)."""
     kokoro_speed: float = 1.0
     kokoro_threads: int = 4
-    tts_model: str = "cosyvoice-v2"
-    voices: dict[Literal["zh", "en"], str] = {"zh": "longxiaochun_v2", "en": "longxiaochun_v2"}
-    sample_rate: int = 22050
     tts_timeout_s: float = 10.0
     asr_timeout_s: float = 15.0
     tts_cny_per_10k_chars: float = 0.0
@@ -199,7 +196,7 @@ class ModelChoice(_Strict):
     provider: str
     model: str
     model_env: str | None = None
-    """Env variable (e.g. ZHIPU_MODEL in .env) that, when set and non-empty, replaces `model`."""
+    """Env variable (set in .env) that, when set and non-empty, replaces `model`."""
     vision: bool = False
     """The model can see images. Images are only ever sent to models marked so."""
 

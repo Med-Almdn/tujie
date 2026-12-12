@@ -28,7 +28,7 @@ from typing import Any
 AGENT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AGENT / "src"))
 
-from tujie_agent.adapters.voice.dashscope import pcm_to_wav  # noqa: E402
+from tujie_agent.adapters.voice.audio import pcm_to_wav  # noqa: E402
 from tujie_agent.config import AGENT_DIR, ModelChoice, Settings, load_settings  # noqa: E402
 from tujie_agent.container import Adapters, build_container  # noqa: E402
 from tujie_agent.contracts import DoneEvent, ExplainRequest, Language, Spec  # noqa: E402

@@ -89,13 +89,12 @@ def test_roles_come_from_the_chosen_model_set(
     # One OpenDev account: Claude over its native API (prompt caching), the rest over OpenAI's.
     assert settings.providers["opendev"].api == "anthropic"
     assert settings.providers["opendev_openai"].api == "openai"
-    monkeypatch.setenv("TUJIE_MODELS", "glm")
-    glm = load_settings(AGENT_DIR / "config.yaml")
-    assert {c.provider for chain in glm.roles.values() for c in chain} == {"zhipu"}
+    # One key for the whole app: every model of every set goes through OpenDev.
+    providers = {c.provider for r in settings.model_sets.values() for ch in r.values() for c in ch}
+    assert providers <= {"opendev", "opendev_openai"}
     # Each set's own limits replace the defaults; roles a set does not name keep them.
-    assert glm.timeouts_s["router"] == glm.model_set_timeouts_s["glm"]["router"]
     assert settings.timeouts_s["router"] == settings.model_set_timeouts_s["gpt"]["router"]
-    assert glm.timeouts_s["narrator"] == settings.timeouts_s["narrator"]
+    assert "narrator" not in settings.model_set_timeouts_s["gpt"]
     monkeypatch.setenv("TUJIE_MODELS", "nope")
     with pytest.raises(ValueError, match="not in model_sets"):
         load_settings(AGENT_DIR / "config.yaml")
@@ -112,12 +111,12 @@ def test_container_env_overrides_host_ocr_and_voice(monkeypatch: pytest.MonkeyPa
     )
     monkeypatch.setenv("TUJIE_HOST", "0.0.0.0")
     monkeypatch.setenv("TUJIE_OCR_ENGINE", "none")
-    monkeypatch.setenv("TUJIE_TTS_ENGINE", "bailian")
+    monkeypatch.setenv("TUJIE_TTS_ENGINE", "windows")
     docker = load_settings(AGENT_DIR / "config.yaml")
     assert (docker.server.host, docker.ocr.engine, docker.voice.tts_engine) == (
         "0.0.0.0",
         "none",
-        "bailian",
+        "windows",
     )
     monkeypatch.setenv("TUJIE_OCR_ENGINE", "tesseract")
     with pytest.raises(ValueError):
@@ -136,27 +135,11 @@ def test_every_model_set_covers_every_role_and_has_prices(settings: Settings) ->
                 assert choice.model in settings.prices_cny_per_million, (name, choice.model)
 
 
-def test_zhipu_model_in_env_replaces_the_marked_glm_models(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    from tujie_agent.config import AGENT_DIR, load_settings
+def test_a_model_env_variable_replaces_the_marked_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    from tests.conftest import SPLIT_SET, load_with_set
 
-    monkeypatch.setenv("TUJIE_MODELS", "glm")
-    monkeypatch.setenv("ZHIPU_MODEL", "glm-test-model")
-    monkeypatch.setenv("TUJIE_MODELS", "glm")
-    roles = load_settings(AGENT_DIR / "config.yaml").roles
-    assert roles["router"][0].model == "glm-test-model"
-    assert roles["narrator"][0].model == "glm-test-model"
-    assert [c.model for c in roles["filler"]] == ["glm-test-model", "glm-4-flash"]
-    assert roles["vision"][0].model == "glm-4v-flash"
-
-
-def test_zhipu_base_url_in_env_overrides_the_default(
-    settings: Settings, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    from tujie_agent.container import _provider_url_and_key
-
-    monkeypatch.setenv("ZHIPU_API_KEY", "k")
-    assert _provider_url_and_key(settings, "zhipu")[0] == "https://open.bigmodel.cn/api/paas/v4"
-    monkeypatch.setenv("ZHIPU_BASE_URL", "https://example.test/v4")
-    assert _provider_url_and_key(settings, "zhipu")[0] == "https://example.test/v4"
+    router = {**SPLIT_SET["router"][0], "model_env": "TUJIE_TEST_MODEL"}
+    monkeypatch.setenv("TUJIE_TEST_MODEL", "env-model")
+    roles = load_with_set({**SPLIT_SET, "router": [router]}).roles
+    assert roles["router"][0].model == "env-model"
+    assert roles["narrator"][0].model == "test-flash"  # not marked: unchanged

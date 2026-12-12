@@ -109,3 +109,24 @@ describe("the connector and the pill", () => {
     expect(area.y + area.height).toBeLessThan(pill.y);
   });
 });
+
+describe("dockCardOnPage", () => {
+  it("puts the card where it hides the least of the page", async () => {
+    const { dockCardOnPage } = await import("@shared/glassBoard");
+    const work = { x: 0, y: 0, width: 1900, height: 900 };
+    const sel = { x: 990, y: 260, width: 290, height: 370 };
+    const want = { width: 600, height: 300 };
+    // Another figure and text fill the left of the selection; the right is blank.
+    const busyLeft = (r: { x: number; width: number }) => (r.x + r.width <= 970 ? 0.9 : 0);
+    const plain = dockCard(sel, want, work);
+    const onPage = dockCardOnPage(sel, want, work, busyLeft);
+    // The right is 14 px short of the card's width: the plain rule sends it left, over the other
+    // figure (the screenshot of Dec 12); on the page it goes right, a little narrower.
+    expect(plain.side).toBe("left");
+    expect(onPage.side).toBe("right");
+    expect(busyLeft(onPage.rect)).toBe(0);
+    // With the right busy instead, it moves left.
+    const busyRight = (r: { x: number }) => (r.x >= 1290 ? 0.9 : 0);
+    expect(dockCardOnPage(sel, want, work, busyRight).side).not.toBe("right");
+  });
+});

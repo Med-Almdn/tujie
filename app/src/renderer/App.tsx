@@ -242,6 +242,8 @@ export function App() {
   );
   // A follow-up asked in the Study window (History): taught here, as part of its thread.
   useEffect(() => window.tujie.onStudyQuestion((study) => askAlone(study.question, study)), [askAlone]);
+  // A new question typed on the Home page.
+  useEffect(() => window.tujie.onAskQuestion((question) => askAlone(question)), [askAlone]);
 
   // A recorded demo's clips come with it (blob URLs); a live run's are fetched from the agent.
   const demoClipsRef = useRef<string[]>([]);
@@ -556,7 +558,7 @@ export function App() {
       const text = result.text.trim();
       if (!text) return setNotice("voiceNothingHeard");
       // Nothing selected and nothing explained yet: the question is answered on its own.
-      if (!pendingRef.current && !stateRef.current.requestId) return askAlone(text);
+      if (!pendingRef.current && !stateRef.current.requestId && !selectionRef.current.active) return askAlone(text);
       // Otherwise the words go into the bar's text field, to check (or fix) and send with Enter.
       setDictation({ text, id: Date.now() });
     } catch (error) {
@@ -575,11 +577,7 @@ export function App() {
   // The talk hotkey toggles recording.
   useEffect(
     () =>
-      window.tujie.onVoiceToggle(() => {
-        // With a selection's board open, the question goes to its explanation.
-        if (selectionRef.current.active) return selectionRef.current.toggleMic();
-        void toggleMic();
-      }),
+      window.tujie.onVoiceToggle(() => void toggleMic()),
     [toggleMic],
   );
 
@@ -628,9 +626,16 @@ export function App() {
 
   if (!settings) return null;
 
+  // A selection's explanation is the bar's subject while it is on: its title ("Ask about …"),
+  // its progress and its errors; what is asked in the bar follows up on it.
+  const view = selection.view;
+  const barState: typeof state = selection.active
+    ? { ...state, status: view.status, visualType: view.visualType, spec: view.spec, error: view.error, requestId: view.requestId, lesson: null }
+    : state;
+
   return (
     <Toolbar
-      state={state}
+      state={barState}
       uiLanguage={uiLanguage}
       features={features}
       voiceOutput={settings.voiceOutput}
@@ -646,18 +651,19 @@ export function App() {
         setPending(null);
         window.tujie.hide();
       }}
-      onAsk={(question) => followup({ kind: "question", question })}
-      onAskAlone={(question) => askAlone(question)}
+      onAsk={(question) => (selection.active ? selection.ask(question) : followup({ kind: "question", question }))}
+      onAskAlone={(question) => (selection.active ? selection.ask(question) : askAlone(question))}
       onMicToggle={() => void toggleMic()}
-      boardShown={!boardHidden}
-      canToggleBoard={hasBoard && pending === null}
+      boardShown={selection.active ? selection.boardShown : !boardHidden}
+      canToggleBoard={(selection.active || hasBoard) && pending === null}
       onToggleBoard={() => {
+        if (selection.active) return selection.toggleBoard();
         if (!boardHidden) audio().clear();
         else wholeRef.current = true;
         setBoardHidden(!boardHidden);
       }}
       onToggleVoice={() => void window.tujie.setSettings({ voiceOutput: !settings.voiceOutput }).then(setSettings)}
-      onOpenHome={() => window.tujie.openHome("settings")}
+      onOpenHome={() => window.tujie.openHome("home")}
       drawing={drawing}
       onToggleDraw={() => window.tujie.setDrawing(!drawing, t(uiLanguage, "drawDone"))}
       onHide={() => {

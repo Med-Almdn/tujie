@@ -28,3 +28,16 @@ export function threadOrder(entries: HistoryEntry[]): ListedEntry[] {
   });
   return listed.sort((a, b) => b[0]!.latest.localeCompare(a[0]!.latest)).flat();
 }
+
+/** The newest explanation of each title (the same question asked again is listed once). */
+export function latestByTitle(entries: HistoryEntry[]): HistoryEntry[] {
+  const seen = new Set<string>();
+  return [...entries]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .filter((entry) => {
+      const key = entry.title.trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}

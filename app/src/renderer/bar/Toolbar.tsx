@@ -191,8 +191,8 @@ export function Toolbar(props: ToolbarProps) {
               <Icon name="pen" />
             </IconButton>
           ) : null}
-          <IconButton label={t(language, "homeSettings")} onClick={props.onOpenHome}>
-            <Icon name="gear" />
+          <IconButton label={t(language, "homeOpen")} onClick={props.onOpenHome}>
+            <Icon name="home" />
           </IconButton>
           <IconButton label={t(language, "hide")} onClick={props.onHide}>
             <Icon name="close" size={16} />

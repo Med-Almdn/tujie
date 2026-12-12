@@ -1,6 +1,6 @@
 """Ports: the interfaces the core depends on. Vendors live behind these, in tujie_agent.adapters.
 
-Swapping a vendor (Claude → Qwen, CosyVoice → system TTS, SQLite → something else) means
+Swapping a vendor (Claude → GPT, Kokoro → system TTS, SQLite → something else) means
 writing a new adapter that satisfies one of these Protocols; the core does not change.
 """
 

@@ -127,6 +127,19 @@ void app.whenReady().then(() => {
       home = createHomeWindow();
       home.webContents.once("did-finish-load", () => home?.webContents.send(Channels.homeSection, section));
       home.on("closed", () => (home = null));
+      // The window's own maximise button shows maximise or restore.
+      const created = home;
+      const tell = () => created.webContents.send(Channels.homeMaximized, created.isMaximized());
+      created.on("maximize", tell);
+      created.on("unmaximize", tell);
+      // The bar stays in view above the Home window (the Home page is not a replacement for it).
+      const keepBar = () => {
+        if (!panel.isVisible()) return;
+        panel.setAlwaysOnTop(true, "screen-saver", 1);
+        panel.moveTop();
+      };
+      created.on("show", keepBar);
+      created.on("focus", keepBar);
     } else {
       home.webContents.send(Channels.homeSection, section);
       if (home.isMinimized()) home.restore();
@@ -159,7 +172,8 @@ void app.whenReady().then(() => {
     trusted(event) ? settings.set(patch) : null,
   );
   ipcMain.on(Channels.homeOpen, (event, section: HomeSection) => {
-    if (fromPanel(event)) openHome(section === "history" ? "history" : "settings");
+    if (!fromPanel(event)) return;
+    openHome(section === "history" || section === "settings" ? section : "home");
   });
   ipcMain.handle(Channels.apiKeySet, (event, key: string | null) =>
     fromHome(event) ? settings.setApiKey(typeof key === "string" ? key : null) : null,
@@ -229,6 +243,21 @@ void app.whenReady().then(() => {
     }
   });
   // A follow-up asked on a saved lesson: the panel teaches it on the screen, told of the thread.
+  // The Home page: a new question is taught on the screen; "select on screen" starts a selection.
+  // The Home window is minimised so the answer (or the page to select from) is in view.
+  ipcMain.on(Channels.homeAsk, (event, question: unknown) => {
+    if (!fromHome(event) || typeof question !== "string" || !question.trim()) return;
+    home?.minimize();
+    if (!panel.isVisible()) showPanel();
+    panel.webContents.send(Channels.askQuestion, question.trim().slice(0, 500));
+  });
+  ipcMain.on(Channels.homeExplain, (event) => {
+    if (!fromHome(event)) return;
+    home?.minimize();
+    closeDemoPage();
+    closeBoard();
+    setTimeout(() => void flow.run(), 250); // after the Home window is out of the way
+  });
   ipcMain.on(Channels.studyAsk, (event, file: unknown, question: unknown) => {
     if (!fromHome(event) || typeof file !== "string" || typeof question !== "string" || !question.trim()) return;
     const lessons = threadUpTo(historyDir(), file);
@@ -282,6 +311,11 @@ void app.whenReady().then(() => {
   });
   ipcMain.on(Channels.homeClose, (event) => fromHome(event) && home?.close());
   ipcMain.on(Channels.homeMinimize, (event) => fromHome(event) && home?.minimize());
+  ipcMain.on(Channels.homeMaximize, (event) => {
+    if (!fromHome(event) || !home) return;
+    if (home.isMaximized()) home.unmaximize();
+    else home.maximize();
+  });
   ipcMain.on(Channels.highlightShow, (event, request: HighlightRequest) => {
     if (fromPanel(event) && Array.isArray(request?.boxes)) highlighter.show(request.boxes);
   });
@@ -392,9 +426,22 @@ void app.whenReady().then(() => {
       backdrop: { blur: null, sharp: null, paper: "transparent" },
       selection,
       demo: false,
+      ink: highlighter.inkOf(display.id),
     });
-    // The board has its own pill; the bar comes back from its panel button.
-    panel.hide();
+    // The bar is the app's one panel: it stays, above the board.
+    panel.setAlwaysOnTop(true, "screen-saver", 1);
+    if (panel.isVisible()) panel.moveTop();
+  });
+  ipcMain.on(Channels.boardShown, (event, shown: unknown) => {
+    if (!fromPanel(event)) return;
+    if (shown === true) {
+      board.reshow();
+      panel.setAlwaysOnTop(true, "screen-saver", 1);
+      if (panel.isVisible()) panel.moveTop();
+    } else if (board.isOpen()) {
+      board.hide();
+      highlighter.clear();
+    }
   });
   ipcMain.on(Channels.boardContent, (event, content: BoardContent) => {
     if (fromPanel(event) && content && typeof content === "object") board.sendContent(content);
@@ -408,7 +455,6 @@ void app.whenReady().then(() => {
   ipcMain.on(Channels.boardIntent, (event, intent: BoardIntent) => {
     if (!board.isBoard(event.sender) || typeof intent?.kind !== "string") return;
     if (intent.kind === "close") return closeBoard();
-    if (intent.kind === "panel") return panel.isVisible() ? panel.hide() : showPanel();
     if (intent.kind === "fit") return intent.bounds && typeof intent.bounds === "object" ? board.fit(intent.bounds) : undefined;
     safeSend(panel, Channels.boardIntent, intent);
   });

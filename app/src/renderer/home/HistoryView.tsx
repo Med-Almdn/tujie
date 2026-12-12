@@ -53,7 +53,13 @@ function dayLabel(iso: string, lang: UiLanguage): string {
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-export function HistoryView(props: { language: UiLanguage }) {
+export function HistoryView(props: {
+  language: UiLanguage;
+  /** Open this one (picked in the sidebar's Recent list); a new value opens it again. */
+  openFile?: { file: string; at: number } | null;
+  /** The list is in the Home sidebar (Recent): show only the opened explanation. */
+  hideList?: boolean;
+}) {
   const lang = props.language;
   const bridge = window.tujieHome;
   const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
@@ -96,6 +102,10 @@ export function HistoryView(props: { language: UiLanguage }) {
     return bridge.onHistoryChanged(load);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (props.openFile) setOpen(props.openFile.file);
+  }, [props.openFile]);
 
   // Open the newest one by default.
   useEffect(() => {
@@ -161,7 +171,7 @@ export function HistoryView(props: { language: UiLanguage }) {
           width: 300,
           flex: "0 0 300px",
           borderRight: `1px solid ${ui.line}`,
-          display: "flex",
+          display: props.hideList ? "none" : "flex",
           flexDirection: "column",
           minHeight: 0,
         }}
@@ -258,9 +268,9 @@ export function HistoryView(props: { language: UiLanguage }) {
           })}
         </div>
       </div>
-      <div style={{ flex: 1, minWidth: 0, overflowY: "auto", padding: "26px 36px 40px" }}>
+      <div className="h-scroll" style={{ flex: 1, minWidth: 0, overflowY: "auto", padding: "4px 40px 48px" }}>
         {open && markdown ? (
-          <div className="h-fade" key={open}>
+          <div className="h-fade" key={open} style={{ maxWidth: 860, margin: "0 auto" }}>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 6 }}>
               {lesson && !asText ? (
                 <>
@@ -275,7 +285,6 @@ export function HistoryView(props: { language: UiLanguage }) {
                   {asText ? (lang === "zh" ? "黑板" : "Boards") : lang === "zh" ? "文字" : "Text"}
                 </Button>
               ) : null}
-              <Button onClick={() => bridge.openHistoryFolder()}>{t(lang, "openFolder")}</Button>
               <Button danger onClick={() => void remove()}>
                 {t(lang, "delete")}
               </Button>

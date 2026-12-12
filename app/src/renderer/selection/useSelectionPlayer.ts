@@ -10,13 +10,12 @@ import type { GlassScene } from "@shared/glass";
 import type { SelectionCaptured, Settings, UiLanguage } from "@shared/ipc/channels";
 import type { AgentClient } from "../services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "../services/AudioQueue";
-import { Recorder } from "../services/Recorder";
 import { steadyEnd } from "../motion/beats";
 import { playheadMs, startSteady, steadyMs, toggleSteady, type SteadyClock } from "../board/timeline";
 import { boardClockOf, boardContentOf, clockChanged, isVoiced } from "./boardFeed";
 import { glassSceneAt, sceneKey, type Playhead } from "./conductor";
 import { isFallbackCard } from "./friendlyError";
-import { initialPanelState, reducePanel } from "./selectionState";
+import { initialPanelState, reducePanel, type PanelState as SelectionState } from "./selectionState";
 
 /** How long the finished drawing stays on the page after the voice ends (board closed). */
 const GLASS_LINGER_MS = 6000;
@@ -36,8 +35,14 @@ export interface SelectionPlayer {
   stop(): void;
   /** A selection is being explained (or was, and its board is still open). */
   active: boolean;
-  /** The talk hotkey while the board is open: record a follow-up question. */
-  toggleMic(): void;
+  /** What the explanation is at: the bar shows its title, its progress and its errors. */
+  view: Pick<SelectionState, "status" | "visualType" | "spec" | "error" | "requestId">;
+  /** A question typed (or spoken) in the bar about this selection. */
+  ask(question: string): void;
+  /** The board is on screen (the bar's board button shows it lit). */
+  boardShown: boolean;
+  /** The bar's board button: put the board away (the voice pauses) or bring it back. */
+  toggleBoard(): void;
 }
 
 export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: SelectionPlayerOptions): SelectionPlayer {
@@ -65,7 +70,6 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
 
   const closeStreamRef = useRef<(() => void) | null>(null);
   const audioRef = useRef<AudioQueue | null>(null);
-  const recorderRef = useRef<Recorder | null>(null);
   const playedRef = useRef(0);
   const clientRef = useRef<AgentClient | null>(null);
   const lastRunRef = useRef<((fresh?: boolean) => void) | null>(null);
@@ -130,8 +134,26 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
     closeStreamRef.current?.();
     closeStreamRef.current = null;
     audioRef.current?.clear();
+    if (activeRef.current) window.tujie.showBoard(false);
+    window.tujie.clearGlass();
     setActive(false);
   }, []);
+
+  // History: each finished explanation of a selection is saved once, as a typed question's is,
+  // so it shows in Recent (a fallback card, which says the drawing failed, is not).
+  const savedRef = useRef<string | null>(null);
+  useEffect(() => {
+    const id = state.requestId;
+    if (state.status !== "done" || !state.spec || !id || id.startsWith("demo-") || savedRef.current === id) return;
+    if (isFallbackCard(state.spec)) return;
+    savedRef.current = id;
+    window.tujie.saveHistory({
+      spec: state.spec,
+      source: state.source,
+      script: state.script,
+      question: state.question ?? state.source?.question ?? null,
+    });
+  }, [state.status, state.spec, state.requestId, state.source, state.script, state.question]);
 
   // Narration: play each new clip once, in order.
   useEffect(() => {
@@ -198,10 +220,12 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
           if (lastHeadRef.current) voice = { ms: playheadMs(s.narration, head), playing: now !== null && !queue?.isPaused() };
         }
       }
-      const mic = recorderRef.current?.bars() ?? null;
-      const clock = { ...boardClockOf({ now: Date.now(), steady, voiced, voice, ended }), ...(mic ? { mic } : {}) };
+      const clock = boardClockOf({ now: Date.now(), steady, voiced, voice, ended });
+      // A selection is shown on the board only, never as notes on the glass: with the board
+      // closed or hidden nothing is drawn (Esc closed the board a tick before it stopped the
+      // player, and the notes drawn in that tick stayed on screen).
+      scene = null;
       if (boardOpenRef.current) {
-        scene = null;
         if (clockChanged(lastClockRef.current, clock)) {
           lastClockRef.current = clock;
           window.tujie.sendBoardClock(clock);
@@ -232,7 +256,7 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
     if (!boardOpen || !active) return;
     window.tujie.sendBoardContent(
       boardContentOf(state, {
-        uiLanguage: settings?.language ?? null,
+        uiLanguage: settings?.language ?? (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"),
         voiced: isVoiced(state, voiceOn),
         hoveredId,
         demo: false,
@@ -282,23 +306,6 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
     [runStream],
   );
 
-  const toggleMic = useCallback(async () => {
-    recorderRef.current ??= new Recorder();
-    const recorder = recorderRef.current;
-    try {
-      if (!recorder.recording) {
-        audio().clear();
-        await recorder.start();
-        return;
-      }
-      const recording = await recorder.stop();
-      if (!recording) return;
-      const result = await (await client()).voice({ audio_base64: recording.base64, mime_type: recording.mimeType });
-      if (result.text.trim()) followup({ kind: "question", question: result.text.trim() });
-    } catch (error) {
-      console.error("[voice]", error);
-    }
-  }, [audio, client, followup]);
 
   // What the user asks for on the board.
   const intentRef = useRef<(intent: BoardIntent) => void>(() => undefined);
@@ -329,10 +336,11 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
         audio().clear();
         setHoveredId(null);
         setGlassWipedFor(stateRef.current.requestId);
+        window.tujie.clearGlass();
         setActive(false);
         return;
       case "mic":
-        return void toggleMic();
+        return; // the bar's microphone asks about the selection
       case "language": {
         // "auto" follows the question's language; zh/en re-explain in it, and new selections too.
         languageChoiceRef.current = intent.language;
@@ -350,5 +358,23 @@ export function useSelectionPlayer({ client, settings, setSettings, voiceOn }: S
     }
   };
 
-  return { explain, stop, active, toggleMic: () => void toggleMic() };
+  const toggleBoard = useCallback(() => {
+    if (boardOpenRef.current) {
+      audioRef.current?.pause();
+      window.tujie.showBoard(false);
+    } else {
+      window.tujie.showBoard(true);
+      audioRef.current?.resume();
+    }
+  }, []);
+
+  return {
+    explain,
+    stop,
+    active,
+    view: state,
+    ask: (question: string) => followup({ kind: "question", question }),
+    boardShown: boardOpen,
+    toggleBoard,
+  };
 }

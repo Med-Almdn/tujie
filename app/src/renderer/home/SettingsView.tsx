@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { ModelCheckResult, ModelMode, ModelSettings, Settings, UiLanguage } from "@shared/ipc/channels";
 import { LOCAL_SERVERS, PROVIDERS, providerById } from "@shared/providers";
 import { t } from "../i18n";
-import { Button, Card, Field, Input, Segmented, Select, Toggle, ui } from "./ui";
+import { Button, Field, Group, Input, Row, Segmented, Select, Switch, ui } from "./ui";
 
 export function SettingsView(props: { settings: Settings; language: UiLanguage; onSettings: (s: Settings) => void }) {
   const { settings, language: lang } = props;
@@ -29,7 +29,7 @@ export function SettingsView(props: { settings: Settings; language: UiLanguage; 
   };
   const chooseProvider = (id: string) => {
     const p = providerById(id);
-    change({ provider: id, baseUrl: p.baseUrl || model.baseUrl, textModel: p.textModel, visionModel: p.visionModel });
+    change({ provider: id, baseUrl: p.baseUrl || model.baseUrl, textModel: "" });
   };
 
   const test = async () => {
@@ -47,175 +47,157 @@ export function SettingsView(props: { settings: Settings; language: UiLanguage; 
   const provider = providerById(model.provider);
   const set = async (patch: Partial<Omit<Settings, "apiKey">>) => props.onSettings(await bridge.setSettings(patch));
 
-  return (
-    <div style={{ maxWidth: 720 }}>
-      <Card title={t(lang, "setModel")} hint={t(lang, "setModelHint")}>
-        <Segmented<ModelMode>
-          value={model.mode}
-          onChange={(mode) => change({ mode })}
-          options={[
-            { value: "default", label: t(lang, "modeDefault") },
-            { value: "cloud", label: t(lang, "modeCloud") },
-            { value: "local", label: t(lang, "modeLocal") },
-          ]}
-        />
-        {model.mode === "default" ? <p style={hintText}>{t(lang, "modeDefaultHint")}</p> : null}
-
-        {model.mode === "cloud" ? (
-          <>
-            <Field label={t(lang, "provider")}>
-              <Select
-                value={model.provider}
-                onChange={chooseProvider}
-                options={PROVIDERS.map((p) => ({ value: p.id, label: p.name }))}
-              />
-            </Field>
-            <Field label={t(lang, "address")}>
-              <Input
-                mono
-                value={model.baseUrl}
-                onChange={(baseUrl) => change({ baseUrl })}
-                placeholder="https://…/v1"
-              />
-            </Field>
-            <Field
-              label={t(lang, "apiKey")}
-              hint={
-                settings.apiKey.set ? (
-                  <span>
-                    {t(lang, "apiKeySaved", { hint: settings.apiKey.hint })} ·{" "}
-                    <a
-                      href="#"
-                      style={link}
-                      onClick={(e) => (e.preventDefault(), void bridge.setApiKey(null).then(props.onSettings))}
-                    >
-                      {t(lang, "removeKey")}
-                    </a>
-                  </span>
-                ) : provider.keyUrl ? (
-                  <span>
-                    {t(lang, "getKey")}: {provider.keyUrl}
-                  </span>
-                ) : undefined
-              }
-            >
-              <Input
-                type="password"
-                mono
-                value={key}
-                onChange={(value) => (setKey(value), setCheck(null), setJustSaved(false))}
-                placeholder={settings.apiKey.set ? `••••••••${settings.apiKey.hint}` : t(lang, "apiKeyNew")}
-              />
-            </Field>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-              <Field label={t(lang, "textModel")}>
-                <Input mono value={model.textModel} onChange={(textModel) => change({ textModel })} />
-              </Field>
-              <Field label={t(lang, "visionModel")}>
-                <Input mono value={model.visionModel} onChange={(visionModel) => change({ visionModel })} />
-              </Field>
-            </div>
-            <p style={hintText}>{t(lang, "visionHint")}</p>
-          </>
-        ) : null}
-
-        {model.mode === "local" ? (
-          <>
-            <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: 14 }}>
-              <Field label={t(lang, "localServer")}>
-                <Select
-                  value={LOCAL_SERVERS.find((s) => s.baseUrl === model.localUrl)?.id ?? "ollama"}
-                  onChange={(id) => {
-                    const server = LOCAL_SERVERS.find((s) => s.id === id)!;
-                    change({ localUrl: server.baseUrl, localModel: model.localModel || server.example });
-                  }}
-                  options={LOCAL_SERVERS.map((s) => ({ value: s.id, label: s.name }))}
-                />
-              </Field>
-              <Field label={t(lang, "address")}>
-                <Input mono value={model.localUrl} onChange={(localUrl) => change({ localUrl })} />
-              </Field>
-            </div>
-            <Field label={t(lang, "textModel")}>
-              <Input
-                mono
-                value={model.localModel}
-                onChange={(localModel) => change({ localModel })}
-                placeholder="qwen2.5:7b"
-              />
-            </Field>
-            <p style={hintText}>{t(lang, "localHint")}</p>
-          </>
-        ) : null}
-
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 4 }}>
-          {model.mode !== "default" ? (
-            <Button onClick={() => void test()} disabled={check === "testing"}>
-              {check === "testing" ? t(lang, "testing") : t(lang, "testConnection")}
-            </Button>
-          ) : null}
-          <Button primary onClick={() => void save()} disabled={!dirty}>
-            {t(lang, "save")}
-          </Button>
-          <CheckLine check={check} saved={justSaved && !dirty} dirty={dirty} lang={lang} />
+  const modelFields =
+    model.mode === "cloud" ? (
+      <>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(240px, 0.9fr) 1.1fr", gap: 12 }}>
+          <Field label={t(lang, "provider")}>
+            <Select value={model.provider} onChange={chooseProvider} options={PROVIDERS.map((p) => ({ value: p.id, label: p.name }))} />
+          </Field>
+          <Field label={t(lang, "address")}>
+            <Input mono value={model.baseUrl} onChange={(baseUrl) => change({ baseUrl })} placeholder="https://…/v1" />
+          </Field>
         </div>
-      </Card>
-
-      <Card title={t(lang, "setVoice")}>
-        <Toggle
-          label={t(lang, "voiceAloud")}
-          hint={t(lang, "voiceAloudHint")}
-          on={settings.voiceOutput}
-          onChange={(voiceOutput) => void set({ voiceOutput })}
-        />
-      </Card>
-
-      <Card title={t(lang, "setLanguage")} hint={t(lang, "setLanguageHint")}>
-        <Segmented<"system" | UiLanguage>
-          value={settings.language ?? "system"}
-          onChange={(value) => void set({ language: value === "system" ? null : value })}
-          options={[
-            { value: "system", label: t(lang, "langSystem") },
-            { value: "zh", label: "中文" },
-            { value: "en", label: "English" },
-          ]}
-        />
-      </Card>
-
-      <Card title={t(lang, "setHistory")}>
-        <Toggle
-          label={t(lang, "historySave")}
-          hint={t(lang, "historySaveHint")}
-          on={settings.historyEnabled}
-          onChange={(historyEnabled) => void set({ historyEnabled })}
-        />
-        <Field label={t(lang, "historyFolder")}>
-          <div style={{ display: "flex", gap: 8 }}>
-            <div
-              style={{
-                flex: 1,
-                minWidth: 0,
-                height: 38,
-                display: "flex",
-                alignItems: "center",
-                padding: "0 12px",
-                borderRadius: 10,
-                background: ui.bg,
-                border: `1px solid ${ui.line}`,
-                color: ui.muted,
-                fontSize: 13,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {settings.historyDir ?? "Documents\\TuJie History"}
-            </div>
-            <Button onClick={() => void bridge.chooseHistoryDir().then(props.onSettings)}>{t(lang, "change")}</Button>
-            <Button onClick={() => bridge.openHistoryFolder()}>{t(lang, "openFolder")}</Button>
-          </div>
+        <Field
+          label={t(lang, "apiKey")}
+          hint={
+            settings.apiKey.set ? (
+              <span>
+                {t(lang, "apiKeySaved", { hint: settings.apiKey.hint })} ·{" "}
+                <a href="#" style={link} onClick={(e) => (e.preventDefault(), void bridge.setApiKey(null).then(props.onSettings))}>
+                  {t(lang, "removeKey")}
+                </a>
+              </span>
+            ) : provider.keyUrl ? (
+              <span>
+                {t(lang, "getKey")}: {provider.keyUrl}
+              </span>
+            ) : undefined
+          }
+        >
+          <Input
+            type="password"
+            mono
+            value={key}
+            onChange={(value) => (setKey(value), setCheck(null), setJustSaved(false))}
+            placeholder={settings.apiKey.set ? `••••••••${settings.apiKey.hint}` : t(lang, "apiKeyNew")}
+          />
         </Field>
-      </Card>
+        <Field label={t(lang, "textModel")}>
+          <Input mono value={model.textModel} onChange={(textModel) => change({ textModel })} />
+        </Field>
+      </>
+    ) : model.mode === "local" ? (
+      <>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(240px, 0.9fr) 1.1fr", gap: 12 }}>
+          <Field label={t(lang, "localServer")}>
+            <Select
+              value={LOCAL_SERVERS.find((s) => s.baseUrl === model.localUrl)?.id ?? "ollama"}
+              onChange={(id) => {
+                const server = LOCAL_SERVERS.find((s) => s.id === id)!;
+                change({ localUrl: server.baseUrl, localModel: model.localModel || server.example });
+              }}
+              options={LOCAL_SERVERS.map((s) => ({ value: s.id, label: s.name }))}
+            />
+          </Field>
+          <Field label={t(lang, "address")}>
+            <Input mono value={model.localUrl} onChange={(localUrl) => change({ localUrl })} />
+          </Field>
+        </div>
+        <Field label={t(lang, "textModel")} hint={t(lang, "localHint")}>
+          <Input mono value={model.localModel} onChange={(localModel) => change({ localModel })} placeholder="qwen2.5:7b" />
+        </Field>
+      </>
+    ) : null;
+  // Test and Save show only when there is something to test or save.
+  const actions =
+    model.mode !== "default" || dirty || check || justSaved ? (
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        {model.mode !== "default" ? (
+          <Button onClick={() => void test()} disabled={check === "testing"}>
+            {check === "testing" ? t(lang, "testing") : t(lang, "testConnection")}
+          </Button>
+        ) : null}
+        <Button primary onClick={() => void save()} disabled={!dirty}>
+          {t(lang, "save")}
+        </Button>
+        <CheckLine check={check} saved={justSaved && !dirty} dirty={dirty} lang={lang} />
+      </div>
+    ) : null;
+
+  return (
+    <div style={{ maxWidth: 680 }}>
+      <h1 style={{ margin: "0 0 6px 4px", fontSize: 26, fontWeight: 650, letterSpacing: -0.4 }}>{t(lang, "homeSettings")}</h1>
+      <p style={{ margin: "0 0 28px 4px", fontSize: 13.5, color: ui.faint }}>
+        {lang === "zh" ? "模型、语音、语言和讲解记录。" : "Model, voice, language and saved explanations."}
+      </p>
+
+      <Group label={t(lang, "setModel")}>
+        <Row
+          title={lang === "zh" ? "模型来源" : "Source"}
+          hint={model.mode === "default" ? t(lang, "modeDefaultHint") : t(lang, "setModelHint")}
+          control={
+            <Segmented<ModelMode>
+              value={model.mode}
+              onChange={(mode) => change({ mode })}
+              options={[
+                { value: "default", label: t(lang, "modeDefault") },
+                { value: "cloud", label: t(lang, "modeCloud") },
+                { value: "local", label: t(lang, "modeLocal") },
+              ]}
+            />
+          }
+          below={modelFields || actions ? (
+            <>
+              {modelFields}
+              {actions}
+            </>
+          ) : undefined}
+        />
+      </Group>
+
+      <Group label={lang === "zh" ? "通用" : "General"}>
+        <Row
+          title={t(lang, "voiceAloud")}
+          hint={t(lang, "voiceAloudHint")}
+          control={<Switch label={t(lang, "voiceAloud")} on={settings.voiceOutput} onChange={(voiceOutput) => void set({ voiceOutput })} />}
+        />
+        <Row
+          title={t(lang, "setLanguage")}
+          hint={t(lang, "setLanguageHint")}
+          control={
+            <Segmented<"system" | UiLanguage>
+              value={settings.language ?? "system"}
+              onChange={(value) => void set({ language: value === "system" ? null : value })}
+              options={[
+                { value: "system", label: t(lang, "langSystem") },
+                { value: "zh", label: "中文" },
+                { value: "en", label: "English" },
+              ]}
+            />
+          }
+        />
+      </Group>
+
+      <Group label={t(lang, "setHistory")}>
+        <Row
+          title={t(lang, "historySave")}
+          hint={t(lang, "historySaveHint")}
+          control={
+            <Switch label={t(lang, "historySave")} on={settings.historyEnabled} onChange={(historyEnabled) => void set({ historyEnabled })} />
+          }
+        />
+        <Row
+          title={t(lang, "historyFolder")}
+          hint={<span style={{ fontFamily: "Consolas, monospace", fontSize: 12 }}>{settings.historyDir ?? "Documents\\TuJie History"}</span>}
+          control={
+            <div style={{ display: "flex", gap: 8 }}>
+              <Button onClick={() => void bridge.chooseHistoryDir().then(props.onSettings)}>{t(lang, "change")}</Button>
+              <Button onClick={() => bridge.openHistoryFolder()}>{t(lang, "openFolder")}</Button>
+            </div>
+          }
+        />
+      </Group>
     </div>
   );
 }
@@ -251,5 +233,4 @@ function CheckLine(props: {
   );
 }
 
-const hintText = { margin: 0, fontSize: 12.5, color: ui.faint, lineHeight: 1.5 } as const;
 const link = { color: ui.cyan, textDecoration: "none" } as const;

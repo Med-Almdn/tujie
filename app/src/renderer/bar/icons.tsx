@@ -15,6 +15,7 @@ type IconName =
   | "check"
   | "board"
   | "gear"
+  | "home"
   | "pen";
 
 const PATHS: Record<IconName, string> = {
@@ -32,6 +33,7 @@ const PATHS: Record<IconName, string> = {
   check: "M5 12.5l4.5 4.5L19 7",
   pen: "M4 20l4-1 11-11-3-3L5 16l-1 4z M14 6l3 3",
   gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",
+  home: "M4 11l8-7 8 7 M6 9.5V20h4.5v-5.5h3V20H18V9.5",
   board: "M3.5 5h17v11.5h-17z M7 9h6 M7 12.5h9 M9 16.5l-2 3.5 M15 16.5l2 3.5",
 };
 

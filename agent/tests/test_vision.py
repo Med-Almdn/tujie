@@ -87,14 +87,11 @@ def test_gpt_4_1_through_opendev_is_the_default_model_set(claude_settings: Setti
     for role in ("router", "filler", "vision", "narrator"):
         first = claude_settings.roles[role][0]
         assert (first.provider, first.model) == ("opendev_openai", "gpt-4.1"), role
-        # Each role falls back to the GLM / Qwen models when OpenDev is down.
-        assert {c.provider for c in claude_settings.roles[role][1:]} & {"zhipu", "bailian"}
+        # Each role has backups, all on the same OpenDev key.
+        assert len(claude_settings.roles[role]) > 1, role
     assert claude_settings.roles["filler"][0].vision
     assert claude_settings.roles["filler"][1].vision  # GPT-4.1 (same OpenDev key) sees the crop
     assert all(c.vision for c in claude_settings.roles["vision"])
-    # Only the OpenDev models see the picture; the GLM / Qwen text models get the text alone.
-    sees = ("opendev", "opendev_openai")
-    assert not any(c.vision for c in claude_settings.roles["filler"] if c.provider not in sees)
 
 
 def test_gemini_then_claude_back_up_gpt_4_1_in_every_role(claude_settings: Settings) -> None:
@@ -114,7 +111,7 @@ def test_a_vision_role_model_that_cannot_see_fails_fast() -> None:
     import yaml
 
     data = yaml.safe_load((AGENT_DIR / "config.yaml").read_text(encoding="utf-8"))
-    data["model_sets"]["gpt"]["vision"] = [{"provider": "zhipu", "model": "glm-4-flash"}]
+    data["model_sets"]["gpt"]["vision"] = [{"provider": "opendev_openai", "model": "gpt-4.1"}]
     with pytest.raises(ValueError, match="not marked `vision: true`"):
         Settings.model_validate(data)
 
@@ -124,7 +121,7 @@ async def test_with_no_keys_the_claude_set_still_answers_with_a_text_card(
 ) -> None:
     from tujie_agent.container import build_container
 
-    for name in ("OPENDEV_API_KEY", "OPENDEV_BASE_URL", "ZHIPU_API_KEY", "DASHSCOPE_API_KEY"):
+    for name in ("OPENDEV_API_KEY", "OPENDEV_BASE_URL"):
         monkeypatch.setenv(name, "")
     container = build_container(claude_settings, adapters=Adapters())  # the real, lazy clients
     text = read_json(FIXTURES / "sources" / "attention_paragraph.json")["text"]
@@ -185,6 +182,12 @@ async def test_the_claude_filler_sees_the_figure_and_box_anchors_light_it_up(
 async def test_a_text_only_fallback_filler_gets_the_request_without_the_image(
     claude_settings: Settings,
 ) -> None:
+    # The shipped sets have only seeing fillers: add a text-only backup at the end.
+    from tests.conftest import _offline, load_with_set
+
+    roles = {r: [c.model_dump() for c in chain] for r, chain in claude_settings.roles.items()}
+    roles["filler"].append({"provider": "opendev_openai", "model": "qwen-max"})
+    claude_settings = _offline(load_with_set(roles), "live")
     text_only = next(c for c in claude_settings.roles["filler"] if not c.vision).model
     container, clients = offline_container(
         claude_settings, {text_only: [FIGURE_SPEC]}, _figure_adapters()
@@ -203,7 +206,7 @@ def _routed(recorder: EventRecorder) -> RoutedEvent:
 
 
 async def test_a_filler_that_cannot_see_gets_no_image_at_all(live_settings: Settings) -> None:
-    assert not live_settings.roles["filler"][0].vision  # the glm test set
+    assert not live_settings.roles["filler"][0].vision  # the test set (conftest.SPLIT_SET)
     spec = (FIXTURES / "specs" / "flow_attention.json").read_text(encoding="utf-8")
     route = json.dumps({"visual_type": "flow", "main_region": "r1"})
     filler = live_settings.roles["filler"][0].model

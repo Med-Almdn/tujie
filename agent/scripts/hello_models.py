@@ -1,7 +1,7 @@
 """Phase 0 check: call every model in config.yaml once and print time, tokens and cost.
 
 Run from agent/:  uv run python scripts/hello_models.py
-Needs DASHSCOPE_API_KEY, OPENDEV_BASE_URL and OPENDEV_API_KEY in ../.env.
+Needs OPENDEV_BASE_URL and OPENDEV_API_KEY in ../.env.
 """
 
 from __future__ import annotations

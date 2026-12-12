@@ -143,3 +143,38 @@ describe("text that must fit", () => {
     expect(lines.join("")).toBe("光反应产生能量供卡尔文循环使用");
   });
 });
+
+describe("planFigure on a real page", () => {
+  it("keeps notes off the page's text around the figure", () => {
+    // Text fills the left margin and the band below the figure; the right margin is blank.
+    const text = [
+      { x: 10, y: 40, width: 180, height: 560 },
+      { x: 190, y: 470, width: 800, height: 130 },
+    ];
+    const plan = planFigure({ frame, bounds, parts, takeaway: null, fontSize: 16, noteWidth: 180, text });
+    for (const callout of plan.callouts) for (const t of text) expect(overlaps(callout.note, t)).toBe(false);
+  });
+
+  it("keeps the takeaway off the page's text, even with no row above or below", () => {
+    // Text above and below the figure (the caption, the paragraph); the right margin is blank.
+    const text = [
+      { x: 10, y: 40, width: 980, height: 18 },
+      { x: 10, y: 470, width: 980, height: 130 },
+      { x: 200, y: 430, width: 600, height: 30 }, // the caption, inside the figure
+    ];
+    const plan = planFigure({ frame, bounds, parts: parts.slice(0, 2), takeaway: { id: "t", label: "Several attention layers in parallel" }, fontSize: 16, noteWidth: 180, text });
+    for (const t of text) expect(overlaps(plan.takeaway!, t)).toBe(false);
+  });
+
+  it("swaps two notes whose arrows cross", () => {
+    // Two parts on the figure's right edge, top and bottom; the margin to the right is blank.
+    const pair = [
+      { id: "top", label: "Top part", box: { x: 700, y: 80, width: 80, height: 30 } },
+      { id: "low", label: "Lower part", box: { x: 700, y: 400, width: 80, height: 30 } },
+    ];
+    const plan = planFigure({ frame, bounds, parts: pair, takeaway: null, fontSize: 16, noteWidth: 160 });
+    const [top, low] = plan.callouts;
+    // The top part's note is above the lower part's: their arrows don't cross.
+    expect(top!.note.y).toBeLessThan(low!.note.y);
+  });
+});

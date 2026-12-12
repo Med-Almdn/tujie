@@ -86,3 +86,19 @@ describe("new visuals in history", () => {
     expect(md).toContain("| TCP | UDP |\n| --- | --- |\n| safe | fast |");
   });
 });
+
+describe("a selection's explanation in history", () => {
+  it("keeps the figure's labels as its key points (it has no written boards)", () => {
+    const figure = {
+      ...spec,
+      type: "figure",
+      title: "Multi-Head Attention",
+      elements: [
+        { id: "e1", label: "Final linear projection", kind: "source" },
+        { id: "e2", label: "Parallel attention heads (h)", kind: "source" },
+      ],
+    } as unknown as Spec;
+    const md = historyMarkdown({ spec: figure, source: null, script: [], question: null, date: new Date("2026-12-12T10:00:00Z") });
+    expect(md).toContain("## Key points\n\n- Final linear projection\n- Parallel attention heads (h)");
+  });
+});

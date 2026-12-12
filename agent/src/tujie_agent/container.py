@@ -40,13 +40,10 @@ from tujie_agent.adapters.storage import (
 )
 from tujie_agent.adapters.tls import tls
 from tujie_agent.adapters.voice import (
-    CosyVoiceTts,
     FallbackAsr,
     FallbackTts,
     GatewayTts,
     KokoroTts,
-    QwenAsr,
-    QwenTts,
     SenseVoiceAsr,
     TranscriptionAsr,
     WindowsTts,
@@ -261,8 +258,7 @@ def real_adapters(settings: Settings) -> Adapters:
     tts_url, tts_key = _provider_url_and_key(settings, voice.tts_provider or voice.provider)
     local = (
         WindowsTts(voice.windows_voices, voice.windows_rate)
-        if voice.tts_engine in ("windows", "gateway", "qwen", "kokoro")
-        and windows_voices_available()
+        if voice.tts_engine in ("windows", "gateway", "kokoro") and windows_voices_available()
         else None
     )
     cloud: TtsEngine | None = None
@@ -278,15 +274,7 @@ def real_adapters(settings: Settings) -> Adapters:
         cloud = kokoro  # "primary": the Windows voice backs it up below
     elif voice.tts_engine == "kokoro":
         log.warning("no Kokoro in %s: run scripts/download_kokoro.py", voice.kokoro_dir)
-    if voice.tts_engine == "qwen" and tts_key and tts_url:
-        cloud = QwenTts(
-            base_url=tts_url,
-            api_key=tts_key,
-            model=voice.gateway_tts_model,
-            voices=dict(voice.gateway_voices),
-            timeout_s=voice.tts_timeout_s,
-        )
-    elif voice.tts_engine == "gateway" and tts_key and tts_url:
+    if voice.tts_engine == "gateway" and tts_key and tts_url:
         cloud = GatewayTts(
             base_url=tts_url,
             api_key=tts_key,
@@ -296,31 +284,16 @@ def real_adapters(settings: Settings) -> Adapters:
         )
     if cloud is not None:
         adapters.tts = FallbackTts(cloud, local) if local else cloud
-    elif voice.tts_engine in ("windows", "gateway", "qwen", "kokoro"):
-        if voice.tts_engine in ("gateway", "qwen"):
+    elif voice.tts_engine in ("windows", "gateway", "kokoro"):
+        if voice.tts_engine == "gateway":
             log.warning("no key for the %s voice: the Windows voice speaks", voice.tts_engine)
         adapters.tts = local
         if local is None:
             log.warning("no Windows voice is installed: narration is off")
-    elif voice.tts_engine == "bailian" and api_key:
-        adapters.tts = CosyVoiceTts(
-            api_key=api_key,
-            model=voice.tts_model,
-            voices=dict(voice.voices),
-            sample_rate=voice.sample_rate,
-            timeout_s=voice.tts_timeout_s,
-        )
     cloud_asr: AsrEngine | None = None
-    if api_key and base_url and voice.asr_api in ("local", "transcriptions"):
+    if api_key and base_url:
         # With `local`, the transcription endpoint is the backup when SenseVoice fails.
         cloud_asr = TranscriptionAsr(
-            base_url=base_url,
-            api_key=api_key,
-            model=voice.asr_model,
-            timeout_s=voice.asr_timeout_s,
-        )
-    elif api_key and base_url:
-        cloud_asr = QwenAsr(
             base_url=base_url,
             api_key=api_key,
             model=voice.asr_model,
@@ -447,11 +420,9 @@ def build_container(
         audio=audio,
         glossary=glossary,
         cache=cache,
-        # Windows voices are free; the price is CosyVoice's.
+        # Kokoro and the Windows voices are free; only the gateway voice is paid.
         tts_cny_per_10k_chars=(
-            settings.voice.tts_cny_per_10k_chars
-            if settings.voice.tts_engine in ("bailian", "gateway", "qwen")
-            else 0.0
+            settings.voice.tts_cny_per_10k_chars if settings.voice.tts_engine == "gateway" else 0.0
         ),
     )
     step_registry = build_step_registry()

@@ -124,6 +124,11 @@ export class Board {
     else win.setIgnoreMouseEvents(true, { forward: true });
   }
 
+  /** Shows the last board again (the bar's board button), if there was one. */
+  reshow(): void {
+    if (this.init) this.show(this.init);
+  }
+
   /** Takes it away (for a screenshot, or when closed): parked, kept for next time. */
   hide(): void {
     holdEscape("board", null);

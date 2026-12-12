@@ -211,8 +211,15 @@ class KokoroTts:
         speed: float = 1.0,
         num_threads: int = 4,
         timeout_s: float = 20.0,
+        max_parallel: int = 3,
     ) -> None:
         self._dir = Path(model_dir).expanduser()
+        # On a laptop CPU one sentence takes about as long as it lasts (9 s for 6 s of speech,
+        # Dec 12). Seven at once (the narrator's early reads and its clips) each passed the time
+        # limit and the Windows voice spoke instead: at most `max_parallel` are made at once, and
+        # a clip's time limit starts when its turn comes, not while it waits.
+        self._max_parallel = max_parallel
+        self._turns: asyncio.Semaphore | None = None
         self._voices = {**DEFAULT_VOICES, **(voices or {})}
         self._speed = speed
         self._threads = num_threads
@@ -321,7 +328,20 @@ class KokoroTts:
             words=estimate_words(text, duration),
         )
 
+    def _turn(self) -> asyncio.Semaphore:
+        if self._turns is None:
+            self._turns = asyncio.Semaphore(self._max_parallel)
+        return self._turns
+
     async def synthesize_stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
+        async with self._turn():
+            return await self._stream(text, language, on_pcm)
+
+    async def synthesize(self, text: str, language: Language) -> SpeechClip:
+        async with self._turn():
+            return await self._whole(text, language)
+
+    async def _stream(self, text: str, language: Language, on_pcm: OnPcm) -> SpeechClip:
         """Speaks sentence by sentence: the first one plays while the rest are still being made.
         The time limit grows with the text (Kokoro on a laptop CPU can be slower than speech)."""
         stop = threading.Event()
@@ -343,10 +363,11 @@ class KokoroTts:
         except Exception as error:
             raise ModelUnavailableError(f"Kokoro: {error}") from error
 
-    async def synthesize(self, text: str, language: Language) -> SpeechClip:
+    async def _whole(self, text: str, language: Language) -> SpeechClip:
         try:
             return await asyncio.wait_for(
-                asyncio.to_thread(self._speak, text, language), timeout=self._timeout
+                asyncio.to_thread(self._speak, text, language),
+                timeout=self._timeout + 0.4 * len(text),
             )
         except TimeoutError as error:
             raise ModelTimeoutError("Kokoro timed out") from error

@@ -26,6 +26,8 @@ export class Highlighter {
   private scene: GlassScene | null = null;
   private escapeHeld = false;
   private ink: { displayId: number; map: InkMap } | null = null;
+  /** The same moment for the board, whose notes sit on dark sheets (flat dark areas are blank). */
+  private boardInk: { displayId: number; map: InkMap } | null = null;
   private drawing = false;
   private buttonHover = false;
   private doneLabel = "Done";
@@ -45,8 +47,14 @@ export class Highlighter {
   }
 
   /** Where the display was blank when the user selected (the screenshot of that moment). */
-  setInk(displayId: number, map: InkMap | null): void {
+  setInk(displayId: number, map: InkMap | null, boardMap?: InkMap): void {
     this.ink = map ? { displayId, map } : null;
+    this.boardInk = map ? { displayId, map: boardMap ?? map } : null;
+  }
+
+  /** The blank-space map of `displayId`, if the last selection was made on it. */
+  inkOf(displayId: number): InkMap | undefined {
+    return this.boardInk?.displayId === displayId ? this.boardInk.map : undefined;
   }
 
   showScene(scene: GlassScene): void {

@@ -6,6 +6,7 @@
 import type { GroundingResult, Lesson, ScriptSegment, Source, Spec, WordMark } from "./contracts";
 import type { Rect } from "./geometry";
 import type { Box, UiLanguage } from "./ipc/channels";
+import type { InkMap } from "./inkMap";
 
 /** Smallest useful board (CSS px): room for a title, a drawing and the toolbar. */
 export const BOARD_MIN = { width: 480, height: 320 } as const;
@@ -63,6 +64,9 @@ export interface BoardInit {
   /** The user's selection, physical px (null for a fixture demo). */
   selection: Box | null;
   demo: boolean;
+  /** Where the display was blank when the user selected (display CSS px = pane px): a figure's
+   * notes keep off the page's text. Absent for a demo. */
+  ink?: InkMap;
 }
 
 /** One narration clip, as far as the board needs it (no URL: the panel plays the voice). */
@@ -393,6 +397,63 @@ export function dockCard(
     x = clamp(s.x, room.x, room.x + room.width - width);
   }
   return { side, rect: { x: Math.round(x), y: Math.round(y), width: Math.round(width), height: Math.round(height) } };
+}
+
+/**
+ * Like dockCard, but on a real page: `cover(rect)` says how much of a rect is the page's text and
+ * pictures (0-1). Every side with room is tried, at places along it, and the card goes where it
+ * hides the least of the page; a card made smaller than it wants costs a little, so a side where
+ * it fits whole still wins when both are blank. Without room anywhere, dockCard's answer.
+ */
+export function dockCardOnPage(
+  selection: Rect,
+  want: { width: number; height: number },
+  area: Rect,
+  cover: (rect: Rect) => number,
+  gap: number = CARD_GAP,
+  edge: number = CARD_EDGE,
+  min: { width: number; height: number } = CARD_MIN,
+): Dock {
+  const plain = dockCard(selection, want, area, gap, edge, min);
+  if (plain.side === "inside") return plain;
+  const a = { x: area.x + edge, y: area.y + edge, r: area.x + area.width - edge, b: area.y + area.height - edge };
+  const s = { x: selection.x, y: selection.y, r: selection.x + selection.width, b: selection.y + selection.height };
+  const rooms: Record<(typeof SIDES)[number], Rect> = {
+    right: { x: s.r + gap, y: a.y, width: a.r - (s.r + gap), height: a.b - a.y },
+    left: { x: a.x, y: a.y, width: s.x - gap - a.x, height: a.b - a.y },
+    below: { x: a.x, y: s.b + gap, width: a.r - a.x, height: a.b - (s.b + gap) },
+    above: { x: a.x, y: a.y, width: a.r - a.x, height: s.y - gap - a.y },
+  };
+  const w = Math.min(want.width, a.r - a.x);
+  const h = Math.min(want.height, a.b - a.y);
+  const score = (rect: Rect, order: number) =>
+    cover(rect) * 1000 + (1 - (rect.width * rect.height) / (w * h)) * 250 + order * 4;
+  let best: { dock: Dock; score: number } = { dock: plain, score: score(plain.rect, SIDES.indexOf(plain.side as (typeof SIDES)[number])) };
+  for (const [order, side] of SIDES.entries()) {
+    const room = rooms[side];
+    if (room.width < min.width || room.height < min.height) continue;
+    const width = Math.min(w, room.width);
+    const height = Math.min(h, room.height);
+    const column = side === "right" || side === "left";
+    // Places along the side: from level with the selection, both ways, in steps.
+    const fixed = column ? (side === "right" ? room.x : room.x + room.width - width) : side === "below" ? room.y : room.y + room.height - height;
+    const lo = column ? room.y : room.x;
+    const hi = column ? room.y + room.height - (height) : room.x + room.width - width;
+    const level = clamp(column ? s.y : s.x, lo, hi);
+    const spots = new Set<number>([level, lo, hi]);
+    for (let d = 40; d <= hi - lo; d += 40) {
+      spots.add(clamp(level + d, lo, hi));
+      spots.add(clamp(level - d, lo, hi));
+    }
+    for (const at of spots) {
+      const rect = column ? { x: fixed, y: at, width, height } : { x: at, y: fixed, width, height };
+      // Far from the selection costs a little: the card belongs beside what it explains.
+      const far = column ? Math.abs(at - level) : Math.abs(at - level);
+      const value = score(rect, order) + far * 0.05;
+      if (value < best.score) best = { dock: { side, rect: { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(width), height: Math.round(height) } }, score: value };
+    }
+  }
+  return best.dock;
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;

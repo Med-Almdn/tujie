@@ -133,3 +133,25 @@ describe("notes in the blank space", () => {
     for (const p of placed) for (const q of placed) if (q !== p) expect(overlap(p.rect, q.rect)).toBe(false);
   });
 });
+
+describe("inkRects", () => {
+  it("turns ink cells into rectangles inside an area, leaving out a skipped box", async () => {
+    const { inkRects } = await import("@shared/inkMap");
+    // 4 x 3 cells of 8 px: a 2-cell run on rows 0-1 (merged into one rect), one cell on row 2.
+    const ink = new Uint8Array([1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1]);
+    const map = { cell: 8, cols: 4, rows: 3, ink };
+    expect(inkRects(map, { x: 0, y: 0, width: 32, height: 24 })).toEqual([
+      { x: 0, y: 0, width: 16, height: 16 },
+      { x: 24, y: 16, width: 8, height: 8 },
+    ]);
+    // The figure's own box is not text to avoid.
+    expect(inkRects(map, { x: 0, y: 0, width: 32, height: 24 }, { x: 0, y: 0, width: 16, height: 16 })).toEqual([{ x: 24, y: 16, width: 8, height: 8 }]);
+  });
+
+  it("can count a flat dark margin as blank, for notes on dark sheets", async () => {
+    const { buildInkMap } = await import("@shared/inkMap");
+    const grey = new Uint8Array(16 * 16 * 4).fill(60);
+    expect(buildInkMap(grey, 16, 16, 1, 8).ink.every((v) => v === 1)).toBe(true);
+    expect(buildInkMap(grey, 16, 16, 1, 8, true).ink.every((v) => v === 0)).toBe(true);
+  });
+});

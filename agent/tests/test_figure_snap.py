@@ -335,3 +335,25 @@ def test_an_ambiguous_quote_is_read_as_one_line_first() -> None:
     _, by_line = figure_words(lines, LEFT, TOP, 395)
     # The panel's title, not the block on the right that reads the same over two lines.
     assert quote_box("Scaled Dot-Product Attention", by_line) == (69, 17, 264, 35)
+
+
+def test_a_name_written_four_times_is_placed_by_the_label() -> None:
+    # Multi-head attention: "Linear" once at the top, three times at the bottom (the inputs).
+    lines = _lines(ATTENTION)
+    _, by_line = figure_words(lines, LEFT, TOP, 395)
+    top = quote_box("Linear", by_line, label="Final linear projection")
+    assert top is not None and top[1] < 80  # the one above Concat: the figure reads upward
+    row = quote_box("Linear", by_line, label="Input projections (Q, K, V)")
+    assert row is not None and row[1] > 190 and row[2] - row[0] > 120  # all three at the bottom
+    # A label that says nothing about where: the first reading, as before.
+    plain = quote_box("Linear", by_line, label="A linear layer")
+    assert plain is not None and plain[1] < 80
+
+
+def test_a_box_that_misses_every_named_word_moves_to_the_block_that_has_them() -> None:
+    # The model boxed the Linear / V K Q row; the label names the stacked attention blocks.
+    spec = _spec(
+        [("Multi-Head: parallel attention blocks", {"box": [392, 200, 581, 300]}, "region")]
+    )
+    got = _snap(spec, "figure_attention.png", ATTENTION, (650, 395))
+    assert _near(got["e1"]["box"], (392, 138, 555, 177), 6)  # the stacked attention blocks

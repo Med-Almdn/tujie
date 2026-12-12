@@ -93,8 +93,8 @@ export const quoteYaml = (value: string) => quote(value);
 export function historyMarkdown({ spec, source, script, question, date }: HistoryInput): string {
   const zh = spec.language === "zh";
   const L = zh
-    ? { q: "你的问题", src: "原文", board: "黑板", said: "讲解", glossary: "术语" }
-    : { q: "Your question", src: "Source", board: "On the board", said: "What TuJie said", glossary: "Glossary" };
+    ? { q: "你的问题", src: "原文", board: "黑板", points: "要点", said: "讲解", glossary: "术语" }
+    : { q: "Your question", src: "Source", board: "On the board", points: "Key points", said: "What TuJie said", glossary: "Glossary" };
   const out: string[] = [
     "---",
     `title: ${quote(spec.title)}`,
@@ -123,6 +123,13 @@ export function historyMarkdown({ spec, source, script, question, date }: Histor
       if (b.sketch) out.push("", ...sketch(b.sketch));
       out.push("");
     });
+  }
+
+  // A selection's drawing has no written boards: its labels (the notes on a figure, the steps of
+  // a flow) are the points worth keeping.
+  if (boards.length === 0) {
+    const points = spec.elements.map((e) => e.label.trim()).filter((l, i, all) => l && all.indexOf(l) === i);
+    if (points.length > 0) out.push(`## ${L.points}`, "", ...points.map((p) => `- ${p}`), "");
   }
 
   const said = script.map((s) => s.say.trim()).filter(Boolean);

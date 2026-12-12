@@ -16,25 +16,23 @@ def _client(settings: Settings) -> TestClient:
     return TestClient(create_app(offline_container(settings)[0], TOKEN))
 
 
-def test_a_cloud_key_serves_every_role_and_vision(settings: Settings) -> None:
+def test_a_cloud_key_serves_every_text_role(settings: Settings) -> None:
     client = _client(settings)
     body = {
         "mode": "cloud",
         "base_url": "https://api.example.test/v1",
         "api_key": "sk-user",
-        "text_model": "qwen-plus",
-        "vision_model": "qwen-vl-max",
+        "text_model": "gpt-4o-mini",
     }
     reply = client.put("/runtime/models", headers=AUTH, json=body)
     assert reply.status_code == 200
     assert reply.json() == {
         "mode": "cloud",
         "models": {
-            "router": ["qwen-plus"],
-            "filler": ["qwen-plus"],
-            "narrator": ["qwen-plus"],
-            "planner": ["qwen-plus"],
-            "vision": ["qwen-vl-max"],
+            "router": ["gpt-4o-mini"],
+            "filler": ["gpt-4o-mini"],
+            "narrator": ["gpt-4o-mini"],
+            "planner": ["gpt-4o-mini"],
         },
     }
 

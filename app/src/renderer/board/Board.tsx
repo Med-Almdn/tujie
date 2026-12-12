@@ -13,6 +13,7 @@ import {
   clipToPane,
   connectorPath,
   dockCard,
+  dockCardOnPage,
   physicalToPane,
   pillRect,
   sourceBoxesFor,
@@ -42,10 +43,11 @@ import { marksAt } from "../selection/conductor";
 import { CARD_CHROME, TEXT_SCALE, cardWant, drawingRoom, fitZoom, grow, takeawayParts, type Size } from "./card";
 import { DrawLayer } from "./draw";
 import { LOGO_GRADIENT, Logo } from "./Logo";
-import { Pill, type PillStatus } from "./Pill";
+import type { PillStatus } from "./Pill";
 import { boardCss, chipOf, chipVars, type BoardTheme, type Chip } from "./theme";
 import { clipAt, currentOf, planBoard, progressOf, type BoardPlan, type BoardTimes } from "./timeline";
 import { KEY_HINT, initialToolbar, keyAction, reduceToolbar, toolbarButtons, toolbarVisible, type BoardAction } from "./toolbar";
+import { InkCoverage, inkRects, type InkMap } from "@shared/inkMap";
 
 export interface BoardProps {
   init: BoardInit;
@@ -448,8 +450,16 @@ export function Board(props: BoardProps) {
   const room = drawingRoom(selectionPane, area);
   const takeaway = useMemo(() => (spec && !figure ? takeawayParts(spec) : []), [spec, figure]);
   const want = cardWant(naturalSize, spec?.title);
+  // On a real page the card goes where it hides the least of it (text, other figures).
+  const pageCover = useMemo(() => {
+    if (!init.ink) return null;
+    const coverage = new InkCoverage(init.ink);
+    return (rect: Rect) => coverage.of(rect);
+  }, [init.ink]);
   const dock: Dock = selectionPane
-    ? dockCard(selectionPane, want, area)
+    ? pageCover
+      ? dockCardOnPage(selectionPane, want, area, pageCover)
+      : dockCard(selectionPane, want, area)
     : { side: "inside", rect: centreBoard(area, want) };
   const card = dock.rect;
   const wire = selectionPane ? connectorPath(selectionPane, dock) : null;
@@ -615,6 +625,7 @@ export function Board(props: BoardProps) {
             init={init}
             area={tourBounds(clipToPane(tourArea(spec, selectionPane), size, 4, 0) ?? selectionPane, area)}
             avoid={[card, pill]}
+            ink={init.ink}
             hovered={hovered}
             onHover={hover}
           />
@@ -665,7 +676,7 @@ export function Board(props: BoardProps) {
           <Logo size={22} />
           <div className="tjb-headtext">
             {title ? (
-              <h1 key={`${content?.requestId}:${title}`} className="tjb-title write">
+              <h1 key={`${content?.requestId}:${title}`} className="tjb-title write" style={{ fontSize: titleSize(title, card.width) }}>
                 {title}
               </h1>
             ) : (
@@ -763,12 +774,6 @@ export function Board(props: BoardProps) {
         </main>
 
         <footer className="tjb-foot" style={noteChip ? (chipVars(noteChip) as CSSProperties) : undefined}>
-              {content?.fallback ? (
-                <button type="button" className="tjb-retry tjb-retry-small" onClick={() => onIntent({ kind: "retry" })}>
-                  <RetryIcon />
-                  {t(language, "retryDrawing")}
-                </button>
-              ) : null}
           {captions && caption && spec ? (
             <CaptionLine key={caption.clip} caption={caption.caption} cjk={language === "zh"} still={reducedMotion} />
           ) : note ? (
@@ -780,14 +785,14 @@ export function Board(props: BoardProps) {
             </>
           ) : content?.question && !spec ? (
             <span className="q">“{content.question}”</span>
-          ) : spec && cursor.status === "done" && takeaway.length === 0 ? (
+          ) : spec && !figure && cursor.status === "done" && takeaway.length === 0 ? (
             <span className="q">{spec.summary}</span>
           ) : null}
         </footer>
 
         <nav className={`tjb-bar${showBar ? " show" : ""}`} aria-label="TuJie card">
           {buttons
-            .filter((b) => b.action !== "close" && b.action !== "panel")
+            .filter((b) => b.action !== "close" && b.action !== "panel" && b.action !== "ask")
             .map(({ action, enabled: on }) => (
               <ToolButton key={action} action={action} enabled={on} language={language} playing={props.playing} onClick={act} />
             ))}
@@ -808,18 +813,6 @@ export function Board(props: BoardProps) {
         ) : null}
       </section>
 
-      <Pill
-        rect={pill}
-        language={language}
-        hotkey={init.hotkey ?? "Ctrl+Shift+E"}
-        status={cursor.status}
-        canAsk={(content?.canFollowUp ?? false) && spec !== null}
-        captions={captions}
-        onCaptions={toggleCaptions}
-        onIntent={onIntent}
-        choice={content?.languageChoice}
-        mic={props.mic}
-      />
     </div>
   );
 }
@@ -865,6 +858,13 @@ function writeCaptions(on: boolean): void {
   }
 }
 
+/** The title's size: 22 px, smaller (down to 15) for a long title, so all of it shows. */
+function titleSize(title: string, cardWidth: number): number {
+  const room = cardWidth - 96; // the logo, the padding
+  const at22 = title.length * 22 * 0.56;
+  return Math.max(15, Math.min(22, Math.floor((22 * room) / Math.max(1, at22))));
+}
+
 function grown(rect: Rect, by: number): Rect {
   return { x: rect.x - by, y: rect.y - by, width: rect.width + by * 2, height: rect.height + by * 2 };
 }
@@ -903,6 +903,8 @@ function FigureTour(props: {
   area: Rect;
   /** What the notes keep off (pane px): the card and the toolbar. */
   avoid: Rect[];
+  /** Where the page was blank: notes keep off its text. */
+  ink?: InkMap;
   hovered: string | null;
   onHover: (id: string | null) => void;
 }) {
@@ -913,8 +915,12 @@ function FigureTour(props: {
     const toPane = (box: Box) => physicalToPane(box, init.display, init.bounds);
     const { frame, parts, takeaway } = figureParts(spec, spec.body as FigureBody, content.source, content.grounding, toPane);
     if (!frame) return null;
-    return planFigure({ frame: toPane(frame), bounds: area, parts, takeaway, fontSize: FIGURE_FONT, noteWidth: 250, obstacles: avoid });
-  }, [spec, content.source, content.grounding, init.display, init.bounds, area, avoid]);
+    const framed = toPane(frame);
+    // Everything written or drawn, the figure included: a note that must go on the figure goes
+    // where it hides the least.
+    const text = props.ink ? inkRects(props.ink, area) : [];
+    return planFigure({ frame: framed, bounds: area, parts, takeaway, fontSize: FIGURE_FONT, noteWidth: 250, obstacles: avoid, text });
+  }, [spec, content.source, content.grounding, init.display, init.bounds, area, avoid, props.ink]);
   if (!plan) return null;
   return (
     <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} aria-label={spec.title}>

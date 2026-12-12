@@ -1,4 +1,4 @@
-"""Adapter for any OpenAI-compatible chat endpoint (Bailian compatible mode, OpenDev, ...)."""
+"""Adapter for any OpenAI-compatible chat endpoint (OpenDev, a user's provider, a local server)."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ class OpenAICompatibleClient:
             "model": self._model,
             "messages": [_to_wire(m) for m in messages],
             "stream": True,
-            # Asks for token counts in the last chunk (Bailian and OpenAI support it; a provider
+            # Asks for token counts in the last chunk (OpenAI-style APIs support it; a provider
             # that ignores it just gets its tokens estimated by the gateway).
             "stream_options": {"include_usage": True},
         }

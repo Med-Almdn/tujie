@@ -49,11 +49,9 @@ def _offline(settings: Settings, profile: str, *, fast_path: bool = False) -> Se
 
 @pytest.fixture(autouse=True)
 def _no_env_model_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A developer's .env (ZHIPU_MODEL, ZHIPU_BASE_URL) must not change what the tests load:
-    an empty value is kept by load_dotenv and counts as unset."""
+    """A developer's .env must not change what the tests load: an empty value is kept by
+    load_dotenv and counts as unset."""
     for name in (
-        "ZHIPU_MODEL",
-        "ZHIPU_BASE_URL",
         "TUJIE_HOST",
         "TUJIE_OCR_ENGINE",
         "TUJIE_TTS_ENGINE",
@@ -73,14 +71,44 @@ def settings() -> Settings:
 def live_settings(monkeypatch: pytest.MonkeyPatch) -> Settings:
     """The real config.yaml on the `live` profile; tests pair it with fake models.
 
-    It uses the `glm` model set, where the filler is a different model from the router and the
-    script writer, so each fake gets its own scripted replies (in the default `claude` set one
-    model serves every role: see tests/test_vision.py for that set). The router is always asked
-    (`features.filler_chooses_type` off): tests/test_filler_chooses.py covers the other path."""
-    monkeypatch.setenv("TUJIE_MODELS", "glm")
-    settings = load_settings(AGENT_DIR / "config.yaml")
+    It uses a test-only model set (SPLIT_SET), where the filler is a different model from the
+    router and the script writer, so each fake gets its own scripted replies (in the shipped
+    sets one model serves every role: see tests/test_vision.py for those). The router is always
+    asked (`features.filler_chooses_type` off): tests/test_filler_chooses.py covers the other
+    path."""
+    settings = load_with_set(SPLIT_SET)
     features = settings.features.model_copy(update={"filler_chooses_type": False})
     return _offline(settings.model_copy(update={"features": features}), "live")
+
+
+SPLIT_SET: dict[str, list[dict[str, Any]]] = {
+    "router": [{"provider": "opendev_openai", "model": "test-flash"}],
+    "filler": [
+        {"provider": "opendev_openai", "model": "test-plus"},
+        {"provider": "opendev_openai", "model": "test-flash"},
+    ],
+    "vision": [{"provider": "opendev_openai", "model": "test-vision", "vision": True}],
+    "narrator": [{"provider": "opendev_openai", "model": "test-flash"}],
+}
+"""One provider; a text-only filler that is not the router's model; router and narrator share."""
+
+
+def load_with_set(model_set: dict[str, list[dict[str, Any]]], name: str = "split") -> Settings:
+    """The real config.yaml with `model_set` added under `name` and chosen."""
+    import yaml
+    from dotenv import load_dotenv
+
+    from tujie_agent.config import REPO_DIR
+
+    load_dotenv(REPO_DIR / ".env")
+    data = yaml.safe_load((AGENT_DIR / "config.yaml").read_text(encoding="utf-8"))
+    data["model_sets"][name] = model_set
+    data["models"] = name
+    # Prices for the test models, so the trace panel's cost is counted.
+    data["prices_cny_per_million"].update(
+        {"test-flash": [0.3, 0.6], "test-plus": [2.4, 9.6], "test-vision": [1.5, 4.5]}
+    )
+    return Settings.model_validate(data)
 
 
 @pytest.fixture

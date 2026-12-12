@@ -21,7 +21,15 @@ const LIGHT = 170; // flat cells darker than this are backgrounds a note can't b
  * Builds the map from a BGRA bitmap of the whole display (`width` × `height` physical pixels,
  * `scale` physical pixels per CSS px). Ink is grown by one cell, so notes keep a little air.
  */
-export function buildInkMap(bgra: Uint8Array, width: number, height: number, scale: number, cell = INK_CELL): InkMap {
+export function buildInkMap(
+  bgra: Uint8Array,
+  width: number,
+  height: number,
+  scale: number,
+  cell = INK_CELL,
+  /** A flat dark area (a viewer's grey margin) counts as blank: for notes on dark sheets. */
+  darkIsBlank = false,
+): InkMap {
   const cols = Math.ceil(width / scale / cell);
   const rows = Math.ceil(height / scale / cell);
   const raw = new Uint8Array(cols * rows);
@@ -47,7 +55,7 @@ export function buildInkMap(bgra: Uint8Array, width: number, height: number, sca
           n++;
         }
       }
-      raw[row * cols + col] = n === 0 || max - min > RANGE || sum / n < LIGHT ? 1 : 0;
+      raw[row * cols + col] = n === 0 || max - min > RANGE || (!darkIsBlank && sum / n < LIGHT) ? 1 : 0;
     }
   }
   const ink = new Uint8Array(cols * rows);
@@ -100,4 +108,52 @@ export class InkCoverage {
     const ink = s[rr1 * w + cc1]! - s[rr0 * w + cc1]! - s[rr1 * w + cc0]! + s[rr0 * w + cc0]!;
     return (ink + (total - inside)) / total;
   }
+}
+
+interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * The ink of `map` inside `within` and outside `skip`, as rectangles (CSS px): runs of ink cells
+ * along each row, merged down while the run below is the same. For a planner that keeps notes
+ * off the page's text.
+ */
+export function inkRects(map: InkMap, within: Area, skip?: Area): Area[] {
+  const { cell, cols, rows, ink } = map;
+  const c0 = Math.max(0, Math.floor(within.x / cell));
+  const r0 = Math.max(0, Math.floor(within.y / cell));
+  const c1 = Math.min(cols, Math.ceil((within.x + within.width) / cell));
+  const r1 = Math.min(rows, Math.ceil((within.y + within.height) / cell));
+  const skipped = (r: number, c: number) =>
+    !!skip && c * cell >= skip.x && (c + 1) * cell <= skip.x + skip.width && r * cell >= skip.y && (r + 1) * cell <= skip.y + skip.height;
+  const open = new Map<string, Area>();
+  const out: Area[] = [];
+  for (let r = r0; r < r1; r++) {
+    const seen = new Set<string>();
+    let c = c0;
+    while (c < c1) {
+      if (!ink[r * cols + c] || skipped(r, c)) {
+        c++;
+        continue;
+      }
+      const start = c;
+      while (c < c1 && ink[r * cols + c] && !skipped(r, c)) c++;
+      const key = `${start}:${c}`;
+      seen.add(key);
+      const above = open.get(key);
+      if (above) above.height += cell;
+      else open.set(key, { x: start * cell, y: r * cell, width: (c - start) * cell, height: cell });
+    }
+    for (const [key, rect] of open)
+      if (!seen.has(key)) {
+        out.push(rect);
+        open.delete(key);
+      }
+  }
+  out.push(...open.values());
+  return out;
 }

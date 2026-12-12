@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tujie_agent.adapters.voice.dashscope import pcm_to_wav
+from tujie_agent.adapters.voice.audio import pcm_to_wav
 from tujie_agent.contracts import Language
 from tujie_agent.pipeline.errors import ModelUnavailableError
 from tujie_agent.ports.voice import SpeechClip

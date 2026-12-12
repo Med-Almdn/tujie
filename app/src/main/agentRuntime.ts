@@ -8,7 +8,6 @@ interface RuntimeBody {
   base_url?: string;
   api_key?: string;
   text_model?: string;
-  vision_model?: string;
 }
 
 export function runtimeBody(model: ModelSettings, apiKey: string | null): RuntimeBody {
@@ -18,7 +17,6 @@ export function runtimeBody(model: ModelSettings, apiKey: string | null): Runtim
       base_url: model.baseUrl,
       api_key: apiKey ?? "",
       text_model: model.textModel,
-      vision_model: model.visionModel || undefined,
     };
   if (model.mode === "local") return { mode: "local", base_url: model.localUrl, text_model: model.localModel };
   return { mode: "default" };

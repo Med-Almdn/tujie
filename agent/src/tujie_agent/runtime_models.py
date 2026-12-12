@@ -32,8 +32,7 @@ class ModelRuntime(BaseModel):
     base_url: str | None = Field(default=None, max_length=500)
     api_key: str | None = Field(default=None, max_length=500)
     text_model: str | None = Field(default=None, max_length=200)
-    vision_model: str | None = Field(default=None, max_length=200)
-    """Cloud only: reads charts, formulas and the page around the selection. Local is text only."""
+    """Serves every text role. A user's own model is text only: OCR reads the selection."""
 
 
 class RuntimeStatus(BaseModel):
@@ -61,17 +60,13 @@ def _client(runtime: ModelRuntime, model: str) -> ModelClient:
 
 
 def chains_for(runtime: ModelRuntime) -> dict[Role, FallbackChain]:
-    """One model per role: the text model for router, filler and narrator; the vision model
-    (cloud only, when given) for vision."""
+    """The text model for every text role; no vision role (OCR reads the selection)."""
     text = _client(runtime, runtime.text_model or "")
 
     def wrap(client: ModelClient) -> ModelClient:
         return CostingClient(RetryingClient(TimeoutClient(client)), {})
 
-    chains: dict[Role, FallbackChain] = {role: FallbackChain([wrap(text)]) for role in TEXT_ROLES}
-    if runtime.mode == "cloud" and (runtime.vision_model or "").strip():
-        chains["vision"] = FallbackChain([wrap(_client(runtime, runtime.vision_model or ""))])
-    return chains
+    return {role: FallbackChain([wrap(text)]) for role in TEXT_ROLES}
 
 
 class RuntimeModels:

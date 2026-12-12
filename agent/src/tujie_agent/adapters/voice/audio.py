@@ -94,3 +94,12 @@ def estimated_words(text: str, duration_ms: int) -> tuple[SpokenWord, ...]:
         words.append(SpokenWord(ms=LEAD_MS + span * done // total, start=start, end=end))
         done += end - start + 1
     return tuple(words)
+
+
+def pcm_to_wav(pcm: bytes, sample_rate: int, channels: int = 1, bits: int = 16) -> bytes:
+    block = channels * bits // 8
+    header = b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVE"
+    header += b"fmt " + struct.pack(
+        "<IHHIIHH", 16, 1, channels, sample_rate, sample_rate * block, block, bits
+    )
+    return header + b"data" + struct.pack("<I", len(pcm)) + pcm

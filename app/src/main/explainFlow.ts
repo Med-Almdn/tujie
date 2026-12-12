@@ -1,9 +1,9 @@
 // The explain hotkey: probe the selected text, freeze the screen, let the user drag a box,
 // then hand the selection to the panel. One run at a time.
-import { screen, type BrowserWindow } from "electron";
+import { app, screen, type BrowserWindow } from "electron";
 import type { AppConfig } from "@shared/appConfig";
 import { isUsableSelection, placeBar } from "@shared/geometry";
-import { Channels, type SelectionCaptured } from "@shared/ipc/channels";
+import { Channels, type SelectionCaptured, type UiLanguage } from "@shared/ipc/channels";
 import { captureDisplay, cropSelection, inkMapOf, screenContextJpeg } from "./capture";
 import { probeSelectedText } from "./clipboardProbe";
 import type { Highlighter } from "./highlighter";
@@ -11,6 +11,11 @@ import { displayRectToPhysical } from "./screenCoords";
 import type { SettingsStore } from "./settings";
 import type { WindowsHelper } from "./windowsHelper";
 import { selectRegion } from "./windows";
+
+/** "Same as Windows": the system's language (Chinese for any zh locale, else English). */
+function systemLanguage(): UiLanguage {
+  return app.getLocale().toLowerCase().startsWith("zh") ? "zh" : "en";
+}
 
 export interface ExplainFlowDeps {
   panel: BrowserWindow;
@@ -57,14 +62,16 @@ export class ExplainFlow {
       : null;
     const screenshot = await captureDisplay(display);
 
-    const rect = await selectRegion(display, screenshot.toDataURL(), settings.get().language ?? "zh");
+    const rect = await selectRegion(display, screenshot.toDataURL(), settings.get().language ?? systemLanguage());
     if (!rect || !isUsableSelection(rect)) {
       if (panelWasVisible) panel.show();
       return;
     }
 
     const crop = cropSelection(screenshot, rect, display);
-    highlighter.setInk(display.id, inkMapOf(screenshot, display));
+    // The glass writes light notes (dark areas are no place for them); the board's notes sit on
+    // dark sheets, so a viewer's flat grey margin is room for them.
+    highlighter.setInk(display.id, inkMapOf(screenshot, display), inkMapOf(screenshot, display, true));
     const selection: SelectionCaptured = {
       clipboardText,
       cropPngBase64: crop.toPNG().toString("base64"),

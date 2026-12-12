@@ -29,9 +29,9 @@ export function cropSelection(screenshot: NativeImage, rect: OverlayRect, displa
 }
 
 /** Where the display was blank in the screenshot (for writing notes in empty space). */
-export function inkMapOf(screenshot: NativeImage, display: Display): InkMap {
+export function inkMapOf(screenshot: NativeImage, display: Display, darkIsBlank = false): InkMap {
   const { width, height } = screenshot.getSize();
-  return buildInkMap(new Uint8Array(screenshot.toBitmap()), width, height, width / display.size.width);
+  return buildInkMap(new Uint8Array(screenshot.toBitmap()), width, height, width / display.size.width, undefined, darkIsBlank);
 }
 
 /**

@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { BrowserWindow, ipcMain, type Display } from "electron";
 import { Channels, type OverlayRect, type UiLanguage, type WindowKind } from "@shared/ipc/channels";
 import { windowIconPath } from "./appIcon";
+import { holdEscape } from "./escapeKey";
 
 const PRELOAD = join(__dirname, "../preload/index.js");
 
@@ -88,6 +89,7 @@ export function selectRegion(
     const finish = (rect: OverlayRect | null) => {
       if (settled) return;
       settled = true;
+      holdEscape("overlay", null);
       ipcMain.removeListener(Channels.overlayDone, onDone);
       if (!win.isDestroyed()) win.close();
       resolve(rect);
@@ -96,6 +98,9 @@ export function selectRegion(
       if (event.sender === win.webContents) finish(rect);
     };
     ipcMain.on(Channels.overlayDone, onDone);
+    // Esc cancels even when the overlay hasn't got the keyboard, and even while the glass or the
+    // board holds the system-wide Esc (that would swallow the key before the overlay sees it).
+    holdEscape("overlay", () => finish(null));
     win.on("closed", () => finish(null));
     win.on("blur", () => finish(null));
 
@@ -112,10 +117,10 @@ export function selectRegion(
  * bar, in the taskbar while open. */
 export function createHomeWindow(): BrowserWindow {
   const win = new BrowserWindow({
-    width: 1040,
-    height: 700,
-    minWidth: 760,
-    minHeight: 520,
+    width: 1180,
+    height: 760,
+    minWidth: 860,
+    minHeight: 580,
     frame: false,
     show: false,
     backgroundColor: "#0B0F1A",
