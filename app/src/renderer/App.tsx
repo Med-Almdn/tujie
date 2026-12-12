@@ -310,6 +310,30 @@ export function App() {
     void lessonVoice(record.boards.map((b) => b.id)).then((voice) => window.tujie.saveLesson(record, voice));
   }, [lessonKey, lessonVoice]);
 
+  // Closing the board or the panel stops everything: the request (it stops writing boards and
+  // making voice), the voice, the board. What was written to the end is kept in History.
+  const stopAll = useCallback(() => {
+    const start = lessonStartRef.current;
+    const live = stateRef.current;
+    const record =
+      start && live.lesson && !live.requestId?.startsWith("demo-") ? lessonRecord(live, start, true) : null;
+    if (
+      record &&
+      record.id === start?.id &&
+      lessonSavedRef.current !== `${record.id}:stopped:${record.boards.length}`
+    ) {
+      lessonSavedRef.current = `${record.id}:stopped:${record.boards.length}`;
+      void lessonVoice(record.boards.map((b) => b.id)).then((voice) => window.tujie.saveLesson(record, voice));
+    }
+    closeStreamRef.current?.();
+    closeStreamRef.current = null;
+    asideRef.current = null;
+    audio().clear();
+    setPending(null);
+    setBoardHidden(true);
+    dispatch({ event: "local_stopped" });
+  }, [audio, lessonVoice]);
+
   // A lesson's voice goes board by board in the lesson's order, answers included.
   const hasLesson = state.lesson !== null;
   useEffect(() => {
@@ -425,14 +449,7 @@ export function App() {
     }, 50);
     return () => clearInterval(timer);
   }, [voiceOn, boardHidden]);
-  useEffect(
-    () =>
-      window.tujie.onGlassCleared(() => {
-        audioRef.current?.clear();
-        setBoardHidden(true);
-      }),
-    [],
-  );
+  useEffect(() => window.tujie.onGlassCleared(() => stopAll()), [stopAll]);
 
   // Narration, when the glass is not showing it → the spoken element's source on screen.
   // Inside one clip that explains several elements, the conductor knows which one is spoken.
@@ -594,10 +611,7 @@ export function App() {
       drawing={drawing}
       onToggleDraw={() => window.tujie.setDrawing(!drawing, t(uiLanguage, "drawDone"))}
       onHide={() => {
-        setPending(null);
-        audio().clear();
-        // Like Esc: the board stays away even if more of the answer arrives after closing.
-        setBoardHidden(true);
+        stopAll();
         window.tujie.hide();
       }}
     />

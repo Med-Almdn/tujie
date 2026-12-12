@@ -139,6 +139,9 @@ style.textContent = `
   .deck-btn:hover { background: rgba(22, 200, 245, 0.18); border-color: rgba(22, 200, 245, 0.6); color: #fff; }
   .deck-btn:active { transform: scale(0.92); }
   .deck-btn:disabled { pointer-events: none; opacity: 0.25; }
+  .deck-win { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .deck-nav + .deck-win { margin-left: 14px; }
+  .deck-btn.close:hover { background: rgba(255, 90, 90, 0.2); border-color: rgba(255, 90, 90, 0.65); }
   .board.slide-in-next { animation: slide-in-next 420ms cubic-bezier(.2,.8,.2,1) both; }
   .board.slide-in-prev { animation: slide-in-prev 420ms cubic-bezier(.2,.8,.2,1) both; }
   .board.slide-out-next { animation: slide-out-next 380ms ease-in both; }
@@ -457,6 +460,10 @@ export interface DeckNav {
   hover(on: boolean): void;
   /** Pause the voice, or play it again. */
   toggle(): void;
+  /** The board's own close button (the glass only): stop the lesson and wipe the board. */
+  close?(): void;
+  /** The board's size button (the glass only): smaller, or full size again. */
+  size?(): void;
 }
 
 let deckNav: DeckNav | null = null;
@@ -519,6 +526,35 @@ function deckButton(way: "prev" | "next", target: number, enabled: boolean, titl
   return button;
 }
 
+const WIN_LABELS = {
+  close: { latin: "Close (stops the voice)", cjk: "关闭（停止讲解）" },
+  shrink: { latin: "Make the board smaller", cjk: "缩小黑板" },
+  grow: { latin: "Make the board bigger", cjk: "放大黑板" },
+} as const;
+
+const WIN_ICONS = {
+  close:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  shrink:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h4v4M19 9h-4V5M9 15l-5 5M15 9l5-5"/></svg>',
+  grow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>',
+};
+
+function winButton(way: keyof typeof WIN_ICONS, title: string, action: () => void): HTMLButtonElement {
+  const label = WIN_LABELS[way][face(title)];
+  const button = document.createElement("button");
+  button.className = `deck-btn ${way}`;
+  button.type = "button";
+  button.innerHTML = WIN_ICONS[way];
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", action);
+  return button;
+}
+
+/** Whether the board on screen is the small one (set by drawBoard, read by the size button). */
+let compactNow = false;
+
 function deckHead(board: BoardScene): HTMLDivElement | null {
   const deck = board.deck;
   if (!deck) return null;
@@ -535,6 +571,14 @@ function deckHead(board: BoardScene): HTMLDivElement | null {
       deckButton("next", deck.index + 1, deck.index < deck.count - 1, deck.lessonTitle),
     );
     head.append(nav);
+  }
+  const close = deckNav?.close;
+  const size = deckNav?.size;
+  if (close || size) {
+    const win = el("span", "deck-win");
+    if (size) win.append(winButton(compactNow ? "grow" : "shrink", deck.lessonTitle, () => size()));
+    if (close) win.append(winButton("close", deck.lessonTitle, () => close()));
+    head.append(win);
   }
   return head;
 }
@@ -619,7 +663,16 @@ function grow(current: Built, board: BoardScene, rect: OverlayRect): boolean {
 
 function boardKey(board: BoardScene, rect: OverlayRect): string {
   const deck = board.deck ? `${board.deck.boardId}/${board.deck.count}` : "";
-  return [deck, board.title, ...board.blocks.map((b) => b.id), rect.x, rect.y, rect.width, rect.height].join("|");
+  return [
+    deck,
+    board.title,
+    compactNow,
+    ...board.blocks.map((b) => b.id),
+    rect.x,
+    rect.y,
+    rect.width,
+    rect.height,
+  ].join("|");
 }
 
 /** Draws (or updates) the board; returns false when there is none, so the glass draws its notes. */
@@ -628,12 +681,14 @@ export function drawBoard(
   board: BoardScene | undefined,
   viewport: { width: number; height: number },
   avoid: OverlayRect[],
+  compact = false,
 ): boolean {
   if (!board) {
     clearBoard(layer);
     return false;
   }
-  const rect = boardRect(viewport, avoid);
+  const rect = boardRect(viewport, avoid, compact);
+  compactNow = compact;
   if (!built || built.key !== boardKey(board, rect)) {
     if (!built || !grow(built, board, rect)) built = build(board, rect, layer, built);
   }

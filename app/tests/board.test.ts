@@ -12,10 +12,29 @@ describe("the board on the screen", () => {
     expect(rect.width).toBeGreaterThan(1400);
   });
 
-  it("ignores windows in the upper half and never gets wider than its maximum", () => {
-    const rect = boardRect({ width: 3000, height: 1000 }, [{ x: 0, y: 10, width: 500, height: 80 }]);
+  it("goes below a panel in the upper half, and never gets wider than its maximum", () => {
+    const rect = boardRect({ width: 3000, height: 1000 }, [{ x: 1250, y: 10, width: 500, height: 80 }]);
     expect(rect.width).toBe(1500);
+    expect(rect.y).toBe(10 + 80 + 18);
     expect(rect.y + rect.height).toBe(1000 - 35);
+  });
+
+  it("follows the panel: centred on it, kept on the screen", () => {
+    const panel = { x: 100, y: 800, width: 720, height: 76 };
+    const moved = boardRect({ width: 1600, height: 900 }, [panel], true);
+    expect(moved.x).toBe(32); // the screen's margin: it does not leave the screen
+    const right = boardRect({ width: 1600, height: 900 }, [{ ...panel, x: 840 }], true);
+    expect(right.x + right.width).toBeLessThanOrEqual(1600 - 32);
+    expect(right.x).toBeGreaterThan(moved.x);
+  });
+
+  it("is smaller when compact, and still ends just above the panel", () => {
+    const panel = { x: 440, y: 800, width: 720, height: 76 };
+    const full = boardRect({ width: 1600, height: 900 }, [panel]);
+    const small = boardRect({ width: 1600, height: 900 }, [panel], true);
+    expect(small.width).toBeLessThan(full.width * 0.7);
+    expect(small.height).toBeLessThan(full.height * 0.7);
+    expect(small.y + small.height).toBe(800 - 18);
   });
 
   it("uses more columns on a wide board with many blocks", () => {

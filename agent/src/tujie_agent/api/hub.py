@@ -24,6 +24,7 @@ class RequestHub:
         self._queues: dict[str, asyncio.Queue[StreamEvent]] = {}
         self._contexts: OrderedDict[str, RequestContext] = OrderedDict()
         self._tasks: set[asyncio.Task[None]] = set()
+        self._by_id: dict[str, asyncio.Task[None]] = {}
 
     def start(self, request: ExplainRequest) -> str:
         language = request.language_override or self._container.settings.default_language
@@ -107,8 +108,18 @@ class RequestHub:
         bus.subscribe(enqueue)
         task = asyncio.create_task(self._container.orchestrator.run(ctx, bus))
         self._tasks.add(task)
+        self._by_id[ctx.request_id] = task
         task.add_done_callback(self._tasks.discard)
+        task.add_done_callback(lambda _: self._by_id.pop(ctx.request_id, None))
         return ctx.request_id
+
+    def cancel(self, request_id: str) -> None:
+        """Stops a request still running (the app closed its stream: the learner closed the
+        board), so it stops writing boards and making voice."""
+        task = self._by_id.get(request_id)
+        if task is not None and not task.done():
+            task.cancel()
+        self._queues.pop(request_id, None)
 
     def _remember(self, ctx: RequestContext) -> None:
         self._contexts[ctx.request_id] = ctx

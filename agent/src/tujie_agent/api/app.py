@@ -248,6 +248,7 @@ def create_app(container: Container, token: str) -> FastAPI:
                 if event.event in TERMINAL:
                     break
         except WebSocketDisconnect:
+            hub.cancel(request_id)
             return
         await websocket.close()
 

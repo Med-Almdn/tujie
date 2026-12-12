@@ -68,6 +68,8 @@ export interface GlassSceneDraw {
   /** Where the screen was blank when the user selected; notes are written there when it is known. */
   ink?: InkMap;
   board?: BoardScene;
+  /** The learner made the board smaller. */
+  compact?: boolean;
 }
 
 // ---- note layout ----------------------------------------------------------------------------

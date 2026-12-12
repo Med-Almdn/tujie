@@ -281,6 +281,8 @@ setDeckNav({
   go: (index) => window.tujieHighlighter.boardNav(index),
   hover: (on) => window.tujieHighlighter.boardHover(on),
   toggle: () => window.tujieHighlighter.boardPause(),
+  close: () => window.tujieHighlighter.boardClose(),
+  size: () => window.tujieHighlighter.boardSize(),
 });
 window.tujieHighlighter.onInkMode(({ on, doneLabel }) => {
   ink.setMode(on);
@@ -296,13 +298,13 @@ window.tujieHighlighter.onInkClear(() => ink.clear());
 window.tujieHighlighter.onDraw(({ rects, scene }: HighlightDraw) => {
   drawHover(rects);
   // The user draws on the board only.
-  ink.setArea(scene?.board ? boardRect(scene.viewport, scene.avoid) : null);
+  ink.setArea(scene?.board ? boardRect(scene.viewport, scene.avoid, scene.compact) : null);
   if (!scene) {
     clearBoard(boardLayer);
     return wipe();
   }
   // With a board, the explanation is written on it, not beside the selection.
-  if (drawBoard(boardLayer, scene.board, scene.viewport, scene.avoid)) return wipe();
+  if (drawBoard(boardLayer, scene.board, scene.viewport, scene.avoid, scene.compact)) return wipe();
   drawMarks(scene);
   drawUnderlines(scene);
   drawNotes(scene);

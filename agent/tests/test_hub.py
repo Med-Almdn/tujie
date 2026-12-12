@@ -57,3 +57,18 @@ async def test_a_question_mid_lesson_does_not_stop_the_lesson() -> None:
     hub.start(ExplainRequest(screen_rect=[0, 0, 10, 10], question="something else"))
     await asyncio.sleep(0.01)
     assert sorted(orchestrator.cancelled) == sorted([lesson, aside])
+
+
+async def test_closing_the_stream_stops_the_request() -> None:
+    orchestrator = _Slow()
+    container = SimpleNamespace(
+        orchestrator=orchestrator, settings=SimpleNamespace(default_language="en")
+    )
+    hub = RequestHub(container)  # type: ignore[arg-type]
+    request = hub.start(ExplainRequest(screen_rect=[0, 0, 10, 10], question="why?"))
+    await asyncio.sleep(0)
+    hub.cancel(request)  # the learner closed the board
+    await asyncio.sleep(0.01)
+    assert orchestrator.cancelled == [request]
+    hub.cancel(request)  # again, or an unknown id: nothing happens
+    hub.cancel("nope")

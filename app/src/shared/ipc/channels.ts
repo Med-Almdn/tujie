@@ -206,6 +206,8 @@ export const Channels = {
   boardGo: "board:go", // main → panel (board index)
   boardPause: "board:pause", // highlighter → main (the board's pause / play button)
   boardToggle: "board:toggle", // main → panel (pause or resume the voice)
+  boardClose: "board:close", // highlighter → main (the board's close button)
+  boardSize: "board:size", // highlighter → main (the board's size button)
   homeSection: "home:section", // main → home (which section to show)
   homeClose: "home:close", // home → main
   homeMinimize: "home:minimize", // home → main
@@ -319,4 +321,8 @@ export interface HighlighterBridge {
   boardNav(index: number): void;
   /** Pause the lesson's voice, or play it again. */
   boardPause(): void;
+  /** Close the board and stop the lesson. */
+  boardClose(): void;
+  /** Make the board smaller, or full size again. */
+  boardSize(): void;
 }

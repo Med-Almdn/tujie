@@ -49,17 +49,34 @@ const MARGIN = 0.035; // of the screen, around the board
 const MAX_WIDTH = 1500;
 const TOOLBAR_GAP = 18;
 
-/** Where the board goes: most of the screen, centred, ending above the toolbar when it sits in
- * the lower half of the screen. */
-export function boardRect(viewport: { width: number; height: number }, avoid: OverlayRect[]): OverlayRect {
+/** How much of its full size the board keeps when the learner makes it smaller. */
+export const COMPACT_SCALE = 0.62;
+
+/** Where the board goes: against the TuJie panel, so the two move as one. Above the panel when
+ * it sits in the lower half of the screen (the board ends just over it), below it when it is in
+ * the upper half; centred on the panel, kept on the screen. Without a panel, centred. The full
+ * size is most of the screen; `compact` is a smaller board in the same place. */
+export function boardRect(
+  viewport: { width: number; height: number },
+  avoid: OverlayRect[],
+  compact = false,
+): OverlayRect {
   const margin = Math.round(Math.min(viewport.width, viewport.height) * MARGIN);
-  const width = Math.min(MAX_WIDTH, viewport.width - margin * 2);
+  const scale = compact ? COMPACT_SCALE : 1;
+  const width = Math.round(Math.min(MAX_WIDTH, viewport.width - margin * 2) * scale);
+  const panel = avoid[0];
+  const above = panel !== undefined && panel.y > viewport.height / 2;
+  let top = margin;
   let bottom = viewport.height - margin;
-  for (const rect of avoid) {
-    if (rect.y > viewport.height / 2) bottom = Math.min(bottom, rect.y - TOOLBAR_GAP);
-  }
-  const top = margin;
-  return { x: Math.round((viewport.width - width) / 2), y: top, width, height: Math.max(200, bottom - top) };
+  if (panel && above) bottom = Math.min(bottom, panel.y - TOOLBAR_GAP);
+  else if (panel) top = Math.max(top, panel.y + panel.height + TOOLBAR_GAP);
+  const height = Math.round(Math.max(200, bottom - top) * scale);
+  const centre = panel ? panel.x + panel.width / 2 : viewport.width / 2;
+  const x = Math.min(
+    Math.max(Math.round(centre - width / 2), margin),
+    Math.max(margin, viewport.width - margin - width),
+  );
+  return { x, y: above ? bottom - height : top, width, height };
 }
 
 /** Columns of blocks: more on a wide board with many blocks. */

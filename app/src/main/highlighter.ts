@@ -28,6 +28,7 @@ export class Highlighter {
   private buttonHover = false;
   private doneLabel = "Done";
   private drawDisplay: Display | null = null;
+  private compact = false;
 
   constructor(private readonly options: GlassOptions = { avoid: () => [], onEscape: () => undefined }) {}
 
@@ -159,7 +160,19 @@ export class Highlighter {
       viewport: { width: display.bounds.width, height: display.bounds.height },
       ink: this.ink?.displayId === display.id ? this.ink.map : undefined,
       board: scene.board,
+      compact: this.compact,
     };
+  }
+
+  /** The board smaller, or full size again. */
+  toggleCompact(): void {
+    this.compact = !this.compact;
+    this.render();
+  }
+
+  /** Draws again where things are now (the panel moved, and the board goes with it). */
+  refresh(): void {
+    if (this.scene) this.render();
   }
 
   /** The mouse is over a button on the board (or left it): take clicks there only. */

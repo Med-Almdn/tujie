@@ -15,10 +15,14 @@ export function lessonSaveKey(state: Pick<PanelState, "status" | "lesson" | "req
 export function lessonRecord(
   state: Pick<PanelState, "lesson" | "language" | "source">,
   first: { date: Date; question: string | null; thread?: string | null },
+  /** Only the boards that were written to their end (a lesson stopped half-way). */
+  onlyComplete = false,
 ): LessonRecord | null {
   const lesson = state.lesson;
   if (!lesson) return null;
-  const boards = lesson.boards.filter((b): b is LessonBoard => b !== null && b.blocks.length > 0);
+  const boards = lesson.boards.filter(
+    (b, i): b is LessonBoard => b !== null && b.blocks.length > 0 && (!onlyComplete || lesson.complete[i] === true),
+  );
   if (boards.length === 0) return null;
   return {
     version: 1,

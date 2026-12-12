@@ -69,6 +69,8 @@ export type LocalAction =
   | { event: "local_followup_started"; question: string | null }
   /** A question asked mid-lesson: the lesson stays, its answer comes as a new board in it. */
   | { event: "local_aside_started"; question: string }
+  /** The learner closed the board: the lesson stops where it is, what was written stays. */
+  | { event: "local_stopped" }
   | { event: "local_failed"; message: string };
 
 export type PanelAction = StreamEvent | LocalAction;
@@ -112,6 +114,8 @@ export function reducePanel(state: PanelState, action: PanelAction): PanelState 
         totalCostCny: null,
         error: null,
       };
+    case "local_stopped":
+      return state.status === "idle" ? state : { ...state, status: "done" };
     case "local_failed":
       return { ...state, status: "error", error: { code: "local", message: action.message, fallback: null } };
     case "routed":

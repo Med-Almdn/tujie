@@ -33,29 +33,66 @@ export interface Player {
   position(): number;
 }
 
+/** A clip that fails or stalls part-way (a streamed clip whose connection drops) is started
+ * again from where it stopped, twice, before the player gives up on it and goes on. */
+const RETRIES = 2;
+const STALL_MS = 8000;
+
 export class HtmlAudioPlayer implements Player {
   private audio: HTMLAudioElement | null = null;
+  private watchdog: ReturnType<typeof setTimeout> | null = null;
 
   play(url: string, onEnded: () => void, startMs = 0): void {
     this.stop();
-    const audio = new Audio(url);
-    audio.onended = onEnded;
-    audio.onerror = onEnded; // a broken clip must not block the rest
-    this.audio = audio;
-    if (startMs > 0) {
-      // A clip still being streamed cannot seek: it is then played from its start.
-      audio.addEventListener(
-        "loadedmetadata",
-        () => {
-          if (Number.isFinite(audio.duration) && audio.duration * 1000 > startMs) audio.currentTime = startMs / 1000;
-        },
-        { once: true },
-      );
-    }
-    void audio.play().catch(onEnded);
+    let from = startMs;
+    let tries = 0;
+    const open = () => {
+      const audio = new Audio(url);
+      this.audio = audio;
+      const current = () => this.audio === audio;
+      const fail = () => {
+        if (!current()) return;
+        this.disarm();
+        from = Math.max(from, audio.currentTime * 1000);
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+        if (tries++ < RETRIES) setTimeout(() => current() && open(), 500);
+        else onEnded();
+      };
+      audio.onended = () => {
+        this.disarm();
+        onEnded();
+      };
+      audio.onerror = fail;
+      // Waiting for sound that does not come: after a while it is treated as a failure.
+      audio.addEventListener("waiting", () => {
+        this.disarm();
+        this.watchdog = setTimeout(fail, STALL_MS);
+      });
+      for (const name of ["playing", "timeupdate"]) audio.addEventListener(name, () => this.disarm());
+      if (from > 0) {
+        // A clip still being streamed cannot seek: it is then played from its start.
+        audio.addEventListener(
+          "loadedmetadata",
+          () => {
+            if (Number.isFinite(audio.duration) && audio.duration * 1000 > from) audio.currentTime = from / 1000;
+          },
+          { once: true },
+        );
+      }
+      void audio.play().catch(fail);
+    };
+    open();
+  }
+
+  private disarm(): void {
+    if (this.watchdog) clearTimeout(this.watchdog);
+    this.watchdog = null;
   }
 
   stop(): void {
+    this.disarm();
     if (!this.audio) return;
     this.audio.onended = null;
     this.audio.onerror = null;

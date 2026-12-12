@@ -282,6 +282,22 @@ void app.whenReady().then(() => {
     if (!highlighter.owns(event.sender) || typeof index !== "number" || !Number.isInteger(index) || index < 0) return;
     panel.webContents.send(Channels.boardGo, index);
   });
+  // The board's own close button: like Esc (the panel stops the voice and the lesson).
+  ipcMain.on(Channels.boardClose, (event) => {
+    if (!highlighter.owns(event.sender)) return;
+    highlighter.clear();
+    panel.webContents.send(Channels.glassCleared);
+  });
+  ipcMain.on(Channels.boardSize, (event) => highlighter.owns(event.sender) && highlighter.toggleCompact());
+  // The board is against the panel: when the panel moves, it goes with it.
+  let moveTimer: ReturnType<typeof setTimeout> | null = null;
+  panel.on("move", () => {
+    if (moveTimer) return;
+    moveTimer = setTimeout(() => {
+      moveTimer = null;
+      highlighter.refresh();
+    }, 16);
+  });
   ipcMain.on(Channels.boardPause, (event) => {
     if (highlighter.owns(event.sender)) panel.webContents.send(Channels.boardToggle);
   });

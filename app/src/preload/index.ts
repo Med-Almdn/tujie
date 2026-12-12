@@ -64,6 +64,8 @@ const highlighter: HighlighterBridge = {
   boardHover: (on) => ipcRenderer.send(Channels.boardHover, on === true),
   boardNav: (index) => ipcRenderer.send(Channels.boardNav, index),
   boardPause: () => ipcRenderer.send(Channels.boardPause),
+  boardClose: () => ipcRenderer.send(Channels.boardClose),
+  boardSize: () => ipcRenderer.send(Channels.boardSize),
 };
 
 const home: HomeBridge = {
