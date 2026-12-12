@@ -52,6 +52,7 @@ export class HtmlAudioPlayer implements Player {
       const current = () => this.audio === audio;
       const fail = () => {
         if (!current()) return;
+        console.warn("[audio] clip failed", url, audio.error?.message, `try ${tries + 1}`);
         this.disarm();
         from = Math.max(from, audio.currentTime * 1000);
         audio.onended = null;

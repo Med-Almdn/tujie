@@ -47,7 +47,17 @@ function draw(): void {
   if (!current) return;
   const { x, y, width, height } = current;
   // Show the selected area undimmed.
-  ctx.drawImage(image, (x / w) * image.width, (y / h) * image.height, (width / w) * image.width, (height / h) * image.height, x, y, width, height);
+  ctx.drawImage(
+    image,
+    (x / w) * image.width,
+    (y / h) * image.height,
+    (width / w) * image.width,
+    (height / h) * image.height,
+    x,
+    y,
+    width,
+    height,
+  );
   ctx.strokeStyle = color.accent;
   ctx.lineWidth = 2;
   ctx.strokeRect(x + 1, y + 1, width - 2, height - 2);

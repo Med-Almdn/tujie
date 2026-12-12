@@ -7,7 +7,7 @@ import type { GlassScene } from "@shared/glass";
 import type { SelectionCaptured, Settings, StudyQuestion, UiLanguage } from "@shared/ipc/channels";
 import { t, type MessageKey } from "./i18n";
 import { Toolbar, type VoiceStatus } from "./bar/Toolbar";
-import { AgentClient, NotSupportedError } from "./services/AgentClient";
+import { AgentClient, LessonExpiredError, NotSupportedError } from "./services/AgentClient";
 import { AudioQueue, HtmlAudioPlayer } from "./services/AudioQueue";
 import { Recorder } from "./services/Recorder";
 import { demoEvents } from "./state/demo";
@@ -82,7 +82,10 @@ export function App() {
       try {
         closeStreamRef.current = await start(await client(), dispatch);
       } catch (error) {
-        if (error instanceof NotSupportedError) {
+        if (error instanceof LessonExpiredError) {
+          setNotice("lessonExpired");
+          dispatch({ event: "local_stopped" });
+        } else if (error instanceof NotSupportedError) {
           setNotice("followupUnavailable");
           dispatch({ event: "local_failed", message: error.message });
         } else {
@@ -108,7 +111,13 @@ export function App() {
       } catch (error) {
         asideRef.current = null;
         audio().resume();
-        setNotice(error instanceof NotSupportedError ? "followupUnavailable" : null);
+        setNotice(
+          error instanceof LessonExpiredError
+            ? "lessonExpired"
+            : error instanceof NotSupportedError
+              ? "followupUnavailable"
+              : null,
+        );
       }
     },
     [audio, client],

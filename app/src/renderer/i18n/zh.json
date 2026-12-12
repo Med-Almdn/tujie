@@ -17,6 +17,7 @@
   "transcribing": "正在理解你的问题…",
   "voiceUnavailable": "语音输入暂时不可用。",
   "voiceNothingHeard": "没听清，请靠近麦克风再说一次。",
+  "lessonExpired": "这节课已过期，请重新提问。",
   "followupUnavailable": "智能体暂不支持该功能。",
   "mute": "关闭语音",
   "unmute": "开启语音",

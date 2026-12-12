@@ -39,14 +39,17 @@ function groundElement(element: Element, source: Source): GroundingResult {
     const cell = region?.cells?.[anchor.row]?.[anchor.col];
     if (!region || !cell) return fail("cell not found");
     const range = findQuote(source.text, cell.text);
-    return { element_id: element.id, ok: true, char_range: range, boxes: [(cell.box as Box | null | undefined) ?? region.box] };
+    return {
+      element_id: element.id,
+      ok: true,
+      char_range: range,
+      boxes: [(cell.box as Box | null | undefined) ?? region.box],
+    };
   }
 
   const range = findQuote(source.text, anchor.quote);
   const region = "region" in anchor ? source.regions.find((r) => r.id === anchor.region) : undefined;
-  const inText = range
-    ? source.regions.find((r) => r.text && findQuote(r.text, anchor.quote))
-    : undefined;
+  const inText = range ? source.regions.find((r) => r.text && findQuote(r.text, anchor.quote)) : undefined;
   const box = (region ?? inText ?? source.regions[0])?.box;
   if (!range && !region) return fail("quote not found");
   return { element_id: element.id, ok: true, char_range: range, boxes: box ? [box] : [] };

@@ -18,6 +18,8 @@ const TERMINAL_EVENTS = new Set<StreamEvent["event"]>(["done", "error"]);
 
 /** The agent answered, but does not offer this endpoint (an older agent, or a feature that is off). */
 export class NotSupportedError extends Error {}
+/** The agent no longer knows the lesson a follow-up refers to (it was restarted). */
+export class LessonExpiredError extends Error {}
 
 export class AgentClient {
   constructor(
@@ -94,6 +96,7 @@ export class AgentClient {
     if (response.status === 404 || response.status === 405 || response.status === 501) {
       throw new NotSupportedError(`agent does not support ${path}`);
     }
+    if (response.status === 409) throw new LessonExpiredError("lesson expired");
     if (!response.ok) throw new Error(`agent refused the request: HTTP ${response.status}`);
     return (await response.json()) as T;
   }

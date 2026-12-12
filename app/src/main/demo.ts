@@ -75,7 +75,10 @@ export function loadDemo(name: string): { replay: DemoReplay; page: DemoPage | n
   if (name.startsWith(RECORDING)) return loadRecording(name.slice(RECORDING.length));
   const sourceName = pairs()[name];
   if (!sourceName) return null;
-  return { replay: { name, spec: readJson<Spec>("specs", name), source: readJson<Source>("sources", sourceName) }, page: null };
+  return {
+    replay: { name, spec: readJson<Spec>("specs", name), source: readJson<Source>("sources", sourceName) },
+    page: null,
+  };
 }
 
 function loadRecording(name: string): { replay: DemoReplay; page: DemoPage } | null {

@@ -11,7 +11,12 @@ const win32 = process.platform === "win32";
 /** A rectangle in CSS px relative to `display` → physical screen box. */
 export function displayRectToPhysical(rect: OverlayRect, display: Display): Box {
   if (!win32) return toPhysicalBox(rect, display.bounds, display.scaleFactor);
-  const dip: Rect = { x: display.bounds.x + rect.x, y: display.bounds.y + rect.y, width: rect.width, height: rect.height };
+  const dip: Rect = {
+    x: display.bounds.x + rect.x,
+    y: display.bounds.y + rect.y,
+    width: rect.width,
+    height: rect.height,
+  };
   const p = screen.dipToScreenRect(null, dip);
   return [p.x, p.y, p.x + p.width, p.y + p.height];
 }

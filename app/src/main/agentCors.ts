@@ -15,7 +15,9 @@ export function allowAgentCors(session: Session, agentBaseUrl: string): void {
   const origin = new URL(agentBaseUrl).origin;
   session.webRequest.onHeadersReceived({ urls: [`${origin}/*`] }, (details, callback) => {
     const headers = Object.fromEntries(
-      Object.entries(details.responseHeaders ?? {}).filter(([name]) => !name.toLowerCase().startsWith("access-control-")),
+      Object.entries(details.responseHeaders ?? {}).filter(
+        ([name]) => !name.toLowerCase().startsWith("access-control-"),
+      ),
     );
     const preflight = details.method === "OPTIONS";
     callback({
