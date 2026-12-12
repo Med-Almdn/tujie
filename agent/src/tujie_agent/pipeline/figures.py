@@ -22,6 +22,11 @@ MAX_SEGMENTS = 8
 MAX_POLYGONS = 3
 MAX_CIRCLES = 3
 MAX_ANGLES = 4
+MAX_NODES = 10
+MAX_EDGES = 12
+GRID_COLS = 5
+GRID_ROWS = 4
+EDGE_STYLES = {"arrow", "line", "dashed"}
 MAX_TRACE_ROWS = 7  # the header and 6 steps
 MAX_TRACE_COLUMNS = 4
 MAX_CODE_LINES = 8
@@ -238,9 +243,60 @@ def clean_analogy(raw: dict[str, Any]) -> BoardSketch | None:
     )
 
 
+def _cell(value: object, size: int) -> int | None:
+    number = _num(value)
+    if number is None or number != int(number) or not 0 <= number < size:
+        return None
+    return int(number)
+
+
+def clean_graph(raw: dict[str, Any]) -> BoardSketch | None:
+    """Boxes or circles joined by arrows. Every edge must join two nodes that exist; a graph
+    needs two nodes and an edge. Grid places are kept only when every node has its own place
+    on the grid, else none is kept and the board lays the nodes out from the edges."""
+    nodes: list[dict[str, Any]] = []
+    for n in _dicts(raw.get("nodes"), MAX_NODES):
+        node_id, text = _name(n.get("id")), label(n.get("label") or n.get("id"))
+        if not node_id or not text or any(node["id"] == node_id for node in nodes):
+            continue
+        node: dict[str, Any] = {"id": node_id, "label": text}
+        col, row = _cell(n.get("col"), GRID_COLS), _cell(n.get("row"), GRID_ROWS)
+        if col is not None and row is not None:
+            node["col"], node["row"] = col, row
+        if n.get("shape") == "circle":
+            node["shape"] = "circle"
+        if n.get("color") in COLORS:
+            node["color"] = n["color"]
+        nodes.append(node)
+    places = [(n.get("col"), n.get("row")) for n in nodes]
+    if None in (p[0] for p in places) or len(set(places)) < len(places):
+        for node in nodes:
+            node.pop("col", None)
+            node.pop("row", None)
+    ids = {n["id"] for n in nodes}
+    edges: list[dict[str, Any]] = []
+    for e in _dicts(raw.get("edges"), MAX_EDGES):
+        start, end = _name(e.get("from")), _name(e.get("to"))
+        if start not in ids or end not in ids or start == end:
+            continue
+        if any(edge["from"] == start and edge["to"] == end for edge in edges):
+            continue
+        edge: dict[str, Any] = {"from": start, "to": end}
+        edge["style"] = e.get("style") if e.get("style") in EDGE_STYLES else "arrow"
+        if e.get("label"):
+            edge["label"] = label(e.get("label"))
+        if e.get("color") in COLORS:
+            edge["color"] = e["color"]
+        edges.append(edge)
+    if len(nodes) < 2 or not edges:
+        return None
+    return BoardSketch.model_validate({"kind": "graph", "nodes": nodes, "edges": edges})
+
+
 CLEANERS = {
     "plot": clean_plot,
     "figure": clean_figure,
     "trace": clean_trace,
     "analogy": clean_analogy,
+    "graph": clean_graph,
 }

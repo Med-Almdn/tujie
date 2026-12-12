@@ -6,6 +6,7 @@
 import type { BoardSketch } from "./contracts";
 import type { OverlayRect } from "./ipc/channels";
 import { cropShape, figureShape, plotShape } from "./figures";
+import { graphShape } from "./graph";
 
 export type BoardColor = "yellow" | "green" | "orange" | "blue" | "pink";
 
@@ -167,8 +168,9 @@ export interface SketchLabel {
   small?: boolean;
 }
 
-/** How a stroke is drawn: an axis (thin, dim), dashed, or a curve's own colour (1-3). */
-export type StrokeTone = "axis" | "dashed" | "c1" | "c2" | "c3";
+/** How a stroke is drawn: an axis (thin, dim), dashed, or a colour (1-3 a curve's own; 4 green
+ * and 5 orange for a graph's coloured edges). */
+export type StrokeTone = "axis" | "dashed" | "c1" | "c2" | "c3" | "c4" | "c5";
 
 export interface SketchShape {
   width: number;
@@ -230,6 +232,7 @@ export function sketchShape(sketch: BoardSketch, seed = 1): SketchShape | null {
   if (sketch.kind === "plot") return plotShape(sketch, seed);
   if (sketch.kind === "figure") return figureShape(sketch, seed);
   if (sketch.kind === "screen_crop") return cropShape(sketch, seed);
+  if (sketch.kind === "graph") return graphShape(sketch, seed);
   return null;
 }
 

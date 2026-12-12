@@ -323,7 +323,7 @@
     },
     "BoardSketch": {
       "title": "BoardSketch",
-      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step. screen_crop = a piece of the user's own selection, cut out by the agent, with arrows from labels to the words they explain; analogy = \"think of it like...\": the idea beside a familiar thing, part matched to part.",
+      "description": "A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step. screen_crop = a piece of the user's own selection, cut out by the agent, with arrows from labels to the words they explain; analogy = \"think of it like...\": the idea beside a familiar thing, part matched to part; graph = boxes or circles joined by arrows (a pipeline, an architecture, a network, a tree, a state machine, a graph an algorithm walks), laid out on a small grid.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -347,7 +347,8 @@
             "figure",
             "trace",
             "screen_crop",
-            "analogy"
+            "analogy",
+            "graph"
           ]
         },
         "items": {
@@ -724,6 +725,105 @@
               },
               "like": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "default": [],
+          "description": "graph: the boxes or circles, each placed on a small grid (col 0-4 left to right, row 0-3 top to bottom).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Short and unique, used by edges."
+              },
+              "label": {
+                "type": "string",
+                "description": "Written in the node, at most 3 English words or 6 Chinese characters."
+              },
+              "col": {
+                "type": "integer",
+                "description": "Grid column, 0 at the left. Without col and row the nodes are laid out from the edges."
+              },
+              "row": {
+                "type": "integer",
+                "description": "Grid row, 0 at the top."
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "box",
+                  "circle"
+                ],
+                "default": "box",
+                "description": "circle for the nodes of a graph or tree (short labels: A, B, 3), box for steps, parts and layers."
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "yellow",
+                  "green",
+                  "orange",
+                  "blue",
+                  "pink"
+                ],
+                "description": "Fills the node: what the narration is pointing at (the start, the current node, the result)."
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "default": [],
+          "description": "graph: the connections between nodes.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "description": "A node's id."
+              },
+              "to": {
+                "type": "string",
+                "description": "A node's id."
+              },
+              "label": {
+                "type": "string",
+                "description": "Written beside the edge: a weight, a message, what flows along it."
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "arrow",
+                  "line",
+                  "dashed"
+                ],
+                "default": "arrow",
+                "description": "arrow: directed; line: undirected (a graph's edge); dashed: optional, skipped or back."
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "yellow",
+                  "green",
+                  "orange",
+                  "blue",
+                  "pink"
+                ],
+                "description": "Draws the edge in colour: a chosen path, the edge being used."
               }
             }
           }

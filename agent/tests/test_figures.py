@@ -7,7 +7,7 @@ import math
 import pytest
 
 from tujie_agent.pipeline.expr import parse, sample
-from tujie_agent.pipeline.figures import clean_figure, clean_plot, clean_trace
+from tujie_agent.pipeline.figures import clean_figure, clean_graph, clean_plot, clean_trace
 
 
 @pytest.mark.parametrize(
@@ -282,3 +282,65 @@ def test_a_screen_crop_with_nothing_found_is_no_sketch() -> None:
         1,
     )
     assert made is not None and made[0].sketch is None  # no selection image: no crop
+
+
+# ---- graph -----------------------------------------------------------------------------------
+
+
+def test_graph_keeps_grid_places_and_colours() -> None:
+    sketch = clean_graph(
+        {
+            "nodes": [
+                {"id": "A", "label": "A", "col": 0, "row": 1, "shape": "circle", "color": "yellow"},
+                {"id": "B", "label": "B", "col": 1, "row": 0, "shape": "circle"},
+                {"id": "C", "label": "C", "col": 2, "row": 1, "shape": "circle"},
+            ],
+            "edges": [
+                {"from": "A", "to": "B", "label": "4", "style": "line", "color": "green"},
+                {"from": "B", "to": "C", "label": "1", "style": "line"},
+            ],
+        }
+    )
+    assert sketch is not None
+    data = sketch.model_dump(exclude_none=True, by_alias=True)
+    assert data["nodes"][0] == {
+        "id": "A",
+        "label": "A",
+        "col": 0,
+        "row": 1,
+        "shape": "circle",
+        "color": "yellow",
+    }
+    assert data["edges"][0]["color"] == "green" and data["edges"][0]["style"] == "line"
+
+
+def test_graph_drops_bad_edges_and_shared_places() -> None:
+    sketch = clean_graph(
+        {
+            "nodes": [
+                {"id": "x", "label": "input", "col": 0, "row": 0},
+                {"id": "y", "label": "layer", "col": 0, "row": 0},  # the same place: none kept
+                {"id": "x", "label": "again"},  # a repeated id
+            ],
+            "edges": [
+                {"from": "x", "to": "y"},
+                {"from": "x", "to": "y"},  # twice
+                {"from": "x", "to": "x"},  # a loop on itself
+                {"from": "x", "to": "nowhere"},
+                {"from": "y", "to": "x", "style": "bent"},
+            ],
+        }
+    )
+    assert sketch is not None
+    data = sketch.model_dump(exclude_none=True, by_alias=True)
+    assert [n["id"] for n in data["nodes"]] == ["x", "y"]
+    assert all("col" not in n for n in data["nodes"])
+    assert [(e["from"], e["to"], e["style"]) for e in data["edges"]] == [
+        ("x", "y", "arrow"),
+        ("y", "x", "arrow"),
+    ]
+
+
+def test_graph_needs_two_nodes_and_an_edge() -> None:
+    assert clean_graph({"nodes": [{"id": "a", "label": "a"}], "edges": []}) is None
+    assert clean_graph({"nodes": [{"id": "a", "label": "a"}, {"id": "b", "label": "b"}]}) is None

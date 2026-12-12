@@ -38,6 +38,13 @@ function sketch(s: BoardSketch): string[] {
     ];
   }
   if (s.kind === "chain") return [(s.items ?? []).join(" → ")];
+  if (s.kind === "graph") {
+    const name = new Map((s.nodes ?? []).map((n) => [n.id, n.label]));
+    return (s.edges ?? []).map(
+      (e) =>
+        `- ${name.get(e.from) ?? e.from} ${e.style === "line" ? "—" : "→"} ${name.get(e.to) ?? e.to}${e.label ? ` (${e.label})` : ""}`,
+    );
+  }
   if (s.kind === "cycle") return [[...(s.items ?? []), s.items?.[0] ?? ""].filter(Boolean).join(" → ")];
   if (s.kind === "split") return [`${s.center ?? ""} → ${(s.items ?? []).join(" · ")}`];
   if (s.kind === "cross")

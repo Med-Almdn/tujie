@@ -281,7 +281,7 @@ export interface BoardMark {
   color: "yellow" | "green" | "orange" | "blue" | "pink";
 }
 /**
- * A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step. screen_crop = a piece of the user's own selection, cut out by the agent, with arrows from labels to the words they explain; analogy = "think of it like...": the idea beside a familiar thing, part matched to part.
+ * A small hand-drawn visual: cross = four labelled arrows from a centre (forces, directions); chain = a → b → c; cycle = items in a loop; split = one centre branching to items; table = a few rows of cells; formula = one formula typeset, with its symbols labelled; bars = a few quantities as bars; timeline = events on a dated line; compare = two things side by side; code = a few lines of code with the key ones lit. plot = curves y = f(x) on axes, with points and lines (tangents, secants); figure = geometry drawn to scale: points, segments, arrows (vectors), polygons, circles, angle marks; trace = a few lines of code beside a table of the variables' values, step by step. screen_crop = a piece of the user's own selection, cut out by the agent, with arrows from labels to the words they explain; analogy = "think of it like...": the idea beside a familiar thing, part matched to part; graph = boxes or circles joined by arrows (a pipeline, an architecture, a network, a tree, a state machine, a graph an algorithm walks), laid out on a small grid.
  */
 export interface BoardSketch {
   kind:
@@ -299,7 +299,8 @@ export interface BoardSketch {
     | "figure"
     | "trace"
     | "screen_crop"
-    | "analogy";
+    | "analogy"
+    | "graph";
   /**
    * chain, cycle, split, bars, timeline: the labels, in order.
    */
@@ -478,6 +479,60 @@ export interface BoardSketch {
   pairs?: {
     idea: string;
     like: string;
+  }[];
+  /**
+   * graph: the boxes or circles, each placed on a small grid (col 0-4 left to right, row 0-3 top to bottom).
+   */
+  nodes?: {
+    /**
+     * Short and unique, used by edges.
+     */
+    id: string;
+    /**
+     * Written in the node, at most 3 English words or 6 Chinese characters.
+     */
+    label: string;
+    /**
+     * Grid column, 0 at the left. Without col and row the nodes are laid out from the edges.
+     */
+    col?: number;
+    /**
+     * Grid row, 0 at the top.
+     */
+    row?: number;
+    /**
+     * circle for the nodes of a graph or tree (short labels: A, B, 3), box for steps, parts and layers.
+     */
+    shape?: "box" | "circle";
+    /**
+     * Fills the node: what the narration is pointing at (the start, the current node, the result).
+     */
+    color?: "yellow" | "green" | "orange" | "blue" | "pink";
+  }[];
+  /**
+   * graph: the connections between nodes.
+   */
+  edges?: {
+    /**
+     * A node's id.
+     */
+    from: string;
+    /**
+     * A node's id.
+     */
+    to: string;
+    /**
+     * Written beside the edge: a weight, a message, what flows along it.
+     */
+    label?: string;
+    /**
+     * arrow: directed; line: undirected (a graph's edge); dashed: optional, skipped or back.
+     */
+    style?: "arrow" | "line" | "dashed";
+    /**
+     * Draws the edge in colour: a chosen path, the edge being used.
+     */
+    color?: "yellow" | "green" | "orange" | "blue" | "pink";
   }[];
 }
 export interface AudioEvent {

@@ -75,6 +75,9 @@ style.textContent = `
   .sketch path.c1 { stroke: #FFD86B; stroke-width: 2.8; }
   .sketch path.c2 { stroke: #7FD1FF; stroke-width: 2.8; }
   .sketch path.c3 { stroke: #FF9BB8; stroke-width: 2.8; }
+  .sketch path.c4 { stroke: #8EE6A0; stroke-width: 3; }
+  .sketch path.c5 { stroke: #FFB36B; stroke-width: 3; }
+  svg.sketch.graph { max-width: 100%; height: auto; }
   .sketch path.area { stroke: none; }
   .sketch circle { fill: ${palette.white}; }
   .write .sketch image.shot, .write .sketch path.area, .write .sketch path.dashed, .write .sketch circle { animation: fade 400ms ease-out var(--delay) both; }
