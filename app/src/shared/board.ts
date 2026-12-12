@@ -49,34 +49,72 @@ const MARGIN = 0.035; // of the screen, around the board
 const MAX_WIDTH = 1500;
 const TOOLBAR_GAP = 18;
 
-/** How much of its full size the board keeps when the learner makes it smaller. */
-export const COMPACT_SCALE = 0.62;
+/** The full board's share of the room the screen leaves it (the learner asked for 10% less). */
+export const BOARD_SCALE = 0.9;
+/** The small board is a tall column: this share of the screen's width, within these bounds. */
+const COLUMN_SHARE = 0.3;
+const COLUMN_MIN = 420;
+const COLUMN_MAX = 560;
 
-/** Where the board goes: against the TuJie panel, so the two move as one. Above the panel when
- * it sits in the lower half of the screen (the board ends just over it), below it when it is in
- * the upper half; centred on the panel, kept on the screen. Without a panel, centred. The full
- * size is most of the screen; `compact` is a smaller board in the same place. */
-export function boardRect(
-  viewport: { width: number; height: number },
-  avoid: OverlayRect[],
-  compact = false,
-): OverlayRect {
+type Viewport = { width: number; height: number };
+
+/** The board's size, the same wherever the panel is: the panel moves the board, never resizes
+ * it. Full: 90% of the screen's width (up to MAX_WIDTH) and of the height the panel leaves.
+ * Compact: a tall column as high as the full board. */
+export function boardSize(viewport: Viewport, panel: OverlayRect | undefined, compact = false) {
   const margin = Math.round(Math.min(viewport.width, viewport.height) * MARGIN);
-  const scale = compact ? COMPACT_SCALE : 1;
-  const width = Math.round(Math.min(MAX_WIDTH, viewport.width - margin * 2) * scale);
+  const room = viewport.height - margin * 2 - (panel ? panel.height + TOOLBAR_GAP : 0);
+  const height = Math.round(Math.max(200, room) * BOARD_SCALE);
+  const full = Math.round(Math.min(MAX_WIDTH, viewport.width - margin * 2) * BOARD_SCALE);
+  const column = Math.round(Math.min(COLUMN_MAX, Math.max(COLUMN_MIN, viewport.width * COLUMN_SHARE)));
+  return { width: compact ? Math.min(column, full) : full, height, margin };
+}
+
+/** Whether the board sits above the panel (a panel in the lower half) or below it. */
+function boardAbove(viewport: Viewport, panel: OverlayRect): boolean {
+  return panel.y + panel.height / 2 > viewport.height / 2;
+}
+
+/** Where the board goes: against the TuJie panel, so the two are one piece. Above the panel when
+ * it sits in the lower half of the screen (the board ends just over it), below it when it is in
+ * the upper half; centred on the panel. Kept on the screen: `keepTogether` moves the panel so the
+ * board never has to leave it. Without a panel, centred. `compact` is the tall, narrow board. */
+export function boardRect(viewport: Viewport, avoid: OverlayRect[], compact = false): OverlayRect {
   const panel = avoid[0];
-  const above = panel !== undefined && panel.y > viewport.height / 2;
-  let top = margin;
-  let bottom = viewport.height - margin;
-  if (panel && above) bottom = Math.min(bottom, panel.y - TOOLBAR_GAP);
-  else if (panel) top = Math.max(top, panel.y + panel.height + TOOLBAR_GAP);
-  const height = Math.round(Math.max(200, bottom - top) * scale);
-  const centre = panel ? panel.x + panel.width / 2 : viewport.width / 2;
-  const x = Math.min(
-    Math.max(Math.round(centre - width / 2), margin),
-    Math.max(margin, viewport.width - margin - width),
+  const { width, height, margin } = boardSize(viewport, panel, compact);
+  const clampX = (x: number) =>
+    Math.min(Math.max(Math.round(x), margin), Math.max(margin, viewport.width - margin - width));
+  const clampY = (y: number) =>
+    Math.min(Math.max(Math.round(y), margin), Math.max(margin, viewport.height - margin - height));
+  if (!panel) {
+    return { x: clampX((viewport.width - width) / 2), y: clampY((viewport.height - height) / 2), width, height };
+  }
+  const x = clampX(panel.x + panel.width / 2 - width / 2);
+  const y = boardAbove(viewport, panel)
+    ? clampY(panel.y - TOOLBAR_GAP - height)
+    : clampY(panel.y + panel.height + TOOLBAR_GAP);
+  return { x, y, width, height };
+}
+
+/** The panel moved to `panel`: where it may go so that its board, centred on it and against it,
+ * stays whole on the screen. Dragging the panel then drags the board, and both stop together at
+ * the screen's edge. Unchanged when the board fits. */
+export function keepTogether(viewport: Viewport, panel: OverlayRect, compact = false): OverlayRect {
+  const { width, height, margin } = boardSize(viewport, panel, compact);
+  const half = Math.max(width, panel.width) / 2;
+  const centre = Math.min(
+    Math.max(panel.x + panel.width / 2, margin + half),
+    Math.max(margin + half, viewport.width - margin - half),
   );
-  return { x, y: above ? bottom - height : top, width, height };
+  let y = panel.y;
+  if (boardAbove(viewport, panel)) {
+    y = Math.max(y, margin + height + TOOLBAR_GAP);
+    y = Math.min(y, viewport.height - panel.height);
+  } else {
+    y = Math.min(y, viewport.height - margin - height - TOOLBAR_GAP - panel.height);
+    y = Math.max(y, 0);
+  }
+  return { ...panel, x: Math.round(centre - panel.width / 2), y: Math.round(y) };
 }
 
 /** Columns of blocks: more on a wide board with many blocks. */

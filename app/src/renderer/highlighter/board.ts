@@ -16,6 +16,7 @@ import { isCjkNote } from "@shared/glass";
 import type { OverlayRect } from "@shared/ipc/channels";
 import { tokens } from "@renderer/theme/tokens";
 import katex from "katex";
+import { MOTION_CSS, flowEl, flowMs, raceEl, raceMs, sheenEl, stagger, waitEl } from "./motion";
 import "katex/dist/katex.min.css";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -168,6 +169,7 @@ style.textContent = `
   .block.example::before { content: attr(data-tag); color: #7FD3FF; }
   .block.callout::before { content: attr(data-tag); color: #FFD86B; }
 `;
+style.textContent += MOTION_CSS;
 document.head.append(style);
 
 interface Built {
@@ -215,13 +217,10 @@ function lineEl(line: string, marks: BoardBlockScene["marks"]): HTMLDivElement {
 }
 
 function sketchEl(sketch: BoardSketch, seed: number): Element | null {
-  if (sketch.kind === "chain") {
-    const div = el("div", `chain ${face((sketch.items ?? []).join(""))}`);
-    (sketch.items ?? []).forEach((item, i) => {
-      if (i > 0) div.append(el("span", "arrow", "→"));
-      div.append(item);
-    });
-    return div;
+  if (sketch.kind === "chain") return flowEl(sketch.items ?? [], face((sketch.items ?? []).join("")));
+  if (sketch.kind === "bars") {
+    const race = raceEl(sketch, face((sketch.items ?? []).join("")));
+    if (race) return race;
   }
   if (sketch.kind === "table") {
     const table = el("table", face((sketch.rows ?? []).flat().join("")));
@@ -230,6 +229,7 @@ function sketchEl(sketch: BoardSketch, seed: number): Element | null {
       for (const cell of row) tr.append(el("td", "", cell));
       table.append(tr);
     }
+    stagger(table.rows);
     return table;
   }
   if (sketch.kind === "formula") return formulaEl(sketch);
@@ -307,6 +307,7 @@ function formulaEl(sketch: BoardSketch): HTMLDivElement {
       sym.append(tex(part.symbol, false));
       legend.append(sym, el("span", `means ${face(part.meaning)}`, part.meaning));
     }
+    stagger(legend.children);
     div.append(legend);
   }
   return div;
@@ -318,7 +319,9 @@ function compareEl(sketch: BoardSketch): HTMLDivElement {
   const side = (which: "l" | "r", title: string, cells: string[]) => {
     const col = el("div", `side ${which}`);
     col.append(el("div", "title", title));
-    for (const cell of cells) col.append(el("div", "", cell));
+    const points = cells.map((cell) => el("div", "", cell));
+    stagger(points);
+    col.append(...points);
     return col;
   };
   div.append(
@@ -379,6 +382,7 @@ function traceEl(sketch: BoardSketch): HTMLDivElement {
     for (const cell of row) tr.append(el("td", "", cell));
     table.append(tr);
   });
+  stagger(table.rows);
   div.append(table);
   return div;
 }
@@ -404,13 +408,20 @@ function blockEl(block: BoardBlockScene, seed: number): HTMLDivElement {
  * once it is written, then the sketch's strokes. Returns when it ends (ms after `start`). */
 function write(block: HTMLDivElement, start: number): number {
   block.classList.add("write");
+  block.style.setProperty("--b-delay", `${start}ms`);
   let at = start;
   for (const node of block.querySelectorAll<HTMLElement>(
-    ".heading, .line, .chain, table, .formula, .compare, .analogy, .code",
+    ".heading, .line, .flow, .race, table, .formula, .compare, .analogy, .code",
   )) {
     const text = node.textContent ?? "";
-    const boxed = node.tagName === "TABLE" || !node.matches(".heading, .line, .chain");
-    const ms = boxed ? 800 : writeMs(text);
+    const boxed = node.tagName === "TABLE" || !node.matches(".heading, .line");
+    const ms = node.matches(".flow")
+      ? flowMs(node.querySelectorAll(".node").length)
+      : node.matches(".race")
+        ? raceMs(node.querySelectorAll(".track").length)
+        : boxed
+          ? 800
+          : writeMs(text);
     node.style.setProperty("--ms", `${ms}ms`);
     node.style.setProperty("--steps", `${Math.max(4, [...text].length * 2)}`);
     node.style.setProperty("--delay", `${at}ms`);
@@ -588,7 +599,7 @@ function deckHead(board: BoardScene): HTMLDivElement | null {
 
 function writingHint(board: BoardScene): HTMLDivElement | null {
   if (!board.deck?.writing || board.blocks.length > 0) return null;
-  return el("div", "writing-hint", isCjkNote(board.title) ? "正在写这块黑板…" : "Writing this board…");
+  return waitEl(isCjkNote(board.title) ? "正在写这块黑板…" : "Writing this board…");
 }
 
 function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement, previous: Built | null): Built {
@@ -599,9 +610,10 @@ function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement, previou
     width: `${rect.width}px`,
     height: `${rect.height}px`,
   });
+  root.append(sheenEl());
   const head = deckHead(board);
   if (head) root.append(head);
-  if (board.title) root.append(el("div", "board-title", board.title));
+  if (board.title) root.append(el("div", "board-title", board.title), el("div", "board-under"));
   const grid = el("div", "board-grid");
   const columns = board.deck ? deckColumns(rect.width) : boardColumns(rect.width, board.blocks.length);
   grid.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
@@ -657,7 +669,7 @@ function grow(current: Built, board: BoardScene, rect: OverlayRect): boolean {
     current.grid!.append(div);
   });
   current.ids = board.blocks.map((b) => b.id);
-  const hint = current.root.querySelector(".writing-hint");
+  const hint = current.root.querySelector(".wait");
   if (hint && board.blocks.length > 0) hint.remove();
   current.key = boardKey(board, rect);
   fit(current.root);
@@ -707,6 +719,7 @@ export function drawBoard(
     if (!div) continue;
     div.classList.toggle("shown", block.shown);
     div.classList.toggle("past", block.shown && !block.active && board.blocks.some((b) => b.active));
+    div.classList.toggle("active", block.shown && block.active);
     if (block.shown && !built.written.has(block.id)) {
       built.written.add(block.id);
       if (!isStill) {
@@ -716,6 +729,8 @@ export function drawBoard(
     }
   }
   if (seenKey && board.blocks.some((b) => b.shown)) seenBoards.add(seenKey);
+  // The sheen turns while the voice is speaking a block of this board.
+  built.root.classList.toggle("speaking", board.deck?.paused === false && board.blocks.some((b) => b.active));
   return true;
 }
 

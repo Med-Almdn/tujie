@@ -1,4 +1,5 @@
 import { globalShortcut, screen, type BrowserWindow, type Display, type Rectangle, type WebContents } from "electron";
+import { keepTogether } from "@shared/board";
 import type { GlassScene, GlassSceneDraw } from "@shared/glass";
 import type { InkMap } from "@shared/inkMap";
 import { Channels, type Box, type HighlightDraw, type OverlayRect } from "@shared/ipc/channels";
@@ -168,6 +169,17 @@ export class Highlighter {
   toggleCompact(): void {
     this.compact = !this.compact;
     this.render();
+  }
+
+  /** Where the panel may go (screen DIP) so that the board against it stays whole on the screen:
+   * the panel and the board are one piece. `bounds` itself when there is no board. */
+  keepPanel(bounds: Rectangle): Rectangle {
+    if (!this.scene?.board) return bounds;
+    const { display } = physicalToDisplayRect(this.scene.selection);
+    const area = display.bounds;
+    const local = { x: bounds.x - area.x, y: bounds.y - area.y, width: bounds.width, height: bounds.height };
+    const kept = keepTogether({ width: area.width, height: area.height }, local, this.compact);
+    return { ...bounds, x: kept.x + area.x, y: kept.y + area.y };
   }
 
   /** Draws again where things are now (the panel moved, and the board goes with it). */

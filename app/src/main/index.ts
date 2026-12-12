@@ -266,7 +266,9 @@ void app.whenReady().then(() => {
   });
   ipcMain.on(Channels.highlightClear, (event) => fromPanel(event) && highlighter.clearHover());
   ipcMain.on(Channels.glassShow, (event, scene: GlassScene) => {
-    if (fromPanel(event) && Array.isArray(scene?.selection) && Array.isArray(scene.notes)) highlighter.showScene(scene);
+    if (!fromPanel(event) || !Array.isArray(scene?.selection) || !Array.isArray(scene.notes)) return;
+    highlighter.showScene(scene);
+    if (scene.board) keepTogether(); // a board appears: the panel moves if the board would not fit
   });
   ipcMain.on(Channels.glassClear, (event) => fromPanel(event) && highlighter.clearScene());
   ipcMain.on(Channels.drawSet, (event, request: { on?: unknown; doneLabel?: unknown }) => {
@@ -288,7 +290,24 @@ void app.whenReady().then(() => {
     highlighter.clear();
     panel.webContents.send(Channels.glassCleared);
   });
-  ipcMain.on(Channels.boardSize, (event) => highlighter.owns(event.sender) && highlighter.toggleCompact());
+  // The panel and the board are one piece: the panel stops where the board would leave the screen
+  // (dragging it drags the board), and a board made bigger moves the panel if it must.
+  const keepTogether = () => {
+    const bounds = panel.getBounds();
+    const kept = highlighter.keepPanel(bounds);
+    if (kept.x !== bounds.x || kept.y !== bounds.y) panel.setBounds(kept);
+  };
+  ipcMain.on(Channels.boardSize, (event) => {
+    if (!highlighter.owns(event.sender)) return;
+    highlighter.toggleCompact();
+    keepTogether();
+  });
+  panel.on("will-move", (event, bounds) => {
+    const kept = highlighter.keepPanel(bounds);
+    if (kept.x === bounds.x && kept.y === bounds.y) return;
+    event.preventDefault();
+    panel.setBounds(kept);
+  });
   // The board is against the panel: when the panel moves, it goes with it.
   let moveTimer: ReturnType<typeof setTimeout> | null = null;
   panel.on("move", () => {
