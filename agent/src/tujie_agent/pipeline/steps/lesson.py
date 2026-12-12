@@ -73,6 +73,20 @@ MAX_BLOCKS = 6
 # something within about a second. Its own id: it reveals no block of the board.
 OPENERS = {"en": "Let's take this slowly.", "zh": "我们慢慢来看。"}
 OPENER_ID = "e100"
+# The lesson's prompts by version (`features.lesson_prompts`).
+PROMPT_FILES: dict[str, dict[str, str]] = {
+    "v2": {
+        "plan": "lesson_plan.v2.md",
+        "board": "lesson_board.v2.md",
+        "rules": "lesson_rules.v1.md",
+    },
+    "v3": {
+        "plan": "lesson_plan.v3.md",
+        "board": "lesson_board.v3.md",
+        "rules": "lesson_rules.v2.md",
+    },
+}
+
 # A streamed reply is read again (whole) at most this often: reading it on every chunk costs
 # ~1 s of the event loop per board (it grows with the square of the length), and with five
 # boards streaming at once the agent stopped answering for 15 s at a time (measured).
@@ -361,9 +375,11 @@ class LessonStep:
         tts_cny_per_10k_chars: float = 0.0,
         layout: LayoutDetector | None = None,
         hook: bool = False,
+        prompts_version: str = "v3",
     ) -> None:
         self._layout = layout
         self._hook = hook
+        self._files = PROMPT_FILES[prompts_version]
         self._gateway = gateway
         self._prompts = prompts
         self._max_chars = max_chars
@@ -411,9 +427,9 @@ class LessonStep:
 
     def plan_messages(self, ctx: RequestContext) -> list[Message]:
         system = (
-            self._prompts.text("lesson_plan.v2.md")
+            self._prompts.text(self._files["plan"])
             + "\n\n"
-            + self._prompts.text("lesson_rules.v1.md")
+            + self._prompts.text(self._files["rules"])
         )
         return [
             Message(role="system", content=system),
@@ -447,9 +463,9 @@ class LessonStep:
             else f"board {index + 1} of {len(plan.boards)}"
         )
         system = (
-            self._prompts.text("lesson_board.v2.md")
+            self._prompts.text(self._files["board"])
             + "\n\n"
-            + self._prompts.text("lesson_rules.v1.md")
+            + self._prompts.text(self._files["rules"])
         )
         return [
             Message(role="system", content=system),

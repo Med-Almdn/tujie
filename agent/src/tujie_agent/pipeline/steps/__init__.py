@@ -58,6 +58,7 @@ class StepDeps:
     tts_cny_per_10k_chars: float = 0.0
     repair_budget_s: float = 20.0
     lesson_hook: bool = False
+    lesson_prompts: str = "v3"
 
     @property
     def checker(self) -> SpecChecker:
@@ -143,6 +144,7 @@ def build_step_registry() -> Registry[str, StepFactory]:
             d.tts_cny_per_10k_chars,
             d.layout,
             hook=d.lesson_hook,
+            prompts_version=d.lesson_prompts,
         ),
     )
     registry.register("check", lambda d: CheckStep(d.checker))

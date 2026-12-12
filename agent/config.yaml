@@ -37,6 +37,9 @@ features:
   # The lesson's opening sentences (what this is, what we'll see) after "Let's take this slowly",
   # said only when ready before board 1 speaks (pipeline/lesson_hook.py). Measure with evals/screen.
   lesson_hook: false
+  # v3: outline before board 1, the hard question answered, reasons on the board, fewer filler
+  # sketches. v2: the earlier prompts (compare with evals/screen).
+  lesson_prompts: v3
   glossary: true
   trace_panel: true
 

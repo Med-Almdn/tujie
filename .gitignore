@@ -30,5 +30,6 @@ eval/reports/
 Thumbs.db
 
 # The screen eval: its agent config (port 8767) and its answers
-agent/config.screen.yaml
+agent/config.screen*.yaml
 agent/evals/screen/results/
+agent/config.app.yaml

@@ -56,6 +56,10 @@ class Features(_Strict):
     lesson_hook: bool = False
     """The lesson's opening sentences (what this is, what we will see) between the opener and
     board 1, written by the narrator model (pipeline/lesson_hook.py)."""
+    lesson_prompts: Literal["v2", "v3"] = "v3"
+    """The lesson's prompts. v3: an outline before board 1 (each board keeps its own example),
+    the one hard question answered, lines that carry their reason, sketches only when they show
+    something. v2: the earlier set, kept to compare with (evals/screen)."""
 
 
 class VisualSettings(_Strict):
