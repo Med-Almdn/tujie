@@ -57,6 +57,7 @@ class StepDeps:
     cache: CacheRepo | None = None
     tts_cny_per_10k_chars: float = 0.0
     repair_budget_s: float = 20.0
+    lesson_hook: bool = False
 
     @property
     def checker(self) -> SpecChecker:
@@ -141,6 +142,7 @@ def build_step_registry() -> Registry[str, StepFactory]:
             d.audio,
             d.tts_cny_per_10k_chars,
             d.layout,
+            hook=d.lesson_hook,
         ),
     )
     registry.register("check", lambda d: CheckStep(d.checker))

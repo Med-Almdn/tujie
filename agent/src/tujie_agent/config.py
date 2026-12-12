@@ -53,6 +53,9 @@ class Features(_Strict):
     example_button: bool = True
     glossary: bool = True
     trace_panel: bool = True
+    lesson_hook: bool = False
+    """The lesson's opening sentences (what this is, what we will see) between the opener and
+    board 1, written by the narrator model (pipeline/lesson_hook.py)."""
 
 
 class VisualSettings(_Strict):

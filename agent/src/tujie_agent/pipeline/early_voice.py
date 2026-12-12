@@ -105,6 +105,11 @@ class EarlyVoice:
         self._announced = False
         self._task = asyncio.create_task(self._run())
 
+    @property
+    def said(self) -> frozenset[str]:
+        """The elements whose lines were queued so far."""
+        return frozenset(self._said)
+
     def say(self, element_id: str, text: object) -> None:
         """Queues an element's spoken line (once per element)."""
         raw = str(text or "").strip()

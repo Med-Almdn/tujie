@@ -298,6 +298,7 @@ def build_container(
         ),
         source_chars=settings.limits.source_chars,
         repair_budget_s=settings.limits.repair_budget_s,
+        lesson_hook=settings.features.lesson_hook,
         fixtures_dir=settings.resolve_path(fixtures) if fixtures else None,
         gateway=gateway,
         prompts=PromptLibrary(fixtures_dir=settings.resolve_path(fixtures) if fixtures else None),

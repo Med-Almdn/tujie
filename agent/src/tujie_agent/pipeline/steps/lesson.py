@@ -43,6 +43,7 @@ from tujie_agent.pipeline.early_voice import EarlyClip, EarlyVoice, stop
 from tujie_agent.pipeline.errors import SpecInvalidError, TuJieError
 from tujie_agent.pipeline.events import EventBus
 from tujie_agent.pipeline.figures import CLEANERS
+from tujie_agent.pipeline.lesson_hook import HOOK_ID, write_hook
 from tujie_agent.pipeline.prompts import PromptLibrary
 from tujie_agent.pipeline.screen_crop import ScreenCropper
 from tujie_agent.pipeline.source_view import NO_SELECTION, source_view
@@ -359,8 +360,10 @@ class LessonStep:
         audio: AudioRepo | None,
         tts_cny_per_10k_chars: float = 0.0,
         layout: LayoutDetector | None = None,
+        hook: bool = False,
     ) -> None:
         self._layout = layout
+        self._hook = hook
         self._gateway = gateway
         self._prompts = prompts
         self._max_chars = max_chars
@@ -585,6 +588,30 @@ class LessonStep:
         finally:
             ctx.root.voice_free.set()
 
+    def _start_hook(
+        self, ctx: RequestContext, opening: EarlyVoice | None
+    ) -> asyncio.Task[str | None] | None:
+        """Writes the lesson's opening sentences in the background (`features.lesson_hook`);
+        they are said after the opener only if board 1 has not started speaking yet."""
+        if not self._hook or opening is None or ctx.followup is not None or ctx.request.question:
+            return None
+        task = asyncio.create_task(write_hook(self._gateway, self._prompts, ctx))
+
+        def said_when_ready(done: asyncio.Task[str | None]) -> None:
+            if done.cancelled() or done.exception() is not None:
+                return
+            text = done.result()
+            if not text:
+                return
+            if opening.said - {OPENER_ID}:  # board 1 is already speaking: too late
+                ctx.notes.append("hook skipped (too late)")
+                return
+            opening.say(HOOK_ID, text)
+            ctx.notes.append("hook said")
+
+        task.add_done_callback(said_when_ready)
+        return task
+
     def _voice(
         self, ctx: RequestContext, bus: EventBus, board_id: str, think: bool = False
     ) -> EarlyVoice | None:
@@ -664,6 +691,7 @@ class LessonStep:
             ctx.notes.append("no streaming voice; the lesson is not spoken")
         else:
             opening.say(OPENER_ID, OPENERS.get(ctx.language, OPENERS["en"]))
+        hook = self._start_hook(ctx, opening)
 
         async def show(plan: LessonPlanEvent) -> None:
             """The lesson is known as far as `plan`: show it, write and voice its new boards."""
@@ -733,6 +761,8 @@ class LessonStep:
             outlined.set()
             await asyncio.gather(*tasks)
         except BaseException:
+            if hook is not None:
+                hook.cancel()
             if not tasks:  # the lesson never started: the opening line is all that was said
                 await stop(opening)
             for task in tasks:
@@ -741,6 +771,8 @@ class LessonStep:
                 if writer.board is None:
                     writer.lines.put_nowait(None)
             raise
+        if hook is not None:
+            hook.cancel()  # board 1 has spoken: an opening now would come too late
         boards = [w.board for w in writers if w.board is not None]
         ctx.notes.append(
             f"lesson: {len(boards)} boards, {sum(len(b.blocks) for b in boards)} blocks"
