@@ -82,8 +82,12 @@ def test_roles_come_from_the_chosen_model_set(
     from tujie_agent.config import AGENT_DIR, load_settings
 
     assert settings.models == "production"
-    assert {c.provider for chain in settings.roles.values() for c in chain} == {"opendev"}
+    # One OpenDev account: Claude over its native API (prompt caching), the rest over OpenAI's.
+    providers = {c.provider for chain in settings.roles.values() for c in chain}
+    assert providers == {"opendev", "opendev_claude"}
+    assert {settings.providers[p].api_key_env for p in providers} == {"OPENDEV_API_KEY"}
     assert settings.roles["filler"][0].model == "claude-sonnet-5-5"
+    assert settings.roles["filler"][0].provider == "opendev_claude"
     monkeypatch.setenv("TUJIE_MODELS", "glm")
     glm = load_settings(AGENT_DIR / "config.yaml")
     assert {c.provider for chain in glm.roles.values() for c in chain} == {"zhipu"}

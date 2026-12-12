@@ -1,4 +1,5 @@
-"""The Anthropic Messages adapter (ported from heyilias/Tujie): wire format, streaming, prompt-cache usage and its cost."""
+"""The Anthropic Messages adapter (ported from heyilias/Tujie): wire format, streaming,
+prompt-cache usage and its cost."""
 
 from __future__ import annotations
 
@@ -46,7 +47,6 @@ def _client(handler: Any) -> AnthropicMessagesClient:
     return AnthropicMessagesClient(
         base_url="https://proxy.test/v1/", api_key="k", model="claude-sonnet-4-6", http=http
     )
-
 
 
 async def test_a_stream_sends_cached_system_blocks_and_the_image_first() -> None:
