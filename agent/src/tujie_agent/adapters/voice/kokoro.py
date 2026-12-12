@@ -18,6 +18,7 @@ from typing import Any
 
 import numpy as np
 
+from tujie_agent.adapters.voice.numbers import spoken_numbers
 from tujie_agent.adapters.voice.speech import estimate_words
 from tujie_agent.contracts import Language
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError
@@ -171,7 +172,9 @@ def mend_word(word: str, known: set[str] | frozenset[str]) -> str:
     return " ".join(found) if found else word
 
 
-def speakable(text: str, known: set[str] | frozenset[str] = frozenset()) -> str:
+def speakable(
+    text: str, known: set[str] | frozenset[str] = frozenset(), language: str = "zh"
+) -> str:
     """Kokoro reads a few symbols badly: say them as words. An acronym it does not know
     ("UDP") is spelled out letter by letter, and an unknown compound is said in its known parts
     ("softmax": soft max), or it would be skipped."""
@@ -180,6 +183,8 @@ def speakable(text: str, known: set[str] | frozenset[str] = frozenset()) -> str:
         text = text.replace(curly, "'")
     for symbol, word in (("→", ", "), ("≈", " about "), ("×", " times "), ("%", " percent")):
         text = text.replace(symbol, word)
+    if language == "en":
+        text = spoken_numbers(text)  # its model reads a digit in English text in Chinese
     if known:
 
         def spell(match: re.Match[str]) -> str:
@@ -268,7 +273,7 @@ class KokoroTts:
     def _speak(self, text: str, language: Language) -> SpeechClip:
         tts = self._load()
         sid = self._voices.get(language, self._voices["en"])
-        audio = tts.generate(speakable(text, self._known), sid=sid, speed=self._speed)
+        audio = tts.generate(speakable(text, self._known, language), sid=sid, speed=self._speed)
         samples = np.asarray(audio.samples, dtype=np.float32)
         if samples.size == 0:
             raise ModelUnavailableError("Kokoro made no audio")
@@ -303,7 +308,7 @@ class KokoroTts:
             return 1
 
         audio = tts.generate(
-            speakable(text, self._known), sid=sid, speed=self._speed, callback=chunk
+            speakable(text, self._known, language), sid=sid, speed=self._speed, callback=chunk
         )
         samples = np.asarray(audio.samples, dtype=np.float32)
         if samples.size == 0:

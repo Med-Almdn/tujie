@@ -12,7 +12,7 @@ from tujie_agent.contracts import (
     VisualTypeName,
 )
 from tujie_agent.gateway import ModelGateway
-from tujie_agent.language import detect_language
+from tujie_agent.language import asked_language, detect_language
 from tujie_agent.pipeline.context import RequestContext, Route
 from tujie_agent.pipeline.errors import ModelTimeoutError, ModelUnavailableError, SpecInvalidError
 from tujie_agent.pipeline.events import EventBus
@@ -36,13 +36,17 @@ VISUAL_TYPES: tuple[str, ...] = get_args(VisualTypeName)
 
 
 def answer_language(ctx: RequestContext) -> Language:
-    """The manual switch wins; then the question's own language; then the language of the
-    selected text; then the default."""
+    """The manual switch wins; then a language the learner asked for in words ("explain in
+    Chinese"); then the question's own language (English question, English answer); then the
+    language of the selected text; then the default."""
     if ctx.followup is not None and ctx.followup.language is not None:
         return ctx.followup.language
     if ctx.request.language_override is not None:
         return ctx.request.language_override
     question = ctx.followup.question if ctx.followup else ctx.request.question
+    asked = asked_language(question)
+    if asked is not None:
+        return asked
     if question and question.strip():
         return detect_language(question, ctx.default_language)
     if ctx.source is not None and ctx.source.text.strip():
