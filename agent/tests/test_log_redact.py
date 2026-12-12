@@ -28,3 +28,20 @@ def test_the_filter_rewrites_formatted_access_lines() -> None:
 def test_both_uvicorn_handlers_carry_the_filter() -> None:
     config = uvicorn_log_config()
     assert all("redact_token" in h["filters"] for h in config["handlers"].values())
+
+
+def test_uvicorns_five_part_access_record_still_formats() -> None:
+    from uvicorn.logging import AccessFormatter
+
+    record = logging.LogRecord(
+        "uvicorn.access",
+        logging.INFO,
+        __file__,
+        1,
+        '%s - "%s %s HTTP/%s" %d',
+        ("127.0.0.1:5", "GET", "/audio/a?token=zz", "1.1", 200),
+        None,
+    )
+    assert RedactToken().filter(record)
+    text = AccessFormatter('%(client_addr)s - "%(request_line)s" %(status_code)s').format(record)
+    assert "token=***" in text and "zz" not in text
