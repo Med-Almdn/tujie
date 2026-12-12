@@ -1,117 +1,117 @@
 # 图解 TuJie
 
-**Select anything on your screen. TuJie draws the explanation.**
+**Ask anything, or select it on your screen. TuJie teaches it to you, board by board.**
 
-框选屏幕上任何看不懂的内容，图解把它画给你看、讲给你听。
+问一个问题，或框选屏幕上看不懂的内容。图解像一位耐心的老师，一块板一块板地画给你看、讲给你听。
 
-> Entry for **浦客松 Pukesong 2026** (Agent track) · Status: in development
+> Entry for **浦客松 Pukesong 2026** (Agent track) · Status: feature-complete, being polished
 
 ---
 
 ## The problem
 
-Chinese university students read English textbooks, lecture slides and papers every day. They face two barriers at once: the language and the concept. Translation tools fix the words, and chat assistants answer in more text, but a dense paragraph or formula is still hard to *see*.
+Chinese university students read English textbooks, lecture slides and papers every day. They face two barriers at once: the language and the concept. Translation tools fix the words, and chat assistants answer in more text, but two lines of words, or the same paragraph just highlighted, still don't make a concept *click*. What helps is what a good tutor does: an example first, a picture, the numbers worked out, a slow voice, and a question to check you got it.
 
 ## What TuJie does
 
-1. Press `Ctrl+Shift+E` and drag a box around a paragraph, formula, table or piece of code.
-2. TuJie draws the concept right next to it: a flow, a formula you can play with, a concept map.
-3. It explains by voice, in Chinese or English.
-4. Hover any part of the drawing and the sentence it came from lights up on screen.
-
-No chat window, no copy-paste, no leaving the page you're reading.
+1. **Ask** in the bar (type, or press `Ctrl+Shift+Space`, speak, and press it again to send), or press `Ctrl+Shift+E` and drag a box around a paragraph, formula, table or piece of code.
+2. TuJie plans a short **lesson of 1 to 6 boards** and writes board 1 at once: a title and goal, then boards that build up: intuition, definition, a worked example with real numbers, a picture, a common mistake, a summary.
+3. A calm human voice talks you through each board, one idea at a time, while the board is written by hand in step with it. Chinese or English.
+4. Flip back and forth with `←` `→`, interrupt with a question, then keep going.
+5. Every lesson is saved. Open it again in **History**, export it, or let TuJie **quiz you** on it.
 
 ## Features
 
-### Visual-first explanations
+### A lesson, not an answer
 
-TuJie identifies what you selected and picks the visual that fits it:
+- **Boards that build.** Each board has a job (intuition, definition, example, worked example, analogy, picture, mistake, check-in, summary), and each uses only what the boards before it taught.
+- **Real visuals, not boxed text.** TuJie draws curves with points and tangents, geometry and forces drawn to scale, step-by-step code traces with the variable values, formulas with each symbol labelled, sequence diagrams for protocols, cycles, timelines, bars and tables. Maths is computed, not invented.
+- **A voice that goes slowly.** Beat-paced narration with short pauses between ideas and a breath between boards, in a local Kokoro voice (offline and free) with cloud and Windows voices as backup.
+- **Check-ins.** In a lesson of four or more boards, one board asks you to *predict*: the question is shown, the voice goes quiet for a few seconds, and only then is the answer written and said.
+- **Pause and ask.** Interrupt mid-lesson ("wait, why squared?"). The answer becomes a new board in the same lesson, then the lesson continues where you were.
 
-| You select… | TuJie draws… |
-|---|---|
-| A process ("first… then…") | A step-by-step flow, animated in sync with the narration |
-| A formula | A playground: a slider per variable and a live graph |
-| A table | The table redrawn with the key cells highlighted and the trend explained |
-| Code (Python, Java, C/C++) | A line-by-line walkthrough showing example variable values at each step |
-| An algorithm described in text | A step-through showing the state at each step |
-| A list of related terms | A concept map |
-| A history or sequence of events | A timeline |
-| "X vs Y" | A side-by-side comparison card |
+### The Study window and History
 
-### Every part traced to the source
+- A **chat thread with memory**: follow-ups know the lessons you've already had and don't re-explain them.
+- Every lesson is **saved with its boards, transcript and voice**. Replay it from History: the same boards, the same voice, written block by block.
+- **Export** a board as PNG or a whole lesson as a PDF (one board per page).
+- **Quiz me**: three questions made from that lesson (choice, a number, or a short answer). Choice and number answers are graded in the app, short answers by the agent with feedback. At the end you see your score and which boards to look at again. The quiz is saved with the lesson.
 
-Each box, label and arrow in a drawing is linked to where it came from: a phrase, a table cell or a range of code lines. Hovering it highlights that spot on screen. A checking step rejects anything with no source in the selection, so TuJie doesn't make things up. Table values and code lines are read directly from the page, never rewritten by the AI.
+### Select anything on screen
+
+Select a region and TuJie reads it locally (Windows OCR, or PaddleOCR), then teaches it, pointing at your own words with arrows where that helps (`screen_crop`). Text, tables and code are read directly from the page, never rewritten by the AI.
 
 ### Your language, with voice
 
 - Explanations in **Chinese or English**, spoken aloud. You pick the default language on first launch.
-- Ask by typing, or press `Ctrl+Shift+Space`, speak, and press it again to send.
-- TuJie answers in the language you ask in ("explain this paragraph" → English, "解释一下这段" → Chinese), and a manual switch overrides it.
+- Ask by typing or by voice (push-to-talk, recognised on your laptop).
+- TuJie answers in the language you ask in, and a manual switch overrides it.
 - English technical terms stay visible in both modes (attention 注意力), so you learn the vocabulary you'll be tested on.
 
 ### A glossary for each document
 
-Every selection adds its key terms to a bilingual glossary for that document (attention ↔ 注意力). The glossary can be exported as notes.
-
-### Follow-ups on every drawing
-
-- **举个例子 / Example:** adds a concrete worked example, drawn dashed so you can tell it apart from the page.
-- **Ask anything:** type or say a follow-up question ("simpler please", "why the square root?") and TuJie redraws its answer.
+Selections add their key terms to a bilingual glossary for that document (attention ↔ 注意力), which can be exported as notes.
 
 ## How it works
 
 ```
-Hotkey + selected region
+Question, or a selected region of the screen
         │
         ▼
- 1. Capture   only the selected box, nothing else on screen
- 2. Read      split into text / formula / table / code; all read locally,
-              a vision model only for formulas that can't be read as text
- 3. Plan      a small model decides which visual type fits
- 4. Fill      a stronger model fills that visual's JSON spec, linking every part to its source
- 5. Check     parts with no matching phrase, cell or code line are rejected and regenerated
- 6. Draw      tested templates render the spec; synced voice narration plays
- 7. Remember  new terms are added to the document's glossary
+ 1. Read      a selection is split into text / formula / table / code, read locally
+ 2. Plan      a strong model plans the lesson (title, goal, the boards and their jobs)
+              and writes board 1 in the same stream, so you see and hear it at once
+ 3. Write     the other boards are written in parallel, each from the plan and the
+              boards before it
+ 4. Check     plots are evaluated, arithmetic and formulas re-checked, shapes validated;
+              a bad block is repaired or dropped, never shown wrong
+ 5. Voice     each board is spoken by a local voice as soon as it is written; the app
+              follows the voice and writes each block when it is reached
+ 6. Save      the lesson, its voice and its quiz are kept in History
 ```
 
-The model never writes drawing code directly. It fills a structured spec, and TuJie's own templates draw it, so drawings render reliably.
+The model never writes drawing code. It fills a structured spec (contract-first JSON schemas in `contracts/`), and TuJie's own renderers draw it, so boards render reliably.
+
+### Measured, not just felt
+
+A fixed 20-question eval (maths, physics, CS, biology, history, screen selections and plain questions) is scored 1 to 5 by a different model family on depth, example, visual value and correctness, going beyond the screen, human voice and pace. The latest run averages **4.8 / 5**; the first tutor version was well below that, with visuals the weakest part. Runs and reports are in `agent/evals/tutor/results/`.
 
 ### Cost control
 
-- Text, tables and code are read locally at no cost.
-- A small, cheap model handles routing; the stronger model is called once per selection.
-- Results are cached, so the same text never costs twice.
-- The cost of each query is shown on screen.
+- Text, tables and code are read locally at no cost; the voice and speech input run on your laptop.
+- A lesson costs about ¥1.5 to ¥2 in model calls, shown on screen.
+- Quiz questions and grading use the same gateway and are made only when you ask.
 
 ## Privacy
 
 - TuJie captures the screen **only when you press the hotkey**, and **only the box you select**.
 - The captured image is discarded after reading; nothing is stored on a server.
-- It never connects to school systems or collects personal data.
+- Saved lessons (Markdown, boards, voice and quiz) live in `Documents/TuJie History` on your own computer, and you can delete them like any file.
+- Your question and the selected text go to the model service you configure, to write the lesson; the voice and speech input run locally.
+- It never connects to school systems or collects personal data. API keys are stored encrypted and never reach the renderer.
 
-## Tech stack (planned)
+## Tech stack
 
 | Part | Tools |
 |---|---|
-| Desktop overlay | Electron: transparent always-on-top window, global hotkey |
+| Desktop app | Electron + React + TypeScript: transparent always-on-top glass board, bar, Study window, History |
+| Agent | Python (FastAPI, WebSocket events), contract-first JSON schemas in `contracts/` generating the Python and TypeScript types |
 | Text, tables and layout | Windows' built-in OCR, running locally (~0.1 s); PaddleOCR with PP-DocLayout as an option |
-| Code | Clipboard or local OCR; Pygments to detect the language |
-| Formulas | sympy; Qwen-VL via API only when needed |
-| Explanations (main model) | Claude Sonnet 5.5 |
-| Planning and narration (fast model) | Qwen turbo |
-| Drawing | React + SVG templates; graph layout for flows and maps; a plotting library for formulas; animation for step-throughs |
-| Voice | CosyVoice (Chinese and English) |
-| Voice input | Qwen ASR (qwen3-asr-flash, Bailian), push-to-talk |
-| Memory | Local SQLite glossary per document |
+| Lessons | A planning model for the outline and board 1, a writing model per board, a quiz maker and grader; all behind one gateway with fallbacks and timeouts |
+| Drawing | The boards' own renderers: hand-written look, KaTeX formulas, plotted curves, scaled figures, traces, sequence diagrams |
+| Voice | Kokoro (Chinese and English), local and free; Qwen TTS and Windows voices as backup |
+| Voice input | SenseVoice-Small on your laptop, push-to-talk |
+| Export | PNG per board, PDF per lesson (one board a page) |
+| Tests | 265 agent tests, 165 app tests, a 20-question tutor eval |
 
 No GPU required.
 
 ## Scope for the hackathon
 
-- Windows; PDFs and web pages
-- Paragraphs, formulas, tables and code (figures and charts come later)
+- Windows; questions typed or spoken, or any text on screen (PDFs, web pages, slides)
+- Maths, physics, computer science, biology, history, data and code
 - Chinese and English
-- Eight visual types, each tested on real samples
+- Lessons, check-ins, pause and ask, History, export and Quiz me
 
 ## Getting started (development)
 
@@ -134,9 +134,9 @@ cd agent; uv run python -m tujie_agent
 cd app; npm run dev
 ```
 
-On first launch the panel asks for your language. Then press `Ctrl+Shift+E`, drag a box around some text, and the panel shows the drawing. TuJie keeps running in the tray; quit it from the tray menu.
+On first launch the panel asks for your language. Then type a question in the bar, or press `Ctrl+Shift+E` and drag a box around some text, and TuJie starts a lesson. TuJie keeps running in the tray; quit it from the tray menu.
 
-The agent runs the `live` pipeline (models, OCR, voice) from `agent/config.yaml`. Without keys or network it still answers, with a text card of the selection's key points. To demo fully offline, run it on the fixture pipeline, which replays the sample drawings in `contracts/fixtures`:
+The agent runs the `tutor` pipeline (lessons: models, OCR, voice) from `agent/config.yaml`; `TUJIE_PIPELINE=one` runs the older one-board answer. Without keys or network it still answers, with a text card of the selection's key points. To demo fully offline, run it on the fixture pipeline, which replays the sample drawings in `contracts/fixtures`:
 
 ```powershell
 cd agent; $env:TUJIE_PIPELINE = "fixture"; uv run python -m tujie_agent

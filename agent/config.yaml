@@ -7,7 +7,7 @@ server:
 
 pipeline:
   # Which step list runs. Env TUJIE_PIPELINE overrides it (TUJIE_PIPELINE=fixture for offline demos).
-  profile: one # one model call writes type + board + narration; before: fast, then live
+  profile: tutor # a lesson of 1-6 boards (the product); one: the older one-board answer; fixture: offline demo
   profiles:
     # Steps after `publish` can fail without taking the answer away.
     live: [ingest, read_formula, look, route, cache, fill, check, repair, publish, script, narrate, remember]
