@@ -42,6 +42,10 @@ style.textContent = `
            color: ${palette.white}; font-size: calc(26px * var(--scale, 1));
            animation: board-in 260ms ease-out both; }
   @keyframes board-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+  .board.compact { pointer-events: auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+                   scrollbar-color: rgba(112, 72, 239, 0.7) transparent; padding-right: 22px; }
+  .board.compact .deck-head { position: sticky; top: -26px; z-index: 2; padding: 10px 0 6px; margin-top: -10px;
+                              background: linear-gradient(#1f1f20 75%, rgba(31, 31, 32, 0)); }
   .board-title { font: 700 calc(30px * var(--scale, 1)) "Segoe UI", "Microsoft YaHei", sans-serif;
                  letter-spacing: 0.2px; margin-bottom: calc(18px * var(--scale, 1)); }
   .board-grid { display: grid; gap: calc(26px * var(--scale, 1)) calc(46px * var(--scale, 1)); align-items: start; }
@@ -454,17 +458,26 @@ function write(block: HTMLDivElement, start: number): number {
 
 /** The largest writing (up to 1.3×) at which every block, shown or not, fits on the board. */
 function fit(root: HTMLDivElement): void {
-  let scale = 1.3;
-  root.style.setProperty("--scale", "1.3");
-  while (root.scrollHeight > root.clientHeight + 1 && scale > 0.55) {
-    scale -= 0.06;
+  // The tall, narrow board keeps its writing readable and scrolls instead of shrinking it.
+  const compact = root.classList.contains("compact");
+  const [most, least] = compact ? [1.25, 0.95] : [2.1, 0.55];
+  let scale = most;
+  root.style.setProperty("--scale", scale.toFixed(2));
+  while (root.scrollHeight > root.clientHeight + 1 && scale > least) {
+    scale = Math.max(least, scale - 0.05);
     root.style.setProperty("--scale", scale.toFixed(2));
   }
 }
 
-/** A lesson board's columns: fixed by the board's width, so blocks can be added as they come. */
-function deckColumns(width: number): number {
-  return width >= 1100 ? 2 : 1;
+/** A lesson board's columns: two on a wide board, never more than it has blocks (one block takes
+ * the whole width). */
+function deckColumns(width: number, blocks: number): number {
+  return width >= 1100 && blocks > 1 ? 2 : 1;
+}
+
+function columnsFor(board: BoardScene, width: number): string {
+  const n = board.deck ? deckColumns(width, board.blocks.length) : boardColumns(width, board.blocks.length);
+  return `repeat(${n}, minmax(0, 1fr))`;
 }
 
 /** What the board's previous/next buttons do (set by the glass's page). */
@@ -488,7 +501,9 @@ export function setDeckNav(nav: DeckNav): void {
   // Mouse moves reach the click-through glass, so the button under the mouse is known; a
   // button replaced by the next board's (no mouseleave) is handled the same way.
   document.addEventListener("mousemove", (event) => {
-    const on = event.target instanceof Element && event.target.closest(".deck-btn:not(:disabled)") !== null;
+    // The small board takes the mouse too, so it can be scrolled.
+    const on =
+      event.target instanceof Element && event.target.closest(".deck-btn:not(:disabled), .board.compact") !== null;
     if (on !== onButton) {
       onButton = on;
       deckNav?.hover(on);
@@ -615,8 +630,8 @@ function build(board: BoardScene, rect: OverlayRect, layer: HTMLElement, previou
   if (head) root.append(head);
   if (board.title) root.append(el("div", "board-title", board.title), el("div", "board-under"));
   const grid = el("div", "board-grid");
-  const columns = board.deck ? deckColumns(rect.width) : boardColumns(rect.width, board.blocks.length);
-  grid.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+  root.classList.toggle("compact", compactNow);
+  grid.style.gridTemplateColumns = columnsFor(board, rect.width);
   const blocks = new Map<string, HTMLDivElement>();
   board.blocks.forEach((block, index) => {
     const div = blockEl(block, index + 1);
@@ -663,6 +678,10 @@ function grow(current: Built, board: BoardScene, rect: OverlayRect): boolean {
     current.root.style.width === `${rect.width}px` &&
     current.root.style.height === `${rect.height}px`;
   if (!same) return false;
+  // The panel moved: the board goes with it, as drawn.
+  current.root.style.left = `${rect.x}px`;
+  current.root.style.top = `${rect.y}px`;
+  const added = board.blocks.length > ids.length;
   board.blocks.slice(ids.length).forEach((block, i) => {
     const div = blockEl(block, ids.length + i + 1);
     current.blocks.set(block.id, div);
@@ -672,7 +691,10 @@ function grow(current: Built, board: BoardScene, rect: OverlayRect): boolean {
   const hint = current.root.querySelector(".wait");
   if (hint && board.blocks.length > 0) hint.remove();
   current.key = boardKey(board, rect);
-  fit(current.root);
+  if (added) {
+    current.grid!.style.gridTemplateColumns = columnsFor(board, rect.width);
+    fit(current.root);
+  }
   return true;
 }
 
@@ -722,6 +744,8 @@ export function drawBoard(
     div.classList.toggle("active", block.shown && block.active);
     if (block.shown && !built.written.has(block.id)) {
       built.written.add(block.id);
+      // On the scrolling board, the block being written comes into view.
+      if (compact) div.scrollIntoView({ behavior: isStill ? "auto" : "smooth", block: "nearest" });
       if (!isStill) {
         write(div, start);
         start += 350;
