@@ -35,6 +35,8 @@ ocr = [
 ]
 
 [dependency-groups]
+# The screen eval (evals/screen): Pillow draws its dataset (build_dataset.py).
+eval = ["pillow>=10.4"]
 dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",

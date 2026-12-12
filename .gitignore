@@ -28,3 +28,7 @@ eval/reports/
 .idea/
 .DS_Store
 Thumbs.db
+
+# The screen eval: its agent config (port 8767) and its answers
+agent/config.screen.yaml
+agent/evals/screen/results/
